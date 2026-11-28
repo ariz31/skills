@@ -31,3 +31,5 @@ No acceptance if essential navigation, step logic, content correctness, renderin
 See [evaluation scenarios](evaluations/SCENARIOS.md).
 
 Use [Gemini Task adapter](adapters/gemini-task.md) when applicable.
+
+With Sim, mount one scoped solver component; MSDeck owns navigation, while Sim owns physical state and benchmark checks.

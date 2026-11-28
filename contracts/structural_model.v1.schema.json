@@ -1,0 +1,604 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Structural model v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "project_meta": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code_standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "units": {
+          "const": "SI"
+        },
+        "seismic_zone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "soil_profile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sign_convention": {
+          "type": "string",
+          "minLength": 1
+        },
+        "analysis_status": {
+          "enum": [
+            "verified",
+            "failed",
+            "incomplete"
+          ]
+        }
+      },
+      "required": [
+        "revision",
+        "code_standard",
+        "units",
+        "seismic_zone",
+        "soil_profile",
+        "assumptions",
+        "sign_convention",
+        "analysis_status"
+      ],
+      "additionalProperties": false
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "grid_x": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "grid_y": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "story_elevations": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "x",
+              "y",
+              "z"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "start_node": {
+                "type": "string",
+                "minLength": 1
+              },
+              "end_node": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "start_node",
+              "end_node",
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "grid_x",
+        "grid_y",
+        "story_elevations",
+        "nodes",
+        "members"
+      ],
+      "additionalProperties": false
+    },
+    "load_cases": {
+      "type": "object",
+      "properties": {
+        "DL": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "SDL": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "LL": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "Lr": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "Fx": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "Vx": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "combinations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "factors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "factors"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "DL",
+        "SDL",
+        "LL",
+        "Lr",
+        "Fx",
+        "Vx",
+        "combinations"
+      ],
+      "additionalProperties": false
+    },
+    "analysis_results": {
+      "type": "object",
+      "properties": {
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "member_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "combination_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "x": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "V": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "M": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "P": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "delta": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "member_id",
+              "combination_id",
+              "x",
+              "V",
+              "M",
+              "P",
+              "delta"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "story_drifts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "story_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "Delta_S": {
+                "type": "number"
+              },
+              "Delta_M": {
+                "type": "number"
+              },
+              "limit": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "story_id",
+              "Delta_S",
+              "Delta_M",
+              "limit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "equilibrium_residual": {
+          "type": "object",
+          "properties": {
+            "force_kN": {
+              "type": "number",
+              "minimum": 0
+            },
+            "moment_kNm": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "force_kN",
+            "moment_kNm"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "members",
+        "story_drifts",
+        "equilibrium_residual"
+      ],
+      "additionalProperties": false
+    },
+    "member_designs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "b": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "h": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "cover": {
+            "type": "number",
+            "minimum": 0
+          },
+          "main_bars": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "diameter_mm": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "diameter_mm",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "stirrups": {
+            "type": "object",
+            "properties": {
+              "diameter_mm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "spacing_mm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "diameter_mm",
+              "spacing_mm"
+            ],
+            "additionalProperties": false
+          },
+          "pm_curve": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "Pn": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "Mn": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "phiPn": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "phiMn": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "required": [
+                  "Pn",
+                  "Mn",
+                  "phiPn",
+                  "phiMn"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "dcr": {
+            "type": "number",
+            "minimum": 0
+          },
+          "scwb_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "member_id",
+          "b",
+          "h",
+          "cover",
+          "main_bars",
+          "stirrups",
+          "pm_curve",
+          "dcr",
+          "scwb_ratio"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "quantity_takeoff": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "concrete_m3": {
+            "type": "number",
+            "minimum": 0
+          },
+          "concrete_grade": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rebar_kg_by_diameter": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "formwork_m2": {
+            "type": "number",
+            "minimum": 0
+          },
+          "measurement_basis": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "member_id",
+          "concrete_m3",
+          "concrete_grade",
+          "rebar_kg_by_diameter",
+          "formwork_m2",
+          "measurement_basis"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_meta",
+    "geometry",
+    "load_cases",
+    "analysis_results",
+    "member_designs",
+    "quantity_takeoff"
+  ],
+  "additionalProperties": false
+}

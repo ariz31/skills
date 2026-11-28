@@ -29,7 +29,7 @@ def package_files(root, s, target, platform, bundle, include_evals):
     files={}
     def add(path, dest=None):
         src=resolve_path(root,path)
-        if not src.is_relative_to(directory) and path!="docs/INVARIANTS.md":
+        if not src.is_relative_to(directory) and path not in ("docs/INVARIANTS.md", "contracts/structural_model.v1.schema.json"):
             raise ValueError("file escapes skill package: "+path)
         dest=dest or src.relative_to(directory).as_posix()
         if dest in files: raise ValueError("duplicate destination "+dest)
@@ -42,6 +42,8 @@ def package_files(root, s, target, platform, bundle, include_evals):
             raise ValueError("cannot rename frontmatter")
         files["SKILL.md"]=body.encode()
     for path in s["references"]: add(path)
+    if s["id"] in ("structural", "sim", "3d", "estimate"):
+        add("contracts/structural_model.v1.schema.json", "references/structural_model.v1.schema.json")
     for key,path in sorted(s["adapters"].items()):
         if platform=="portable" or platform==key: add(path)
     if bundle:
@@ -129,7 +131,7 @@ def main():
             stage=out/target
             archive=out/f"{target}-v{s['version']}.zip"
             # Never overwrite source paths or an ancestor of the repository.
-            protected = tuple(root / name for name in ("skills", "docs", "scripts", "platforms", ".github", "evaluations", "tests", ".git"))
+            protected = tuple(root / name for name in ("skills", "docs", "contracts", "scripts", "platforms", ".github", "evaluations", "tests", ".git"))
             for dest in (stage,archive):
                 resolved = dest.resolve()
                 if root.is_relative_to(resolved) or any(resolved.is_relative_to(p) or p.is_relative_to(resolved) for p in protected):

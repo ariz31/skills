@@ -35,7 +35,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_positive(self):
         result = self.validate_copy()
         self.assertEqual(result["status"], "pass", result)
-        self.assertEqual(result["active_skills"], 10)
+        self.assertEqual(result["active_skills"], 12)
         self.assertTrue(all(n <= 800 for n in result["word_counts"].values()))
 
     def test_word_cap(self):
@@ -111,11 +111,30 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual(names, {"estimate/" + p for p in (
                     "SKILL.md", "adapters/gemini-task.md", "references/invariants.md",
                     "references/ph-compliance-and-vat.md", "references/reconciliation-and-audit.md",
+                    "references/structural_model.v1.schema.json",
                     "PACKAGE_MANIFEST.json")})
                 manifest = json.loads(z.read("estimate/PACKAGE_MANIFEST.json"))
                 self.assertEqual(manifest["required_dependencies"], ["delegate"])
                 for p, digest in manifest["files"].items():
                     self.assertEqual(digest, "sha256:" + hashlib.sha256(z.read("estimate/" + p)).hexdigest())
+
+    def test_sim_structural_routes_and_contract(self):
+        self.assertEqual(deterministic_route("@structural @sim frame", self.skills),
+                         ("execute", ["structural", "sim"]))
+        self.assertEqual(deterministic_route("/simulate oscillator", self.skills),
+                         ("execute", ["sim"]))
+        self.assertEqual(deterministic_route("@ask @structural frame", self.skills),
+                         ("clarify_first", ["ask", "structural"]))
+        result = self.validate_copy()
+        self.assertEqual(result["warnings"], [], result)
+        with tempfile.TemporaryDirectory() as td:
+            subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"),
+                            "--skill", "sim", "--platform", "gemini-task", "--format", "dir",
+                            "--output-dir", td], cwd=ROOT, check=True, capture_output=True, text=True)
+            dest = Path(td) / "sim"
+            self.assertEqual((dest / "references/structural_model.v1.schema.json").read_bytes(),
+                             (ROOT / "contracts/structural_model.v1.schema.json").read_bytes())
+            self.assertTrue((dest / "references/invariants.md").is_file())
 
     def test_rename_and_dry_run(self):
         with tempfile.TemporaryDirectory() as td:

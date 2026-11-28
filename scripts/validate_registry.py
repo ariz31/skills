@@ -252,7 +252,17 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None):
         # Optional composition is context-dependent. A combined graph cycle
         # is advisory; only required dependency cycles are a hard V11 error.
         try:
-            dependency_order(skills,skills,optional=True)
+            # Declared contextual composition edges do not drive recursive installation.
+            contextual = {
+                "sim": {"3d", "animate", "delegate", "max", "msdeck", "ask", "review", "structural"},
+                "structural": {"delegate", "sim", "3d", "estimate", "ask", "review"},
+                "3d": {"sim", "structural"}, "animate": {"sim"}, "delegate": {"sim"},
+                "max": {"sim"}, "msdeck": {"sim"}, "estimate": {"structural"},
+            }
+            advisory = {k: {**s, "optional_dependencies": [
+                d for d in s["optional_dependencies"] if d not in contextual.get(k, set())
+            ]} for k, s in skills.items()}
+            dependency_order(advisory,advisory,optional=True)
         except ValueError as exc:
             issue("V11","combined required/optional graph: "+str(exc),warn=True)
     for k,d in valid_dirs.items():

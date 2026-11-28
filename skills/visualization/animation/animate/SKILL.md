@@ -31,3 +31,5 @@ Mandatory [audit protocol](references/audit-protocol.md): Animate ≥95/100; Del
 
 ## Embedded/audit-only
 Shell owns stage/navigation/global fullscreen/focus; Animate owns local timeline/playback. Implement mount/resize/activate/deactivate/reset/dispose, pause inactive rendering, synchronize shell steps and avoid competing handlers. Verify integrated candidate. Audit-only is read-only.
+
+With Sim, Sim owns physical state and numerical integration; Animate owns presentation time, playback and phase annotations, without re-integrating physics.

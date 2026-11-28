@@ -31,6 +31,9 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Count](skills/visualization/image-analysis/count/SKILL.md): verified image object counts and numbered overlays; @count or /count.
 - [Live Browser QA](skills/quality-assurance/technical-audit/live-browser-qa/SKILL.md): read-only live browser evidence; @live-browser-qa or /browser-qa.
 
+- [Sim](skills/visualization/simulation/sim/SKILL.md): interactive numerical simulations; @sim or /simulate.
+- [Structural](skills/civil-engineering/structural-engineering/structural/SKILL.md): structural analysis/design and five engineering figures; @structural or /structural.
+
 ## Optional installation and sync
 
 The invocation above is read-only. Explicit native commands:
@@ -46,7 +49,7 @@ See [installation guidance](docs/INSTALLATION.md). Overwrites require explicit c
 
 ## Status
 
-The active skills are Ask, Delegate, Max, 3D, Animate, Count, MSDeck, Review, Live Browser QA, and Estimate. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The active skills are Ask, Delegate, Max, 3D, Animate, Count, MSDeck, Review, Live Browser QA, Estimate, Sim, and Structural. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Design principles
 

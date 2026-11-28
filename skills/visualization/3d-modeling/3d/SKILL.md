@@ -26,3 +26,5 @@ PASS ≥95/100 and no critical defects or unverified essential requirements: geo
 
 ## 6. Rework and composition
 Fix and recheck actual candidate. When composed under `max`, share its unified 3-round outer remediation cap (no separate nested retry budget); at exhaustion or a hard blocker, deliver verified partial results with a Gap Report. For complex tasks optionally select Delegate; its 9/10 cannot override 3D's 95/100. Use [Gemini Task adapter](adapters/gemini-task.md) when available. Disclose unverified runtime/independence and actual verdict; provide opening instructions and assumptions. Embedded scene supplies mount/resize/activate/deactivate/reset/dispose, pauses inactive rendering and respects shell navigation/fullscreen. Audit-only stays read-only; verify integrated candidate.
+
+With Sim, consume verified numerical state; 3D owns geometry/camera, never a duplicate solver. With Structural, preserve member IDs and design dimensions from the interchange model.

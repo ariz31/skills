@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -24,7 +24,8 @@
         "transportation",
         "construction-management",
         "materials-testing",
-        "environmental"
+        "environmental",
+        "structural-engineering"
       ]
     },
     {
@@ -46,7 +47,8 @@
         "interactive-simulations",
         "cad",
         "animation",
-        "image-analysis"
+        "image-analysis",
+        "simulation"
       ]
     },
     {
@@ -142,7 +144,9 @@
         "structured-chat"
       ],
       "required_dependencies": [],
-      "optional_dependencies": [],
+      "optional_dependencies": [
+        "sim"
+      ],
       "capabilities": {
         "preferred": [
           "native-subagents",
@@ -229,7 +233,9 @@
       ],
       "required_dependencies": [],
       "optional_dependencies": [
-        "delegate"
+        "delegate",
+        "sim",
+        "structural"
       ],
       "capabilities": {
         "preferred": [
@@ -355,7 +361,8 @@
       "required_dependencies": [],
       "optional_dependencies": [
         "delegate",
-        "3d"
+        "3d",
+        "sim"
       ],
       "capabilities": {
         "preferred": [
@@ -426,7 +433,8 @@
         "delegate"
       ],
       "optional_dependencies": [
-        "ask"
+        "ask",
+        "sim"
       ],
       "capabilities": {
         "preferred": [
@@ -488,7 +496,8 @@
       "optional_dependencies": [
         "delegate",
         "3d",
-        "animate"
+        "animate",
+        "sim"
       ],
       "capabilities": {
         "preferred": [
@@ -621,7 +630,8 @@
         "delegate"
       ],
       "optional_dependencies": [
-        "ask"
+        "ask",
+        "structural"
       ],
       "capabilities": {
         "preferred": [
@@ -761,6 +771,135 @@
       "references": [],
       "adapters": {
         "gemini-task": "skills/quality-assurance/technical-audit/live-browser-qa/adapters/gemini-task.md"
+      }
+    },
+    {
+      "id": "sim",
+      "name": "Sim",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "simulation",
+      "path": "skills/visualization/simulation/sim/SKILL.md",
+      "description": "Interactive numerical simulations with live parameter recomputation, benchmarks and a 95/100 audit.",
+      "triggers": [
+        "@sim",
+        "/sim",
+        "@simulate",
+        "/simulate",
+        "interactive numerical simulation",
+        "parameter sweep",
+        "time history simulation",
+        "modal dynamics"
+      ],
+      "tags": [
+        "engineering",
+        "civil-engineering",
+        "sim",
+        "verification"
+      ],
+      "outputs": [
+        "html",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "3d",
+        "animate",
+        "delegate",
+        "max",
+        "msdeck",
+        "ask",
+        "review",
+        "structural"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "artifact-verification",
+          "javascript-execution",
+          "browser-rendering"
+        ],
+        "fallback": "Return verified partial results with explicit missing numerical, visual, code or runtime evidence; never certify unverified essentials."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work"
+      ],
+      "references": [
+        "skills/visualization/simulation/sim/references/solver-architecture.md",
+        "skills/visualization/simulation/sim/references/telemetry-ui.md",
+        "skills/visualization/simulation/sim/references/audit-protocol.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/visualization/simulation/sim/adapters/gemini-task.md"
+      }
+    },
+    {
+      "id": "structural",
+      "name": "Structural",
+      "version": "1.1.0",
+      "status": "active",
+      "category": "civil-engineering",
+      "subcategory": "structural-engineering",
+      "path": "skills/civil-engineering/structural-engineering/structural/SKILL.md",
+      "description": "Code-grounded structural analysis and member design with deterministic Python, five engineering figures and a versioned interchange model.",
+      "triggers": [
+        "@structural",
+        "/structural",
+        "structural analysis and design",
+        "reinforced concrete member design",
+        "frame analysis and sizing",
+        "seismic structural design"
+      ],
+      "tags": [
+        "engineering",
+        "civil-engineering",
+        "structural",
+        "verification"
+      ],
+      "outputs": [
+        "pdf",
+        "markdown",
+        "xlsx",
+        "html",
+        "structured-chat",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "delegate",
+        "sim",
+        "3d",
+        "estimate",
+        "ask",
+        "review"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "artifact-verification",
+          "source-retrieval"
+        ],
+        "fallback": "Return verified partial results with explicit missing numerical, visual, code or runtime evidence; never certify unverified essentials."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work"
+      ],
+      "references": [
+        "skills/civil-engineering/structural-engineering/structural/references/solver-and-design-guide.md",
+        "skills/civil-engineering/structural-engineering/structural/references/code-and-report-guide.md",
+        "skills/civil-engineering/structural-engineering/structural/references/audit-protocol.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/civil-engineering/structural-engineering/structural/adapters/gemini-task.md"
       }
     }
   ]

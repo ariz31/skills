@@ -19,3 +19,5 @@ Detect dispatch/status/messaging/workspace/delivery tools; use [Gemini Task adap
 
 ## Composition
 Max owns shared cycles and retry budget; no nested coordinators or budget resets. Review's source remains read-only; remediation and Delegate's gate apply to the report, not its separate source verdict. Embedded components share the integrated final candidate, artifact ownership and independent skill gates. Load the mandatory audit contract for full workflow, verification, scoring and recovery details.
+
+With Sim, coordinate solver, UI and verification work; its separate 95/100 gate remains mandatory on the integrated candidate.

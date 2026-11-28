@@ -27,3 +27,5 @@ Load required canonical skill `delegate`, its audit contract, and [goal audit co
 Without native workers, perform two distinct sequential role-based Delegate cycles and a separate holistic self-audit; record mode SELF-REVIEW, never invent agent identities or tool results. A 10/10 self-review is a scoped self-review result only; if independent verification is explicitly required, its absence blocks acceptance. Missing essential verification blocks PASS. Respect user exclusions on tests and distinguish allowed static evidence from unexecuted runtime checks. Unauthorized mutation, omitted required steps, invented proof, stale artifact evidence, failed selected gates, or presenting incomplete work as accepted are critical defects. A user-requested read-only review remains read-only even under Max; the candidate is the report, not the reviewed source.
 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
+
+With Sim, preserve its separate 95/100 gate on the same final candidate and use the shared remediation cap.
