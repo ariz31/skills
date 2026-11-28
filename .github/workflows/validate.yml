@@ -28,7 +28,7 @@ jobs:
           python3 scripts/validate_registry.py \
             --max-skill-words 800 \
             --warn-skill-words 750 \
-            --check-triggers \
+            --strict --check-triggers \
             --triggers-file evaluations/triggers.json \
             --format text
 
@@ -39,6 +39,9 @@ jobs:
         run: |
           python3 scripts/package_skill.py --all --platform gemini-task --format dir --output-dir /tmp/dist-dir
           python3 scripts/package_skill.py --all --platform gemini-task --format zip --output-dir /tmp/dist-zip
+          python3 scripts/package_skill.py --all --platform portable --format zip --output-dir /tmp/dist-portable
+          python3 examples/beam_benchmark.py > /tmp/structural_model.v1.json
+          python3 scripts/validate_structural_model.py /tmp/structural_model.v1.json
           ls -la /tmp/dist-zip
 
       - name: Verify deterministic ZIP reproducibility

@@ -6,14 +6,20 @@ The canonical source is the pinned repository commit. Native skill synchronizati
 
 The v0.7.0 baseline is c5c08751b0827d2de5ff996b1315ac2e589bdf86. The implementation blueprint separates v0.8.0 (adaptive Ask, portability and platform parity) and v0.9.0 (invariants, lean skills, installation, automation, Count and Live Browser QA). For a consolidated PR, the v0.8.0 changes are an intermediate implementation milestone, not a claim that a v0.8.0 release tag was published. Publish only a reviewed, merged version whose registry version matches its tag.
 
+v1.0.0 adds Sim and Structural, shared interchange and benchmark checks; no tag is implied by the registry version.
+
 Before merging or tagging, run:
 
-    python3 scripts/validate_registry.py --check-triggers --format json
+    python3 scripts/validate_registry.py --strict --check-triggers --format json
     python3 -m unittest discover -s tests -v
     python3 scripts/package_skill.py --all --platform gemini-task --format dir --output-dir /tmp/ariz31_staged
     python3 scripts/package_skill.py --all --platform gemini-task --format zip --output-dir /tmp/ariz31_zip
 
-Verify all active skills, package contents and hashes, required and optional dependency acyclicity, zero escaped links, and exact candidate CI. Deterministic command/alias/install cases are machine-checked; semantic/composition cases remain behavioral evaluation specifications until separately executed on real hosts.
+    python3 scripts/package_skill.py --all --platform portable --format zip --output-dir /tmp/ariz31_portable
+    python3 examples/beam_benchmark.py > /tmp/structural_model.v1.json
+    python3 scripts/validate_structural_model.py /tmp/structural_model.v1.json
+
+Verify all active skills, package contents and hashes, required dependency acyclicity and absence of unintended optional cycles (documented Sim/Structural contextual composition is allowed), zero escaped links, and exact candidate CI. Deterministic command/alias/install cases are machine-checked; semantic/composition cases remain behavioral evaluation specifications until separately executed on real hosts.
 
 ## Native sync
 

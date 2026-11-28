@@ -105,7 +105,7 @@
     {
       "id": "delegate",
       "name": "Delegate",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "delegation",
@@ -171,7 +171,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -313,7 +313,7 @@
     {
       "id": "animate",
       "name": "Animate",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "animation",
@@ -395,7 +395,7 @@
     {
       "id": "max",
       "name": "Max",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -460,7 +460,7 @@
     {
       "id": "msdeck",
       "name": "MSDeck",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "status": "active",
       "category": "artifact-production",
       "subcategory": "presentations",
@@ -590,7 +590,7 @@
     {
       "id": "estimate",
       "name": "Estimate",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "category": "civil-engineering",
       "subcategory": "construction-management",

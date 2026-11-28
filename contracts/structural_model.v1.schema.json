@@ -15,7 +15,8 @@
         },
         "code_standard": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Governing edition and referenced standards; educational non-code benchmark must say so."
         },
         "units": {
           "const": "SI"
@@ -132,13 +133,107 @@
               "type": {
                 "type": "string",
                 "minLength": 1
+              },
+              "material_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "section": {
+                "type": "object",
+                "properties": {
+                  "area_m2": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "Iy_m4": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "Iz_m4": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "J_m4": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "area_m2",
+                  "Iy_m4",
+                  "Iz_m4"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
               "id",
               "start_node",
               "end_node",
-              "type"
+              "type",
+              "material_id",
+              "section"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "elastic_modulus_kPa": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "density_kg_m3": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "strength_MPa": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "elastic_modulus_kPa",
+              "density_kg_m3",
+              "strength_MPa"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "node_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "restrained_dofs": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "ux",
+                    "uy",
+                    "uz",
+                    "rx",
+                    "ry",
+                    "rz"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "node_id",
+              "restrained_dofs"
             ],
             "additionalProperties": false
           }
@@ -149,7 +244,9 @@
         "grid_y",
         "story_elevations",
         "nodes",
-        "members"
+        "members",
+        "materials",
+        "supports"
       ],
       "additionalProperties": false
     },
@@ -171,12 +268,47 @@
               "unit": {
                 "type": "string",
                 "minLength": 1
+              },
+              "target_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "nodal",
+                  "member_uniform",
+                  "member_point",
+                  "self_weight"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "global_x",
+                  "global_y",
+                  "global_z",
+                  "local_x",
+                  "local_y",
+                  "local_z",
+                  "global_rx",
+                  "global_ry",
+                  "global_rz",
+                  "local_rx",
+                  "local_ry",
+                  "local_rz"
+                ]
+              },
+              "station_m": {
+                "type": "number",
+                "minimum": 0
               }
             },
             "required": [
               "id",
               "value",
-              "unit"
+              "unit",
+              "target_id",
+              "kind",
+              "direction"
             ],
             "additionalProperties": false
           }
@@ -196,12 +328,47 @@
               "unit": {
                 "type": "string",
                 "minLength": 1
+              },
+              "target_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "nodal",
+                  "member_uniform",
+                  "member_point",
+                  "self_weight"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "global_x",
+                  "global_y",
+                  "global_z",
+                  "local_x",
+                  "local_y",
+                  "local_z",
+                  "global_rx",
+                  "global_ry",
+                  "global_rz",
+                  "local_rx",
+                  "local_ry",
+                  "local_rz"
+                ]
+              },
+              "station_m": {
+                "type": "number",
+                "minimum": 0
               }
             },
             "required": [
               "id",
               "value",
-              "unit"
+              "unit",
+              "target_id",
+              "kind",
+              "direction"
             ],
             "additionalProperties": false
           }
@@ -221,12 +388,47 @@
               "unit": {
                 "type": "string",
                 "minLength": 1
+              },
+              "target_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "nodal",
+                  "member_uniform",
+                  "member_point",
+                  "self_weight"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "global_x",
+                  "global_y",
+                  "global_z",
+                  "local_x",
+                  "local_y",
+                  "local_z",
+                  "global_rx",
+                  "global_ry",
+                  "global_rz",
+                  "local_rx",
+                  "local_ry",
+                  "local_rz"
+                ]
+              },
+              "station_m": {
+                "type": "number",
+                "minimum": 0
               }
             },
             "required": [
               "id",
               "value",
-              "unit"
+              "unit",
+              "target_id",
+              "kind",
+              "direction"
             ],
             "additionalProperties": false
           }
@@ -246,12 +448,47 @@
               "unit": {
                 "type": "string",
                 "minLength": 1
+              },
+              "target_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "nodal",
+                  "member_uniform",
+                  "member_point",
+                  "self_weight"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "global_x",
+                  "global_y",
+                  "global_z",
+                  "local_x",
+                  "local_y",
+                  "local_z",
+                  "global_rx",
+                  "global_ry",
+                  "global_rz",
+                  "local_rx",
+                  "local_ry",
+                  "local_rz"
+                ]
+              },
+              "station_m": {
+                "type": "number",
+                "minimum": 0
               }
             },
             "required": [
               "id",
               "value",
-              "unit"
+              "unit",
+              "target_id",
+              "kind",
+              "direction"
             ],
             "additionalProperties": false
           }
@@ -380,13 +617,18 @@
               "limit": {
                 "type": "number",
                 "exclusiveMinimum": 0
+              },
+              "combination_id": {
+                "type": "string",
+                "minLength": 1
               }
             },
             "required": [
               "story_id",
               "Delta_S",
               "Delta_M",
-              "limit"
+              "limit",
+              "combination_id"
             ],
             "additionalProperties": false
           }
@@ -508,13 +750,30 @@
                     "items": {
                       "type": "number"
                     }
+                  },
+                  "balance_point": {
+                    "type": "object",
+                    "properties": {
+                      "Pn_kN": {
+                        "type": "number"
+                      },
+                      "Mn_kNm": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "Pn_kN",
+                      "Mn_kNm"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
                   "Pn",
                   "Mn",
                   "phiPn",
-                  "phiMn"
+                  "phiMn",
+                  "balance_point"
                 ],
                 "additionalProperties": false
               }
@@ -525,6 +784,45 @@
             "minimum": 0
           },
           "scwb_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "governing_demand": {
+            "type": "object",
+            "properties": {
+              "combination_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "Mu_kNm": {
+                "type": "number"
+              },
+              "Pu_kN": {
+                "type": "number"
+              },
+              "Vu_kN": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "combination_id",
+              "Mu_kNm",
+              "Pu_kN",
+              "Vu_kN"
+            ],
+            "additionalProperties": false
+          },
+          "rho": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "rho_g": {
             "type": [
               "number",
               "null"
@@ -541,7 +839,8 @@
           "stirrups",
           "pm_curve",
           "dcr",
-          "scwb_ratio"
+          "scwb_ratio",
+          "governing_demand"
         ],
         "additionalProperties": false
       }
