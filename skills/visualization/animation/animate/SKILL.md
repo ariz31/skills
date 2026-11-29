@@ -36,4 +36,4 @@ Shell owns stage/navigation/global fullscreen/focus; Animate owns local timeline
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
-For interactive numerical models, compose Sim when requested; Sim owns solver and parameter sweeps, not prescribed motion or geometry.
+With Sim, Sim owns physical state and numerical integration; Animate owns playback and annotations without re-integrating physics.

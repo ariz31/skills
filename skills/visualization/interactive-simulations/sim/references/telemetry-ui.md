@@ -1,3 +1,3 @@
-# Telemetry and UI
-
-Parameter input first; bounded validated controls, reset, play/pause, step, time scale and hideable compact navigation. Decouple simulation clock from frame rate. Live plots with units, axes, legends and benchmark comparison. Display stability and residuals. Prefer single HTML, local assets. Check numerical values independently from rendered behavior; test reset, resize, keyboard, fullscreen and parameter changes. Rubric: physical/numerical validity 40, benchmark/stability 25, runtime 20, usability 15. Require >=95/100 and no critical defects; disclose unverified runtime.
+# Simulation UI
+Canvas-first responsive layout, compact collapsible parameters, live validated values, units, bounds, keyboard/touch, contrast, reduced motion, reset and fullscreen fallback. Update plots, geometry and labels atomically from one revision; announce invalid, pending and nonconverged states.
+Expose play/pause, scrub, replay, speed and time labels as appropriate; playback cannot change physical step. Label axes, legends, peak values, baseline benchmarks and deformation exaggeration. Preserve camera/selection when valid. Inspect mobile/tablet/desktop, resize, extremes, no-WebGL and dependency failures. Embedded components mount/resize/activate/deactivate/reset/dispose; pause when inactive.

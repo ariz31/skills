@@ -111,11 +111,28 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual(names, {"estimate/" + p for p in (
                     "SKILL.md", "adapters/gemini-task.md", "references/invariants.md",
                     "references/ph-compliance-and-vat.md", "references/reconciliation-and-audit.md",
+                    "references/structural_model.v1.schema.json",
                     "PACKAGE_MANIFEST.json")})
                 manifest = json.loads(z.read("estimate/PACKAGE_MANIFEST.json"))
                 self.assertEqual(manifest["required_dependencies"], ["delegate"])
                 for p, digest in manifest["files"].items():
                     self.assertEqual(digest, "sha256:" + hashlib.sha256(z.read("estimate/" + p)).hexdigest())
+
+    def test_sim_structural_routes_and_contract(self):
+        self.assertEqual(deterministic_route("@structural @sim frame", self.skills),
+                         ("execute", ["structural", "sim"]))
+        self.assertEqual(deterministic_route("/simulate oscillator", self.skills),
+                         ("execute", ["sim"]))
+        result=self.validate_copy()
+        self.assertEqual(result["warnings"], [], result)
+        with tempfile.TemporaryDirectory() as td:
+            for platform in ("gemini-task","antigravity","codex","portable"):
+                dest=Path(td)/platform
+                subprocess.run([sys.executable,str(ROOT/"scripts/package_skill.py"),
+                    "--skill","sim","--platform",platform,"--output-dir",str(dest)],
+                    cwd=ROOT,check=True,capture_output=True,text=True)
+                self.assertEqual((dest/"sim/references/structural_model.v1.schema.json").read_bytes(),
+                                 (ROOT/"contracts/structural_model.v1.schema.json").read_bytes())
 
     def test_codex_catalog(self):
         result=self.validate_copy()

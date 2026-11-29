@@ -216,6 +216,8 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
         issue("V1", "invalid library version")
     check_path("V1", registry.get("router"))
     check_path("V6", "docs/INVARIANTS.md")
+    if any(isinstance(s,dict) and s.get("id") in ("sim","structural") for s in registry.get("skills",[]) if isinstance(registry.get("skills"),list)):
+        check_path("V6", "contracts/structural_model.v1.schema.json")
     cats = {}
     category_list = registry.get("categories")
     if not isinstance(category_list, list) or not category_list:
@@ -353,7 +355,17 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
         # Optional composition is context-dependent. A combined graph cycle
         # is advisory; only required dependency cycles are a hard V11 error.
         try:
-            dependency_order(skills,skills,optional=True)
+            # Explicit contextual composition links never recursively install or dispatch.
+            contextual = {
+                "sim": {"3d", "animate", "delegate", "max", "msdeck", "ask", "review", "structural"},
+                "structural": {"delegate", "sim", "3d", "estimate", "ask", "review"},
+                "3d": {"sim", "structural"}, "animate": {"sim"}, "delegate": {"sim"},
+                "max": {"sim"}, "msdeck": {"sim"}, "estimate": {"structural"},
+            }
+            advisory = {k: {**s, "optional_dependencies": [
+                d for d in s["optional_dependencies"] if d not in contextual.get(k, set())
+            ]} for k, s in skills.items()}
+            dependency_order(advisory,advisory,optional=True)
         except ValueError as exc:
             issue("V11","combined required/optional graph: "+str(exc),warn=True)
     for k,d in valid_dirs.items():

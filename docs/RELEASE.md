@@ -26,3 +26,7 @@ Before tagging, revert the offending merge commit on main using git revert -m 1 
 ## v1.0.0 cross-host release
 
 Validate registry and routing fixtures, run stdlib unittest acceptance suite, stage directories and ZIPs for gemini-task, antigravity, codex and portable; verify deterministic ZIP comparisons and all package hashes. Run publish-dist.yml manually with dry_run=true on the intended pinned revision before publishing. It builds flat skills, host manifests and per-file checksums plus deterministic release ZIPs. Publication requires an existing tag matching registry version and a tagged commit on main. Configure dist protection for authorized CI-only writes/no force-push separately; a non-force push can be blocked by branch protection and must not bypass it. Rollback via a new fast-forward snapshot from a known-good tagged revision; do not move a published tag or overwrite release assets. Native host and semantic behavior are separate verification gates; never report them as passed based only on static/CI validation.
+
+## Structural interoperability verification
+
+Run python3 examples/beam_benchmark.py > /tmp/structural_model.v1.json and python3 scripts/validate_structural_model.py /tmp/structural_model.v1.json. The example is educational, not an accepted engineering design. See [engineering workflow](ENGINEERING_WORKFLOW.md). Strict registry validation permits declared contextual composition edges, not required dependency cycles.

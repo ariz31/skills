@@ -11,6 +11,10 @@ When the user invokes ariz31/skills, use this procedure for their current task. 
 7. Verify the exact final output under every selected gate separately; distinguish Review's source verdict from report gates, recheck invalidated gates and disclose incomplete work per invariants.
 8. Return the requested deliverable with a concise disclosure of material assumptions, failures, and verification limits. Mention activated skills when useful, without verbose routing logs.
 
+## Simulation and structural composition
+
+Structural owns code combinations, sizing and compliance; Sim owns numerical evolution, sweeps, stability and live plots. 3D owns geometry, Animate presentation and MSDeck the shell. Use immutable structural_model.v1.json for downstream geometry, plots and takeoff; hypothetical sweeps never overwrite design. Structural allows at most two critical intake questions total; with Ask, count those questions during Intent Check and cap remaining at max(0, 2 - structural_questions_already_asked). Preserve Estimate intake and mandatory Delegate. Optional composition does not cause recursive dispatch. Apply Sim's 95/100, Structural acceptance and all other selected gates separately. Retrieve the canonical contract at contracts/structural_model.v1.schema.json when composing; standalone packages include the same schema. Missing essential evidence blocks certification.
+
 ## Discovery fallback
 
 If registry access fails, try the authorized repository connector or public repository URL. If no reliable access is available, ask the user to attach the registry and relevant skills; do not claim to have loaded them. For tasks with no matching skill, proceed with ordinary assistance and disclose that no applicable library skill was available. Do not create new skills unless explicitly requested.

@@ -104,7 +104,7 @@
     {
       "id": "delegate",
       "name": "Delegate",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "delegation",
@@ -181,7 +181,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -244,7 +244,8 @@
       "required_dependencies": [],
       "optional_dependencies": [
         "delegate",
-        "sim"
+        "sim",
+        "structural"
       ],
       "capabilities": {
         "preferred": [
@@ -344,7 +345,7 @@
     {
       "id": "animate",
       "name": "Animate",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "animation",
@@ -437,7 +438,7 @@
     {
       "id": "max",
       "name": "Max",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -513,7 +514,7 @@
     {
       "id": "msdeck",
       "name": "MSDeck",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "status": "active",
       "category": "artifact-production",
       "subcategory": "presentations",
@@ -665,7 +666,7 @@
     {
       "id": "estimate",
       "name": "Estimate",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "category": "civil-engineering",
       "subcategory": "construction-management",
@@ -705,7 +706,8 @@
         "delegate"
       ],
       "optional_dependencies": [
-        "ask"
+        "ask",
+        "structural"
       ],
       "capabilities": {
         "preferred": [
@@ -967,12 +969,18 @@
         "/simulate",
         "interactive simulation lab",
         "physics simulator",
-        "parameter sweep"
+        "parameter sweep",
+        "interactive numerical simulation",
+        "time history simulation",
+        "modal dynamics"
       ],
       "tags": [
         "visualization",
         "interactive-simulations",
-        "sim"
+        "sim",
+        "engineering",
+        "civil-engineering",
+        "verification"
       ],
       "outputs": [
         "html",
@@ -992,10 +1000,13 @@
       ],
       "capabilities": {
         "preferred": [
-          "file-inspection",
-          "artifact-verification"
+          "python-execution",
+          "file-creation",
+          "artifact-verification",
+          "javascript-execution",
+          "browser-rendering"
         ],
-        "fallback": "Disclose unavailable capabilities and unverified checks."
+        "fallback": "Return verified partial results with explicit missing numerical, visual, code or runtime evidence; never certify unverified essentials."
       },
       "platforms": [
         "gemini-chat",
@@ -1007,7 +1018,8 @@
       ],
       "references": [
         "skills/visualization/interactive-simulations/sim/references/solver-architecture.md",
-        "skills/visualization/interactive-simulations/sim/references/telemetry-ui.md"
+        "skills/visualization/interactive-simulations/sim/references/telemetry-ui.md",
+        "skills/visualization/interactive-simulations/sim/references/audit-protocol.md"
       ],
       "adapters": {
         "antigravity": "skills/visualization/interactive-simulations/sim/adapters/antigravity.md",
@@ -1036,12 +1048,17 @@
         "/structural",
         "structural analysis",
         "structural member sizing",
-        "frame analysis"
+        "frame analysis",
+        "structural analysis and design",
+        "reinforced concrete member design",
+        "frame analysis and sizing",
+        "seismic structural design"
       ],
       "tags": [
         "civil-engineering",
         "structural",
-        "structural"
+        "engineering",
+        "verification"
       ],
       "outputs": [
         "pdf",
@@ -1049,7 +1066,8 @@
         "html",
         "markdown",
         "json",
-        "source-code"
+        "source-code",
+        "structured-chat"
       ],
       "required_dependencies": [],
       "optional_dependencies": [
@@ -1062,10 +1080,12 @@
       ],
       "capabilities": {
         "preferred": [
-          "file-inspection",
-          "artifact-verification"
+          "python-execution",
+          "file-creation",
+          "artifact-verification",
+          "source-retrieval"
         ],
-        "fallback": "Disclose unavailable capabilities and unverified checks."
+        "fallback": "Return verified partial results with explicit missing numerical, visual, code or runtime evidence; never certify unverified essentials."
       },
       "platforms": [
         "gemini-chat",
@@ -1076,7 +1096,9 @@
         "codex"
       ],
       "references": [
+        "skills/civil-engineering/structural/structural/references/solver-and-design-guide.md",
         "skills/civil-engineering/structural/structural/references/code-and-report-guide.md",
+        "skills/civil-engineering/structural/structural/references/audit-protocol.md",
         "skills/civil-engineering/structural/structural/references/interchange-contract.md"
       ],
       "adapters": {

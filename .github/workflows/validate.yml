@@ -28,9 +28,14 @@ jobs:
           python3 scripts/validate_registry.py \
             --max-skill-words 800 \
             --warn-skill-words 750 \
-            --check-triggers \
+            --strict --check-triggers \
             --triggers-file evaluations/triggers.json \
             --format text
+
+      - name: Verify educational structural benchmark
+        run: |
+          python3 examples/beam_benchmark.py > /tmp/structural_model.v1.json
+          python3 scripts/validate_structural_model.py /tmp/structural_model.v1.json
 
       - name: Run positive and negative acceptance tests
         run: python3 -m unittest discover -s tests -v

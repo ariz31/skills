@@ -24,4 +24,4 @@ Max owns shared cycles and retry budget; no nested coordinators or budget resets
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
-For interactive numerical models, compose Sim when requested; Sim owns solver and parameter sweeps, not prescribed motion or geometry.
+With Sim, coordinate solver, UI and verification; retain its separate 95/100 gate.

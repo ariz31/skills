@@ -1,0 +1,6 @@
+# Structural solver and design guide
+1. Confirm governing edition/clauses, occupancy/risk, materials, site hazard/geotechnical evidence, load paths, diaphragm and supports. Generic seismic zone cannot replace site-specific parameters. Verify strength/service combinations and factors from governing sources.
+2. Build nodes, connectivity, local axes, stiffness, releases and loads. Document DOFs and units. Solve constrained systems with NumPy/SciPy; detect mechanisms and conditioning, compare reactions and force/moment equilibrium, independently benchmark representative members. Include second-order, cracked stiffness, torsion, irregularity and dynamics where applicable; disclose exclusions.
+3. Compute self-weight from section, length and density; iterate when dead-load shift >5%, document tolerance and cap, fail nonconvergence. Retain governing revision.
+4. Check strength/serviceability, beam flexure/shear, column strain compatibility and P-M (nominal/factored), axial limits, detailing, development, confinement, SCWB and drift. Uniaxial curve cannot certify biaxial demand. Footings need verified soil/foundation inputs.
+5. Export net takeoff by member ID, grade, units, measurement basis and revision. Explicitly distinguish overlaps, laps, hooks, deductions and waste; Estimate owns procurement waste. Unknown is not zero.

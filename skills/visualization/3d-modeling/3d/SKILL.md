@@ -31,4 +31,4 @@ Fix and recheck actual candidate. When composed under `max`, share its unified 3
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
-For interactive numerical models, compose Sim when requested; Sim owns solver and parameter sweeps, not prescribed motion or geometry.
+With Sim, consume verified numerical state; 3D owns geometry/camera, never a duplicate solver. With Structural, preserve member IDs and design dimensions.

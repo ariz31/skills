@@ -32,4 +32,4 @@ See [evaluation scenarios](evaluations/SCENARIOS.md).
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
-For interactive numerical models, compose Sim when requested; Sim owns solver and parameter sweeps, not prescribed motion or geometry.
+With Sim, preserve its separate 95/100 gate on the integrated candidate and shared remediation cap.

@@ -439,6 +439,141 @@
       "forbidden_skills": [
         "structural"
       ]
+    },
+    {
+      "id": "TRG-038",
+      "category": "explicit_command",
+      "prompt": "@sim Build a beam load sweep",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "sim"
+      ],
+      "forbidden_skills": [
+        "animate"
+      ]
+    },
+    {
+      "id": "TRG-039",
+      "category": "alias",
+      "prompt": "/simulate Build a live oscillator",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "sim"
+      ],
+      "forbidden_skills": [
+        "3d"
+      ]
+    },
+    {
+      "id": "TRG-040",
+      "category": "semantic_positive",
+      "prompt": "Build a live numerical parameter sweep of an SDOF oscillator",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "sim"
+      ],
+      "forbidden_skills": [
+        "structural"
+      ]
+    },
+    {
+      "id": "TRG-041",
+      "category": "negative_non_trigger",
+      "prompt": "Explain what a bending moment diagram is",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "sim",
+        "structural"
+      ]
+    },
+    {
+      "id": "TRG-042",
+      "category": "explicit_command",
+      "prompt": "@structural Analyze and size this RC frame",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural"
+      ],
+      "forbidden_skills": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "TRG-043",
+      "category": "semantic_positive",
+      "prompt": "Perform code-based structural member sizing and seismic frame analysis",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural"
+      ],
+      "forbidden_skills": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "TRG-044",
+      "category": "composition",
+      "prompt": "@structural @sim Analyze and simulate frame",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural",
+        "sim"
+      ],
+      "forbidden_skills": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "TRG-045",
+      "category": "composition",
+      "prompt": "@structural @estimate Design and price this frame",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural",
+        "estimate",
+        "delegate"
+      ],
+      "forbidden_skills": [
+        "sim"
+      ]
+    },
+    {
+      "id": "TRG-046",
+      "category": "composition",
+      "prompt": "@ask @structural Clarify and analyze this building",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask",
+        "structural"
+      ],
+      "forbidden_skills": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "TRG-047",
+      "category": "composition",
+      "prompt": "@sim @3d Visualize live frame response",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "sim",
+        "3d"
+      ],
+      "forbidden_skills": [
+        "animate"
+      ]
+    },
+    {
+      "id": "TRG-048",
+      "category": "negative_non_trigger",
+      "prompt": "Sketch a conceptual building exterior",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "structural",
+        "sim"
+      ]
     }
   ]
 }

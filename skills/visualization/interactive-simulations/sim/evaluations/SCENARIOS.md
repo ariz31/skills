@@ -1,17 +1,10 @@
-# Evaluation scenarios
-
-## SIM-01
-
-Acceptance: Independent benchmark with residual and tolerance.
-
-## SIM-02
-
-Acceptance: Invalid or unstable input rejected.
-
-## SIM-03
-
-Acceptance: Deterministic reset and replay.
-
-## SIM-04
-
-Acceptance: Structural model IDs and units preserved.
+# Sim evaluation specifications
+| Scenario | Expected |
+|---|---|
+| @sim beam load sliders | Analytical benchmark and live SFD/BMD/deflection |
+| /simulate SDOF oscillator | Correct period, refinement, deterministic seek |
+| @sim @3d frame dynamics | One solver, separate gates |
+| @structural @sim | Immutable design; separate hypothetical revisions |
+| Explain bending moment diagram | No activation |
+| Invalid stiffness or stale solve | Visible rejection |
+| Browser unavailable | Runtime UNVERIFIED, no PASS |

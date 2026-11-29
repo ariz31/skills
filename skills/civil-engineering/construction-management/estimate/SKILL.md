@@ -29,3 +29,5 @@ Without agents execute four separate sequential roles and label reconciliation/f
 
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
+
+With Structural, import verified quantity_takeoff by member ID from structural_model.v1.json; validate units, provenance, scope and duplication before pricing. Apply normal VAT, waste and reconciliation independently.
