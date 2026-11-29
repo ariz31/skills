@@ -35,7 +35,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_positive(self):
         result = self.validate_copy()
         self.assertEqual(result["status"], "pass", result)
-        self.assertEqual(result["active_skills"], 10)
+        self.assertEqual(result["active_skills"], 13)
         self.assertTrue(all(n <= 800 for n in result["word_counts"].values()))
 
     def test_word_cap(self):
@@ -116,6 +116,50 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual(manifest["required_dependencies"], ["delegate"])
                 for p, digest in manifest["files"].items():
                     self.assertEqual(digest, "sha256:" + hashlib.sha256(z.read("estimate/" + p)).hexdigest())
+
+    def test_codex_catalog(self):
+        result=self.validate_copy()
+        self.assertLessEqual(result["codex_catalog_chars"],7200)
+
+    def test_openai_metadata_parity(self):
+        def mutate(root):
+            p=root/self.skills["compact"]["codex"]["openai_yaml"]
+            p.write_text(p.read_text().replace("false","true"))
+        self.assertTrue(any(x["rule"]=="V15" for x in self.validate_copy(mutate)["errors"]))
+
+    def test_catalog_limit(self):
+        result=validate(ROOT,copy.deepcopy(self.registry),max_catalog_chars=1)
+        self.assertTrue(any(x["rule"]=="V16" for x in result["errors"]))
+
+    def test_dollar_routing(self):
+        self.assertEqual(deterministic_route("$compact -> $review",self.skills),("execute",["compact"]))
+        self.assertEqual(deterministic_route("install ariz31/skills $compact",self.skills),("install",["compact"]))
+        self.assertEqual(deterministic_route("$100 $boq",self.skills),("execute",[]))
+
+    def test_repo_root_reference(self):
+        def mutate(root):
+            p=root/self.skills["count"]["path"]
+            p.write_text(p.read_text()+"\nUse `docs/INVARIANTS.md`.\n")
+        self.assertTrue(any(x["rule"]=="V12" for x in self.validate_copy(mutate)["errors"]))
+
+    def test_platform_packaging(self):
+        with tempfile.TemporaryDirectory() as td:
+            for platform in ("gemini-task","antigravity","codex","portable"):
+                dest=Path(td)/platform
+                subprocess.run([sys.executable,str(ROOT/"scripts/package_skill.py"),"--skill","compact","--platform",platform,"--output-dir",str(dest)],check=True,capture_output=True)
+                skill=dest/"compact"
+                self.assertEqual((skill/"agents/openai.yaml").exists(),platform in ("codex","portable"))
+                self.assertEqual((skill/"references/invariants.md").exists(),platform!="portable")
+
+    def test_compact_collision_safe(self):
+        with tempfile.TemporaryDirectory() as td:
+            args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--platform","antigravity","--output-dir",td,"--layout","plugin"]
+            subprocess.run(args+["--all","--exclude","compact"],check=True,capture_output=True)
+            subprocess.run(args+["--skill","compact","--rename","handoff-compact","--emit-openai-yaml"],check=True,capture_output=True)
+            p=Path(td)/"skills"/"handoff-compact"
+            self.assertFalse((p.parent/"compact").exists())
+            self.assertEqual(json.loads((p/"PACKAGE_MANIFEST.json").read_text())["source_id"],"compact")
+            self.assertIn("$handoff-compact",(p/"agents/openai.yaml").read_text())
 
     def test_rename_and_dry_run(self):
         with tempfile.TemporaryDirectory() as td:

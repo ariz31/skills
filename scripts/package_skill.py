@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import posixpath
 from pathlib import Path
 import re
 import shutil
@@ -12,6 +13,28 @@ import tempfile
 import zipfile
 
 from validate_registry import ID, frontmatter, resolve_path, validate
+
+
+SUPPORTED_PLATFORMS = ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable")
+STANDALONE = {"gemini-task", "antigravity", "codex"}
+OPENAI = {"codex", "portable"}
+
+
+def render_openai_yaml(s, target):
+    meta = s.get("codex", {})
+    display = meta.get("display_name", s["name"]) if target == s["id"] else target
+    short = meta.get("short_description", s["description"])
+    short = short if len(short) <= 64 else short[:61].rstrip() + "..."
+    lines = ["interface:",
+             "  display_name: " + json.dumps(display, ensure_ascii=False),
+             "  short_description: " + json.dumps(short, ensure_ascii=False)]
+    if meta.get("default_prompt"):
+        prompt = re.sub(r"(?<![\w-])([$/@])" + re.escape(s["id"]) + r"(?![\w-])",
+                        lambda m: m.group(1) + target, meta["default_prompt"])
+        lines.append("  default_prompt: " + json.dumps(prompt, ensure_ascii=False))
+    lines.extend(["policy:", "  allow_implicit_invocation: " +
+                  ("true" if meta.get("allow_implicit_invocation", True) else "false")])
+    return ("\n".join(lines) + "\n").encode("utf-8")
 
 
 def source_revision(root):
@@ -24,7 +47,7 @@ def source_revision(root):
         return None
 
 
-def package_files(root, s, target, platform, bundle, include_evals):
+def package_files(root, s, target, platform, bundle, include_evals, emit_openai_yaml=False):
     directory=resolve_path(root,s["path"]).parent
     files={}
     def add(path, dest=None):
@@ -48,9 +71,16 @@ def package_files(root, s, target, platform, bundle, include_evals):
         add("docs/INVARIANTS.md","references/invariants.md")
         # Link the offline copy from the installed skill without changing canonical content.
         body=files["SKILL.md"].decode("utf-8")
-        end=body.index("\n---",3)+4
+        body=body.replace("\r\n","\n")
+        end=body.index("\n---\n",3)+4
         body=body[:end]+"\n\nApply the bundled [library invariants](references/invariants.md)."+body[end:]
         files["SKILL.md"]=body.encode("utf-8")
+    if emit_openai_yaml:
+        static = s.get("codex", {}).get("openai_yaml")
+        if target == s["id"] and static:
+            add(static, "agents/openai.yaml")
+        else:
+            files["agents/openai.yaml"] = render_openai_yaml(s, target)
     if include_evals:
         add(str((directory/"evaluations/SCENARIOS.md").relative_to(root)))
     # Remove package-local links to intentionally omitted optional adapters/evaluations,
@@ -62,7 +92,7 @@ def package_files(root, s, target, platform, bundle, include_evals):
             label, link=match.groups()
             bare=link.split("#",1)[0]
             if not bare or re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:",bare): return match.group(0)
-            path=(Path(dest).parent/ bare).as_posix()
+            path=posixpath.normpath((Path(dest).parent/ bare).as_posix())
             if path not in files and (path.startswith("adapters/") or path.startswith("evaluations/") or path=="references/invariants.md"):
                 return label+" (not bundled; see canonical repository)"
             if dest=="references/invariants.md" and bare=="INSTALLATION.md":
@@ -80,8 +110,12 @@ def main():
     p.add_argument("--registry",type=Path,default=Path("registry.json"))
     p.add_argument("--output-dir",type=Path,default=Path("/tmp/ariz31_staged"))
     p.add_argument("--format",choices=("dir","zip"),default="dir")
-    p.add_argument("--platform",choices=("gemini-task","chatgpt-work","portable"),default="portable")
+    p.add_argument("--platform",choices=SUPPORTED_PLATFORMS,default="portable")
     p.add_argument("--rename")
+    p.add_argument("--exclude",action="append",default=[])
+    p.add_argument("--layout",choices=("flat","plugin"),default="flat")
+    p.add_argument("--emit-openai-yaml",action=argparse.BooleanOptionalAction,default=None)
+    p.add_argument("--include-manifest",action=argparse.BooleanOptionalAction,default=True)
     p.add_argument("--bundle-invariants",action=argparse.BooleanOptionalAction,default=None)
     p.add_argument("--include-evals",action="store_true")
     p.add_argument("--allow-draft",action="store_true")
@@ -89,6 +123,9 @@ def main():
     a=p.parse_args()
     if a.rename and (a.all or len(a.skill)!=1 or not ID.fullmatch(a.rename)):
         p.error("--rename requires a single --skill and lowercase kebab-case name")
+    if a.exclude and not a.all: p.error("--exclude requires --all")
+    if a.layout=="plugin" and a.format=="zip": p.error("plugin layout requires dir format")
+    if a.rename and len(a.rename)>64: p.error("rename exceeds 64 characters")
     registry_path=a.registry.resolve()
     root=registry_path.parent
     try:
@@ -102,15 +139,23 @@ def main():
     aliases={}
     for k,s in skills.items():
         for token in [k]+s["triggers"]:
-            token=token.lower().lstrip("@/")
+            token=token.lower().lstrip("@/$")
             if ID.fullmatch(token):
                 aliases.setdefault(token,set()).add(k)
     try:
         targets=[]
-        if a.all: targets=[k for k,s in skills.items() if s["status"]=="active"]
+        if a.all:
+            excluded=set()
+            for token in a.exclude:
+                key=token.lower().lstrip("@/$")
+                options={key} if key in skills else aliases.get(key,set())
+                if len(options)!=1: raise ValueError("unknown or ambiguous excluded skill: "+token)
+                excluded.update(options)
+            targets=[k for k,s in skills.items() if s["status"]=="active" and k not in excluded]
+            if not targets: raise ValueError("no active skills remain")
         else:
             for token in a.skill:
-                normalized=token.lower().lstrip("@/")
+                normalized=token.lower().lstrip("@/$")
                 options={normalized} if normalized in skills else aliases.get(normalized,set())
                 if len(options)!=1: raise ValueError("unknown or ambiguous skill: "+token)
                 k=next(iter(options))
@@ -119,14 +164,17 @@ def main():
             if skills[k]["status"]!="active" and not (a.allow_draft and skills[k]["status"]=="draft"):
                 raise ValueError("non-active skill: "+k)
         out=a.output_dir.resolve()
-        bundle=a.bundle_invariants if a.bundle_invariants is not None else a.platform=="gemini-task"
+        bundle=a.bundle_invariants if a.bundle_invariants is not None else a.platform in STANDALONE
+        emit=a.emit_openai_yaml if a.emit_openai_yaml is not None else a.platform in OPENAI
+        stage_root=out/"skills" if a.layout=="plugin" else out
+        if stage_root.is_symlink(): raise ValueError("refuse symlink plugin stage root")
         revision=source_revision(root)
         summary=[]
         for k in targets:
             s=skills[k]; target=a.rename or k
             if a.rename and target!=k and target in skills:
                 raise ValueError("rename collides with canonical skill: "+target)
-            stage=out/target
+            stage=stage_root/target
             archive=out/f"{target}-v{s['version']}.zip"
             # Never overwrite source paths or an ancestor of the repository.
             protected = tuple(root / name for name in ("skills", "docs", "scripts", "platforms", ".github", "evaluations", "tests", ".git"))
@@ -135,17 +183,22 @@ def main():
                 if root.is_relative_to(resolved) or any(resolved.is_relative_to(p) or p.is_relative_to(resolved) for p in protected):
                     raise ValueError("unsafe output path: "+str(dest))
                 if dest.is_symlink(): raise ValueError("refuse symlink output: "+str(dest))
-            files=package_files(root,s,target,a.platform,bundle,a.include_evals)
+            files=package_files(root,s,target,a.platform,bundle,a.include_evals,emit)
             manifest={"schema_version":1,"id":target,"name":s["name"],"version":s["version"],
                       "platform":a.platform,"source_repo":registry["library"],"source_commit":revision,
+                      "layout":a.layout,"bundled_invariants":bundle,"openai_yaml":"agents/openai.yaml" in files,
                       "required_dependencies":s["required_dependencies"],"optional_dependencies":s["optional_dependencies"],
                       "files":{name:"sha256:"+hashlib.sha256(raw).hexdigest() for name,raw in sorted(files.items())}}
             if target!=k: manifest["source_id"]=k
-            files["PACKAGE_MANIFEST.json"]=(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode()
+            if emit:
+                manifest["allow_implicit_invocation"]=s.get("codex",{}).get("allow_implicit_invocation",True)
+            if a.include_manifest:
+                files["PACKAGE_MANIFEST.json"]=(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode()
             dest=archive if a.format=="zip" else stage
             if not a.dry_run:
-                out.mkdir(parents=True,exist_ok=True)
-                with tempfile.TemporaryDirectory(prefix=".skill-stage-",dir=out) as tmp:
+                parent=stage_root if a.format=="dir" else out
+                parent.mkdir(parents=True,exist_ok=True)
+                with tempfile.TemporaryDirectory(prefix=".skill-stage-",dir=parent) as tmp:
                     temp=Path(tmp)
                     if a.format=="zip":
                         candidate=temp/archive.name
