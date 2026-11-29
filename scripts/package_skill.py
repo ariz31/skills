@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import posixpath
 from pathlib import Path
 import re
 import shutil
@@ -11,7 +12,31 @@ import sys
 import tempfile
 import zipfile
 
-from validate_registry import ID, frontmatter, resolve_path, validate
+from urllib.parse import unquote
+from validate_registry import ID, frontmatter, resolve_path, validate, prose, parse_openai_yaml, dependency_order
+
+
+SUPPORTED_PLATFORMS = ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable")
+STANDALONE = {"gemini-task", "antigravity", "codex"}
+OPENAI = {"codex", "portable"}
+
+
+def render_openai_yaml(s, target):
+    meta = s.get("codex", {})
+    display = meta.get("display_name", s["name"]) if target == s["id"] else target
+    short = meta.get("short_description", s["description"])
+    short = short if len(short) <= 64 else short[:61].rstrip() + "..."
+    lines = ["interface:",
+             "  display_name: " + json.dumps(display, ensure_ascii=False),
+             "  short_description: " + json.dumps(short, ensure_ascii=False)]
+    if meta.get("default_prompt"):
+        prompt = re.sub(r"(?<![\w-])([$/@])" + re.escape(s["id"]) + r"(?![\w-])",
+                        lambda m: m.group(1) + target, meta["default_prompt"])
+        if len(prompt)>240: raise ValueError("renamed default prompt exceeds 240 characters")
+        lines.append("  default_prompt: " + json.dumps(prompt, ensure_ascii=False))
+    lines.extend(["policy:", "  allow_implicit_invocation: " +
+                  ("true" if meta.get("allow_implicit_invocation", True) else "false")])
+    return ("\n".join(lines) + "\n").encode("utf-8")
 
 
 def source_revision(root):
@@ -24,7 +49,7 @@ def source_revision(root):
         return None
 
 
-def package_files(root, s, target, platform, bundle, include_evals):
+def package_files(root, s, target, platform, bundle, include_evals, emit_openai_yaml=False):
     directory=resolve_path(root,s["path"]).parent
     files={}
     def add(path, dest=None):
@@ -50,9 +75,18 @@ def package_files(root, s, target, platform, bundle, include_evals):
         add("docs/INVARIANTS.md","references/invariants.md")
         # Link the offline copy from the installed skill without changing canonical content.
         body=files["SKILL.md"].decode("utf-8")
-        end=body.index("\n---",3)+4
+        body=body.replace("\r\n","\n")
+        end=body.index("\n---\n",3)+4
         body=body[:end]+"\n\nApply the bundled [library invariants](references/invariants.md)."+body[end:]
         files["SKILL.md"]=body.encode("utf-8")
+    if emit_openai_yaml:
+        static = s.get("codex", {}).get("openai_yaml")
+        disk = directory/"agents/openai.yaml"
+        if not static and disk.is_file(): static=str(disk.relative_to(root))
+        if target == s["id"] and static:
+            add(static, "agents/openai.yaml")
+        else:
+            files["agents/openai.yaml"] = render_openai_yaml(s, target)
     if include_evals:
         add(str((directory/"evaluations/SCENARIOS.md").relative_to(root)))
     # Remove package-local links to intentionally omitted optional adapters/evaluations,
@@ -60,17 +94,54 @@ def package_files(root, s, target, platform, bundle, include_evals):
     for dest,raw in list(files.items()):
         if not dest.endswith(".md"): continue
         body=raw.decode("utf-8")
+        def local_target(link):
+            bare=unquote(link.split("#",1)[0].split("?",1)[0])
+            if not bare or re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:",bare): return None
+            return posixpath.normpath(posixpath.join(posixpath.dirname(dest),bare))
+
+        def omitted(link):
+            path=local_target(link)
+            if path is None or path in files: return False
+            return (path.startswith(("adapters/","evaluations/")) or
+                    path in ("references/invariants.md","references/INSTALLATION.md"))
+
         def rewrite(match):
-            label, link=match.groups()
-            bare=link.split("#",1)[0]
-            if not bare or re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:",bare): return match.group(0)
-            path=(Path(dest).parent/ bare).as_posix()
-            if path not in files and (path.startswith("adapters/") or path.startswith("evaluations/") or path=="references/invariants.md"):
+            label, angle, bare=match.groups()
+            if omitted(angle or bare):
                 return label+" (not bundled; see canonical repository)"
-            if dest=="references/invariants.md" and bare=="INSTALLATION.md":
-                return label+" (see canonical repository)"
             return match.group(0)
-        files[dest]=re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",rewrite,body).encode("utf-8")
+
+        # Retain visible link labels and remove definitions for omitted resources.
+        ref_pattern=r"(?m)^([ \t]*)\[([^\]\n]+)\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))[^\n]*$"
+        missing=set()
+        def rewrite_definition(match):
+            _,label,angle,bare=match.groups()
+            if omitted(angle or bare):
+                missing.add(" ".join(label.lower().split()))
+                return ""
+            return match.group(0)
+
+        body=re.sub(ref_pattern,rewrite_definition,body)
+        def rewrite_reference(match):
+            label,key=match.groups()
+            if " ".join((key or label).lower().split()) in missing:
+                return label+" (not bundled; see canonical repository)"
+            return match.group(0)
+        body=re.sub(r"\[([^\]\n]+)\]\[([^\]\n]*)\]",rewrite_reference,body)
+        if missing:
+            body=re.sub(r"(?<![!\[])\[([^\]\n]+)\](?![\[(])",
+                lambda m: m.group(1)+" (not bundled; see canonical repository)"
+                    if " ".join(m.group(1).lower().split()) in missing else m.group(0),body)
+        body=re.sub(r"\[([^\]]+)\]\((?:<([^>\n]+)>|([^)\s]+))(?:\s+[^)]*)?\)",rewrite,body)
+        # Verify remaining package-local link destinations after filtering.
+        visible=prose(body)
+        links=[a or b for a,b in re.findall(r"\]\((?:<([^>\n]+)>|([^)\s]+))(?:\s+[^)]*)?\)",visible)]
+        links += [a or b for _,_,a,b in re.findall(ref_pattern,visible)]
+        for link in links:
+            target_path=local_target(link)
+            if target_path is not None and target_path not in files:
+                raise ValueError("broken packaged link "+dest+": "+link)
+        files[dest]=body.encode("utf-8")
     return files
 
 
@@ -82,8 +153,12 @@ def main():
     p.add_argument("--registry",type=Path,default=Path("registry.json"))
     p.add_argument("--output-dir",type=Path,default=Path("/tmp/ariz31_staged"))
     p.add_argument("--format",choices=("dir","zip"),default="dir")
-    p.add_argument("--platform",choices=("gemini-task","chatgpt-work","portable"),default="portable")
+    p.add_argument("--platform",choices=SUPPORTED_PLATFORMS,default="portable")
     p.add_argument("--rename")
+    p.add_argument("--exclude",action="append",default=[])
+    p.add_argument("--layout",choices=("flat","plugin"),default="flat")
+    p.add_argument("--emit-openai-yaml",action=argparse.BooleanOptionalAction,default=None)
+    p.add_argument("--include-manifest",action=argparse.BooleanOptionalAction,default=True)
     p.add_argument("--bundle-invariants",action=argparse.BooleanOptionalAction,default=None)
     p.add_argument("--include-evals",action="store_true")
     p.add_argument("--allow-draft",action="store_true")
@@ -91,6 +166,9 @@ def main():
     a=p.parse_args()
     if a.rename and (a.all or len(a.skill)!=1 or not ID.fullmatch(a.rename)):
         p.error("--rename requires a single --skill and lowercase kebab-case name")
+    if a.exclude and not a.all: p.error("--exclude requires --all")
+    if a.layout=="plugin" and a.format=="zip": p.error("plugin layout requires dir format")
+    if a.rename and len(a.rename)>64: p.error("rename exceeds 64 characters")
     registry_path=a.registry.resolve()
     root=registry_path.parent
     try:
@@ -104,50 +182,71 @@ def main():
     aliases={}
     for k,s in skills.items():
         for token in [k]+s["triggers"]:
-            token=token.lower().lstrip("@/")
+            token=token.lower().lstrip("@/$")
             if ID.fullmatch(token):
                 aliases.setdefault(token,set()).add(k)
     try:
         targets=[]
-        if a.all: targets=[k for k,s in skills.items() if s["status"]=="active"]
+        if a.all:
+            excluded=set()
+            for token in a.exclude:
+                key=token.lower().lstrip("@/$")
+                options={key} if key in skills else aliases.get(key,set())
+                if len(options)!=1: raise ValueError("unknown or ambiguous excluded skill: "+token)
+                excluded.update(options)
+            targets=[k for k,s in skills.items() if s["status"]=="active" and k not in excluded]
+            if not targets: raise ValueError("no active skills remain")
+            missing=set(dependency_order(skills,targets))-set(targets)
+            if missing: raise ValueError("excluded required dependencies: "+", ".join(sorted(missing)))
         else:
             for token in a.skill:
-                normalized=token.lower().lstrip("@/")
+                normalized=token.lower().lstrip("@/$")
                 options={normalized} if normalized in skills else aliases.get(normalized,set())
                 if len(options)!=1: raise ValueError("unknown or ambiguous skill: "+token)
                 k=next(iter(options))
                 if k not in targets: targets.append(k)
         for k in targets:
+            if a.platform!="portable" and a.platform not in skills[k]["platforms"]:
+                raise ValueError("unsupported skill platform: "+k+" / "+a.platform)
             if skills[k]["status"]!="active" and not (a.allow_draft and skills[k]["status"]=="draft"):
                 raise ValueError("non-active skill: "+k)
         out=a.output_dir.resolve()
-        bundle=a.bundle_invariants if a.bundle_invariants is not None else a.platform=="gemini-task"
+        bundle=a.bundle_invariants if a.bundle_invariants is not None else a.platform in STANDALONE
+        emit=a.emit_openai_yaml if a.emit_openai_yaml is not None else a.platform in OPENAI
+        stage_root=out/"skills" if a.layout=="plugin" else out
+        if stage_root.is_symlink(): raise ValueError("refuse symlink plugin stage root")
         revision=source_revision(root)
         summary=[]
         for k in targets:
             s=skills[k]; target=a.rename or k
-            if a.rename and target!=k and target in skills:
-                raise ValueError("rename collides with canonical skill: "+target)
-            stage=out/target
+            if a.rename and target!=k and ((target in skills) or (aliases.get(target,set())-{k})):
+                raise ValueError("rename collides with registered skill or alias: "+target)
+            stage=stage_root/target
             archive=out/f"{target}-v{s['version']}.zip"
             # Never overwrite source paths or an ancestor of the repository.
-            protected = tuple(root / name for name in ("skills", "docs", "contracts", "scripts", "platforms", ".github", "evaluations", "tests", ".git"))
+            protected = tuple(root / name for name in ("skills", "docs", "contracts", "examples", "scripts", "platforms", ".github", "evaluations", "tests", ".git"))
             for dest in (stage,archive):
                 resolved = dest.resolve()
                 if root.is_relative_to(resolved) or any(resolved.is_relative_to(p) or p.is_relative_to(resolved) for p in protected):
                     raise ValueError("unsafe output path: "+str(dest))
                 if dest.is_symlink(): raise ValueError("refuse symlink output: "+str(dest))
-            files=package_files(root,s,target,a.platform,bundle,a.include_evals)
+            files=package_files(root,s,target,a.platform,bundle,a.include_evals,emit)
             manifest={"schema_version":1,"id":target,"name":s["name"],"version":s["version"],
                       "platform":a.platform,"source_repo":registry["library"],"source_commit":revision,
+                      "layout":a.layout,"bundled_invariants":bundle,"openai_yaml":"agents/openai.yaml" in files,
                       "required_dependencies":s["required_dependencies"],"optional_dependencies":s["optional_dependencies"],
                       "files":{name:"sha256:"+hashlib.sha256(raw).hexdigest() for name,raw in sorted(files.items())}}
             if target!=k: manifest["source_id"]=k
-            files["PACKAGE_MANIFEST.json"]=(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode()
+            if emit:
+                manifest["allow_implicit_invocation"]=parse_openai_yaml(
+                    files["agents/openai.yaml"].decode("utf-8"))["policy"]["allow_implicit_invocation"]
+            if a.include_manifest:
+                files["PACKAGE_MANIFEST.json"]=(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode()
             dest=archive if a.format=="zip" else stage
             if not a.dry_run:
-                out.mkdir(parents=True,exist_ok=True)
-                with tempfile.TemporaryDirectory(prefix=".skill-stage-",dir=out) as tmp:
+                parent=stage_root if a.format=="dir" else out
+                parent.mkdir(parents=True,exist_ok=True)
+                with tempfile.TemporaryDirectory(prefix=".skill-stage-",dir=parent) as tmp:
                     temp=Path(tmp)
                     if a.format=="zip":
                         candidate=temp/archive.name
@@ -163,10 +262,31 @@ def main():
                         for name,raw in sorted(files.items()):
                             f=candidate/name; f.parent.mkdir(parents=True,exist_ok=True); f.write_bytes(raw)
                         if stage.exists():
-                            if not stage.is_dir() or not (stage/"PACKAGE_MANIFEST.json").is_file():
+                            existing_manifest=stage/"PACKAGE_MANIFEST.json"
+                            if not stage.is_dir() or not existing_manifest.is_file() or existing_manifest.is_symlink():
                                 raise ValueError("refusing to replace non-package directory: "+str(stage))
-                            shutil.rmtree(stage)
-                        candidate.replace(stage)
+                            previous=json.loads(existing_manifest.read_text(encoding="utf-8"))
+                            if (previous.get("id")!=target or previous.get("source_repo")!=registry["library"]
+                                    or previous.get("source_id",target)!=k):
+                                raise ValueError("refusing to replace foreign package: "+str(stage))
+                            # Check managed contents before deleting. Preserve local changes and added files.
+                            expected=previous.get("files")
+                            if not isinstance(expected,dict): raise ValueError("invalid existing package manifest")
+                            actual={f.relative_to(stage).as_posix() for f in stage.rglob("*") if f.is_file()}
+                            if actual!=set(expected)|{"PACKAGE_MANIFEST.json"} or any(f.is_symlink() for f in stage.rglob("*")):
+                                raise ValueError("refusing to replace locally modified package: "+str(stage))
+                            for name,checksum in expected.items():
+                                f=stage/name
+                                if not f.resolve().is_relative_to(stage.resolve()) or "sha256:"+hashlib.sha256(f.read_bytes()).hexdigest()!=checksum:
+                                    raise ValueError("refusing to replace locally modified package: "+str(stage))
+                            backup=temp/"previous"
+                            stage.replace(backup)
+                            try: candidate.replace(stage)
+                            except OSError:
+                                backup.replace(stage)
+                                raise
+                        else:
+                            candidate.replace(stage)
             summary.append({"id":target,"version":s["version"],"path":str(dest),"required_dependencies":s["required_dependencies"],"files":sorted(files)})
         print(json.dumps({"dry_run":a.dry_run,"packages":summary},indent=2))
         return 0

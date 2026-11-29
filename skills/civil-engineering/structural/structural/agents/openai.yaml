@@ -1,0 +1,6 @@
+interface:
+  display_name: "Structural"
+  short_description: "Deterministic frame analysis, sizing and diagrams"
+  default_prompt: "Use $structural for deterministic frame analysis, sizing and diagrams."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,3 @@
+# Structural interchange contract
+
+The canonical schema is the authoritative machine-readable field definition. Standalone packages contain the schema at references/structural_model.v1.schema.json; repository mode retrieves the shared schema through the router. Use immutable revision IDs, explicit units, stable node/member/load/combination IDs, aligned station arrays, verified provenance, and explicit missing/inapplicable status. Validate shape with a Draft 2020-12 validator when available and run cross-reference/array checks; schema shape alone does not certify compliance. Downstream consumers must not silently recompute design quantities or infer missing dynamic mass/damping.

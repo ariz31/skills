@@ -1,0 +1,6 @@
+interface:
+  display_name: "Estimate"
+  short_description: "Source-traceable construction BOQ, BOM and pricing"
+  default_prompt: "Use $estimate for source-traceable construction boq, bom and pricing."
+policy:
+  allow_implicit_invocation: false

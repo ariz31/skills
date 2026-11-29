@@ -299,6 +299,150 @@
     {
       "id": "TRG-025",
       "category": "explicit_command",
+      "prompt": "$compact dev",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "compact"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-026",
+      "category": "explicit_command",
+      "prompt": "/compact -> $review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "compact"
+      ],
+      "forbidden_skills": [
+        "review"
+      ]
+    },
+    {
+      "id": "TRG-027",
+      "category": "negative_non_trigger",
+      "prompt": "Summarize this meeting transcript",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "compact"
+      ]
+    },
+    {
+      "id": "TRG-028",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills $compact",
+      "expected_mode": "install",
+      "expected_skills": [
+        "compact"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-029",
+      "category": "alias",
+      "prompt": "/handoff-compact",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "compact"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-030",
+      "category": "negative_non_trigger",
+      "prompt": "$100 for the report",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "compact"
+      ]
+    },
+    {
+      "id": "TRG-031",
+      "category": "explicit_command",
+      "prompt": "$sim",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "sim"
+      ],
+      "forbidden_skills": [
+        "structural"
+      ]
+    },
+    {
+      "id": "TRG-032",
+      "category": "explicit_command",
+      "prompt": "$structural",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural"
+      ],
+      "forbidden_skills": [
+        "sim"
+      ]
+    },
+    {
+      "id": "TRG-033",
+      "category": "explicit_command",
+      "prompt": "@structural @sim",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural",
+        "sim"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-034",
+      "category": "explicit_command",
+      "prompt": "@sim @3d",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "sim",
+        "3d"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-035",
+      "category": "explicit_command",
+      "prompt": "@structural @estimate",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural",
+        "delegate",
+        "estimate"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-036",
+      "category": "explicit_command",
+      "prompt": "@ask @structural",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask",
+        "structural"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-037",
+      "category": "negative_non_trigger",
+      "prompt": "Explain bending moment diagrams",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "structural"
+      ]
+    },
+    {
+      "id": "TRG-038",
+      "category": "explicit_command",
       "prompt": "@sim Build a beam load sweep",
       "expected_mode": "execute",
       "expected_skills": [
@@ -309,7 +453,7 @@
       ]
     },
     {
-      "id": "TRG-026",
+      "id": "TRG-039",
       "category": "alias",
       "prompt": "/simulate Build a live oscillator",
       "expected_mode": "execute",
@@ -321,7 +465,7 @@
       ]
     },
     {
-      "id": "TRG-027",
+      "id": "TRG-040",
       "category": "semantic_positive",
       "prompt": "Build a live numerical parameter sweep of an SDOF oscillator",
       "expected_mode": "execute",
@@ -333,7 +477,7 @@
       ]
     },
     {
-      "id": "TRG-028",
+      "id": "TRG-041",
       "category": "negative_non_trigger",
       "prompt": "Explain what a bending moment diagram is",
       "expected_mode": "ordinary_assistance",
@@ -344,7 +488,7 @@
       ]
     },
     {
-      "id": "TRG-029",
+      "id": "TRG-042",
       "category": "explicit_command",
       "prompt": "@structural Analyze and size this RC frame",
       "expected_mode": "execute",
@@ -356,7 +500,7 @@
       ]
     },
     {
-      "id": "TRG-030",
+      "id": "TRG-043",
       "category": "semantic_positive",
       "prompt": "Perform code-based structural member sizing and seismic frame analysis",
       "expected_mode": "execute",
@@ -368,7 +512,7 @@
       ]
     },
     {
-      "id": "TRG-031",
+      "id": "TRG-044",
       "category": "composition",
       "prompt": "@structural @sim Analyze and simulate frame",
       "expected_mode": "execute",
@@ -381,7 +525,7 @@
       ]
     },
     {
-      "id": "TRG-032",
+      "id": "TRG-045",
       "category": "composition",
       "prompt": "@structural @estimate Design and price this frame",
       "expected_mode": "execute",
@@ -395,7 +539,7 @@
       ]
     },
     {
-      "id": "TRG-033",
+      "id": "TRG-046",
       "category": "composition",
       "prompt": "@ask @structural Clarify and analyze this building",
       "expected_mode": "clarify_first",
@@ -408,7 +552,7 @@
       ]
     },
     {
-      "id": "TRG-034",
+      "id": "TRG-047",
       "category": "composition",
       "prompt": "@sim @3d Visualize live frame response",
       "expected_mode": "execute",
@@ -421,7 +565,7 @@
       ]
     },
     {
-      "id": "TRG-035",
+      "id": "TRG-048",
       "category": "negative_non_trigger",
       "prompt": "Sketch a conceptual building exterior",
       "expected_mode": "ordinary_assistance",

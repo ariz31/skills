@@ -18,3 +18,23 @@ Inspect actual signatures. Single-file packages: skills:save_skill(content=...),
 
 ## ChatGPT and manual ZIP fallback
 If native tools unavailable, python3 scripts/package_skill.py --skill <id> --platform portable --format zip --output-dir dist (or --all, preferably with --bundle-invariants). Deliver verified ZIP for manual host import/Project Files/Custom GPT Knowledge, not a claim of native installation. If shell unavailable, provide pinned raw.githubusercontent.com/ariz31/skills/<commit_sha>/<path> URLs for SKILL.md, invariants, adapters and references. Host support varies. Dynamic read-only invocation remains available.
+
+## Antigravity and Codex
+
+Stage from a pinned checkout and inspect existing local copies before replacing. Project path .agents/skills; user path ~/.agents/skills for Codex. Antigravity IDE/App also documents ~/.gemini/config/skills and CLI ~/.gemini/antigravity-cli/skills; check the host's installed version. Move legacy ~/.codex/skills copies only after reviewing and backing up duplicates. Choose one installation strategy, not all three.
+
+```sh
+# Antigravity-only (collision-safe)
+python3 scripts/package_skill.py --all --exclude compact --platform antigravity --output-dir .agents/skills
+python3 scripts/package_skill.py --skill compact --rename handoff-compact --platform antigravity --output-dir .agents/skills
+# Codex-only
+python3 scripts/package_skill.py --all --platform codex --output-dir .agents/skills
+# Shared tree
+python3 scripts/package_skill.py --all --platform portable --bundle-invariants --output-dir .agents/skills
+```
+
+Use /handoff-compact in Antigravity-only installs, $compact in Codex, and explicit natural-language skill mention for canonical compact in the shared tree. Delegate, Max, Estimate, Review and Compact have explicit-only Codex invocation policy. The host's own configuration and tool availability remain controlling. Release ZIPs provide local plugin roots with .codex-plugin/plugin.json or .antigravity-plugin/plugin.json; unpack and verify checksums, then use the documented host install UI or CLI. The shared dist branch retains canonical compact and both manifests; avoid native /compact collision. Never overwrite local-only folders or update native user:compact without comparing the diff and explicit confirmation.
+
+Official references: https://antigravity.google/docs/skills, https://antigravity.google/docs/plugins, https://developers.openai.com/plugins/build/skills, https://developers.openai.com/plugins/build/plugins.
+
+The packager refuses foreign or locally modified managed directories, and --all --exclude fails if it would omit a required dependency. Keep native installation confirmation separate from generating a staging tree.

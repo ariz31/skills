@@ -19,3 +19,6 @@ Default single HTML with responsive compact controls, instant feedback, units, n
 
 ## 5. Verify
 Apply [audit protocol](references/audit-protocol.md) on exact candidate: >=95/100, no critical defects or unverified essentials. Independently recompute benchmarks, record errors/tolerances, equilibrium, refinement or convergence, extremes and invalid inputs. Run actual browser controls, playback and responsive checks when available; inspect plots directly. Separate numerical and runtime evidence. Fix and recheck within shared Delegate/Max limits. No fabricated evidence or averaged gates. If execution, references or rendering unavailable, disclose gaps and return verified partial results without certification. Use [Gemini Task adapter](adapters/gemini-task.md) only where supported.
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)

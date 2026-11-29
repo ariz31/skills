@@ -26,4 +26,8 @@ Zero unexplained variance at stated currency precision for extensions, mappings,
 
 Without agents execute four separate sequential roles and label reconciliation/final audit SELF-REVIEW. Required independence blocked if unavailable. Without web use user rates or defensible dated assumptions/benchmarks, never fake quotes; unsupported rates unknown. If parsing fails use readable extracts or ask within cap, never unseen data. If export/verification unavailable, provide supported structured output and disclose gaps. See [evaluation specifications](evaluations/SCENARIOS.md).
 
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)
+
 With Structural, import verified quantity_takeoff by member ID from structural_model.v1.json; validate units, provenance, scope and duplication before pricing. Apply normal VAT, waste and reconciliation independently.

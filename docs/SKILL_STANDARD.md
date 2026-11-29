@@ -28,3 +28,7 @@ Each skill entry includes id, name, version, status, category, subcategory, path
 5. Record meaningful limitations and never label unexecuted checks as tests passed.
 
 Native installation is optional and user-controlled. The portable source is canonical. Do not make a native installation a prerequisite to library invocation.
+
+## Cross-host portability
+
+Agent Skills frontmatter: name <=64 characters, description 1–1024 characters; aim for <=220 characters for new catalog entries. Registry schema 1 permits additive codex metadata (display_name, short_description, optional default_prompt, allow_implicit_invocation, openai_yaml). V13 verifies adapter/platform alignment, V15 verifies metadata parity and explicit-only policy, V16 checks the 8,000-character catalog budget (80% warning; this is a local estimate, host context framing varies). V12 rejects escaped, repo-root and broken local links, including reference-style Markdown and repo-governance paths in prose. Use package-local references; central invariants are injected at packaging. Packaging supports antigravity and codex, --exclude with --all, --layout flat/plugin, optional invariant and YAML emission, and SHA-256 manifests.

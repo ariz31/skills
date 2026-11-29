@@ -10,7 +10,8 @@
       "subcategories": [
         "delegation",
         "planning",
-        "execution"
+        "execution",
+        "session-handoff"
       ]
     },
     {
@@ -24,8 +25,7 @@
         "transportation",
         "construction-management",
         "materials-testing",
-        "environmental",
-        "structural-engineering"
+        "environmental"
       ]
     },
     {
@@ -47,8 +47,7 @@
         "interactive-simulations",
         "cad",
         "animation",
-        "image-analysis",
-        "simulation"
+        "image-analysis"
       ]
     },
     {
@@ -159,13 +158,24 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [
         "skills/orchestration/delegate/references/audit-contract.md"
       ],
       "adapters": {
-        "gemini-task": "skills/orchestration/delegate/adapters/gemini-task.md"
+        "gemini-task": "skills/orchestration/delegate/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/delegate/adapters/antigravity.md",
+        "codex": "skills/orchestration/delegate/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Delegate",
+        "short_description": "Multi-agent orchestration with strict 9/10 auditor gate",
+        "default_prompt": "Use $delegate for multi-agent orchestration with strict 9/10 auditor gate.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/delegate/agents/openai.yaml"
       }
     },
     {
@@ -250,7 +260,9 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [
         "skills/visualization/3d-modeling/3d/references/geometry-protocol.md",
@@ -258,7 +270,16 @@
         "skills/visualization/3d-modeling/3d/references/audit-protocol.md"
       ],
       "adapters": {
-        "gemini-task": "skills/visualization/3d-modeling/3d/adapters/gemini-task.md"
+        "gemini-task": "skills/visualization/3d-modeling/3d/adapters/gemini-task.md",
+        "antigravity": "skills/visualization/3d-modeling/3d/adapters/antigravity.md",
+        "codex": "skills/visualization/3d-modeling/3d/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "3D",
+        "short_description": "Engineering-accurate interactive Three.js models",
+        "default_prompt": "Use $3d for engineering-accurate interactive three.js models.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/3d-modeling/3d/agents/openai.yaml"
       }
     },
     {
@@ -303,11 +324,22 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [],
       "adapters": {
-        "gemini-task": "skills/orchestration/ask/adapters/gemini-task.md"
+        "gemini-task": "skills/orchestration/ask/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/ask/adapters/antigravity.md",
+        "codex": "skills/orchestration/ask/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Ask",
+        "short_description": "Clarify intent with concise multiple-choice questions",
+        "default_prompt": "Use $ask for clarify intent with concise multiple-choice questions.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/orchestration/ask/agents/openai.yaml"
       }
     },
     {
@@ -318,7 +350,7 @@
       "category": "visualization",
       "subcategory": "animation",
       "path": "skills/visualization/animation/animate/SKILL.md",
-      "description": "Create technically accurate phase-based animations and interactive simulations with deterministic timelines, adaptive renderers, minimal fullscreen playback UI, conditional Delegate (required for multi-phase/3D/physics or complex UI/export; optional for simple 2D) and a strict 95/100 gate.",
+      "description": "Create technically accurate phase-based animations and interactive simulations with deterministic timelines, adaptive renderers, minimal playback UI, conditional Delegate and a strict 95/100 gate.",
       "triggers": [
         "@animate",
         "/animate",
@@ -379,7 +411,9 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [
         "skills/visualization/animation/animate/references/timeline-engine.md",
@@ -389,7 +423,16 @@
         "skills/visualization/animation/animate/references/audit-protocol.md"
       ],
       "adapters": {
-        "gemini-task": "skills/visualization/animation/animate/adapters/gemini-task.md"
+        "gemini-task": "skills/visualization/animation/animate/adapters/gemini-task.md",
+        "antigravity": "skills/visualization/animation/animate/adapters/antigravity.md",
+        "codex": "skills/visualization/animation/animate/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Animate",
+        "short_description": "Phase-based technical animations and motion timelines",
+        "default_prompt": "Use $animate for phase-based technical animations and motion timelines.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/animation/animate/agents/openai.yaml"
       }
     },
     {
@@ -448,13 +491,24 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [
         "skills/orchestration/max/references/goal-audit-contract.md"
       ],
       "adapters": {
-        "gemini-task": "skills/orchestration/max/adapters/gemini-task.md"
+        "gemini-task": "skills/orchestration/max/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/max/adapters/antigravity.md",
+        "codex": "skills/orchestration/max/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Max",
+        "short_description": "Two Delegate cycles and a fresh 10/10 holistic audit",
+        "default_prompt": "Use $max for two delegate cycles and a fresh 10/10 holistic audit.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/max/agents/openai.yaml"
       }
     },
     {
@@ -512,7 +566,9 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [
         "skills/artifact-production/presentations/msdeck/references/navigation-and-stage.md",
@@ -520,7 +576,16 @@
         "skills/artifact-production/presentations/msdeck/references/verification-gate.md"
       ],
       "adapters": {
-        "gemini-task": "skills/artifact-production/presentations/msdeck/adapters/gemini-task.md"
+        "gemini-task": "skills/artifact-production/presentations/msdeck/adapters/gemini-task.md",
+        "antigravity": "skills/artifact-production/presentations/msdeck/adapters/antigravity.md",
+        "codex": "skills/artifact-production/presentations/msdeck/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "MSDeck",
+        "short_description": "Minimalist 16:9 interactive HTML learning decks",
+        "default_prompt": "Use $msdeck for minimalist 16:9 interactive html learning decks.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/artifact-production/presentations/msdeck/agents/openai.yaml"
       }
     },
     {
@@ -577,14 +642,25 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [
         "skills/quality-assurance/review/references/rubric-and-scoring.md",
         "skills/quality-assurance/review/references/dashboard-ui-spec.md"
       ],
       "adapters": {
-        "gemini-task": "skills/quality-assurance/review/adapters/gemini-task.md"
+        "gemini-task": "skills/quality-assurance/review/adapters/gemini-task.md",
+        "antigravity": "skills/quality-assurance/review/adapters/antigravity.md",
+        "codex": "skills/quality-assurance/review/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Review",
+        "short_description": "Read-only adversarial artifact audit and rubric report",
+        "default_prompt": "Use $review for read-only adversarial artifact audit and rubric report.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/quality-assurance/review/agents/openai.yaml"
       }
     },
     {
@@ -646,14 +722,25 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [
         "skills/civil-engineering/construction-management/estimate/references/ph-compliance-and-vat.md",
         "skills/civil-engineering/construction-management/estimate/references/reconciliation-and-audit.md"
       ],
       "adapters": {
-        "gemini-task": "skills/civil-engineering/construction-management/estimate/adapters/gemini-task.md"
+        "gemini-task": "skills/civil-engineering/construction-management/estimate/adapters/gemini-task.md",
+        "antigravity": "skills/civil-engineering/construction-management/estimate/adapters/antigravity.md",
+        "codex": "skills/civil-engineering/construction-management/estimate/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Estimate",
+        "short_description": "Source-traceable construction BOQ, BOM and pricing",
+        "default_prompt": "Use $estimate for source-traceable construction boq, bom and pricing.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/civil-engineering/construction-management/estimate/agents/openai.yaml"
       }
     },
     {
@@ -703,11 +790,22 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [],
       "adapters": {
-        "gemini-task": "skills/visualization/image-analysis/count/adapters/gemini-task.md"
+        "gemini-task": "skills/visualization/image-analysis/count/adapters/gemini-task.md",
+        "antigravity": "skills/visualization/image-analysis/count/adapters/antigravity.md",
+        "codex": "skills/visualization/image-analysis/count/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Count",
+        "short_description": "Count image objects with numbered overlays",
+        "default_prompt": "Use $count for count image objects with numbered overlays.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/image-analysis/count/agents/openai.yaml"
       }
     },
     {
@@ -766,11 +864,93 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [],
       "adapters": {
-        "gemini-task": "skills/quality-assurance/technical-audit/live-browser-qa/adapters/gemini-task.md"
+        "gemini-task": "skills/quality-assurance/technical-audit/live-browser-qa/adapters/gemini-task.md",
+        "antigravity": "skills/quality-assurance/technical-audit/live-browser-qa/adapters/antigravity.md",
+        "codex": "skills/quality-assurance/technical-audit/live-browser-qa/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Live Browser QA",
+        "short_description": "Evidence-based browser QA and responsive viewport audits",
+        "default_prompt": "Use $live-browser-qa for evidence-based browser qa and responsive viewport audits.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/quality-assurance/technical-audit/live-browser-qa/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "compact",
+      "name": "Compact",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "session-handoff",
+      "path": "skills/orchestration/compact/SKILL.md",
+      "description": "Compress an active conversation into a lossless-for-execution session checkpoint and cross-thread handoff with verbatim technical anchors, state tags, dead-end capture, secret redaction, and optional downstream skill seeding.",
+      "triggers": [
+        "@compact",
+        "/compact",
+        "@handoff-compact",
+        "/handoff-compact",
+        "compact conversation",
+        "session checkpoint",
+        "handoff prompt",
+        "prepare chat handoff",
+        "compress thread for new session"
+      ],
+      "tags": [
+        "orchestration",
+        "session-handoff",
+        "compact"
+      ],
+      "outputs": [
+        "markdown",
+        "json",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "delegate",
+        "max",
+        "review",
+        "ask",
+        "estimate",
+        "sim",
+        "structural"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-inspection",
+          "artifact-verification"
+        ],
+        "fallback": "Disclose unavailable capabilities and unverified checks."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/compact/references/output-contract-and-modes.md"
+      ],
+      "adapters": {
+        "antigravity": "skills/orchestration/compact/adapters/antigravity.md",
+        "codex": "skills/orchestration/compact/adapters/codex.md",
+        "gemini-task": "skills/orchestration/compact/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Compact",
+        "short_description": "Lossless session checkpoint and cross-thread handoff",
+        "default_prompt": "$compact",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/compact/agents/openai.yaml"
       }
     },
     {
@@ -779,28 +959,33 @@
       "version": "1.0.0",
       "status": "active",
       "category": "visualization",
-      "subcategory": "simulation",
-      "path": "skills/visualization/simulation/sim/SKILL.md",
-      "description": "Interactive numerical simulations with live parameter recomputation, benchmarks and a 95/100 audit.",
+      "subcategory": "interactive-simulations",
+      "path": "skills/visualization/interactive-simulations/sim/SKILL.md",
+      "description": "Build source-grounded interactive simulation labs with deterministic solvers, live parameter sweeps, benchmark validation, numerical stability and a strict 95/100 audit.",
       "triggers": [
         "@sim",
         "/sim",
         "@simulate",
         "/simulate",
-        "interactive numerical simulation",
+        "interactive simulation lab",
+        "physics simulator",
         "parameter sweep",
+        "interactive numerical simulation",
         "time history simulation",
         "modal dynamics"
       ],
       "tags": [
+        "visualization",
+        "interactive-simulations",
+        "sim",
         "engineering",
         "civil-engineering",
-        "sim",
         "verification"
       ],
       "outputs": [
         "html",
-        "source-code"
+        "source-code",
+        "structured-chat"
       ],
       "required_dependencies": [],
       "optional_dependencies": [
@@ -827,15 +1012,26 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [
-        "skills/visualization/simulation/sim/references/solver-architecture.md",
-        "skills/visualization/simulation/sim/references/telemetry-ui.md",
-        "skills/visualization/simulation/sim/references/audit-protocol.md"
+        "skills/visualization/interactive-simulations/sim/references/solver-architecture.md",
+        "skills/visualization/interactive-simulations/sim/references/telemetry-ui.md",
+        "skills/visualization/interactive-simulations/sim/references/audit-protocol.md"
       ],
       "adapters": {
-        "gemini-task": "skills/visualization/simulation/sim/adapters/gemini-task.md"
+        "antigravity": "skills/visualization/interactive-simulations/sim/adapters/antigravity.md",
+        "codex": "skills/visualization/interactive-simulations/sim/adapters/codex.md",
+        "gemini-task": "skills/visualization/interactive-simulations/sim/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Sim",
+        "short_description": "Source-grounded interactive physics and system simulators",
+        "default_prompt": "Use $sim for source-grounded interactive physics and system simulators.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/interactive-simulations/sim/agents/openai.yaml"
       }
     },
     {
@@ -844,30 +1040,34 @@
       "version": "1.1.0",
       "status": "active",
       "category": "civil-engineering",
-      "subcategory": "structural-engineering",
-      "path": "skills/civil-engineering/structural-engineering/structural/SKILL.md",
-      "description": "Code-grounded structural analysis and member design with deterministic Python, five engineering figures and a versioned interchange model.",
+      "subcategory": "structural",
+      "path": "skills/civil-engineering/structural/structural/SKILL.md",
+      "description": "Perform deterministic structural analysis, member sizing and code checks with equilibrium, self-weight convergence, engineering diagrams and source-traceable reports.",
       "triggers": [
         "@structural",
         "/structural",
+        "structural analysis",
+        "structural member sizing",
+        "frame analysis",
         "structural analysis and design",
         "reinforced concrete member design",
         "frame analysis and sizing",
         "seismic structural design"
       ],
       "tags": [
-        "engineering",
         "civil-engineering",
         "structural",
+        "engineering",
         "verification"
       ],
       "outputs": [
         "pdf",
-        "markdown",
         "xlsx",
         "html",
-        "structured-chat",
-        "source-code"
+        "markdown",
+        "json",
+        "source-code",
+        "structured-chat"
       ],
       "required_dependencies": [],
       "optional_dependencies": [
@@ -891,15 +1091,27 @@
         "gemini-chat",
         "gemini-task",
         "chatgpt-chat",
-        "chatgpt-work"
+        "chatgpt-work",
+        "antigravity",
+        "codex"
       ],
       "references": [
-        "skills/civil-engineering/structural-engineering/structural/references/solver-and-design-guide.md",
-        "skills/civil-engineering/structural-engineering/structural/references/code-and-report-guide.md",
-        "skills/civil-engineering/structural-engineering/structural/references/audit-protocol.md"
+        "skills/civil-engineering/structural/structural/references/solver-and-design-guide.md",
+        "skills/civil-engineering/structural/structural/references/code-and-report-guide.md",
+        "skills/civil-engineering/structural/structural/references/audit-protocol.md",
+        "skills/civil-engineering/structural/structural/references/interchange-contract.md"
       ],
       "adapters": {
-        "gemini-task": "skills/civil-engineering/structural-engineering/structural/adapters/gemini-task.md"
+        "antigravity": "skills/civil-engineering/structural/structural/adapters/antigravity.md",
+        "codex": "skills/civil-engineering/structural/structural/adapters/codex.md",
+        "gemini-task": "skills/civil-engineering/structural/structural/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Structural",
+        "short_description": "Deterministic frame analysis, sizing and diagrams",
+        "default_prompt": "Use $structural for deterministic frame analysis, sizing and diagrams.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/civil-engineering/structural/structural/agents/openai.yaml"
       }
     }
   ]

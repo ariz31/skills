@@ -19,3 +19,6 @@ Structural owns verified code calculations, sizes and load combinations. Sim con
 
 ## 5. Acceptance
 Follow [audit protocol](references/audit-protocol.md). Require finite results, verified equilibrium, converged self-weight, applicable strength/serviceability/detailing checks, exact report/figure/JSON parity and direct visual inspection. DCR <=1.0 for accepted designs; failed designs must be labeled and remedied or delivered as nonpassing analysis. Disclose unsupported code checks, uncertainty, missing tools and audit independence. No invented compliance, figures or professional certification. Use [Gemini Task adapter](adapters/gemini-task.md) when supported. Honor explicit output format.
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sim"
+  short_description: "Source-grounded interactive physics and system simulators"
+  default_prompt: "Use $sim for source-grounded interactive physics and system simulators."
+policy:
+  allow_implicit_invocation: true

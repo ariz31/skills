@@ -28,4 +28,8 @@ Without native workers, perform two distinct sequential role-based Delegate cycl
 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
 
-With Sim, preserve its separate 95/100 gate on the same final candidate and use the shared remediation cap.
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)
+
+With Sim, preserve its separate 95/100 gate on the integrated candidate and shared remediation cap.

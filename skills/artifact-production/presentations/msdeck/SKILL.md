@@ -32,4 +32,8 @@ See [evaluation scenarios](evaluations/SCENARIOS.md).
 
 Use [Gemini Task adapter](adapters/gemini-task.md) when applicable.
 
-With Sim, mount one scoped solver component; MSDeck owns navigation, while Sim owns physical state and benchmark checks.
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)
+
+With Sim, mount one scoped solver; MSDeck owns navigation, Sim physical state and benchmark checks.
