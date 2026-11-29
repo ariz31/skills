@@ -91,7 +91,9 @@ def main():
             archive=assets/f"ariz31-skills-v{version}-{platform}.zip"
             zip_tree(root,archive)
             repeat=Path(td)/"repeat.zip"
-            zip_tree(root,repeat)
+            repeat_root=Path(td)/(platform+"-repeat")
+            build(repeat_root,platform,version,revision)
+            zip_tree(repeat_root,repeat)
             if archive.read_bytes()!=repeat.read_bytes(): raise ValueError("non-deterministic ZIP")
             repeat.unlink()
     (assets/"SHA256SUMS.txt").write_text(checksum(assets,assets.glob("*.zip")),encoding="utf-8",newline="\n")

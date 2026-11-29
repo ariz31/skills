@@ -292,7 +292,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
             if file and target and not target.is_relative_to(file.parent):
                 issue("V6","supporting file escapes skill directory",k,value)
         for platform in set(s["platforms"]) | set(s["adapters"]):
-            if not ID.fullmatch(platform):
+            if not isinstance(platform,str) or not ID.fullmatch(platform):
                 issue("V13","invalid platform key",k)
             else:
                 check_path("V13","platforms/"+platform+".md",k)
@@ -316,8 +316,11 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                     issue("V15","explicit-only policy required",k)
                 if file:
                     expected=file.parent/"agents/openai.yaml"
-                    yaml_path=check_path("V15",codex.get("openai_yaml",str(expected.relative_to(root))),k)
-                    if yaml_path and yaml_path != expected:
+                    declared=codex.get("openai_yaml")
+                    yaml_path=None
+                    if "openai_yaml" in codex or expected.exists() or expected.is_symlink():
+                        yaml_path=check_path("V15",declared if "openai_yaml" in codex else str(expected.relative_to(root)),k)
+                    if yaml_path and (yaml_path != expected or not yaml_path.is_relative_to(file.parent)):
                         issue("V15","openai.yaml must reside in canonical skill agents directory",k,yaml_path)
                     elif yaml_path:
                         try:
@@ -328,6 +331,8 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                             if type(parsed.get("policy",{}).get("allow_implicit_invocation")) is not bool:
                                 issue("V15","YAML policy must be boolean",k,yaml_path)
                         except (OSError,ValueError,UnicodeError) as exc: issue("V15",str(exc),k,yaml_path)
+        if file and codex is None and (file.parent/"agents/openai.yaml").exists():
+            issue("V15","agents/openai.yaml requires registry codex metadata for parity",k,file)
         if s.get("status") == "active":
             for token in s["triggers"]:
                 if token.startswith(("@","/")):
@@ -382,6 +387,10 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 resolved = (md.parent/target).resolve()
                 if not resolved.is_relative_to(d) or not resolved.is_file():
                     issue("V12","broken or escaped relative link "+target,k,md)
+    try:
+        alias_map(skills)
+    except (ValueError,KeyError,TypeError) as exc:
+        issue("V14",str(exc))
     # Also reject Markdown outside registered skill roots, rather than silently skipping it.
     for md in (root / "skills").rglob("*.md"):
         if not any(md.resolve().is_relative_to(d) for d in valid_dirs.values()):

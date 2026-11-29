@@ -78,6 +78,15 @@ jobs:
           cd "$RUNNER_TEMP/bundle/dist"
           sha256sum -c SHA256SUMS.txt
           cd "$GITHUB_WORKSPACE"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Existing release assets are immutable; verify rather than clobber.
+            mkdir -p "$RUNNER_TEMP/previous"
+            gh release download "$TAG" --dir "$RUNNER_TEMP/previous"
+            for asset in "$RUNNER_TEMP/bundle/assets/"*; do
+              cmp "$asset" "$RUNNER_TEMP/previous/${asset##*/}"
+            done
+          fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin dist >/dev/null; then
@@ -96,13 +105,6 @@ jobs:
             git commit -m "Publish verified skill bundle $TAG"
           fi
           git push origin HEAD:refs/heads/dist
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            # Existing release assets are immutable; verify rather than clobber.
-            mkdir -p "$RUNNER_TEMP/previous"
-            gh release download "$TAG" --dir "$RUNNER_TEMP/previous"
-            for asset in "$RUNNER_TEMP/bundle/assets/"*; do
-              cmp "$asset" "$RUNNER_TEMP/previous/${asset##*/}"
-            done
-          else
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" "$RUNNER_TEMP/bundle/assets/"* --verify-tag --title "$TAG" --generate-notes
           fi

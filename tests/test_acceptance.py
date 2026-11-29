@@ -161,6 +161,28 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(json.loads((p/"PACKAGE_MANIFEST.json").read_text())["source_id"],"compact")
             self.assertIn("$handoff-compact",(p/"agents/openai.yaml").read_text())
 
+    def test_exclusion_cannot_break_required_dependency(self):
+        result=subprocess.run([sys.executable,str(ROOT/"scripts/package_skill.py"),"--all","--exclude","delegate","--dry-run"],capture_output=True,text=True)
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn("excluded required dependencies",result.stderr)
+
+    def test_optional_codex_yaml_generation(self):
+        def mutate(root):
+            (root/self.skills["compact"]["codex"]["openai_yaml"]).unlink()
+        def metadata(data):
+            next(s for s in data["skills"] if s["id"]=="compact")["codex"].pop("openai_yaml")
+        self.assertEqual(self.validate_copy(mutate,metadata)["status"],"pass")
+
+    def test_locally_modified_package_preserved(self):
+        with tempfile.TemporaryDirectory() as td:
+            args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--skill","compact","--output-dir",td]
+            subprocess.run(args,check=True,capture_output=True)
+            path=Path(td)/"compact"/"SKILL.md"
+            path.write_text("local content")
+            result=subprocess.run(args,capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertEqual(path.read_text(),"local content")
+
     def test_rename_and_dry_run(self):
         with tempfile.TemporaryDirectory() as td:
             dest = Path(td) / "output"
