@@ -1,6 +1,6 @@
 ---
 name: animate
-description: Create technically accurate, visually refined, phase-based animations and interactive simulations with adaptive Three.js, SVG, Canvas or CSS, a deterministic timeline, and minimal auto-hiding fullscreen controls. Invoke with @animate, /animate, or contextual requests to animate a process, model, mechanism or simulation. Compose with delegate for complex animations (optional for simple 2D); use 3d for three-dimensional artifacts.
+description: Create technically accurate phase-based animations and interactive simulations with deterministic timelines, adaptive renderers, minimal playback UI, conditional Delegate and a strict 95/100 gate.
 ---
 
 # Animate
@@ -31,3 +31,9 @@ Mandatory [audit protocol](references/audit-protocol.md): Animate ≥95/100; Del
 
 ## Embedded/audit-only
 Shell owns stage/navigation/global fullscreen/focus; Animate owns local timeline/playback. Implement mount/resize/activate/deactivate/reset/dispose, pause inactive rendering, synchronize shell steps and avoid competing handlers. Verify integrated candidate. Audit-only is read-only.
+
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)
+
+For interactive numerical models, compose Sim when requested; Sim owns solver and parameter sweeps, not prescribed motion or geometry.

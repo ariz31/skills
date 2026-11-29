@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review"
+  short_description: "Read-only adversarial artifact audit and rubric report"
+  default_prompt: "Use $review for read-only adversarial artifact audit and rubric report."
+policy:
+  allow_implicit_invocation: false

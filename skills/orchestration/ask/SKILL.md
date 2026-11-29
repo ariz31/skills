@@ -33,3 +33,7 @@ If the user says “just go ahead” or “you decide,” lock disclosed default
 When composing, run Ask first and pass verified intent into downstream skills. When standalone, ask at most two Estimate intake questions total (not two rounds). When `ask` is co-selected, Ask owns upfront clarification under its adaptive 3–8 question budget, including at most two Estimate-critical questions (e.g., VAT and permits); finish its Intent Check before implementation or worker dispatch, reuse every confirmed answer verbatim and cap remaining Estimate follow-ups at `max(0, 2 - estimate_questions_already_asked)`. Never repeat answered questions or bypass confirmation.
 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
+
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)

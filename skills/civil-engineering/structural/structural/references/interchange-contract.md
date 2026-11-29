@@ -1,0 +1,3 @@
+# structural_model.v1.json
+
+Schema version 1; project_meta: code_standard, units (SI), seismic_zone, soil_profile, assumptions. geometry: grid_x, grid_y, story_elevations, nodes, members with stable IDs. load_cases: DL, SDL, LL, Lr, Fx, Vx, combinations. analysis_results: member arrays x, V, M, P, delta, story_drifts, equilibrium_residual. member_designs: b, h, cover, main_bars, stirrups, pm_curve (Pn, Mn, phiPn, phiMn), dcr, scwb_ratio. quantity_takeoff: concrete m3, steel kg by diameter, formwork m2 per member. Include units, source and assumptions; unknowns null with reason. Validate dimensions and IDs. Downstream consumers must not silently recompute canonical values.

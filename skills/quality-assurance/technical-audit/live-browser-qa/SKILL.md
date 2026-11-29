@@ -36,7 +36,11 @@ Perform evidence-based, read-only-by-default quality assurance against a live we
 
 ## 5. Composition & References
 
-- Follows global library invariants (`docs/INVARIANTS.md`).
+- Follows global library invariants (shared library invariants).
 - **Optional `delegate`:** Use parallel workers when auditing 4+ independent routes or multi-app suites.
 - **Optional `review`:** Compose when the user wants a scored rubric dashboard alongside live QA evidence.
 - Platform adapter: [Gemini Task adapter](adapters/gemini-task.md).
+
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)

@@ -38,6 +38,10 @@ Count clearly identifiable target objects in an uploaded image, draw high-contra
 
 ## 5. References & Dependencies
 
-- Follows global library invariants (`docs/INVARIANTS.md`).
+- Follows global library invariants (shared library invariants).
 - No required or optional skill dependencies.
 - Platform adapter: [Gemini Task adapter](adapters/gemini-task.md).
+
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Animate"
+  short_description: "Phase-based technical animations and motion timelines"
+  default_prompt: "Use $animate for phase-based technical animations and motion timelines."
+policy:
+  allow_implicit_invocation: true

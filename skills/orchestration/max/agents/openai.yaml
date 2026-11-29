@@ -1,0 +1,6 @@
+interface:
+  display_name: "Max"
+  short_description: "Two Delegate cycles and a fresh 10/10 holistic audit"
+  default_prompt: "Use $max for two delegate cycles and a fresh 10/10 holistic audit."
+policy:
+  allow_implicit_invocation: false

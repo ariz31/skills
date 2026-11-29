@@ -1,0 +1,6 @@
+interface:
+  display_name: "MSDeck"
+  short_description: "Minimalist 16:9 interactive HTML learning decks"
+  default_prompt: "Use $msdeck for minimalist 16:9 interactive html learning decks."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Delegate"
+  short_description: "Multi-agent orchestration with strict 9/10 auditor gate"
+  default_prompt: "Use $delegate for multi-agent orchestration with strict 9/10 auditor gate."
+policy:
+  allow_implicit_invocation: false
