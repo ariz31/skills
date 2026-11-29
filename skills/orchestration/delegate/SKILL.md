@@ -19,3 +19,9 @@ Detect dispatch/status/messaging/workspace/delivery tools; use [Gemini Task adap
 
 ## Composition
 Max owns shared cycles and retry budget; no nested coordinators or budget resets. Review's source remains read-only; remediation and Delegate's gate apply to the report, not its separate source verdict. Embedded components share the integrated final candidate, artifact ownership and independent skill gates. Load the mandatory audit contract for full workflow, verification, scoring and recovery details.
+
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)
+
+For interactive numerical models, compose Sim when requested; Sim owns solver and parameter sweeps, not prescribed motion or geometry.

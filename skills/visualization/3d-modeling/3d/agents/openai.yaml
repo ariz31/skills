@@ -1,0 +1,6 @@
+interface:
+  display_name: "3D"
+  short_description: "Engineering-accurate interactive Three.js models"
+  default_prompt: "Use $3d for engineering-accurate interactive three.js models."
+policy:
+  allow_implicit_invocation: true

@@ -31,3 +31,9 @@ No acceptance if essential navigation, step logic, content correctness, renderin
 See [evaluation scenarios](evaluations/SCENARIOS.md).
 
 Use [Gemini Task adapter](adapters/gemini-task.md) when applicable.
+
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)
+
+For interactive numerical models, compose Sim when requested; Sim owns solver and parameter sweeps, not prescribed motion or geometry.

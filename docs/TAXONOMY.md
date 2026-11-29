@@ -4,9 +4,9 @@ Categories and subcategories organize the library; they are not executable instr
 
 | Category | Active Subcategories (Implemented Skills) | Planned / Reserved Subcategories (Not Implemented) |
 |---|---|---|
-| `orchestration` | `delegation` (`delegate`), `planning` (`ask`), `execution` (`max`) | — |
-| `civil-engineering` | `construction-management` (`estimate`) | `structural`, `geotechnical`, `hydraulics`, `surveying`, `transportation`, `materials-testing`, `environmental` |
-| `visualization` | `3d-modeling` (`3d`), `animation` (`animate`), `image-analysis` (`count`) | `2d-illustration`, `interactive-simulations`, `cad` |
+| `orchestration` | `delegation` (`delegate`), `planning` (`ask`), `execution` (`max`), `session-handoff` (`compact`) | — |
+| `civil-engineering` | `construction-management` (`estimate`), `structural` (`structural`) | `geotechnical`, `hydraulics`, `surveying`, `transportation`, `materials-testing`, `environmental` |
+| `visualization` | `3d-modeling` (`3d`), `animation` (`animate`), `image-analysis` (`count`), `interactive-simulations` (`sim`) | `2d-illustration`, `cad` |
 | `artifact-production` | `presentations` (`msdeck`) | `html`, `documents`, `spreadsheets`, `pdf` |
 | `quality-assurance` | `artifact-audit` (`review`), `technical-audit` (`live-browser-qa`) | `code-audit`, `remediation` |
 | `education` | — | `instructional-materials`, `assessment`, `curriculum`, `pedagogy` |
@@ -25,4 +25,4 @@ Example: a future interactive RC beam teaching simulation could combine reinforc
 Add new subcategories to registry.json as needed. Prefer separate skills when the execution contract, prerequisites or deliverable materially differs; use references for variants that share the same workflow. Avoid category-level catch-all skills containing unrelated procedures.
 
 
-9 categories, 40 subcategories: 10 active and 30 planned/reserved.
+9 categories, 41 subcategories: 13 active and 28 planned/reserved.

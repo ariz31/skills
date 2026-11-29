@@ -1,0 +1,6 @@
+interface:
+  display_name: "Live Browser QA"
+  short_description: "Evidence-based browser QA and responsive viewport audits"
+  default_prompt: "Use $live-browser-qa for evidence-based browser qa and responsive viewport audits."
+policy:
+  allow_implicit_invocation: true

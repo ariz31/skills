@@ -6,17 +6,21 @@ Select the profile matching the actual host, then verify real tool availability 
 - [Gemini Chat](gemini-chat.md)
 - [ChatGPT Work](chatgpt-work.md)
 - [ChatGPT Chat](chatgpt-chat.md)
+- [Antigravity](antigravity.md)
+- [Codex](codex.md)
 
 ## Host capability overview
 
-| Capability | Gemini Task | Gemini Chat | ChatGPT Work | ChatGPT Chat |
-|---|---|---|---|---|
-| Native sub-agents | Usually exposed (`invoke_subagent`) | Rarely / No | Workspace-dependent | No |
-| Structured multiple-choice UI | `ask_question` (hard cap: 3/call) | No (Markdown fallback) | Host-dependent | No (Markdown fallback) |
-| Persistent sandbox & shell | Yes (`execute_bash`, `write_to_file`) | Limited / Code Interpreter | Workspace-dependent | Ephemeral Code Interpreter |
-| Headless browser / visual QA | Sandbox Playwright or browser agent | No | Browser tool if enabled | Limited / No |
-| Live web & source retrieval | `google:search`, `google:browse` | Search / URL fetch | Web / connectors | Web search |
-| Native skill installation | Optional (`skills:save_skill` / `update_skill`) | Optional / UI | Optional / Custom GPTs | Optional / Manual |
-| Deliverable presentation | `google:show_file` (Canvas/chip) & Drive | Inline / download | File export / Workspace | Inline / file download |
+| Capability | Gemini Task | Gemini Chat | ChatGPT Work | ChatGPT Chat | Antigravity | Codex |
+|---|---|---|---|---| --- | --- |
+| Native sub-agents | Usually exposed (`invoke_subagent`) | Rarely / No | Workspace-dependent | No | Native agents when exposed; no nested coordinator | Native subagents when configured |
+| Structured multiple-choice UI | `ask_question` (hard cap: 3/call) | No (Markdown fallback) | Host-dependent | No (Markdown fallback) | Native widget if available; Markdown otherwise | Numbered Markdown fallback |
+| Persistent sandbox & shell | Yes (`execute_bash`, `write_to_file`) | Limited / Code Interpreter | Workspace-dependent | Ephemeral Code Interpreter | Local workspace shell, if authorized | Local/cloud sandbox |
+| Headless browser / visual QA | Sandbox Playwright or browser agent | No | Browser tool if enabled | Limited / No | Native browser or local Playwright if exposed | Local Playwright if installed |
+| Live web & source retrieval | `google:search`, `google:browse` | Search / URL fetch | Web / connectors | Web search | Host search/browser when exposed | Probe network; offline fallback |
+| Native skill installation | Optional (`skills:save_skill` / `update_skill`) | Optional / UI | Optional / Custom GPTs | Optional / Manual | Flat .agents/skills or local plugin | Flat .agents/skills, agents/openai.yaml or local plugin |
+| Deliverable presentation | `google:show_file` (Canvas/chip) & Drive | Inline / download | File export / Workspace | Inline / file download | Workspace files and preview | Workspace files and diff/preview |
+
+| Manual invocation | @skill or /skill | @skill or /skill | @skill or /skill | @skill or /skill | /skill; /handoff-compact | $skill or /skills |
 
 Common rules: verify real tools at runtime, honor authorization, load only relevant skills, never fabricate agents/tool outputs/links, and fall back to portable sequential execution with explicit `SELF-REVIEW` disclosure when native orchestration is absent.

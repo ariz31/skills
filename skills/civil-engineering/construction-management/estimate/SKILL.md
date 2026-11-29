@@ -25,3 +25,7 @@ Inspect actual drawings, schedules, specs, photos, spreadsheets and quantities. 
 Zero unexplained variance at stated currency precision for extensions, mappings, summaries, tax and total; only explicit rounding, never balancing plugs. Every material number sourced or labeled [Assumed]/[Benchmark]. Unknown ≠ zero; check scope, units, duplication, waste and tax normalization. Delegate ≥9/10, no critical defects or unverified essentials; targeted rework within Delegate/Max limits. Veto invented evidence, unknown essential quantity/rate/tax basis, false secured status, double counting, unexplained variance, unsupported independence or unverified essential output.
 
 Without agents execute four separate sequential roles and label reconciliation/final audit SELF-REVIEW. Required independence blocked if unavailable. Without web use user rates or defensible dated assumptions/benchmarks, never fake quotes; unsupported rates unknown. If parsing fails use readable extracts or ask within cap, never unseen data. If export/verification unavailable, provide supported structured output and disclose gaps. See [evaluation specifications](evaluations/SCENARIOS.md).
+
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)

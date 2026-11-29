@@ -29,3 +29,7 @@ When native workers unavailable, run distinct sequential adversarial lenses and 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
 
 Use [Gemini Task adapter](adapters/gemini-task.md) when applicable.
+
+
+- [Antigravity adapter](adapters/antigravity.md)
+- [Codex adapter](adapters/codex.md)

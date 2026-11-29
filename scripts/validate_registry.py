@@ -5,12 +5,61 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import unquote
 
 ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 FIELDS = set("id name version status category subcategory path description triggers tags outputs required_dependencies optional_dependencies capabilities platforms references adapters".split())
 CATEGORIES = set("explicit_command alias semantic_positive composition conditional_dependency negative_non_trigger install_protocol read_only_guard".split())
 MODES = set("execute clarify_first install sync update ordinary_assistance".split())
+
+
+CODEX_FIELDS = {"display_name","short_description","default_prompt","allow_implicit_invocation","openai_yaml"}
+EXPLICIT_ONLY = {"delegate","max","estimate","review","compact"}
+REPO_PATH = re.compile(r"(?<![\w/.:-])(?:(?:docs|platforms|scripts|skills|evaluations|tests)/[A-Za-z0-9._/-]+\.(?:md|json|py|ya?ml)|ROUTER\.md|registry\.json)(?![\w/-])")
+GOVERNANCE = {"docs/INVARIANTS.md","docs/INSTALLATION.md","docs/SKILL_STANDARD.md","docs/TAXONOMY.md","docs/RELEASE.md","ROUTER.md","registry.json"}
+
+
+def prose(text):
+    """Strip fenced code, including longer closing fences."""
+    lines, fence = [], None
+    for line in text.splitlines():
+        m = re.match(r"^\s{0,3}(\x60{3,}|~{3,})(.*)$", line)
+        if fence:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not m.group(2).strip():
+                fence = None
+            continue
+        if m:
+            fence = m.group(1)
+        else:
+            lines.append(line)
+    return "\n".join(lines)
+
+
+def parse_openai_yaml(text):
+    """Strict supported two-level YAML subset; emitted strings are JSON quoted."""
+    data, section = {}, None
+    for line in text.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        top = re.fullmatch(r"([a-z_]+):\s*",line)
+        if top:
+            section=top.group(1)
+            if section in data: raise ValueError("duplicate YAML section")
+            data[section]={}
+            continue
+        item=re.fullmatch(r"  ([a-z_]+):\s+(.+)",line)
+        if not item or section is None: raise ValueError("unsupported YAML line: "+line)
+        key, raw=item.groups()
+        if key in data[section]: raise ValueError("duplicate YAML key")
+        if raw in ("true","false"): value=raw=="true"
+        elif raw.startswith('"'): value=json.loads(raw)
+        elif raw.startswith("'") and raw.endswith("'"): value=raw[1:-1].replace("''","'")
+        elif re.fullmatch(r"[A-Za-z$][^#\[\]{}:]*",raw): value=raw
+        else: raise ValueError("unsupported YAML scalar")
+        if type(value) not in (str,bool): raise ValueError("invalid YAML scalar type")
+        data[section][key]=value
+    return data
 
 
 def frontmatter(text):
@@ -101,7 +150,7 @@ def alias_map(skills):
         if s["status"] != "active":
             continue
         for token in [key] + s["triggers"]:
-            normalized = token.lower().lstrip("@/")
+            normalized = token.lower().lstrip("@/$")
             if ID.fullmatch(normalized):
                 if normalized in aliases and aliases[normalized] != key:
                     raise ValueError("ambiguous alias: " + normalized)
@@ -115,7 +164,7 @@ def deterministic_route(prompt, skills):
     if command:
         mode, tail = command.group(1).lower(), command.group(2)
         if tail:
-            targets = [aliases[x.lower().lstrip("@/")] for x in re.split(r"[\s,]+", tail.strip()) if x]
+            targets = [aliases[x.lower().lstrip("@/$")] for x in re.split(r"[\s,]+", tail.strip()) if x]
         elif mode == "install":
             targets = [k for k,s in skills.items() if s["status"] == "active"]
         else:
@@ -125,15 +174,24 @@ def deterministic_route(prompt, skills):
     explicit = []
     commands = {t.lower(): k for k,s in skills.items() if s["status"] == "active"
                 for t in s["triggers"] if t.startswith(("@", "/"))}
-    for token in re.findall(r"(?<![\w@/])[@/][a-z0-9]+(?:-[a-z0-9]+)*(?![\w-])", prompt.lower()):
+    for key,s in skills.items():
+        if s.get("status")=="active":
+            commands["$"+key]=key
+            for t in s["triggers"]:
+                if t.startswith(("@","/")): commands["$"+t.lower().lstrip("@/")]=key
+    # A compact continuation target is a seed, not an invocation.
+    if re.search(r"(?<![\w@/$])[@/$](?:compact|handoff-compact)(?![\w-])",prompt.lower()):
+        prompt=re.sub(r"->\s*[@/$]?[a-z0-9]+(?:-[a-z0-9]+)*","",prompt,flags=re.I)
+    for token in re.findall(r"(?<![\w@/$])[@/$][a-z0-9]+(?:-[a-z0-9]+)*(?![\w-])", prompt.lower()):
         if token in commands and commands[token] not in explicit:
             explicit.append(commands[token])
     return ("clarify_first" if "ask" in explicit else "execute"), dependency_order(skills, explicit)
 
 
-def validate(root, registry, maximum=800, warning=750, trigger_file=None):
+def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_catalog_chars=8000):
     errors, warnings, counts = [], [], {}
     skills = {}
+    catalog = 0
     def issue(rule, message, skill=None, path=None, warn=False):
         item = {"rule": rule, "message": message}
         if skill is not None: item["skill_id"] = skill
@@ -182,6 +240,8 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None):
             continue
         k = s.get("id")
         missing = FIELDS - s.keys()
+        unknown=s.keys()-FIELDS-{"codex"}
+        if unknown: issue("V2","unknown skill fields: "+", ".join(sorted(unknown)),k)
         if missing:
             issue("V2","missing fields: " + ", ".join(sorted(missing)), k)
         if not isinstance(k,str) or not ID.fullmatch(k) or k in skills:
@@ -215,6 +275,10 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None):
                 meta = frontmatter(body)
                 if meta.get("name") != k or not meta.get("description","").strip():
                     issue("V7","frontmatter name must match ID and description must be nonempty",k,file)
+                desc=meta.get("description","").strip()
+                if len(k)>64 or len(desc)>1024: issue("V7","Agent Skills frontmatter length exceeded",k,file)
+                if s.get("status")=="active" and "codex" in s["platforms"]:
+                    catalog+=len(k)+len(desc)
                 count = len(body.split())
                 counts[k] = count
                 if count > maximum: issue("V8",f"Word count {count} exceeds max_skill_words ({maximum})",k,file)
@@ -228,10 +292,47 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None):
             if file and target and not target.is_relative_to(file.parent):
                 issue("V6","supporting file escapes skill directory",k,value)
         for platform in set(s["platforms"]) | set(s["adapters"]):
-            if not ID.fullmatch(platform):
+            if not isinstance(platform,str) or not ID.fullmatch(platform):
                 issue("V13","invalid platform key",k)
             else:
                 check_path("V13","platforms/"+platform+".md",k)
+        for platform,path in s["adapters"].items():
+            if platform not in s["platforms"] or not isinstance(path,str) or not path.endswith("/adapters/"+platform+".md"):
+                issue("V13","adapter/platform mismatch",k,path)
+        codex=s.get("codex")
+        if codex is not None or "codex" in s["platforms"]:
+            if not isinstance(codex,dict):
+                issue("V15","codex metadata must be an object",k)
+            else:
+                if codex.keys()-CODEX_FIELDS: issue("V15","unknown codex metadata keys",k)
+                for field,limit in (("display_name",64),("short_description",64),("default_prompt",240)):
+                    if field=="default_prompt" and field not in codex: continue
+                    value=codex.get(field)
+                    if not isinstance(value,str) or not value.strip() or len(value)>limit:
+                        issue("V15","invalid codex."+field,k)
+                if type(codex.get("allow_implicit_invocation")) is not bool:
+                    issue("V15","implicit invocation policy must be boolean",k)
+                if k in EXPLICIT_ONLY and codex.get("allow_implicit_invocation") is not False:
+                    issue("V15","explicit-only policy required",k)
+                if file:
+                    expected=file.parent/"agents/openai.yaml"
+                    declared=codex.get("openai_yaml")
+                    yaml_path=None
+                    if "openai_yaml" in codex or expected.exists() or expected.is_symlink():
+                        yaml_path=check_path("V15",declared if "openai_yaml" in codex else str(expected.relative_to(root)),k)
+                    if yaml_path and (yaml_path != expected or not yaml_path.is_relative_to(file.parent)):
+                        issue("V15","openai.yaml must reside in canonical skill agents directory",k,yaml_path)
+                    elif yaml_path:
+                        try:
+                            parsed=parse_openai_yaml(yaml_path.read_text(encoding="utf-8"))
+                            iface={key:codex[key] for key in ("display_name","short_description","default_prompt") if key in codex}
+                            if parsed!={"interface":iface,"policy":{"allow_implicit_invocation":codex.get("allow_implicit_invocation")}}:
+                                issue("V15","registry/openai.yaml metadata drift or unknown fields",k,yaml_path)
+                            if type(parsed.get("policy",{}).get("allow_implicit_invocation")) is not bool:
+                                issue("V15","YAML policy must be boolean",k,yaml_path)
+                        except (OSError,ValueError,UnicodeError) as exc: issue("V15",str(exc),k,yaml_path)
+        if file and codex is None and (file.parent/"agents/openai.yaml").exists():
+            issue("V15","agents/openai.yaml requires registry codex metadata for parity",k,file)
         if s.get("status") == "active":
             for token in s["triggers"]:
                 if token.startswith(("@","/")):
@@ -265,15 +366,31 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None):
             except (OSError,UnicodeError) as exc:
                 issue("V12",str(exc),k,md)
                 continue
-            for target in re.findall(r"\]\(([^)\s]+)(?:\s+[^)]*)?\)",body):
-                target = target.split("#",1)[0]
+            scrubbed=prose(body)
+            targets=[a or b for a,b in re.findall(r"\]\((?:<([^>\n]+)>|([^)\s]+))(?:\s+[^)]*)?\)",scrubbed)]
+            targets+=re.findall(r"(?m)^\s*\[[^\]]+\]:\s*<?([^\s>]+)>?",scrubbed)
+            if md.name=="SKILL.md" or md.relative_to(d).as_posix().startswith("references/"):
+                bare_prose=re.sub(r"https?://[^\s<>\x60]+","",scrubbed)
+                for match in REPO_PATH.finditer(bare_prose):
+                    ref=match.group(0)
+                    if (root/ref).exists() or ref in GOVERNANCE or ref.startswith(("platforms/","skills/")):
+                        issue("V12","repo-root path reference "+ref,k,md)
+            for target in targets:
+                target = unquote(target.split("#",1)[0].split("?",1)[0])
                 if not target or re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:",target): continue
                 if target.startswith("../") or target.startswith("/") or "\\" in target:
                     issue("V12","unsafe relative link "+target,k,md)
                     continue
+                if target in GOVERNANCE or target.startswith(("platforms/","skills/")) or (REPO_PATH.fullmatch(target) and (root/target).exists()):
+                    issue("V12","repo-root link "+target,k,md)
+                    continue
                 resolved = (md.parent/target).resolve()
                 if not resolved.is_relative_to(d) or not resolved.is_file():
                     issue("V12","broken or escaped relative link "+target,k,md)
+    try:
+        alias_map(skills)
+    except (ValueError,KeyError,TypeError) as exc:
+        issue("V14",str(exc))
     # Also reject Markdown outside registered skill roots, rather than silently skipping it.
     for md in (root / "skills").rglob("*.md"):
         if not any(md.resolve().is_relative_to(d) for d in valid_dirs.values()):
@@ -304,7 +421,9 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None):
                         issue("V14",cid+": incorrect dependency install order")
         except (ValueError,KeyError,TypeError,OSError) as exc:
             issue("V14",str(exc))
-    return {"status":"fail" if errors else "pass","registry_version":registry.get("version"),
+    if catalog>max_catalog_chars: issue("V16","Codex catalog exceeds budget")
+    elif catalog>int(max_catalog_chars*0.8): issue("V16","Codex catalog exceeds 80% of budget",warn=True)
+    return {"codex_catalog_chars":catalog,"status":"fail" if errors else "pass","registry_version":registry.get("version"),
             "skills_checked":len(entries),"active_skills":sum(s.get("status")=="active" for s in skills.values()),
             "word_counts":counts,"errors":errors,"warnings":warnings}
 
@@ -316,19 +435,21 @@ def main():
     p.add_argument("--max-skill-words",type=int,default=800)
     p.add_argument("--warn-skill-words",type=int,default=750)
     p.add_argument("--strict",action="store_true")
+    p.add_argument("--max-catalog-chars",type=int,default=8000)
     p.add_argument("--check-triggers",action="store_true")
     p.add_argument("--triggers-file",type=Path,default=Path("evaluations/triggers.json"))
     p.add_argument("--format",choices=("text","json"),default="text")
     args=p.parse_args()
     if not 0 < args.warn_skill_words <= args.max_skill_words:
         p.error("word limits must satisfy 0 < warning <= maximum")
+    if args.max_catalog_chars<=0: p.error("catalog budget must be positive")
     root=args.root.resolve()
     try:
         registry=json.loads((root/args.registry).read_text(encoding="utf-8"))
     except (OSError,ValueError) as exc:
         print(str(exc),file=sys.stderr)
         return 2
-    result=validate(root,registry,args.max_skill_words,args.warn_skill_words,(root/args.triggers_file) if args.check_triggers else None)
+    result=validate(root,registry,args.max_skill_words,args.warn_skill_words,(root/args.triggers_file) if args.check_triggers else None,args.max_catalog_chars)
     if args.strict and result["warnings"]: result["status"]="fail"
     if args.format=="json": print(json.dumps(result,indent=2))
     else:
