@@ -1,0 +1,108 @@
+name: Publish verified skill distributions
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag (or matching version for dry run)
+        required: true
+        type: string
+      dry_run:
+        description: Build and upload only; do not publish
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+concurrency:
+  group: ariz31-skills-dist
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && inputs.tag || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and build
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [[ "$DRY_RUN" != true ]]; then
+            test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$(git rev-parse HEAD)"
+            git merge-base --is-ancestor HEAD origin/main
+          fi
+          python3 scripts/validate_registry.py --check-triggers
+          python3 -m unittest discover -s tests -v
+          python3 scripts/build_dist.py --tag "$TAG" --output-dir "$RUNNER_TEMP/bundle"
+          (cd "$RUNNER_TEMP/bundle/dist" && sha256sum -c SHA256SUMS.txt)
+          (cd "$RUNNER_TEMP/bundle/assets" && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-dist
+          path: ${{ runner.temp }}/bundle
+          include-hidden-files: true
+
+  publish:
+    if: github.event_name == 'push' || !inputs.dry_run
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-dist
+          path: ${{ runner.temp }}/bundle
+      - name: Publish non-force snapshot and immutable release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/bundle/assets"
+          sha256sum -c SHA256SUMS.txt
+          cd "$RUNNER_TEMP/bundle/dist"
+          sha256sum -c SHA256SUMS.txt
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin dist >/dev/null; then
+            git fetch origin refs/heads/dist
+            git switch -C dist FETCH_HEAD
+          else
+            code=$?
+            if [[ "$code" != 2 ]]; then exit "$code"; fi
+            git switch --orphan dist
+          fi
+          git rm -rf --ignore-unmatch .
+          git clean -fdx
+          cp -a "$RUNNER_TEMP/bundle/dist/." .
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified skill bundle $TAG"
+          fi
+          git push origin HEAD:refs/heads/dist
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Existing release assets are immutable; verify rather than clobber.
+            mkdir -p "$RUNNER_TEMP/previous"
+            gh release download "$TAG" --dir "$RUNNER_TEMP/previous"
+            for asset in "$RUNNER_TEMP/bundle/assets/"*; do
+              cmp "$asset" "$RUNNER_TEMP/previous/${asset##*/}"
+            done
+          else
+            gh release create "$TAG" "$RUNNER_TEMP/bundle/assets/"* --verify-tag --title "$TAG" --generate-notes
+          fi

@@ -1,6 +1,6 @@
 # ariz31/skills
 
-A portable, composable skill library for civil engineering analysis, university teaching, research, technical visualization and artifact production, optimized for Gemini Chat/Task and ChatGPT Chat/Work.
+A portable, composable skill library for civil engineering analysis, university teaching, research, technical visualization and artifact production, optimized for Gemini Chat/Task, ChatGPT Chat/Work, Google Antigravity and OpenAI Codex.
 
 ## Invoke the library
 
@@ -31,6 +31,10 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Count](skills/visualization/image-analysis/count/SKILL.md): verified image object counts and numbered overlays; @count or /count.
 - [Live Browser QA](skills/quality-assurance/technical-audit/live-browser-qa/SKILL.md): read-only live browser evidence; @live-browser-qa or /browser-qa.
 
+- [Compact](skills/orchestration/compact/SKILL.md): lossless-for-execution checkpoint; @compact, /compact or $compact; Antigravity /handoff-compact.
+- [Sim](skills/visualization/interactive-simulations/sim/SKILL.md): interactive numerical simulation and benchmark validation; @sim or $sim.
+- [Structural](skills/civil-engineering/structural/structural/SKILL.md): deterministic structural analysis, sizing and engineering figures; @structural or $structural.
+
 ## Optional installation and sync
 
 The invocation above is read-only. Explicit native commands:
@@ -46,8 +50,12 @@ See [installation guidance](docs/INSTALLATION.md). Overwrites require explicit c
 
 ## Status
 
-The active skills are Ask, Delegate, Max, 3D, Animate, Count, MSDeck, Review, Live Browser QA, and Estimate. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The active skills are Ask, Delegate, Max, 3D, Animate, Count, MSDeck, Review, Live Browser QA, Estimate, Compact, Sim and Structural (13 active skills). Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Design principles
 
 Canonical skills are small, independently executable and composable. A hierarchical taxonomy organizes them; metadata enables cross-category discovery. Load only relevant instructions. Verify actual deliverables, disclose blockers and never fabricate tool execution or independent review.
+
+## Cross-host distribution
+
+Use pinned release ZIPs or the flat dist branch for local plugin installation. Canonical main retains nested taxonomy. See [installation](docs/INSTALLATION.md) and [release runbook](docs/RELEASE.md); verify native host compatibility separately.
