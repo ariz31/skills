@@ -4,7 +4,7 @@ Categories and subcategories organize the library; they are not executable instr
 
 | Category | Active Subcategories (Implemented Skills) | Planned / Reserved Subcategories (Not Implemented) |
 |---|---|---|
-| `orchestration` | `delegation` (`delegate`), `planning` (`ask`), `execution` (`max`), `session-handoff` (`compact`) | — |
+| `orchestration` | `delegation` (`delegate`), `planning` (`ask`), `execution` (`max`, `ultra`), `session-handoff` (`compact`) | — |
 | `civil-engineering` | `construction-management` (`estimate`), `structural` (`structural`) | `geotechnical`, `hydraulics`, `surveying`, `transportation`, `materials-testing`, `environmental` |
 | `visualization` | `3d-modeling` (`3d`), `animation` (`animate`), `image-analysis` (`count`), `interactive-simulations` (`sim`) | `2d-illustration`, `cad` |
 | `artifact-production` | `presentations` (`msdeck`) | `html`, `documents`, `spreadsheets`, `pdf` |
@@ -19,6 +19,10 @@ Categories and subcategories organize the library; they are not executable instr
 Use skills/<category>/<skill-id>/SKILL.md for broad skills, or skills/<category>/<subcategory>/<skill-id>/SKILL.md when specialization warrants another folder. Keep globally unique stable skill IDs regardless of directory depth. A single canonical skill can have many tags and serve several categories. Do not duplicate Three.js instructions across civil engineering, architecture and teaching.
 
 Example: a future interactive RC beam teaching simulation could combine reinforced-concrete-design, instructional-materials, threejs, html-artifact and delegate. These illustrative IDs are not registered implementations yet.
+
+## Execution coordinators
+
+Ultra → Max → Delegate: use Delegate for scoped worker execution, Max for a single primary two-cycle adversarial delivery, and Ultra for selective multi-skill composition with one bounded fresh verification pass. Compact supports checkpoint extraction; it is not another coordinator.
 
 ## Expansion
 

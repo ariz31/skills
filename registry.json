@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1112,6 +1112,87 @@
         "default_prompt": "Use $structural for deterministic frame analysis, sizing and diagrams.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/civil-engineering/structural/structural/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "ultra",
+      "name": "Ultra",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/ultra/SKILL.md",
+      "description": "Coordinate high-rigor multi-skill delivery through Max and one bounded fresh verification pass. Invoke with @ultra, /ultra or explicit two-phase verification intent.",
+      "triggers": [
+        "@ultra",
+        "/ultra",
+        "high-rigor multi-skill delivery with follow-up verification"
+      ],
+      "tags": [
+        "orchestration",
+        "execution",
+        "verification",
+        "handoff",
+        "audit"
+      ],
+      "outputs": [
+        "markdown",
+        "html",
+        "pdf",
+        "docx",
+        "xlsx",
+        "source-code",
+        "structured-chat"
+      ],
+      "required_dependencies": [
+        "max",
+        "delegate",
+        "compact"
+      ],
+      "optional_dependencies": [
+        "ask",
+        "review",
+        "live-browser-qa",
+        "3d",
+        "animate",
+        "sim",
+        "structural",
+        "estimate",
+        "msdeck",
+        "count"
+      ],
+      "capabilities": {
+        "preferred": [
+          "native-subagents",
+          "shared-workspace",
+          "artifact-verification",
+          "durable-state",
+          "one-off-scheduling"
+        ],
+        "fallback": "Bounded sequential SELF-REVIEW and read-only deferred handoff when scheduling, replay protection or write authority is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/ultra/references/followup-contract.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/ultra/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/ultra/adapters/antigravity.md",
+        "codex": "skills/orchestration/ultra/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Ultra",
+        "short_description": "Multi-skill delivery and bounded cold-start verification",
+        "default_prompt": "Use $ultra for high-rigor multi-skill delivery and one fresh verification pass.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/ultra/agents/openai.yaml"
       }
     }
   ]

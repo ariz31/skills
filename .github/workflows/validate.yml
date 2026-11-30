@@ -70,14 +70,15 @@ jobs:
               with zipfile.ZipFile(archive) as z:
                   names=set(z.namelist())
                   manifest=json.loads(z.read("BUNDLE_MANIFEST.json"))
-                  assert sum(n.endswith("/SKILL.md") for n in names)==13
+                  assert sum(n.endswith("/SKILL.md") for n in names)==14
+                  assert "skills/ultra/SKILL.md" in names
                   if manifest["platform"]=="antigravity":
-                      assert "skills/handoff-compact/SKILL.md" in names
-                      assert "skills/compact/SKILL.md" not in names
+                      assert "skills/compact/SKILL.md" in names
+                      assert "skills/handoff-compact/SKILL.md" not in names
                       assert ".antigravity-plugin/plugin.json" in names
                   if manifest["platform"] in ("codex","portable"):
                       assert ".codex-plugin/plugin.json" in names
-                      assert sum(n.endswith("/agents/openai.yaml") for n in names)==13
+                      assert sum(n.endswith("/agents/openai.yaml") for n in names)==14
           PY
 
       - name: Upload packaged ZIPs on manual dispatch

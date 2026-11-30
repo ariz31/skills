@@ -574,6 +574,48 @@
         "structural",
         "sim"
       ]
+    },
+    {
+      "id": "TRG-049",
+      "category": "explicit_command",
+      "prompt": "@ultra Verify a demanding implementation",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra"
+      ],
+      "forbidden_skills": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "TRG-050",
+      "category": "negative_non_trigger",
+      "prompt": "Intel Core Ultra 7 vs Ryzen 7 9700X",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-051",
+      "category": "composition",
+      "prompt": "@ultra @sim @live-browser-qa Build and verify a simulation",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra",
+        "sim",
+        "live-browser-qa"
+      ],
+      "forbidden_skills": [
+        "estimate"
+      ]
     }
   ]
 }
