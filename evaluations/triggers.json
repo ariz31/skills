@@ -616,6 +616,103 @@
       "forbidden_skills": [
         "estimate"
       ]
+    },
+    {
+      "id": "TRG-052",
+      "category": "explicit_command",
+      "prompt": "@analyze Profile this dataset",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "analyze"
+      ],
+      "forbidden_skills": [
+        "sim"
+      ]
+    },
+    {
+      "id": "TRG-053",
+      "category": "alias",
+      "prompt": "/analysis Analyze this Excel survey data",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "analyze"
+      ],
+      "forbidden_skills": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "TRG-054",
+      "category": "explicit_command",
+      "prompt": "$analyze Analyze survey results",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "analyze"
+      ],
+      "forbidden_skills": [
+        "sim"
+      ]
+    },
+    {
+      "id": "TRG-055",
+      "category": "composition",
+      "prompt": "@analyze @sim Fit historical delay distributions and run Monte Carlo",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "analyze",
+        "sim"
+      ],
+      "forbidden_skills": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "TRG-056",
+      "category": "composition",
+      "prompt": "@review @analyze Audit this statistical report read-only",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "review",
+        "analyze"
+      ],
+      "forbidden_skills": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "TRG-057",
+      "category": "semantic_positive",
+      "prompt": "Perform full exploratory data analysis and hypothesis testing and deliver an interactive HTML report",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "analyze"
+      ],
+      "forbidden_skills": [
+        "sim"
+      ]
+    },
+    {
+      "id": "TRG-058",
+      "category": "negative_non_trigger",
+      "prompt": "Can you analyze why this 5-line Python loop raises an IndexError?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "analyze"
+      ]
+    },
+    {
+      "id": "TRG-059",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills analyze",
+      "expected_mode": "install",
+      "expected_skills": [
+        "analyze"
+      ],
+      "forbidden_skills": [
+        "delegate"
+      ]
     }
   ]
 }

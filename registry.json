@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1159,7 +1159,8 @@
         "structural",
         "estimate",
         "msdeck",
-        "count"
+        "count",
+        "analyze"
       ],
       "capabilities": {
         "preferred": [
@@ -1193,6 +1194,87 @@
         "default_prompt": "Use $ultra for high-rigor multi-skill delivery and one fresh verification pass.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/ultra/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "analyze",
+      "name": "Analyze",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "data-analysis",
+      "subcategory": "statistics",
+      "path": "skills/data-analysis/statistics/analyze/SKILL.md",
+      "description": "Run deterministic EDA and statistical, diagnostic, or predictive analysis on datasets into a single-file interactive HTML report with a 95/100 audit. Invoke with @analyze, /analyze, @analysis, or /analysis.",
+      "triggers": [
+        "@analyze",
+        "/analyze",
+        "@analysis",
+        "/analysis",
+        "exploratory data analysis",
+        "statistical analysis report",
+        "interactive HTML data analysis",
+        "profile dataset"
+      ],
+      "tags": [
+        "data-analysis",
+        "statistics",
+        "eda",
+        "data-visualization",
+        "html",
+        "verification"
+      ],
+      "outputs": [
+        "html",
+        "markdown",
+        "xlsx",
+        "source-code",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "sim",
+        "msdeck",
+        "review",
+        "live-browser-qa"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "artifact-verification",
+          "javascript-execution",
+          "browser-rendering"
+        ],
+        "fallback": "Run deterministic profiling and static HTML/JS verification when browser rendering is unavailable; label unexecuted viewport checks provisional and disclose missing computation."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/data-analysis/statistics/analyze/references/eda-and-statistics.md",
+        "skills/data-analysis/statistics/analyze/references/html-dashboard-ui.md",
+        "skills/data-analysis/statistics/analyze/references/audit-protocol.md"
+      ],
+      "adapters": {
+        "antigravity": "skills/data-analysis/statistics/analyze/adapters/antigravity.md",
+        "codex": "skills/data-analysis/statistics/analyze/adapters/codex.md",
+        "gemini-task": "skills/data-analysis/statistics/analyze/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Analyze",
+        "short_description": "Deterministic EDA, statistics, and interactive HTML reports",
+        "default_prompt": "Use $analyze for deterministic EDA, statistical analysis, and interactive HTML reports.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/data-analysis/statistics/analyze/agents/openai.yaml"
       }
     }
   ]

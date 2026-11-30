@@ -361,6 +361,8 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 "structural": {"delegate", "sim", "3d", "estimate", "ask", "review"},
                 "3d": {"sim", "structural"}, "animate": {"sim"}, "delegate": {"sim"},
                 "max": {"sim"}, "msdeck": {"sim"}, "estimate": {"structural"},
+                "analyze": {"ask", "delegate", "max", "ultra", "sim", "msdeck", "review", "live-browser-qa"},
+                "ultra": {"analyze"},
             }
             advisory = {k: {**s, "optional_dependencies": [
                 d for d in s["optional_dependencies"] if d not in contextual.get(k, set())
