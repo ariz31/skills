@@ -32,11 +32,8 @@ def checksum(root, files):
 def build(root, platform, version, revision):
     args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--platform",platform,
           "--layout","plugin","--bundle-invariants","--output-dir",str(root)]
-    if platform=="antigravity":
-        subprocess.run(args+["--all","--exclude","compact"],check=True,cwd=ROOT)
-        subprocess.run(args+["--skill","compact","--rename","handoff-compact"],check=True,cwd=ROOT)
-    else:
-        subprocess.run(args+["--all"],check=True,cwd=ROOT)
+    # Keep canonical dependency IDs in complete distributions, including Ultra -> Compact.
+    subprocess.run(args+["--all"],check=True,cwd=ROOT)
     description="Portable engineering, visualization, QA and orchestration skills."
     if platform in ("portable","codex"):
         write_json(root/".codex-plugin/plugin.json",{"name":"ariz31-skills","version":version,
@@ -46,7 +43,7 @@ def build(root, platform, version, revision):
                    "name":"ariz31-skills","displayName":"Ariz31 Skills","version":version,"description":description})
     (root/"README.md").write_text("# Ariz31 Skills\n\nSource: "+revision+"\n\n"
         +"Use the host's documented local plugin installation. Verify SHA256SUMS.txt before installation.\n"
-        +"Antigravity-only: /handoff-compact. Shared portable tree: explicitly mention the compact skill; native /compact is reserved.\n",
+        +"Explicitly mention the canonical compact skill; native /compact is reserved on Antigravity. See installation guidance for the optional collision-safe subset.\n",
         encoding="utf-8",newline="\n")
     files=sorted(p for p in root.rglob("*") if p.is_file())
     write_json(root/"BUNDLE_MANIFEST.json",{"schema_version":1,"source_commit":revision,"source_tag":"v"+version,
