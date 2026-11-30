@@ -35,7 +35,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_positive(self):
         result = self.validate_copy()
         self.assertEqual(result["status"], "pass", result)
-        self.assertEqual(result["active_skills"], 13)
+        self.assertEqual(result["active_skills"], 14)
         self.assertTrue(all(n <= 800 for n in result["word_counts"].values()))
 
     def test_word_cap(self):
@@ -171,12 +171,17 @@ class AcceptanceTests(unittest.TestCase):
     def test_compact_collision_safe(self):
         with tempfile.TemporaryDirectory() as td:
             args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--platform","antigravity","--output-dir",td,"--layout","plugin"]
-            subprocess.run(args+["--all","--exclude","compact"],check=True,capture_output=True)
+            subprocess.run(args+["--all","--exclude","compact","--exclude","ultra"],check=True,capture_output=True)
             subprocess.run(args+["--skill","compact","--rename","handoff-compact","--emit-openai-yaml"],check=True,capture_output=True)
             p=Path(td)/"skills"/"handoff-compact"
             self.assertFalse((p.parent/"compact").exists())
             self.assertEqual(json.loads((p/"PACKAGE_MANIFEST.json").read_text())["source_id"],"compact")
             self.assertIn("$handoff-compact",(p/"agents/openai.yaml").read_text())
+
+    def test_ultra_requires_canonical_compact(self):
+        result=subprocess.run([sys.executable,str(ROOT/"scripts/package_skill.py"),"--all","--exclude","compact","--dry-run"],capture_output=True,text=True)
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn("excluded required dependencies",result.stderr)
 
     def test_exclusion_cannot_break_required_dependency(self):
         result=subprocess.run([sys.executable,str(ROOT/"scripts/package_skill.py"),"--all","--exclude","delegate","--dry-run"],capture_output=True,text=True)
