@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1160,7 +1160,8 @@
         "estimate",
         "msdeck",
         "count",
-        "analyze"
+        "analyze",
+        "handout"
       ],
       "capabilities": {
         "preferred": [
@@ -1275,6 +1276,93 @@
         "default_prompt": "Use $analyze for deterministic EDA, statistical analysis, and interactive HTML reports.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/data-analysis/statistics/analyze/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "handout",
+      "name": "Handout",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "education",
+      "subcategory": "instructional-materials",
+      "path": "skills/education/instructional-materials/handout/SKILL.md",
+      "description": "Create print-ready university handouts as self-contained HTML with PDF/download controls, textbook prose, Python-verified math, deterministic diagrams, conditional Delegate, and a 95/100 gate. Use @handout or /handout.",
+      "triggers": [
+        "@handout",
+        "/handout",
+        "lecture handout",
+        "university handout",
+        "study sheet",
+        "worked-example packet",
+        "formula sheet",
+        "guided fill-in-the-blank notes"
+      ],
+      "tags": [
+        "education",
+        "instructional-materials",
+        "handout",
+        "lecture-notes",
+        "worked-examples",
+        "formula-sheet",
+        "guided-notes",
+        "html",
+        "print-ready",
+        "verification"
+      ],
+      "outputs": [
+        "html",
+        "pdf",
+        "markdown",
+        "docx",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "msdeck",
+        "structural",
+        "sim",
+        "review",
+        "live-browser-qa"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "artifact-verification",
+          "javascript-execution",
+          "browser-rendering",
+          "native-subagents",
+          "shared-workspace"
+        ],
+        "fallback": "Sequential role passes with non-independent SELF-REVIEW when sub-agents are unavailable; static HTML/JS inspection labeled STATIC-CHECKED (RUNTIME UNVERIFIED) without browser; never certify unverified numerical answers if Python is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/education/instructional-materials/handout/references/html-and-archetypes.md",
+        "skills/education/instructional-materials/handout/references/audit-protocol.md"
+      ],
+      "adapters": {
+        "antigravity": "skills/education/instructional-materials/handout/adapters/antigravity.md",
+        "codex": "skills/education/instructional-materials/handout/adapters/codex.md",
+        "gemini-task": "skills/education/instructional-materials/handout/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Handout",
+        "short_description": "Print-ready HTML university handouts with verified math",
+        "default_prompt": "Use $handout for print-ready university lecture handouts, worked-example packets, formula sheets, or guided notes.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/education/instructional-materials/handout/agents/openai.yaml"
       }
     }
   ]

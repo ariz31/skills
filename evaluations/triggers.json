@@ -713,6 +713,131 @@
       "forbidden_skills": [
         "delegate"
       ]
+    },
+    {
+      "id": "TRG-060",
+      "category": "explicit_command",
+      "prompt": "@handout Create a lecture handout on reinforced concrete singly reinforced beam flexure",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "handout"
+      ],
+      "forbidden_skills": [
+        "msdeck",
+        "structural"
+      ]
+    },
+    {
+      "id": "TRG-061",
+      "category": "explicit_command",
+      "prompt": "/handout Build a 2-page statics formula sheet",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "handout"
+      ],
+      "forbidden_skills": [
+        "msdeck",
+        "delegate"
+      ]
+    },
+    {
+      "id": "TRG-062",
+      "category": "explicit_command",
+      "prompt": "$handout Create guided fill-in-the-blank notes for engineering thermodynamics",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "handout"
+      ],
+      "forbidden_skills": [
+        "msdeck"
+      ]
+    },
+    {
+      "id": "TRG-063",
+      "category": "semantic_positive",
+      "prompt": "Create a print-ready university lecture handout with worked examples, diagrams, and an answer key on Mohr's circle",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "handout"
+      ],
+      "forbidden_skills": [
+        "msdeck",
+        "sim"
+      ]
+    },
+    {
+      "id": "TRG-064",
+      "category": "conditional_dependency",
+      "prompt": "Make a compact 1-page formula sheet for fluid mechanics viscosity and Reynolds number",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "handout"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "msdeck"
+      ]
+    },
+    {
+      "id": "TRG-065",
+      "category": "conditional_dependency",
+      "prompt": "Build a comprehensive university worked-example packet with 4 graded structural steel design examples, practice problems, and a synchronized instructor answer key",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "handout",
+        "delegate"
+      ],
+      "forbidden_skills": [
+        "msdeck"
+      ]
+    },
+    {
+      "id": "TRG-066",
+      "category": "composition",
+      "prompt": "@ask @handout Build a Hydraulics lecture handout packet",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask",
+        "handout"
+      ],
+      "forbidden_skills": [
+        "msdeck"
+      ]
+    },
+    {
+      "id": "TRG-067",
+      "category": "composition",
+      "prompt": "@structural @handout Create a worked-example packet for a continuous RC beam under NSCP 2015",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural",
+        "handout"
+      ],
+      "forbidden_skills": [
+        "msdeck"
+      ]
+    },
+    {
+      "id": "TRG-068",
+      "category": "negative_non_trigger",
+      "prompt": "What does the term government handout mean in macroeconomics?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "handout"
+      ]
+    },
+    {
+      "id": "TRG-069",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills handout",
+      "expected_mode": "install",
+      "expected_skills": [
+        "handout"
+      ],
+      "forbidden_skills": [
+        "delegate"
+      ]
     }
   ]
 }

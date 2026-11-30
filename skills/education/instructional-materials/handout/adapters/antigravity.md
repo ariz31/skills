@@ -1,0 +1,3 @@
+# Handout — Antigravity
+
+Use actual terminal, workspace, Python, and browser capabilities when available and authorized. Prefer local deterministic Python math verification, programmatic SVG/matplotlib figures, and self-contained offline-safe HTML; verify print pagination, working Print/Download controls, and Student/Instructor Key toggle against the saved file. Respect the top-level coordinator's retry budget with no nested dispatch. If Python or browser tools are unavailable, return verified partial work with explicit unverified-check disclosures. Never mutate instructor-supplied source files or imply runtime/independent verification without evidence.

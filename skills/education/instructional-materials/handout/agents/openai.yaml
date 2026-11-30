@@ -1,0 +1,6 @@
+interface:
+  display_name: "Handout"
+  short_description: "Print-ready HTML university handouts with verified math"
+  default_prompt: "Use $handout for print-ready university lecture handouts, worked-example packets, formula sheets, or guided notes."
+policy:
+  allow_implicit_invocation: true
