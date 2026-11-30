@@ -35,6 +35,7 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Compact](skills/orchestration/compact/SKILL.md): lossless-for-execution checkpoint; @compact, /compact or $compact; Antigravity /handoff-compact.
 - [Sim](skills/visualization/interactive-simulations/sim/SKILL.md): interactive numerical simulation and benchmark validation; @sim or $sim.
 - [Analyze](skills/data-analysis/statistics/analyze/SKILL.md): deterministic EDA, statistical/predictive analysis and single-file interactive HTML reports with a 95/100 audit; `@analyze`, `/analyze`, `@analysis`, `/analysis` or `$analyze`.
+- [Handout](skills/education/instructional-materials/handout/SKILL.md): print-ready university lecture handouts, worked-example packets, formula sheets, and guided notes as self-contained HTML with deterministic diagrams and a 95/100 audit; `@handout`, `/handout` or `$handout`.
 - [Structural](skills/civil-engineering/structural/structural/SKILL.md): deterministic structural analysis, sizing and engineering figures; @structural or $structural.
 
 ## Optional installation and sync
@@ -52,7 +53,7 @@ See [installation guidance](docs/INSTALLATION.md). Overwrites require explicit c
 
 ## Status
 
-The active skills are Ask, Delegate, Max, Ultra, 3D, Animate, Count, MSDeck, Review, Live Browser QA, Estimate, Compact, Sim, Structural and Analyze (15 active skills). Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The active skills are Ask, Delegate, Max, Ultra, 3D, Animate, Count, MSDeck, Review, Live Browser QA, Estimate, Compact, Sim, Structural, Analyze and Handout (16 active skills). Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 

@@ -35,7 +35,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_positive(self):
         result = self.validate_copy()
         self.assertEqual(result["status"], "pass", result)
-        self.assertEqual(result["active_skills"], 15)
+        self.assertEqual(result["active_skills"], 16)
         self.assertTrue(all(n <= 800 for n in result["word_counts"].values()))
 
     def test_word_cap(self):
@@ -180,6 +180,35 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual((skill/"agents/openai.yaml").exists(), platform in ("codex", "portable"))
                 manifest = json.loads((skill/"PACKAGE_MANIFEST.json").read_text())
                 self.assertEqual(manifest["id"], "analyze")
+                self.assertNotIn("evaluations/SCENARIOS.md", manifest["files"])
+                for path, digest in manifest["files"].items():
+                    self.assertEqual(digest, "sha256:" + hashlib.sha256((skill/path).read_bytes()).hexdigest())
+
+    def test_handout_routes_and_packaging(self):
+        for command in ("@handout", "/handout", "$handout"):
+            self.assertEqual(deterministic_route(command + " create lecture handout", self.skills),
+                             ("execute", ["handout"]))
+        self.assertEqual(deterministic_route("@ask @handout build hydraulics packet", self.skills),
+                         ("clarify_first", ["ask", "handout"]))
+        self.assertEqual(deterministic_route("@structural @handout rc beam worked examples", self.skills),
+                         ("execute", ["structural", "handout"]))
+        self.assertEqual(deterministic_route("@review @handout audit existing handout", self.skills),
+                         ("execute", ["delegate", "review", "handout"]))
+        self.assertEqual(deterministic_route("@ultra @handout steel design packet", self.skills),
+                         ("execute", ["delegate", "max", "compact", "ultra", "handout"]))
+        with tempfile.TemporaryDirectory() as td:
+            for platform in ("gemini-task", "antigravity", "codex", "portable"):
+                dest = Path(td) / platform
+                subprocess.run([sys.executable, str(ROOT/"scripts/package_skill.py"), "--skill", "handout",
+                                "--platform", platform, "--bundle-invariants", "--output-dir", str(dest)],
+                               check=True, capture_output=True)
+                skill = dest / "handout"
+                self.assertEqual((skill/"references/invariants.md").read_bytes(),
+                                 (ROOT/"docs/INVARIANTS.md").read_bytes())
+                self.assertEqual((skill/"SKILL.md").read_text().count("Apply the bundled"), 1)
+                self.assertEqual((skill/"agents/openai.yaml").exists(), platform in ("codex", "portable"))
+                manifest = json.loads((skill/"PACKAGE_MANIFEST.json").read_text())
+                self.assertEqual(manifest["id"], "handout")
                 self.assertNotIn("evaluations/SCENARIOS.md", manifest["files"])
                 for path, digest in manifest["files"].items():
                     self.assertEqual(digest, "sha256:" + hashlib.sha256((skill/path).read_bytes()).hexdigest())
