@@ -34,7 +34,7 @@ The repository is not an automatically installed plugin. The assistant must have
 
 - [Compact](skills/orchestration/compact/SKILL.md): lossless-for-execution checkpoint; @compact, /compact or $compact; Antigravity /handoff-compact.
 - [Sim](skills/visualization/interactive-simulations/sim/SKILL.md): interactive numerical simulation and benchmark validation; @sim or $sim.
-- [Analyze](skills/data-analysis/statistics/analyze/SKILL.md): deterministic EDA, statistical/predictive analysis and single-file interactive HTML reports with a 95/100 audit; `@analyze`, `/analyze`, `@analysis`, `/analysis` or `$analyze`.
+- [Analyze](skills/data-analysis/statistics/analyze/SKILL.md): deterministic EDA, statistical/predictive analysis and mobile-friendly summary-first HTML reports with modal filters, PNG export and a 95/100 audit; `@analyze`, `/analyze`, `@analysis`, `/analysis` or `$analyze`.
 - [Handout](skills/education/instructional-materials/handout/SKILL.md): print-ready university lecture handouts, worked-example packets, formula sheets, and guided notes as self-contained HTML with deterministic diagrams and a 95/100 audit; `@handout`, `/handout` or `$handout`.
 - [Structural](skills/civil-engineering/structural/structural/SKILL.md): deterministic structural analysis, sizing and engineering figures; @structural or $structural.
 
