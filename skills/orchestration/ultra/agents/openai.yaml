@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ultra"
+  short_description: "Multi-skill delivery and bounded cold-start verification"
+  default_prompt: "Use $ultra for high-rigor multi-skill delivery and one fresh verification pass."
+policy:
+  allow_implicit_invocation: false
