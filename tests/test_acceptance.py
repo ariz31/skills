@@ -180,6 +180,11 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual((skill/"agents/openai.yaml").exists(), platform in ("codex", "portable"))
                 manifest = json.loads((skill/"PACKAGE_MANIFEST.json").read_text())
                 self.assertEqual(manifest["id"], "analyze")
+                self.assertEqual(manifest["version"], "1.1.0")
+                ui = "references/html-dashboard-ui.md"
+                self.assertIn(ui, manifest["files"])
+                canonical = ROOT / self.skills["analyze"]["path"]
+                self.assertEqual((skill/ui).read_bytes(), (canonical.parent/ui).read_bytes())
                 self.assertNotIn("evaluations/SCENARIOS.md", manifest["files"])
                 for path, digest in manifest["files"].items():
                     self.assertEqual(digest, "sha256:" + hashlib.sha256((skill/path).read_bytes()).hexdigest())
