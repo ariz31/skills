@@ -35,7 +35,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_positive(self):
         result = self.validate_copy()
         self.assertEqual(result["status"], "pass", result)
-        self.assertEqual(result["active_skills"], 14)
+        self.assertEqual(result["active_skills"], 15)
         self.assertTrue(all(n <= 800 for n in result["word_counts"].values()))
 
     def test_word_cap(self):
@@ -158,6 +158,31 @@ class AcceptanceTests(unittest.TestCase):
             p=root/self.skills["count"]["path"]
             p.write_text(p.read_text()+"\nUse `docs/INVARIANTS.md`.\n")
         self.assertTrue(any(x["rule"]=="V12" for x in self.validate_copy(mutate)["errors"]))
+
+    def test_analyze_routes_and_packaging(self):
+        for command in ("@analyze", "/analysis", "$analyze", "$analysis"):
+            self.assertEqual(deterministic_route(command + " profile dataset", self.skills),
+                             ("execute", ["analyze"]))
+        self.assertEqual(deterministic_route("@analyze @sim fit and simulate", self.skills),
+                         ("execute", ["analyze", "sim"]))
+        self.assertEqual(deterministic_route("@ultra @analyze profile dataset", self.skills),
+                         ("execute", ["delegate", "max", "compact", "ultra", "analyze"]))
+        with tempfile.TemporaryDirectory() as td:
+            for platform in ("gemini-task", "antigravity", "codex", "portable"):
+                dest = Path(td) / platform
+                subprocess.run([sys.executable, str(ROOT/"scripts/package_skill.py"), "--skill", "analyze",
+                                "--platform", platform, "--bundle-invariants", "--output-dir", str(dest)],
+                               check=True, capture_output=True)
+                skill = dest / "analyze"
+                self.assertEqual((skill/"references/invariants.md").read_bytes(),
+                                 (ROOT/"docs/INVARIANTS.md").read_bytes())
+                self.assertEqual((skill/"SKILL.md").read_text().count("Apply the bundled"), 1)
+                self.assertEqual((skill/"agents/openai.yaml").exists(), platform in ("codex", "portable"))
+                manifest = json.loads((skill/"PACKAGE_MANIFEST.json").read_text())
+                self.assertEqual(manifest["id"], "analyze")
+                self.assertNotIn("evaluations/SCENARIOS.md", manifest["files"])
+                for path, digest in manifest["files"].items():
+                    self.assertEqual(digest, "sha256:" + hashlib.sha256((skill/path).read_bytes()).hexdigest())
 
     def test_platform_packaging(self):
         with tempfile.TemporaryDirectory() as td:

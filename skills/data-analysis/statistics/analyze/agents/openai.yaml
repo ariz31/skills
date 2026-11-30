@@ -1,0 +1,6 @@
+interface:
+  display_name: "Analyze"
+  short_description: "Deterministic EDA, statistics, and interactive HTML reports"
+  default_prompt: "Use $analyze for deterministic EDA, statistical analysis, and interactive HTML reports."
+policy:
+  allow_implicit_invocation: true
