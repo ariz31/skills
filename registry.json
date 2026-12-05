@@ -109,7 +109,7 @@
       "category": "orchestration",
       "subcategory": "delegation",
       "path": "skills/orchestration/delegate/SKILL.md",
-      "description": "Orchestrate complex work using specialized workers, isolated contracts, shared workspace coordination, and a strict evidence-based 9/10 final auditor gate.",
+      "description": "Orchestrate multi-agent work with worker contracts, shared board coordination, and a strict 9/10 auditor gate. Use @delegate or /delegate.",
       "triggers": [
         "delegate",
         "split the task",
@@ -186,7 +186,7 @@
       "category": "visualization",
       "subcategory": "3d-modeling",
       "path": "skills/visualization/3d-modeling/3d/SKILL.md",
-      "description": "Create engineering-accurate, source-grounded high-fidelity interactive Three.js models, defaulting to single HTML, with parametric geometry and a strict 95/100 audit gate.",
+      "description": "Create source-grounded interactive Three.js 3D models, default single HTML, with a 95/100 gate. Use @3d, /3d, Three.js, WebGL, CAD or cutaway requests.",
       "triggers": [
         "@3d",
         "/3d",
@@ -290,7 +290,7 @@
       "category": "orchestration",
       "subcategory": "planning",
       "path": "skills/orchestration/ask/SKILL.md",
-      "description": "Clarify intent and resolve ambiguity before implementing anything using adaptive 3–8 concise multiple-choice questions, explicit assumptions, and an Intent Check summary.",
+      "description": "Clarify intent with adaptive multiple-choice questions, explicit assumptions and an Intent Check before execution. Use @ask, /ask or high-ambiguity requests.",
       "triggers": [
         "@ask",
         "/ask",
@@ -337,7 +337,7 @@
       "codex": {
         "display_name": "Ask",
         "short_description": "Clarify intent with concise multiple-choice questions",
-        "default_prompt": "Use $ask for clarify intent with concise multiple-choice questions.",
+        "default_prompt": "Use $ask to clarify intent with concise multiple-choice questions.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/orchestration/ask/agents/openai.yaml"
       }
@@ -443,7 +443,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/max/SKILL.md",
-      "description": "Two coordinated Delegate cycles and a fresh holistic goal audit with a scoped 10/10 gate and at most three outer remediation rounds.",
+      "description": "Run demanding tasks through two Delegate cycles, a fresh 10/10 Goal Audit and bounded remediation. Use @max or /max.",
       "triggers": [
         "@max",
         "/max",
@@ -519,7 +519,7 @@
       "category": "artifact-production",
       "subcategory": "presentations",
       "path": "skills/artifact-production/presentations/msdeck/SKILL.md",
-      "description": "Minimalist interactive single-file 16:9 HTML learning decks with edge-tap/swipe navigation, synchronized stepped solutions, integrated simulations and verified zoomable media.",
+      "description": "Create minimalist single-file 16:9 HTML learning decks with swipe navigation, stepped solutions and embedded media. Use @msdeck or /msdeck.",
       "triggers": [
         "@msdeck",
         "/msdeck",
@@ -591,12 +591,12 @@
     {
       "id": "review",
       "name": "Review",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "active",
       "category": "quality-assurance",
       "subcategory": "artifact-audit",
       "path": "skills/quality-assurance/review/SKILL.md",
-      "description": "Read-only evidence-based adversarial artifact audit using Delegate, adaptive rubrics, actionable findings and an interactive HTML dashboard or requested report format.",
+      "description": "Conduct read-only evidence-based adversarial reviews with adaptive rubrics, conditional Delegate and interactive reports. Use @review or /reviewer.",
       "triggers": [
         "@review",
         "/review",
@@ -623,10 +623,9 @@
         "markdown",
         "structured-chat"
       ],
-      "required_dependencies": [
-        "delegate"
-      ],
+      "required_dependencies": [],
       "optional_dependencies": [
+        "delegate",
         "ask"
       ],
       "capabilities": {
@@ -666,12 +665,12 @@
     {
       "id": "estimate",
       "name": "Estimate",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "status": "active",
       "category": "civil-engineering",
       "subcategory": "construction-management",
       "path": "skills/civil-engineering/construction-management/estimate/SKILL.md",
-      "description": "Prepare source-traceable construction cost estimates, BOQ/BOM, unit price lists and permit-inclusive project pricing with mandatory Delegate, tax normalization and zero-variance reconciliation.",
+      "description": "Produce auditable construction estimates, BOQ/BOM, unit pricing, PH permit/VAT schedules and zero-variance reconciliation. Use @estimate or /estimate.",
       "triggers": [
         "@estimate",
         "/estimate",
@@ -702,10 +701,9 @@
         "xlsx",
         "structured-chat"
       ],
-      "required_dependencies": [
-        "delegate"
-      ],
+      "required_dependencies": [],
       "optional_dependencies": [
+        "delegate",
         "ask",
         "structural"
       ],
@@ -751,7 +749,7 @@
       "category": "visualization",
       "subcategory": "image-analysis",
       "path": "skills/visualization/image-analysis/count/SKILL.md",
-      "description": "Count clearly identifiable target objects in an uploaded image, render high-contrast numbered overlays directly onto the original image via programmatic drawing, and return a concise tabulated breakdown.",
+      "description": "Count identifiable objects in an uploaded image, render programmatic numbered overlays and output a verified count table. Use @count or /count.",
       "triggers": [
         "@count",
         "/count",
@@ -803,7 +801,7 @@
       "codex": {
         "display_name": "Count",
         "short_description": "Count image objects with numbered overlays",
-        "default_prompt": "Use $count for count image objects with numbered overlays.",
+        "default_prompt": "Use $count to count image objects with numbered overlays.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/visualization/image-analysis/count/agents/openai.yaml"
       }

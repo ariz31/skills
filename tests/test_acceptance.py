@@ -65,7 +65,7 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_cycle(self):
         def mutate(data):
-            next(s for s in data["skills"] if s["id"] == "delegate")["required_dependencies"] = ["estimate"]
+            next(s for s in data["skills"] if s["id"] == "delegate")["required_dependencies"] = ["max"]
         result = self.validate_copy(registry_mutation=mutate)
         self.assertTrue(any(x["rule"] == "V11" and "cycle" in x["message"] for x in result["errors"]), result)
 
@@ -88,13 +88,13 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_read_only_and_install_routing(self):
         self.assertEqual(deterministic_route("Use ariz31/skills @review audit code", self.skills),
-                         ("execute", ["delegate", "review"]))
+                         ("execute", ["review"]))
         self.assertEqual(deterministic_route("install ariz31/skills estimate", self.skills),
-                         ("install", ["delegate", "estimate"]))
+                         ("install", ["estimate"]))
         self.assertEqual(deterministic_route("@delegate split this task", self.skills),
                          ("execute", ["delegate"]))
         self.assertEqual(deterministic_route("@ask @estimate price a house", self.skills),
-                         ("clarify_first", ["ask", "delegate", "estimate"]))
+                         ("clarify_first", ["ask", "estimate"]))
 
     def test_estimate_zip_determinism_and_manifest(self):
         with tempfile.TemporaryDirectory() as td:
@@ -114,7 +114,7 @@ class AcceptanceTests(unittest.TestCase):
                     "references/structural_model.v1.schema.json",
                     "PACKAGE_MANIFEST.json")})
                 manifest = json.loads(z.read("estimate/PACKAGE_MANIFEST.json"))
-                self.assertEqual(manifest["required_dependencies"], ["delegate"])
+                self.assertEqual(manifest["required_dependencies"], [])
                 for p, digest in manifest["files"].items():
                     self.assertEqual(digest, "sha256:" + hashlib.sha256(z.read("estimate/" + p)).hexdigest())
 
@@ -198,7 +198,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("@structural @handout rc beam worked examples", self.skills),
                          ("execute", ["structural", "handout"]))
         self.assertEqual(deterministic_route("@review @handout audit existing handout", self.skills),
-                         ("execute", ["delegate", "review", "handout"]))
+                         ("execute", ["review", "handout"]))
         self.assertEqual(deterministic_route("@ultra @handout steel design packet", self.skills),
                          ("execute", ["delegate", "max", "compact", "ultra", "handout"]))
         with tempfile.TemporaryDirectory() as td:

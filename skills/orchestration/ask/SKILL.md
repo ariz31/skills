@@ -1,6 +1,6 @@
 ---
 name: ask
-description: Clarify intent and resolve ambiguity before implementing anything. Activate whenever the user writes @ask or /ask, asks for ideas or brainstorming, or submits a high-ambiguity request where building immediately risks the wrong scope, format, or direction. Asks concise, crucial multiple-choice questions, states explicit assumptions, and verifies the user's intent in a short summary before execution.
+description: Clarify intent with adaptive multiple-choice questions, explicit assumptions and an Intent Check before execution. Use @ask, /ask or high-ambiguity requests.
 ---
 
 # Ask
@@ -30,7 +30,7 @@ PASS requires zero premature implementation, genuinely crucial concise questions
 
 If the user says “just go ahead” or “you decide,” lock disclosed defaults and proceed. For partial answers default secondary choices, disclose them, and cap clarification at 1–2 rounds unless a hard blocker remains. Never loop or interrogate. Three sharp questions beat eight mediocre ones.
 
-When composing, run Ask first and pass verified intent into downstream skills. When standalone, ask at most two Estimate intake questions total (not two rounds). When `ask` is co-selected, Ask owns upfront clarification under its adaptive 3–8 question budget, including at most two Estimate-critical questions (e.g., VAT and permits); finish its Intent Check before implementation or worker dispatch, reuse every confirmed answer verbatim and cap remaining Estimate follow-ups at `max(0, 2 - estimate_questions_already_asked)`. Never repeat answered questions or bypass confirmation.
+When composing, run Ask first and pass verified intent into downstream skills. Count domain-specific questions within the overall budget; for each domain cap C, ask at most max(0, C - domain_questions_already_asked) further questions. Never repeat answers or bypass confirmation.
 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
 

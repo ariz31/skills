@@ -1,6 +1,8 @@
+With Sim, preserve its separate 95/100 gate on the integrated candidate and shared remediation cap.
+
 ---
 name: max
-description: Execute demanding tasks with two coordinated Delegate cycles, a fresh holistic goal audit, and bounded evidence-driven remediation. Invoke with @max, /max, or explicit requests for maximum rigor, double delegation or verified multi-cycle delivery.
+description: Run demanding tasks through two Delegate cycles, a fresh 10/10 Goal Audit and bounded remediation. Use @max or /max.
 ---
 
 # Max
@@ -32,4 +34,3 @@ See [evaluation scenarios](evaluations/SCENARIOS.md).
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
-With Sim, preserve its separate 95/100 gate on the integrated candidate and shared remediation cap.
