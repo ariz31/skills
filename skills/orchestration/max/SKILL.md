@@ -1,5 +1,3 @@
-With Sim, preserve its separate 95/100 gate on the integrated candidate and shared remediation cap.
-
 ---
 name: max
 description: Run demanding tasks through two Delegate cycles, a fresh 10/10 Goal Audit and bounded remediation. Use @max or /max.
@@ -8,6 +6,9 @@ description: Run demanding tasks through two Delegate cycles, a fresh 10/10 Goal
 # Max
 
 Max is the outer execution coordinator, not another worker or a replacement for Delegate. Deliver the user's actual requested outcome, not a description of the work.
+
+
+With Sim, preserve its separate 95/100 gate on the integrated candidate and shared remediation cap.
 
 ## Activation and preflight
 

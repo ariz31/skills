@@ -1,5 +1,3 @@
-With Sim, mount one scoped solver; MSDeck owns navigation, Sim physical state and benchmark checks.
-
 ---
 name: msdeck
 description: Create minimalist single-file 16:9 HTML learning decks with swipe navigation, stepped solutions and embedded media. Use @msdeck or /msdeck.
@@ -8,6 +6,9 @@ description: Create minimalist single-file 16:9 HTML learning decks with swipe n
 # MSDeck
 
 Produce a usable interactive HTML presentation, not a slide outline. Default to one HTML entry point, canonical 1280×720 stage, minimal transparent icon controls and coherent visual teaching. Honor the user's requested format and audience.
+
+
+With Sim, mount one scoped solver; MSDeck owns navigation, Sim physical state and benchmark checks.
 
 ## Activation and preflight
 
