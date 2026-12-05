@@ -1,6 +1,6 @@
 ---
 name: compact
-description: Compress an active conversation into a lossless-for-execution session checkpoint and cross-thread handoff with verbatim technical anchors, state tags, dead-end capture, secret redaction, and optional downstream skill seeding.
+description: Compress a conversation into a lossless-for-execution checkpoint with verbatim anchors, state tags, dead ends and redaction. Use @compact or /compact.
 ---
 
 # Compact

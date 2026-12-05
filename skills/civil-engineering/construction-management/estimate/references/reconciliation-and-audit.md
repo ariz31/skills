@@ -1,6 +1,6 @@
 # Reconciliation and audit contract
 
-Apply with canonical skill `delegate`. Freeze estimate basis, shared source register and candidate revision. Use decimal arithmetic where available, without premature quantity rounding.
+Apply with canonical skill `delegate` when active, or sequential role checks on the single-trade fast path. Freeze estimate basis, shared source register and candidate revision. Use decimal arithmetic where available, without premature quantity rounding.
 
 ## Worker contracts and prompts
 
@@ -19,7 +19,7 @@ Prompt templates:
 - Assembly: "Use approved extraction/pricing. Own candidate [revision]. Return BOQ/BOM, build-ups, tax/permits and formulas; do not alter evidence."
 - Reconciliation: "Read exact [revision] and original evidence. Recompute without relying on candidate totals or editing it; report discrepancies, missing scope, critical defects and independence."
 
-Extraction and independent rate research may overlap; confirm specifications before assembly, then reconcile. Re-audit after changes. Preserve accepted evidence. Without native agents label separate role passes SELF-REVIEW, not independent. Final Auditor is a distinct Delegate gate.
+Extraction and independent rate research may overlap; confirm specifications before assembly, then reconcile. Re-audit after changes. Preserve accepted evidence. Without native agents label separate role passes SELF-REVIEW, not independent. When Delegate is active, Final Auditor is a distinct gate.
 
 ## Arithmetic
 For measured BOQ quantity Q, resource consumption a, applicable waste fraction w and rate P:
@@ -49,4 +49,4 @@ Declare currency precision (PHP centavos default), rounding method and sum-of-ro
 
 Report each left/right value, signed difference, evidence, revision and verdict. Zero unexplained variance at declared precision is mandatory; a documented adjustment must be visible and justified, not a plug. Example: 3 units at 2.00 kg/unit with 10% waste = 6.60 kg; 5 kg packs require 2 packs = 10 kg. At PHP 20/kg purchase cost = PHP 200; allocate PHP 68 surplus above gross usage exactly once. Tax example in [PH reference](ph-compliance-and-vat.md).
 
-Check source-to-scope completeness, duplicates, dimensions, rate provenance, permit status, VAT basis, missing data, exact delivered formulas/rendering and review independence. Delegate's >=9/10 gate remains separate; any unresolved essential requirement, critical defect or unexplained variance blocks PASS regardless of score. Reconcile exact revised candidate after targeted fixes; report unresolved requirements when execution limits are reached.
+Check source-to-scope completeness, duplicates, dimensions, rate provenance, permit status, VAT basis, missing data, exact delivered formulas/rendering and review independence. Delegate's >=9/10 gate remains separate when active; any unresolved essential requirement, critical defect or unexplained variance blocks PASS regardless of score. Reconcile exact revised candidate after targeted fixes; report unresolved requirements when execution limits are reached.

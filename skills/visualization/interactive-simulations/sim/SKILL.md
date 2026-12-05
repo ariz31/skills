@@ -1,6 +1,6 @@
 ---
 name: sim
-description: Create interactive numerical simulations with validated equations, live parameter recomputation, deterministic state and a 95/100 audit. Invoke with @sim, /sim, @simulate, /simulate or substantive live numerical simulation requests.
+description: Create interactive numerical simulations with validated equations, live parameter sweeps, deterministic state and a 95/100 audit. Use @sim or /simulate.
 ---
 
 # Sim
@@ -10,6 +10,8 @@ Select for numerical behavior, parameter sweeps, time-history, modal dynamics or
 
 ## 2. Lock model and evidence
 Establish objective, equations, valid domain, inputs/units, boundary/initial conditions, parameter limits, outputs, tolerances and reference cases. Distinguish analytical, numerical, empirical and illustrative behavior. Record sources and assumptions. Select the simplest adequate solver; document discretization, convergence, stability and limitations. Load [solver architecture](references/solver-architecture.md).
+
+Pure keyframe motion without a numerical solver belongs to Animate.
 
 ## 3. Execute
 Separate authoritative parameters, solver, immutable result revision, rendering and presentation clock. Use deterministic analytical solutions or appropriate numerical methods, fixed physical steps with stability checks, event handling and convergence as applicable. Validate dimensions, finite values, ranges, singularities and initial/boundary conditions before execution. Reject unsupported inputs visibly. Recompute on changes; cancel stale work and commit results atomically. Never substitute arbitrary motion for physics. Preserve semantic member IDs, SI units and conventions from structural_model.v1.json; distinguish original design from hypothetical sweeps.

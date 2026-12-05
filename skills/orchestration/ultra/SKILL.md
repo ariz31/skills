@@ -13,7 +13,7 @@ Ultra is the sole outer coordinator for demanding multi-skill deliverables: prim
 - Pin the registry, all skill instructions, dependencies and references to one immutable revision. Load Max, Delegate and Compact once; use Compact for checkpoint extraction only, not downstream dispatch. Missing required instructions block compliant execution.
 - Detect actual worker, durable storage, scheduling and verification capabilities. Freeze user objective, requirements, exclusions, acceptance evidence, budgets and permitted actions. Read-only by default; repository/Drive mutations, scheduling and persistence require explicit authorization for the actual operation. A skill invocation alone grants none.
 - If requirements, acceptance or mutation scope are materially ambiguous, run Ask and finish Intent Check before dispatch. Preserve mandatory domain intake and question caps.
-- Select only relevant structural, estimate, analyze, handout, 3d, sim, animate, msdeck, count, review or live-browser-qa skills and their required dependencies; respect other explicit registered selections. Apply domain ownership and router composition rules. Deduplicate all skills and dispatch; Ultra owns shared orchestration, Max owns its two cycles, never nest coordinators. Gates are conjunctive on the exact candidate, not averaged; strictest compatible constraint wins. Review sources remain read-only; the report is the candidate.
+- Select only relevant active domain skills from the skill catalog and their required dependencies; respect other explicit registered selections. Apply domain ownership and router composition rules. Deduplicate all skills and dispatch; Ultra owns shared orchestration, Max owns its two cycles, never nest coordinators. Gates are conjunctive on the exact candidate, not averaged; strictest compatible constraint wins. Review sources remain read-only; the report is the candidate.
 
 ## Phase 1 — primary delivery
 
@@ -30,3 +30,9 @@ Validate packet, pin and scope; claim the run's single follow-up where durable s
 Use one fresh Goal Audit with original requirements and exact candidate, withholding prior scores and conclusions; use SELF-REVIEW when fresh independence is unavailable. Check all selected gates separately and settled external evidence. If clean and all pass, return VERIFIED — NO CHANGES REQUIRED with zero artifact rewrites. If evidenced defects exist, allow at most one coordinated defect-only remediation round with targeted regression/gate rechecks, no new full audit cycle, and no budget resets. Do not overwrite drifted artifacts. Report REMEDIATED_AND_VERIFIED only if all essential gates pass on the final revision; otherwise BLOCKED_GAP_REPORT. Never imply certification, repeat verification scheduling, or hide missing checks.
 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
+
+- [gemini-task adapter](adapters/gemini-task.md)
+
+- [antigravity adapter](adapters/antigravity.md)
+
+- [codex adapter](adapters/codex.md)

@@ -1,6 +1,6 @@
 ---
 name: structural
-description: Perform deterministic structural analysis and member design with code checks, synchronized five-figure reports and a versioned interchange model. Invoke with @structural or /structural or substantive structural analysis/design requests.
+description: Perform deterministic structural analysis and member design with code checks, engineering figures and structural_model.v1.json. Use @structural or /structural.
 ---
 
 # Structural
@@ -18,7 +18,7 @@ Produce eight-section calculation report, member schedules and structural_model.
 Structural owns verified code calculations, sizes and load combinations. Sim consumes model for hypothetical parameter sweeps and dynamics; 3D consumes geometry and member designs; Estimate consumes verified quantity takeoff and owns pricing/VAT. Preserve semantic IDs, units and revision. Use Delegate for complex work (consider >=4 stories), with independent specialist checks where possible. Review does not modify source. No automatic downstream activation unless requested or needed.
 
 ## 5. Acceptance
-Follow [audit protocol](references/audit-protocol.md). Require finite results, verified equilibrium, converged self-weight, applicable strength/serviceability/detailing checks, exact report/figure/JSON parity and direct visual inspection. DCR <=1.0 for accepted designs; failed designs must be labeled and remedied or delivered as nonpassing analysis. Disclose unsupported code checks, uncertainty, missing tools and audit independence. No invented compliance, figures or professional certification. Use [Gemini Task adapter](adapters/gemini-task.md) when supported. Honor explicit output format.
+Follow [audit protocol](references/audit-protocol.md) with >=95/100 and no critical vetoes. Require finite results, verified equilibrium, converged self-weight, applicable strength/serviceability/detailing checks, exact report/figure/JSON parity and direct visual inspection. DCR <=1.0 for accepted designs; failed designs must be labeled and remedied or delivered as nonpassing analysis. Disclose unsupported code checks, uncertainty, missing tools and audit independence. No invented compliance, figures or professional certification. Use [Gemini Task adapter](adapters/gemini-task.md) when supported. Honor explicit output format.
 
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)

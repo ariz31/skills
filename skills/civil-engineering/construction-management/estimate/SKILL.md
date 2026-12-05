@@ -31,3 +31,5 @@ Without agents execute four separate sequential roles and label reconciliation/f
 - [Codex adapter](adapters/codex.md)
 
 With Structural, import verified quantity_takeoff by member ID from structural_model.v1.json; validate units, provenance, scope and duplication before pricing. Apply normal VAT, waste and reconciliation independently.
+
+Use packaged reconcile_boq.py for deterministic arithmetic or rendering as applicable. Inspect the actual evidence; a successful helper does not certify scope, identity or completeness.

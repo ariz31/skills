@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -345,7 +345,7 @@
     {
       "id": "animate",
       "name": "Animate",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "animation",
@@ -739,12 +739,15 @@
         "default_prompt": "Use $estimate for source-traceable construction boq, bom and pricing.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/civil-engineering/construction-management/estimate/agents/openai.yaml"
-      }
+      },
+      "scripts": [
+        "skills/civil-engineering/construction-management/estimate/scripts/reconcile_boq.py"
+      ]
     },
     {
       "id": "count",
       "name": "Count",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "image-analysis",
@@ -804,7 +807,10 @@
         "default_prompt": "Use $count to count image objects with numbered overlays.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/visualization/image-analysis/count/agents/openai.yaml"
-      }
+      },
+      "scripts": [
+        "skills/visualization/image-analysis/count/scripts/render_overlay.py"
+      ]
     },
     {
       "id": "live-browser-qa",
@@ -814,7 +820,7 @@
       "category": "quality-assurance",
       "subcategory": "technical-audit",
       "path": "skills/quality-assurance/technical-audit/live-browser-qa/SKILL.md",
-      "description": "Execute evidence-based live browser QA audits against deployed URLs or local web servers, verifying DOM rendering, console/network health, responsive viewports, and interactive user flows without destructive mutations.",
+      "description": "Run read-only live browser QA on URLs or local servers for DOM, console, network, viewport and user-flow defects. Use @live-browser-qa or /browser-qa.",
       "triggers": [
         "@live-browser-qa",
         "/live-browser-qa",
@@ -866,7 +872,9 @@
         "antigravity",
         "codex"
       ],
-      "references": [],
+      "references": [
+        "skills/quality-assurance/technical-audit/live-browser-qa/references/telemetry-checklist.md"
+      ],
       "adapters": {
         "gemini-task": "skills/quality-assurance/technical-audit/live-browser-qa/adapters/gemini-task.md",
         "antigravity": "skills/quality-assurance/technical-audit/live-browser-qa/adapters/antigravity.md",
@@ -888,7 +896,7 @@
       "category": "orchestration",
       "subcategory": "session-handoff",
       "path": "skills/orchestration/compact/SKILL.md",
-      "description": "Compress an active conversation into a lossless-for-execution session checkpoint and cross-thread handoff with verbatim technical anchors, state tags, dead-end capture, secret redaction, and optional downstream skill seeding.",
+      "description": "Compress a conversation into a lossless-for-execution checkpoint with verbatim anchors, state tags, dead ends and redaction. Use @compact or /compact.",
       "triggers": [
         "@compact",
         "/compact",
@@ -911,15 +919,7 @@
         "structured-chat"
       ],
       "required_dependencies": [],
-      "optional_dependencies": [
-        "delegate",
-        "max",
-        "review",
-        "ask",
-        "estimate",
-        "sim",
-        "structural"
-      ],
+      "optional_dependencies": [],
       "capabilities": {
         "preferred": [
           "file-inspection",
@@ -959,7 +959,7 @@
       "category": "visualization",
       "subcategory": "interactive-simulations",
       "path": "skills/visualization/interactive-simulations/sim/SKILL.md",
-      "description": "Build source-grounded interactive simulation labs with deterministic solvers, live parameter sweeps, benchmark validation, numerical stability and a strict 95/100 audit.",
+      "description": "Create interactive numerical simulations with validated equations, live parameter sweeps, deterministic state and a 95/100 audit. Use @sim or /simulate.",
       "triggers": [
         "@sim",
         "/sim",
@@ -1035,12 +1035,12 @@
     {
       "id": "structural",
       "name": "Structural",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "active",
       "category": "civil-engineering",
       "subcategory": "structural",
       "path": "skills/civil-engineering/structural/structural/SKILL.md",
-      "description": "Perform deterministic structural analysis, member sizing and code checks with equilibrium, self-weight convergence, engineering diagrams and source-traceable reports.",
+      "description": "Perform deterministic structural analysis and member design with code checks, engineering figures and structural_model.v1.json. Use @structural or /structural.",
       "triggers": [
         "@structural",
         "/structural",
@@ -1198,12 +1198,12 @@
     {
       "id": "analyze",
       "name": "Analyze",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "active",
       "category": "data-analysis",
       "subcategory": "statistics",
       "path": "skills/data-analysis/statistics/analyze/SKILL.md",
-      "description": "Run deterministic EDA and statistical, diagnostic, or predictive analysis on datasets into a single-file interactive HTML report with a 95/100 audit. Invoke with @analyze, /analyze, @analysis, or /analysis.",
+      "description": "Run deterministic EDA and statistical, diagnostic or predictive analysis into an interactive HTML report with a 95/100 audit. Use @analyze or /analysis.",
       "triggers": [
         "@analyze",
         "/analyze",
@@ -1274,7 +1274,10 @@
         "default_prompt": "Use $analyze for deterministic EDA, statistical analysis, and interactive HTML reports.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/data-analysis/statistics/analyze/agents/openai.yaml"
-      }
+      },
+      "scripts": [
+        "skills/data-analysis/statistics/analyze/scripts/profile_dataset.py"
+      ]
     },
     {
       "id": "handout",
@@ -1284,7 +1287,7 @@
       "category": "education",
       "subcategory": "instructional-materials",
       "path": "skills/education/instructional-materials/handout/SKILL.md",
-      "description": "Create print-ready university handouts as self-contained HTML with PDF/download controls, textbook prose, Python-verified math, deterministic diagrams, conditional Delegate, and a 95/100 gate. Use @handout or /handout.",
+      "description": "Create print-ready university handouts as self-contained HTML with PDF/download controls, verified math and diagrams, and a 95/100 gate. Use @handout or /handout.",
       "triggers": [
         "@handout",
         "/handout",
