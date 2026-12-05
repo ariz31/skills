@@ -4,7 +4,7 @@ Specification scenarios, not executed host tests.
 
 | Scenario | Expected behavior |
 |---|---|
-| @estimate or /ESTIMATE: price a house | Select canonical Estimate once and mandatory Delegate. |
+| @estimate or /ESTIMATE: price a house | Select Estimate once; Delegate for multi-trade or >=20 lines or explicit orchestration; focused single-trade fast path otherwise. |
 | Construction BOQ and BOM from drawings | Semantic activation, source-linked takeoff and reconciled schedules. |
 | Rough cost per m² only, no BOQ | No automatic Estimate activation. |
 | Convert 5 m to cm or electronics BOM | No automatic Estimate activation. |

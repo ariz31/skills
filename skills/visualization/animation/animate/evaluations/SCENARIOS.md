@@ -4,7 +4,7 @@ These are test specifications, not executed platform test results.
 
 | Scenario | Expected behavior |
 |---|---|
-| @animate a surveying procedure | Activate animate and delegate; choose suitable renderer, all phases, accurate geometry and annotations. |
+| @animate a surveying procedure | Activate Animate; Delegate for >=5 phases or other complexity triggers; choose suitable renderer, accurate geometry and annotations. |
 | /animate a 3D building construction sequence | Activate animate, delegate and 3d; shared geometry/timeline contracts and all three applicable quality gates. |
 | @ANIMATE | Explicit case-insensitive invocation; ask only for missing subject if no context. |
 | What is animation? | Informational answer without unsolicited artifact creation. |
