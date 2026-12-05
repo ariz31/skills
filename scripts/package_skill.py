@@ -19,6 +19,13 @@ from validate_registry import ID, frontmatter, resolve_path, validate, prose, pa
 SUPPORTED_PLATFORMS = ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable")
 STANDALONE = {"gemini-task", "antigravity", "codex"}
 OPENAI = {"codex", "portable"}
+PACKS = {
+    "core": ("ask","delegate","max","ultra","compact","review"),
+    "ce": ("ask","delegate","structural","estimate","sim","3d","handout","msdeck"),
+    "dev": ("ask","delegate","review","pr-audit","debug","live-browser-qa","process","compact"),
+    "research": ("ask","delegate","analyze","lit-review","manuscript","handout","msdeck","process"),
+    "teaching": ("ask","delegate","handout","msdeck","zip-present","animate","3d","sim","process"),
+}
 
 
 def render_openai_yaml(s, target):
@@ -66,7 +73,7 @@ def package_files(root, s, target, platform, bundle, include_evals, emit_openai_
         if n!=1 or frontmatter(body).get("name")!=target:
             raise ValueError("cannot rename frontmatter")
         files["SKILL.md"]=body.encode()
-    for path in s["references"]: add(path)
+    for path in s["references"] + s.get("scripts", []): add(path)
     if s["id"] in ("structural", "sim", "3d", "estimate"):
         add("contracts/structural_model.v1.schema.json", "references/structural_model.v1.schema.json")
     for key,path in sorted(s["adapters"].items()):
@@ -150,6 +157,7 @@ def main():
     group=p.add_mutually_exclusive_group(required=True)
     group.add_argument("--skill",action="append")
     group.add_argument("--all",action="store_true")
+    group.add_argument("--pack",choices=sorted(PACKS))
     p.add_argument("--registry",type=Path,default=Path("registry.json"))
     p.add_argument("--output-dir",type=Path,default=Path("/tmp/ariz31_staged"))
     p.add_argument("--format",choices=("dir","zip"),default="dir")
@@ -164,9 +172,9 @@ def main():
     p.add_argument("--allow-draft",action="store_true")
     p.add_argument("--dry-run",action="store_true")
     a=p.parse_args()
-    if a.rename and (a.all or len(a.skill)!=1 or not ID.fullmatch(a.rename)):
+    if a.rename and (a.all or a.pack or not a.skill or len(a.skill)!=1 or not ID.fullmatch(a.rename)):
         p.error("--rename requires a single --skill and lowercase kebab-case name")
-    if a.exclude and not a.all: p.error("--exclude requires --all")
+    if a.exclude and not (a.all or a.pack): p.error("--exclude requires --all or --pack")
     if a.layout=="plugin" and a.format=="zip": p.error("plugin layout requires dir format")
     if a.rename and len(a.rename)>64: p.error("rename exceeds 64 characters")
     registry_path=a.registry.resolve()
@@ -187,14 +195,15 @@ def main():
                 aliases.setdefault(token,set()).add(k)
     try:
         targets=[]
-        if a.all:
+        if a.all or a.pack:
             excluded=set()
             for token in a.exclude:
                 key=token.lower().lstrip("@/$")
                 options={key} if key in skills else aliases.get(key,set())
                 if len(options)!=1: raise ValueError("unknown or ambiguous excluded skill: "+token)
                 excluded.update(options)
-            targets=[k for k,s in skills.items() if s["status"]=="active" and k not in excluded]
+            selected = list(PACKS[a.pack]) if a.pack else [k for k,s in skills.items() if s["status"]=="active"]
+            targets = [k for k in dependency_order(skills, selected) if k not in excluded]
             if not targets: raise ValueError("no active skills remain")
             missing=set(dependency_order(skills,targets))-set(targets)
             if missing: raise ValueError("excluded required dependencies: "+", ".join(sorted(missing)))
@@ -231,6 +240,8 @@ def main():
                     raise ValueError("unsafe output path: "+str(dest))
                 if dest.is_symlink(): raise ValueError("refuse symlink output: "+str(dest))
             files=package_files(root,s,target,a.platform,bundle,a.include_evals,emit)
+            directory=resolve_path(root,s["path"]).parent
+            script_dests={resolve_path(root,path).relative_to(directory).as_posix() for path in s.get("scripts",[])}
             manifest={"schema_version":1,"id":target,"name":s["name"],"version":s["version"],
                       "platform":a.platform,"source_repo":registry["library"],"source_commit":revision,
                       "layout":a.layout,"bundled_invariants":bundle,"openai_yaml":"agents/openai.yaml" in files,
@@ -254,13 +265,15 @@ def main():
                             for name,raw in sorted(files.items()):
                                 info=zipfile.ZipInfo(target+"/"+name,date_time=(1980,1,1,0,0,0))
                                 info.compress_type=zipfile.ZIP_DEFLATED
-                                info.external_attr=0o100644<<16
+                                info.create_system=3
+                                info.external_attr=(0o100755 if name in script_dests else 0o100644)<<16
                                 z.writestr(info,raw,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
                         candidate.replace(archive)
                     else:
                         candidate=temp/target; candidate.mkdir()
                         for name,raw in sorted(files.items()):
                             f=candidate/name; f.parent.mkdir(parents=True,exist_ok=True); f.write_bytes(raw)
+                            if name in script_dests: f.chmod(0o755)
                         if stage.exists():
                             existing_manifest=stage/"PACKAGE_MANIFEST.json"
                             if not stage.is_dir() or not existing_manifest.is_file() or existing_manifest.is_symlink():

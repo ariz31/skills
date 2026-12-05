@@ -35,7 +35,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_positive(self):
         result = self.validate_copy()
         self.assertEqual(result["status"], "pass", result)
-        self.assertEqual(result["active_skills"], 16)
+        self.assertEqual(result["active_skills"], sum(s["status"]=="active" for s in self.registry["skills"]))
         self.assertTrue(all(n <= 800 for n in result["word_counts"].values()))
 
     def test_word_cap(self):
@@ -136,7 +136,7 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_codex_catalog(self):
         result=self.validate_copy()
-        self.assertLessEqual(result["codex_catalog_chars"],7200)
+        self.assertLessEqual(result["codex_catalog_chars"],6400)
 
     def test_openai_metadata_parity(self):
         def mutate(root):
@@ -180,7 +180,7 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual((skill/"agents/openai.yaml").exists(), platform in ("codex", "portable"))
                 manifest = json.loads((skill/"PACKAGE_MANIFEST.json").read_text())
                 self.assertEqual(manifest["id"], "analyze")
-                self.assertEqual(manifest["version"], "1.1.0")
+                self.assertEqual(manifest["version"], self.skills["analyze"]["version"])
                 ui = "references/html-dashboard-ui.md"
                 self.assertIn(ui, manifest["files"])
                 canonical = ROOT / self.skills["analyze"]["path"]

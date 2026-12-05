@@ -9,7 +9,7 @@ import sys
 import tempfile
 import zipfile
 
-from package_skill import source_revision
+from package_skill import source_revision, PACKS
 from validate_registry import validate
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -29,11 +29,11 @@ def checksum(root, files):
     return "".join(f"{digest(p)}  {p.relative_to(root).as_posix()}\n" for p in sorted(files))
 
 
-def build(root, platform, version, revision):
+def build(root, platform, version, revision, pack=None):
     args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--platform",platform,
           "--layout","plugin","--bundle-invariants","--output-dir",str(root)]
     # Keep canonical dependency IDs in complete distributions, including Ultra -> Compact.
-    subprocess.run(args+["--all"],check=True,cwd=ROOT)
+    subprocess.run(args+(["--pack",pack] if pack else ["--all"]),check=True,cwd=ROOT)
     description="Portable engineering, visualization, QA and orchestration skills."
     if platform in ("portable","codex"):
         write_json(root/".codex-plugin/plugin.json",{"name":"ariz31-skills","version":version,
@@ -60,7 +60,7 @@ def zip_tree(root, archive):
             name=p.relative_to(root).as_posix()
             info=zipfile.ZipInfo(name,(1980,1,1,0,0,0))
             info.create_system=3
-            info.external_attr=0o100644<<16
+            info.external_attr=(0o100755 if p.stat().st_mode & 0o111 else 0o100644)<<16
             z.writestr(info,p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
 
 
@@ -68,13 +68,15 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir",type=Path,required=True)
     parser.add_argument("--tag",required=True)
+    parser.add_argument("--packs",action="store_true")
     args=parser.parse_args()
     registry=json.loads((ROOT/"registry.json").read_text(encoding="utf-8"))
     version=registry["version"]
     if args.tag!="v"+version: parser.error("tag must match registry version")
     revision=source_revision(ROOT)
     if not revision or revision.endswith("-dirty"): parser.error("clean pinned git revision required")
-    if validate(ROOT,registry,trigger_file=ROOT/"evaluations/triggers.json")["errors"]:
+    checked=validate(ROOT,registry,trigger_file=ROOT/"evaluations/triggers.json")
+    if checked["errors"] or checked["warnings"]:
         parser.error("registry validation failed")
     out=args.output_dir.resolve()
     if out==ROOT or out.is_relative_to(ROOT) or ROOT.is_relative_to(out): parser.error("use a fresh external output directory")
@@ -93,6 +95,20 @@ def main():
             zip_tree(repeat_root,repeat)
             if archive.read_bytes()!=repeat.read_bytes(): raise ValueError("non-deterministic ZIP")
             repeat.unlink()
+        if args.packs:
+            packs=assets/"packs"; packs.mkdir()
+            for pack in sorted(PACKS):
+                for platform in PLATFORMS:
+                    root=Path(td)/(pack+"-"+platform)
+                    build(root,platform,version,revision,pack)
+                    archive=packs/f"ariz31-skills-v{version}-{pack}-{platform}.zip"
+                    zip_tree(root,archive)
+                    repeat_root=Path(td)/(pack+"-"+platform+"-repeat")
+                    build(repeat_root,platform,version,revision,pack)
+                    repeat=Path(td)/"pack-repeat.zip"
+                    zip_tree(repeat_root,repeat)
+                    if archive.read_bytes()!=repeat.read_bytes(): raise ValueError("non-deterministic pack ZIP")
+            (packs/"SHA256SUMS.txt").write_text(checksum(packs,packs.glob("*.zip")),encoding="utf-8",newline="\n")
     (assets/"SHA256SUMS.txt").write_text(checksum(assets,assets.glob("*.zip")),encoding="utf-8",newline="\n")
 
 

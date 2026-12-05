@@ -24,7 +24,7 @@ jobs:
 
       - name: Validate registry, word budgets, links, and trigger suite
         run: |
-          # --max-skill-words 800 is the hard CI error; --warn-skill-words 750 emits visible non-fatal warnings.
+          # --max-skill-words 800 is the hard CI error; --warn-skill-words 750 emits warnings that fail strict mode.
           python3 scripts/validate_registry.py \
             --max-skill-words 800 \
             --warn-skill-words 750 \
@@ -66,11 +66,12 @@ jobs:
           python3 - <<'PY'
           import json, os, pathlib, zipfile
           root=pathlib.Path(os.environ["RUNNER_TEMP"])/"verified-bundle"
+          active={s["id"] for s in json.loads(pathlib.Path("registry.json").read_text())["skills"] if s["status"]=="active"}
           for archive in (root/"assets").glob("*.zip"):
               with zipfile.ZipFile(archive) as z:
                   names=set(z.namelist())
                   manifest=json.loads(z.read("BUNDLE_MANIFEST.json"))
-                  assert sum(n.endswith("/SKILL.md") for n in names)==16
+                  assert {n.split("/")[1] for n in names if n.endswith("/SKILL.md")}==active
                   assert "skills/handout/SKILL.md" in names
                   assert "skills/analyze/SKILL.md" in names
                   assert "skills/ultra/SKILL.md" in names
@@ -80,7 +81,7 @@ jobs:
                       assert ".antigravity-plugin/plugin.json" in names
                   if manifest["platform"] in ("codex","portable"):
                       assert ".codex-plugin/plugin.json" in names
-                      assert sum(n.endswith("/agents/openai.yaml") for n in names)==16
+                      assert sum(n.endswith("/agents/openai.yaml") for n in names)==len(active)
           PY
 
       - name: Upload packaged ZIPs on manual dispatch
