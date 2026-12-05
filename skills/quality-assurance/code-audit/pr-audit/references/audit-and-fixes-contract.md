@@ -1,0 +1,5 @@
+# Merged-change audit
+## Evidence and score
+Pin target commit and merge base. List merged PRs or equivalent commits with IDs, date and paths; inspect diffs, current source and affected callers. Do not infer a PR from timestamps. Ten one-point categories: intent/scope, correctness, regressions, state/concurrency, error handling, security/authorization, data integrity, compatibility, maintainability, verification evidence. Score 0, 0.5 or 1 per category with evidence; not applicable requires justification and normalization to 10. Missing essential evidence blocks PASS; critical defects veto regardless of score. No browser, no live mutation. Respect user exclusions on tests/builds.
+## Fix-plan contract
+For score below 9/10 or critical defects, create pr-audit-fixes.md: 1. frozen baseline and scope; 2. findings with ID, severity, file/symbol, evidence, expected behavior and impact; 3. prioritized minimal changes and dependencies; 4. verification commands or static acceptance criteria with explicit unexecuted checks; 5. rollback and merge gate. Deduplicate by cause; do not modify source or merge unless separately authorized. Record unverified hypotheses distinctly.

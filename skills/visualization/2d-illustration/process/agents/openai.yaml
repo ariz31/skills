@@ -1,0 +1,6 @@
+interface:
+  display_name: "Process"
+  short_description: "Interactive ISO/ANSI lifecycle flowcharts"
+  default_prompt: "Use $process for interactive iso/ansi lifecycle flowcharts."
+policy:
+  allow_implicit_invocation: true

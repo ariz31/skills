@@ -1,0 +1,9 @@
+# Interactive flowchart implementation contract
+## Data model
+Use stable node IDs and directed edge IDs. Every node has label, kind, purpose, inputs, outputs, owner, acceptance criteria and failure/recovery conditions. Edges reference known IDs; decision branches carry conditions, including negative/else paths. Validate start reachability, terminal or intentional loop paths, orphan nodes and duplicate IDs. Never infer unprovided system internals.
+## SVG and layout
+Use start/end rounded terminators, data parallelograms, process rectangles, subprocess double-sided rectangles, decision diamonds and documents with wavy lower edges. Draw orthogonal paths with arrowheads and labels away from intersections. Route via reserved channels, avoid nodes and ensure all text is legible at 100%. Keep logical reading order with accessible names. Use a responsive viewBox and preserve aspect ratio.
+## Interaction
+One selected node opens a modal with six core fields: purpose, inputs, outputs, owner, acceptance criteria, failure/recovery. Provide Escape, focus restoration and keyboard navigation. Pan/zoom on a transform group; clamp bounds and support reset. Capture pointer on drag, release on cancel/up; displacement <=6 CSS px is tap, greater movement is pan; do not open a modal after pan. Use touch-action only on the canvas. Status toggles update per-node progress, denominator and accessible labels; no invented completion. Store state locally only if requested and disclose storage. No external network dependencies by default.
+## Verification
+Compare graph against source, exercise every decision and terminal, check node bounds/edge intersections, modal focus, drag/tap on mouse and touch, zoom/reset, progress arithmetic and 320/768/1920 widths. Verify exact HTML, no dead controls, no unescaped data. Static inspection cannot certify runtime.

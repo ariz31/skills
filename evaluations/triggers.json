@@ -838,6 +838,306 @@
       "forbidden_skills": [
         "delegate"
       ]
+    },
+    {
+      "id": "TRG-070",
+      "category": "explicit_command",
+      "prompt": "@process process flowchart",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "process"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-071",
+      "category": "explicit_command",
+      "prompt": "/process process flowchart",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "process"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-072",
+      "category": "explicit_command",
+      "prompt": "$process process flowchart",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "process"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-073",
+      "category": "semantic_positive",
+      "prompt": "process flowchart",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "process"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-074",
+      "category": "explicit_command",
+      "prompt": "@zip-present classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-075",
+      "category": "explicit_command",
+      "prompt": "/zip-present classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-076",
+      "category": "explicit_command",
+      "prompt": "$zip-present classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-077",
+      "category": "alias",
+      "prompt": "@zipresent classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-078",
+      "category": "alias",
+      "prompt": "/zipresent classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-079",
+      "category": "semantic_positive",
+      "prompt": "classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-080",
+      "category": "explicit_command",
+      "prompt": "@pr-audit audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-081",
+      "category": "explicit_command",
+      "prompt": "/pr-audit audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-082",
+      "category": "explicit_command",
+      "prompt": "$pr-audit audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-083",
+      "category": "alias",
+      "prompt": "@praudit audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-084",
+      "category": "alias",
+      "prompt": "/praudit audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-085",
+      "category": "semantic_positive",
+      "prompt": "audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-086",
+      "category": "explicit_command",
+      "prompt": "@lit-review literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-087",
+      "category": "explicit_command",
+      "prompt": "/lit-review literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-088",
+      "category": "explicit_command",
+      "prompt": "$lit-review literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-089",
+      "category": "alias",
+      "prompt": "@litreview literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-090",
+      "category": "alias",
+      "prompt": "/litreview literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-091",
+      "category": "semantic_positive",
+      "prompt": "literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-092",
+      "category": "explicit_command",
+      "prompt": "@manuscript research manuscript",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "manuscript"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-093",
+      "category": "explicit_command",
+      "prompt": "/manuscript research manuscript",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "manuscript"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-094",
+      "category": "explicit_command",
+      "prompt": "$manuscript research manuscript",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "manuscript"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-095",
+      "category": "semantic_positive",
+      "prompt": "research manuscript",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "manuscript"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-096",
+      "category": "explicit_command",
+      "prompt": "@debug debug this bug",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "debug"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-097",
+      "category": "explicit_command",
+      "prompt": "/debug debug this bug",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "debug"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-098",
+      "category": "explicit_command",
+      "prompt": "$debug debug this bug",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "debug"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-099",
+      "category": "semantic_positive",
+      "prompt": "debug this bug",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "debug"
+      ],
+      "forbidden_skills": []
     }
   ]
 }

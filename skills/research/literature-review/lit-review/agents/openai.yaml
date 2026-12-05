@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lit Review"
+  short_description: "DOI-verified literature reviews and evidence matrices"
+  default_prompt: "Use $lit-review for doi-verified literature reviews and evidence matrices."
+policy:
+  allow_implicit_invocation: true

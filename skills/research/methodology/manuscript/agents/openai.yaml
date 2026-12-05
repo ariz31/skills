@@ -1,0 +1,6 @@
+interface:
+  display_name: "Manuscript"
+  short_description: "IMRaD manuscripts with reconciled results"
+  default_prompt: "Use $manuscript for imrad manuscripts with reconciled results."
+policy:
+  allow_implicit_invocation: true

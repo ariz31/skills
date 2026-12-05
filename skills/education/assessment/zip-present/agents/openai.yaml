@@ -1,0 +1,6 @@
+interface:
+  display_name: "Zip Present"
+  short_description: "Classroom quiz slides and ZipGrade key shading"
+  default_prompt: "Use $zip-present for classroom quiz slides and zipgrade key shading."
+policy:
+  allow_implicit_invocation: true
