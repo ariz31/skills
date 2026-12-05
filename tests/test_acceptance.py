@@ -111,7 +111,7 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual(names, {"estimate/" + p for p in (
                     "SKILL.md", "adapters/gemini-task.md", "references/invariants.md",
                     "references/ph-compliance-and-vat.md", "references/reconciliation-and-audit.md",
-                    "references/structural_model.v1.schema.json",
+                    "references/structural_model.v1.schema.json", "scripts/reconcile_boq.py",
                     "PACKAGE_MANIFEST.json")})
                 manifest = json.loads(z.read("estimate/PACKAGE_MANIFEST.json"))
                 self.assertEqual(manifest["required_dependencies"], [])
@@ -279,6 +279,47 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(manifest["id"], "custom-model")
             self.assertIn("\nname: custom-model\n", (package / "SKILL.md").read_text())
 
+
+    def test_pack_packaging_and_dependencies(self):
+        args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
+        report=subprocess.run(args,check=True,capture_output=True,text=True)
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","compact","review"})
+        bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
+        self.assertNotEqual(bad.returncode,0)
+        self.assertIn("excluded required dependencies",bad.stderr)
+        bad=subprocess.run(args+["--rename","custom"],capture_output=True,text=True)
+        self.assertNotEqual(bad.returncode,0)
+
+    def test_skill_scripts_bundled_and_hashed(self):
+        with tempfile.TemporaryDirectory() as td:
+            for skill in self.skills.values():
+                if not skill.get("scripts"): continue
+                out=Path(td)/skill["id"]
+                args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--skill",skill["id"],"--output-dir",str(out)]
+                subprocess.run(args,check=True,capture_output=True)
+                subprocess.run(args+["--format","zip"],check=True,capture_output=True)
+                with zipfile.ZipFile(next(out.glob("*.zip"))) as z:
+                    manifest=json.loads(z.read(skill["id"]+"/PACKAGE_MANIFEST.json"))
+                    for script in skill["scripts"]:
+                        relative=Path(script).relative_to(Path(skill["path"]).parent).as_posix()
+                        name=skill["id"]+"/"+relative
+                        self.assertEqual(z.getinfo(name).external_attr>>16 & 0o777,0o755)
+                        self.assertEqual(manifest["files"][relative],"sha256:"+hashlib.sha256(z.read(name)).hexdigest())
+                        self.assertEqual((out/name).read_bytes(),(ROOT/script).read_bytes())
+                        subprocess.run([sys.executable,str(out/name),"--help"],check=True,capture_output=True)
+
+    def test_v140_new_skill_routes_and_packaging(self):
+        ids=["process","zip-present","pr-audit","lit-review","manuscript","debug"]
+        for key in ids:
+            for command in ("@"+key,"/"+key,"$"+key):
+                self.assertEqual(deterministic_route(command,self.skills),("execute",[key]))
+        for alias,key in (("@zipresent","zip-present"),("/praudit","pr-audit"),("@litreview","lit-review")):
+            self.assertEqual(deterministic_route(alias,self.skills),("execute",[key]))
+        with tempfile.TemporaryDirectory() as td:
+            args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--platform","codex","--output-dir",td]
+            subprocess.run(args+sum((["--skill",key] for key in ids),[]),check=True,capture_output=True)
+            for key in ids:
+                self.assertTrue((Path(td)/key/"agents/openai.yaml").is_file())
 
 if __name__ == "__main__":
     unittest.main()

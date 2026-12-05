@@ -2,17 +2,14 @@
 
 Optimize for direct reasoning, available web/file connectors, ephemeral code execution, and concise file delivery. Do not assume persistent filesystems, background sub-agents, or headless browsers.
 
-## Skill execution matrix (all active skills)
+## Capability-driven execution
 
-| Skill | Execution mode on ChatGPT Chat | Verification & delivery fallback |
-|---|---|---|
-| `ask` | Single numbered Markdown turn (0–8 crucial questions with lettered options) + Assumptions + Intent Check | Plain chat Markdown only |
-| `delegate` | Sequential role passes in chat/sandbox | Explicitly label audit `SELF-REVIEW` |
-| `max` | Two bounded sequential cycles + separate holistic self-review (3-round cap) | Label `SELF-REVIEW`; block if independent audit is explicitly mandatory |
-| `3d` | Complete single-file HTML (downloadable file if available, else full source) | Static code/geometry check; disclose unverified WebGL rendering |
-| `animate` | Sequential roles when active (+ `3d` if 3D); single HTML file or complete source | Static timeline/equation audit; disclose unverified runtime/exports |
-| `msdeck` | Single-file 16:9 HTML with inline SVG fallback | Static inspection; disclose unverified multi-viewport rendering |
-| `review` | Read-only sequential lenses on supplied files/snippets; HTML or Markdown | Label `SELF-REVIEW`; never claim source edits |
-| `estimate` | Four sequential passes; Python arithmetic verification if Code Interpreter is active | `[User]`/`[Market]`/`[Benchmark]` tags; structured Markdown or downloadable XLSX |
-| `count` | Inspect image; use programmatic numbered overlays where available | Visual grid count; disclose unavailable overlays |
-| `live-browser-qa` | Actual browser and authorized URL checks when exposed | Static review only when browser unavailable; never fabricate live evidence |
+Read the active skill catalog and the selected skill's preferred capabilities and fallback. Apply the canonical instructions and shared invariants; never assume an unavailable tool.
+
+- Ask: use actual supported structured questions or concise Markdown; complete Intent Check first.
+- Orchestration: native workers only if exposed; otherwise bounded sequential role passes labeled SELF-REVIEW. No simulated independence. Ultra scheduling and persistence require actual durable tools and explicit authority; otherwise use manual handoff.
+- File and code execution: run packaged helpers only with authorized local inputs and actual interpreters; verify outputs and disclose missing optional dependencies. If file generation is unavailable, supply supported source or structured output.
+- Evidence retrieval: distinguish retrieved full text, metadata, supplied sources and unverified claims. No fabricated sources, results or retrieval.
+- Rendering: inspect the exact artifact in a real browser when possible, otherwise mark STATIC-CHECKED (RUNTIME UNVERIFIED). Do not claim playback, screenshots or visual fidelity from static code.
+- Repository and audit workflows: read-only by default, honor user-excluded checks and explicit mutation authority. Never claim reproduction or a regression pass without execution.
+- Domain calculations: deterministic computation where available; report missing essential evidence and no certification. Respect separate applicable quality gates.

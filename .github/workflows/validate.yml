@@ -36,6 +36,8 @@ jobs:
         run: |
           python3 examples/beam_benchmark.py > /tmp/structural_model.v1.json
           python3 scripts/validate_structural_model.py /tmp/structural_model.v1.json
+          python3 examples/rc_beam_column_benchmark.py > /tmp/rc-model.json
+          python3 scripts/validate_structural_model.py /tmp/rc-model.json
 
       - name: Run positive and negative acceptance tests
         run: python3 -m unittest discover -s tests -v
@@ -60,9 +62,10 @@ jobs:
       - name: Dry-run complete distribution publication
         run: |
           VERSION=$(python3 -c 'import json; print(json.load(open("registry.json"))["version"])')
-          python3 scripts/build_dist.py --tag "v$VERSION" --output-dir "$RUNNER_TEMP/verified-bundle"
+          python3 scripts/build_dist.py --packs --tag "v$VERSION" --output-dir "$RUNNER_TEMP/verified-bundle"
           (cd "$RUNNER_TEMP/verified-bundle/dist" && sha256sum -c SHA256SUMS.txt)
           (cd "$RUNNER_TEMP/verified-bundle/assets" && sha256sum -c SHA256SUMS.txt)
+          (cd "$RUNNER_TEMP/verified-bundle/assets/packs" && sha256sum -c SHA256SUMS.txt)
           python3 - <<'PY'
           import json, os, pathlib, zipfile
           root=pathlib.Path(os.environ["RUNNER_TEMP"])/"verified-bundle"
