@@ -111,7 +111,8 @@
               "z"
             ],
             "additionalProperties": false
-          }
+          },
+          "minItems": 1
         },
         "members": {
           "type": "array",
@@ -175,7 +176,8 @@
               "section"
             ],
             "additionalProperties": false
-          }
+          },
+          "minItems": 1
         },
         "materials": {
           "type": "array",
@@ -206,7 +208,8 @@
               "strength_MPa"
             ],
             "additionalProperties": false
-          }
+          },
+          "minItems": 1
         },
         "supports": {
           "type": "array",
@@ -228,7 +231,9 @@
                     "ry",
                     "rz"
                   ]
-                }
+                },
+                "minItems": 1,
+                "uniqueItems": true
               }
             },
             "required": [
@@ -236,7 +241,8 @@
               "restrained_dofs"
             ],
             "additionalProperties": false
-          }
+          },
+          "minItems": 1
         }
       },
       "required": [
@@ -256,241 +262,25 @@
         "DL": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "value": {
-                "type": "number"
-              },
-              "unit": {
-                "type": "string",
-                "minLength": 1
-              },
-              "target_id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "kind": {
-                "enum": [
-                  "nodal",
-                  "member_uniform",
-                  "member_point",
-                  "self_weight"
-                ]
-              },
-              "direction": {
-                "enum": [
-                  "global_x",
-                  "global_y",
-                  "global_z",
-                  "local_x",
-                  "local_y",
-                  "local_z",
-                  "global_rx",
-                  "global_ry",
-                  "global_rz",
-                  "local_rx",
-                  "local_ry",
-                  "local_rz"
-                ]
-              },
-              "station_m": {
-                "type": "number",
-                "minimum": 0
-              }
-            },
-            "required": [
-              "id",
-              "value",
-              "unit",
-              "target_id",
-              "kind",
-              "direction"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/load_record"
           }
         },
         "SDL": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "value": {
-                "type": "number"
-              },
-              "unit": {
-                "type": "string",
-                "minLength": 1
-              },
-              "target_id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "kind": {
-                "enum": [
-                  "nodal",
-                  "member_uniform",
-                  "member_point",
-                  "self_weight"
-                ]
-              },
-              "direction": {
-                "enum": [
-                  "global_x",
-                  "global_y",
-                  "global_z",
-                  "local_x",
-                  "local_y",
-                  "local_z",
-                  "global_rx",
-                  "global_ry",
-                  "global_rz",
-                  "local_rx",
-                  "local_ry",
-                  "local_rz"
-                ]
-              },
-              "station_m": {
-                "type": "number",
-                "minimum": 0
-              }
-            },
-            "required": [
-              "id",
-              "value",
-              "unit",
-              "target_id",
-              "kind",
-              "direction"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/load_record"
           }
         },
         "LL": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "value": {
-                "type": "number"
-              },
-              "unit": {
-                "type": "string",
-                "minLength": 1
-              },
-              "target_id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "kind": {
-                "enum": [
-                  "nodal",
-                  "member_uniform",
-                  "member_point",
-                  "self_weight"
-                ]
-              },
-              "direction": {
-                "enum": [
-                  "global_x",
-                  "global_y",
-                  "global_z",
-                  "local_x",
-                  "local_y",
-                  "local_z",
-                  "global_rx",
-                  "global_ry",
-                  "global_rz",
-                  "local_rx",
-                  "local_ry",
-                  "local_rz"
-                ]
-              },
-              "station_m": {
-                "type": "number",
-                "minimum": 0
-              }
-            },
-            "required": [
-              "id",
-              "value",
-              "unit",
-              "target_id",
-              "kind",
-              "direction"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/load_record"
           }
         },
         "Lr": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "value": {
-                "type": "number"
-              },
-              "unit": {
-                "type": "string",
-                "minLength": 1
-              },
-              "target_id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "kind": {
-                "enum": [
-                  "nodal",
-                  "member_uniform",
-                  "member_point",
-                  "self_weight"
-                ]
-              },
-              "direction": {
-                "enum": [
-                  "global_x",
-                  "global_y",
-                  "global_z",
-                  "local_x",
-                  "local_y",
-                  "local_z",
-                  "global_rx",
-                  "global_ry",
-                  "global_rz",
-                  "local_rx",
-                  "local_ry",
-                  "local_rz"
-                ]
-              },
-              "station_m": {
-                "type": "number",
-                "minimum": 0
-              }
-            },
-            "required": [
-              "id",
-              "value",
-              "unit",
-              "target_id",
-              "kind",
-              "direction"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/load_record"
           }
         },
         "Fx": {
@@ -518,6 +308,16 @@
                 "type": "object",
                 "additionalProperties": {
                   "type": "number"
+                },
+                "propertyNames": {
+                  "enum": [
+                    "DL",
+                    "SDL",
+                    "LL",
+                    "Lr",
+                    "Fx",
+                    "Vx"
+                  ]
                 }
               }
             },
@@ -560,31 +360,36 @@
                 "type": "array",
                 "items": {
                   "type": "number"
-                }
+                },
+                "minItems": 2
               },
               "V": {
                 "type": "array",
                 "items": {
                   "type": "number"
-                }
+                },
+                "minItems": 2
               },
               "M": {
                 "type": "array",
                 "items": {
                   "type": "number"
-                }
+                },
+                "minItems": 2
               },
               "P": {
                 "type": "array",
                 "items": {
                   "type": "number"
-                }
+                },
+                "minItems": 2
               },
               "delta": {
                 "type": "array",
                 "items": {
                   "type": "number"
-                }
+                },
+                "minItems": 2
               }
             },
             "required": [
@@ -699,7 +504,8 @@
                 "count"
               ],
               "additionalProperties": false
-            }
+            },
+            "minItems": 1
           },
           "stirrups": {
             "type": "object",
@@ -731,25 +537,29 @@
                     "type": "array",
                     "items": {
                       "type": "number"
-                    }
+                    },
+                    "minItems": 2
                   },
                   "Mn": {
                     "type": "array",
                     "items": {
                       "type": "number"
-                    }
+                    },
+                    "minItems": 2
                   },
                   "phiPn": {
                     "type": "array",
                     "items": {
                       "type": "number"
-                    }
+                    },
+                    "minItems": 2
                   },
                   "phiMn": {
                     "type": "array",
                     "items": {
                       "type": "number"
-                    }
+                    },
+                    "minItems": 2
                   },
                   "balance_point": {
                     "type": "object",
@@ -867,6 +677,9 @@
             "additionalProperties": {
               "type": "number",
               "minimum": 0
+            },
+            "propertyNames": {
+              "pattern": "^[1-9][0-9]*(\\.[0-9]+)?$"
             }
           },
           "formwork_m2": {
@@ -899,5 +712,79 @@
     "member_designs",
     "quantity_takeoff"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "load_record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "nodal",
+            "member_uniform",
+            "member_point",
+            "self_weight"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "global_x",
+            "global_y",
+            "global_z",
+            "local_x",
+            "local_y",
+            "local_z",
+            "global_rx",
+            "global_ry",
+            "global_rz",
+            "local_rx",
+            "local_ry",
+            "local_rz"
+          ]
+        },
+        "station_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "value",
+        "unit",
+        "target_id",
+        "kind",
+        "direction"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "member_point"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "station_m"
+        ]
+      }
+    }
+  }
 }
