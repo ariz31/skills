@@ -14,7 +14,7 @@ With Sim, preserve its separate 95/100 gate on the integrated candidate and shar
 
 Use for explicit commands (case-insensitive whole tokens), or clearly requested high-rigor multi-cycle execution. Do not trigger on incidental uses of "max", mathematical maximums, simple factual questions, or routine edits unless explicitly selected. If no task is known, ask for the objective. Honor scope, output format, permissions, and test restrictions. No mutation or external action without authorization.
 
-Load required canonical skill `delegate`, its audit contract, and [goal audit contract](references/goal-audit-contract.md). Resolve relevant domain/artifact skills at the same registry revision. If Ask is selected, complete its intent confirmation before implementation or dispatch. Missing required instructions are a compliance blocker; retrieve them or disclose inability. Detect actual worker, workspace, execution and verification capabilities; use [Gemini Task adapter](adapters/gemini-task.md) only on that host when supported.
+Load required canonical skill `delegate`, its audit contract, and [goal audit contract](references/goal-audit-contract.md). Resolve relevant domain/artifact skills at the same registry revision. If Interview is selected, complete its discovery and acceptance gate before implementation or dispatch; otherwise, if Ask is selected, complete its intent confirmation. Missing required instructions are a compliance blocker; retrieve them or disclose inability. Detect actual worker, workspace, execution and verification capabilities; use [Gemini Task adapter](adapters/gemini-task.md) only on that host when supported.
 
 ## Execution
 
