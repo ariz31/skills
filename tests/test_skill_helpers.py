@@ -88,3 +88,61 @@ class HelperTests(unittest.TestCase):
             self.assertEqual(profile.profile(p)["columns"][0]["missing"],1)
             p.write_text("x\ntext\nInf\n")
             with self.assertRaises(ValueError): profile.profile(p)
+
+    @unittest.skipUnless(importlib.util.find_spec("PIL"), "Pillow not installed")
+    def test_overlay_full_frame_and_font(self):
+        from PIL import Image
+        m=load("count")
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            source=root/"source.png"
+            output=root/"overlay.png"
+            Image.new("RGB",(160,120),"white").save(source)
+            manifest={"markers":[{"id":1,"x":80,"y":60,"box":[0,0,160,120]}]}
+            result=m.render(source,manifest,output)
+            self.assertEqual(result["total"],1)
+            self.assertTrue(result["truetype_loaded"])
+            self.assertTrue(output.is_file())
+            with self.assertRaises(ValueError):
+                m.render(source,manifest,output,root/"missing.ttf")
+
+    @unittest.skipUnless(importlib.util.find_spec("cv2") and importlib.util.find_spec("numpy"), "OpenCV/NumPy not installed")
+    def test_calibrated_shading(self):
+        import contextlib
+        import io
+        import cv2
+        import numpy as np
+        m=load("zip-present")
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            source=root/"sheet.png"
+            output=root/"key.png"
+            self.assertTrue(cv2.imwrite(str(source),np.full((80,120),255,dtype=np.uint8)))
+            data={"items":[{"id":"Q1","stem":"Select answer","options":["one","two"],"answer_index":1}],
+                "bubbles":{"Q1":[{"x":30,"y":40,"r":6},{"x":90,"y":40,"r":6}]}}
+            stdout=io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                self.assertEqual(m.shade(data,source,output),0)
+            shaded=cv2.imread(str(output),cv2.IMREAD_GRAYSCALE)
+            self.assertEqual(int(shaded[40,30]),255)
+            self.assertEqual(int(shaded[40,90]),0)
+            self.assertEqual(json.loads(stdout.getvalue())["audit_flags"],[])
+            data["items"][0]["options"]=["one","one"]
+            with self.assertRaises(ValueError): m.shade(data,source,output)
+            stdout=io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                self.assertEqual(m.shade(data,source,output,allow_audit_flags=True),0)
+            self.assertTrue(json.loads(stdout.getvalue())["audit_flags"])
+
+    def test_fixed_fee_tax_reconciliation(self):
+        m=load("estimate")
+        data={"vat_rate":"0.12","lines":[{"id":"A","kind":"material","quantity":"3","rate":"20","waste_fraction":"0.1","purchase_quantity":"5","purchase_basis":"pack","amount":"100","taxable":True}],
+              "bom":[{"purchase_quantity":"5","rate":"20","amount":"100"}],
+              "permits":[{"id":"P1","basis_description":"Permit fee","amount":"50","taxable":False}],
+              "pass_through":[{"id":"P2","description":"Separate documented fee","amount":"10","taxable":True}],
+              "summary":{"direct":"100","materials":"100","indirects":"0","permits":"50","pass_through":"10","taxable":"110","exempt":"50","vat":"13.20","total":"173.20"}}
+        result=m.reconcile(data)
+        self.assertEqual(result["totals"]["total"],"173.20")
+        self.assertEqual(result["totals"]["exempt"],"50.00")
+        data["pass_through"][0]["id"]="P1"
+        with self.assertRaises(ValueError): m.reconcile(data)
