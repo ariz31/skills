@@ -18,6 +18,7 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Platform profiles](platforms/README.md): capability-aware execution.
 - [Release runbook](docs/RELEASE.md): verification, staged version history and rollback.
 - [Ask](skills/orchestration/ask/SKILL.md): intent clarification, multiple-choice disambiguation, explicit assumptions, and pre-implementation verification. Commands: `@ask`, `/ask`.
+- [Interview](skills/core/discovery/interview/SKILL.md): exhaustive multi-round offline HTML questionnaires, locked decisions, conflict resolution and copyable prompts. Commands: `@interview`, `/interview`, `$interview`. Use Ask for concise clarification, Interview for deep requirements discovery.
 - [Delegate](skills/orchestration/delegate/SKILL.md): multi-agent coordination and strict auditing. Commands: `@delegate`, `/delegate`.
 - [3D](skills/visualization/3d-modeling/3d/SKILL.md): source-grounded interactive 3D models with a 95/100 technical quality gate. Commands: `@3d`, `/3d`, `@threejs-modeling`, `/threejs-modeling`.
 - [Animate](skills/visualization/animation/animate/SKILL.md): phase-based animations and simulations with deterministic playback, minimal fullscreen UI and a 95/100 audit; conditionally composes with Delegate and 3D. Commands: `@animate`, `/animate`.
@@ -45,7 +46,7 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Manuscript](skills/research/methodology/manuscript/SKILL.md): Draft IMRaD research manuscripts with numerical reconciliation, verified citations, APA/IEEE formatting and a 95/100 audit. Commands: `@manuscript`, `/manuscript`.
 - [Debug](skills/software-engineering/debugging/debug/SKILL.md): Diagnose software defects through reproduction-first hypothesis logs, root-cause isolation, minimal patches, async/PWA race checks and regression verification. Commands: `@debug`, `/debug`.
 
-Codex invokes all 22 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+Codex invokes all 23 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -64,7 +65,7 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
-The registry contains 22 active skills in 21 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 23 active skills in 22 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 
