@@ -126,3 +126,26 @@ class InterviewTests(unittest.TestCase):
                 for name,digest in m["files"].items():
                     self.assertEqual(digest,"sha256:"+hashlib.sha256((package/name).read_bytes()).hexdigest())
                 self.assertEqual((package/"scripts/render_interview_html.py").read_bytes(),SCRIPT.read_bytes())
+
+    def test_final_audit_invalid_predicates_and_duplicate_keys(self):
+        for value in ("", " "):
+            data = fixture()
+            data["sections"][0]["questions"][2]["depends_on"]["equals"] = value
+            with self.assertRaises(ValueError):
+                renderer.render(data)
+        data = fixture()
+        data["sections"][0]["questions"][3]["step"] = 3
+        data["conflict_rules"][0]["when"][1]["value"] = 2
+        with self.assertRaises(ValueError):
+            renderer.render(data)
+        data = fixture()
+        data["sections"][0]["questions"][3]["max"] = 2**53
+        with self.assertRaises(ValueError):
+            renderer.render(data)
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "round.json"
+            source.write_text('{"project_title":"first",'+json.dumps(fixture())[1:], encoding="utf-8")
+            result = subprocess.run([sys.executable, str(SCRIPT), str(source)], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("duplicate JSON key", result.stderr)
+            self.assertFalse((Path(td) / "interview-round-1.html").exists())
