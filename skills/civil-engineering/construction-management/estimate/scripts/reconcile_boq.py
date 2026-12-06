@@ -20,6 +20,7 @@ def reconcile(data):
         if type(row["taxable"]) is not bool: raise ValueError("taxable must be boolean")
         if row["kind"] not in ("material","labor","equipment","other"): raise ValueError("unknown line kind")
         qty=number(row["quantity"]); rate=number(row["rate"]); waste=number(row.get("waste_fraction",0))
+        if waste >= 1: raise ValueError("waste_fraction must be below 1")
         if row["kind"]!="material" and waste: raise ValueError("waste only on material")
         gross=qty*(1+waste)
         purchase=number(row.get("purchase_quantity",gross))
@@ -30,7 +31,11 @@ def reconcile(data):
         direct+=amount
         if row["taxable"]: taxable+=amount
         if row["kind"]=="material": materials+=amount
-    bom_total=money(sum((money(number(b["purchase_quantity"])*number(b["rate"])) for b in data["bom"]),Decimal(0)))
+    bom_total=Decimal(0)
+    for b in data["bom"]:
+        amount=money(number(b["purchase_quantity"])*number(b["rate"]))
+        if "amount" in b and amount != number(b["amount"]): raise ValueError("BOM amount variance")
+        bom_total += amount
     if materials!=bom_total: raise ValueError("BOQ/BOM material variance")
     indirect=Decimal(0)
     seen=set()
@@ -43,13 +48,36 @@ def reconcile(data):
         if not row.get("basis_description") or amount!=number(row["amount"]): raise ValueError("indirect variance or missing basis")
         indirect+=amount
         if row["taxable"]: taxable+=amount
-    vat_rate=number(data.get("vat_rate","0.12"))
+    fixed={}
+    for field in ("permits","pass_through"):
+        fixed[field]=Decimal(0)
+        for row in data.get(field,[]):
+            key=row["id"]
+            if not isinstance(key,str) or not key.strip() or key in ids or key in seen:
+                raise ValueError("duplicate or missing fixed-fee ID")
+            seen.add(key)
+            if type(row["taxable"]) is not bool: raise ValueError("taxable must be boolean")
+            if not any(isinstance(row.get(k),str) and row[k].strip() for k in ("basis_description","authority","description")):
+                raise ValueError("fixed-fee basis missing")
+            amount=number(row["amount"])
+            if money(amount)!=amount: raise ValueError("fixed-fee amount exceeds currency precision")
+            fixed[field]+=amount
+            if row["taxable"]: taxable+=amount
+    if "vat_rate" not in data: raise ValueError("missing explicit vat_rate (e.g. '0.12' or '0.00')")
+    vat_rate=number(data["vat_rate"])
+    if vat_rate>1: raise ValueError("vat_rate must be at most 1")
     vat=money(taxable*vat_rate)
-    total=direct+indirect+vat
+    subtotal=direct+indirect+sum(fixed.values())
+    total=subtotal+vat
     values={"direct":direct,"materials":materials,"indirects":indirect,"vat":vat,"total":total}
     for key,val in values.items():
         if val!=number(data["summary"][key]): raise ValueError("summary variance: "+key)
-    return {"status":"pass","totals":{k:str(v) for k,v in values.items()},"scope_and_tax_applicability_verified":False}
+    extra={**fixed,"taxable":taxable,"exempt":subtotal-taxable}
+    for key,val in extra.items():
+        if key in data["summary"] or (key in ("taxable","exempt") and any(data.get(k) for k in fixed)) or (key in fixed and data.get(key)):
+            if key not in data["summary"] or val!=number(data["summary"][key]): raise ValueError("summary variance: "+key)
+    values.update(extra)
+    return {"status":"pass","totals":{k:str(money(v)) for k,v in values.items()},"scope_and_tax_applicability_verified":False}
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("manifest",type=Path);a=p.parse_args()
     try: print(json.dumps(reconcile(json.loads(a.manifest.read_text(encoding="utf-8"))),sort_keys=True));return 0
