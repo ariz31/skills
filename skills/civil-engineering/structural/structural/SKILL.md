@@ -22,3 +22,5 @@ Follow [audit protocol](references/audit-protocol.md) with >=95/100 and no criti
 
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
+
+See [evaluation scenarios](evaluations/SCENARIOS.md).
