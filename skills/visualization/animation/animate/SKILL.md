@@ -38,4 +38,4 @@ Shell owns stage/navigation/global fullscreen/focus; Animate owns local timeline
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
-
+See [evaluation scenarios](evaluations/SCENARIOS.md).
