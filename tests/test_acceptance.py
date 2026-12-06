@@ -343,7 +343,7 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_v20_unreferenced_optional_dependency(self):
         def mutation(data):
-            next(s for s in data["skills"] if s["id"] == "ask")["optional_dependencies"].append("count")
+            next(s for s in data["skills"] if s["id"] == "ask")["optional_dependencies"].append("manuscript")
         self.assertTrue(any(e["rule"] == "V20" for e in self.validate_copy(registry_mutation=mutation)["errors"]))
 
     def test_v21_orphaned_reference_and_bare_script(self):
