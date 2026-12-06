@@ -24,7 +24,10 @@ class AcceptanceTests(unittest.TestCase):
     def validate_copy(self, mutation=None, registry_mutation=None):
         with tempfile.TemporaryDirectory() as td:
             copyroot = Path(td) / "repo"
-            shutil.copytree(ROOT, copyroot, ignore=shutil.ignore_patterns(".git", "__pycache__", "dist"))
+            shutil.copytree(ROOT, copyroot, ignore=shutil.ignore_patterns(".git", "__pycache__", "dist"), copy_function=shutil.copyfile)
+            for directory in [copyroot, *copyroot.rglob("*")]:
+                if directory.is_dir():
+                    directory.chmod(0o755)
             data = copy.deepcopy(self.registry)
             if mutation:
                 mutation(copyroot)
