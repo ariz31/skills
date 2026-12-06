@@ -1,3 +1,7 @@
 # Lit Review: antigravity adapter
 
-Apply the canonical workflow and shared invariants. Use only tools actually available and authorized. Use local workspace tools only when available; preserve explicit user constraints. Do not claim external verification or execution from static inspection. Synthesize supplied sources only or provide SEARCH-UNEXECUTED protocol; never fabricate citations.
+Invoke `/lit-review`; use the exposed local workspace tools and browser only where applicable.
+
+Retrieve and verify literature/DOIs using exposed search/retrieval tools; execute `scripts/check_citation_table.py` to reconcile screening counts.
+
+If live retrieval is unavailable, synthesize supplied sources only or return a SEARCH-UNEXECUTED protocol and empty matrix; never fabricate citations.
