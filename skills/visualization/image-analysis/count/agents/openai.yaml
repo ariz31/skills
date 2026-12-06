@@ -1,6 +1,6 @@
 interface:
   display_name: "Count"
   short_description: "Count image objects with numbered overlays"
-  default_prompt: "Use $count for count image objects with numbered overlays."
+  default_prompt: "Use $count to count image objects with numbered overlays."
 policy:
   allow_implicit_invocation: true

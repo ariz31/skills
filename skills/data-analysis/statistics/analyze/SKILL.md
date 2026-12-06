@@ -1,6 +1,6 @@
 ---
 name: analyze
-description: Run deterministic EDA and statistical, diagnostic, or predictive analysis on datasets into a single-file interactive HTML report with a 95/100 audit. Invoke with @analyze, /analyze, @analysis, or /analysis.
+description: Run deterministic EDA and statistical, diagnostic or predictive analysis into an interactive HTML report with a 95/100 audit. Use @analyze or /analysis.
 ---
 
 # Analyze
@@ -17,7 +17,7 @@ Identify actual files/tables, population, grain, time range, target/outcomes, un
 2. Load and profile deterministically: types, ranges, units, missingness, duplicates, outliers, date/time parsing, distributions and group counts. Preserve raw data; use reversible transformations, explicit exclusion reasons, missingness diagnostics and before/after reconciliation. Validate multi-table keys and expected cardinalities; detect fan-out and reconcile row counts and additive totals. Never silently impute or drop.
 3. Execute appropriate descriptive, inferential or predictive methods using [EDA and statistics](references/eda-and-statistics.md). Compute weighted rates from summed numerators/denominators, investigate aggregation reversal, report effect sizes, sample sizes, uncertainty and assumptions. Flag n < 20 and use suitable exact, bootstrap or permutation methods with defensible design. Account for dependence, multiple testing and missingness sensitivity. Separate association from causal claims.
 4. Fit models only when relevant. Split before learned preprocessing; fit within training folds, protect groups and temporal order, prevent feature/target leakage, compare against baseline and report held-out metrics with limitations. No speculative accuracy or future certainty. Record anomalies with transparent criteria rather than deleting them automatically.
-5. Build the report using [dashboard UI](references/html-dashboard-ui.md). Default HTML tabs: Summary & Key Stats (landing), Full EDA, Confirmatory Analysis, Summary Tables & Provenance. Sticky header: one row above 768px; at most two rows otherwise (title, Filter with count, Light/Dark icons; scrollable tabs). Center a compact filter modal with Apply/Reset, Escape/backdrop dismissal and dismissible active-filter pills; show filtered n/N only when active, with separate full-dataset inference. No permanent filter bar/sidebar. Each visual card exports offline 2× PNG in the active theme. At 390×844 require zero page overflow, ≥44px touch targets, tap tooltips and sticky-first-column scrollable tables. Include provenance, quality, limitations and reconciliation; embed aggregates only, redact sensitive values and escape untrusted content. Verify the exact saved artifact, not a mockup.
+5. Build the report using [dashboard UI](references/html-dashboard-ui.md): summary-first tabs, compact responsive header, modal filters, offline 2× PNG export, mobile overflow and touch controls, separate full-dataset inference, provenance and reconciliation. Embed aggregates only, redact sensitive values and escape untrusted content. Verify the exact saved artifact. Use packaged profile_dataset.py for deterministic CSV profiling; this is supplementary, not a substitute for full EDA.
 6. Apply [audit protocol](references/audit-protocol.md): require ≥95/100, no critical defects or unverified essential requirements, separate evidence per gate. Repair evidenced defects only within the controlling coordinator's budget; standalone allow at most two targeted remediation rounds. Return verified partial findings with Gap Report when blocked. Never certify unexecuted tests or fabricated results.
 
 ## Composition and fallback
@@ -27,3 +27,9 @@ Use Delegate for separable complex analysis if warranted; Max and Ultra own shar
 Use deterministic computation when available; otherwise provide method/source or verified partial calculations and disclose unexecuted work. Static HTML/JS inspection is not browser execution; mark unavailable essential interaction checks provisional and block full acceptance. Honor explicit Markdown, spreadsheet or source-code delivery without forcing HTML. Disclose SELF-REVIEW when independent verification is unavailable. No professional certification.
 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
+
+- [antigravity adapter](adapters/antigravity.md)
+
+- [codex adapter](adapters/codex.md)
+
+- [gemini-task adapter](adapters/gemini-task.md)

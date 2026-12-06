@@ -1,6 +1,6 @@
 ---
 name: count
-description: Count clearly identifiable target objects in an uploaded image, render high-contrast numbered overlays directly onto the original image, and present a concise tabulated breakdown. Use when invoked with @count or /count, or whenever the user asks to count items, people, vehicles, or specific objects in an image.
+description: Count identifiable objects in an uploaded image, render programmatic numbered overlays and output a verified count table. Use @count or /count.
 ---
 
 # Count
@@ -45,3 +45,5 @@ Count clearly identifiable target objects in an uploaded image, draw high-contra
 
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
+
+Use packaged render_overlay.py for deterministic arithmetic or rendering as applicable. Inspect the actual evidence; a successful helper does not certify scope, identity or completeness.

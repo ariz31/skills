@@ -6,13 +6,13 @@ Categories and subcategories organize the library; they are not executable instr
 |---|---|---|
 | `orchestration` | `delegation` (`delegate`), `planning` (`ask`), `execution` (`max`, `ultra`), `session-handoff` (`compact`) | — |
 | `civil-engineering` | `construction-management` (`estimate`), `structural` (`structural`) | `geotechnical`, `hydraulics`, `surveying`, `transportation`, `materials-testing`, `environmental` |
-| `visualization` | `3d-modeling` (`3d`), `animation` (`animate`), `image-analysis` (`count`), `interactive-simulations` (`sim`) | `2d-illustration`, `cad` |
+| `visualization` | `3d-modeling` (`3d`), `animation` (`animate`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`) | `cad` |
 | `artifact-production` | `presentations` (`msdeck`) | `html`, `documents`, `spreadsheets`, `pdf` |
-| `quality-assurance` | `artifact-audit` (`review`), `technical-audit` (`live-browser-qa`) | `code-audit`, `remediation` |
-| `education` | `instructional-materials` (`handout`) | `assessment`, `curriculum`, `pedagogy` |
-| `research` | — | `literature-review`, `source-verification`, `methodology` |
+| `quality-assurance` | `artifact-audit` (`review`), `technical-audit` (`live-browser-qa`) , `code-audit` (`pr-audit`) | `remediation` |
+| `education` | `instructional-materials` (`handout`) , `assessment` (`zip-present`) | `curriculum`, `pedagogy` |
+| `research` | `literature-review` (`lit-review`), `methodology` (`manuscript`) | `source-verification` |
 | `data-analysis` | `statistics` (`analyze`) | `data-cleaning`, `data-visualization` |
-| `software-engineering` | — | `implementation`, `debugging`, `architecture`, `performance` |
+| `software-engineering` | `debugging` (`debug`) | `implementation`, `architecture`, `performance` |
 
 ## Storage and composition
 
@@ -29,4 +29,4 @@ Ultra → Max → Delegate: use Delegate for scoped worker execution, Max for a 
 Add new subcategories to registry.json as needed. Prefer separate skills when the execution contract, prerequisites or deliverable materially differs; use references for variants that share the same workflow. Avoid category-level catch-all skills containing unrelated procedures.
 
 
-9 categories, 41 subcategories: 15 active and 26 planned/reserved.
+9 categories, 41 subcategories: 21 active and 20 planned/reserved.

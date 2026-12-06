@@ -1,0 +1,2 @@
+# Audit
+Protocol/PRISMA 20; citation/DOI integrity 30; thematic synthesis and contradictions 25; matrix traceability 15; limitations/honesty 10. Require >=95/100 on final candidate. Veto invented references, abstract-as-full-text claims, unsupported search execution and unreconciled counts. Record evidence for each score, independently review when possible. Missing retrieval means SEARCH-UNEXECUTED or user-supplied-only synthesis, not a systematic review PASS.

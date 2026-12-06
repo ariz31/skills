@@ -8,11 +8,13 @@ description: Create technically accurate phase-based animations and interactive 
 Create working phase-based animation, default one interactive HTML file paused on the first meaningful frame. Honor explicit formats. Activate for @animate, /animate or contextual creation/refinement of motion, mechanism, process, time-lapse and simulations, not informational or incidental mentions.
 
 ## 1. Preflight and composition
-Delegate is required for ≥3 phases, any 3D/Three.js animation, physics/data-driven simulation or parameter recomputation, custom multi-panel UI, audio synchronization, video/GIF export, or explicit `@delegate`/`@max` composition. For simple single-component illustrative 2D CSS/SVG/Canvas with ≤2 phases and no solver, Delegate is optional; a single-agent fast path is allowed. Select `3d` whenever 3D modeling/rendering is required.
+Delegate is required for ≥5 phases, any 3D/Three.js animation, physics/data-driven simulation or parameter recomputation, custom multi-panel UI, audio synchronization, video/GIF export, or explicit `@delegate`/`@max` composition. For simple single-component illustrative 2D CSS/SVG/Canvas with ≤4 phases and no solver, Delegate is optional; a single-agent fast path is allowed. Select `3d` whenever 3D modeling/rendering is required.
 Finish Ask's Intent Check first if selected. Detect actual workspace, worker, browser, file and export tools. Use [Gemini Task adapter](adapters/gemini-task.md) when applicable; unavailable required dependencies block certification.
 
 ## 2. Technical contract
 Identify subject, audience, source evidence, units, dimensions, equations, scope, interactions, duration and phases. Distinguish physics-based, data-driven and illustrative motion; label assumptions, schematic/exaggerated behavior. Choose Three.js for 3D, SVG for crisp vectors, Canvas for dense 2D and CSS for simple motion. Define storyboard with stable IDs, phase boundaries, initial/final states, rationale, events, camera, annotations, transitions, duration and criteria. Separate physical and presentation time; adapt durations without filler. Load [motion physics](references/motion-physics.md).
+
+Sim owns physical state and numerical integration when coupled; Animate owns playback and annotations without re-integrating physics.
 
 ## 3. Execution mode and delegation
 Apply the conditional criteria in §1. When Delegate is active, use its worker contracts and shared board; freeze units, geometry IDs, interfaces, phase boundaries, state model, sources, output and gates. Partition 2–6 roles as appropriate: physics, timeline/state, geometry/rendering, presentation, controls, integration/verification. Use Builder → Challenger → Fixer for tightly coupled work; preserve verified slices.
@@ -36,4 +38,4 @@ Shell owns stage/navigation/global fullscreen/focus; Animate owns local timeline
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
-With Sim, Sim owns physical state and numerical integration; Animate owns playback and annotations without re-integrating physics.
+

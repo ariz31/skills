@@ -15,7 +15,7 @@ MODES = set("execute clarify_first install sync update ordinary_assistance".spli
 
 
 CODEX_FIELDS = {"display_name","short_description","default_prompt","allow_implicit_invocation","openai_yaml"}
-EXPLICIT_ONLY = {"delegate","max","estimate","review","compact"}
+EXPLICIT_ONLY = {"delegate","max","estimate","review","compact","ultra"}
 REPO_PATH = re.compile(r"(?<![\w/.:-])(?:(?:docs|platforms|scripts|skills|evaluations|tests)/[A-Za-z0-9._/-]+\.(?:md|json|py|ya?ml)|ROUTER\.md|registry\.json)(?![\w/-])")
 GOVERNANCE = {"docs/INVARIANTS.md","docs/INSTALLATION.md","docs/SKILL_STANDARD.md","docs/TAXONOMY.md","docs/RELEASE.md","ROUTER.md","registry.json"}
 
@@ -242,7 +242,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
             continue
         k = s.get("id")
         missing = FIELDS - s.keys()
-        unknown=s.keys()-FIELDS-{"codex"}
+        unknown=s.keys()-FIELDS-{"codex","scripts"}
         if unknown: issue("V2","unknown skill fields: "+", ".join(sorted(unknown)),k)
         if missing:
             issue("V2","missing fields: " + ", ".join(sorted(missing)), k)
@@ -256,6 +256,11 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
             if not string_list(s.get(f)):
                 issue("V2","invalid string list: " + f,k)
                 s[f] = []
+        if not string_list(s.get("scripts", [])):
+            issue("V2","invalid string list: scripts",k)
+            s["scripts"] = []
+        if len(set(s.get("scripts", []))) != len(s.get("scripts", [])):
+            issue("V2","duplicate script paths",k)
         caps = s.get("capabilities")
         if not isinstance(caps,dict) or not string_list(caps.get("preferred")) or not isinstance(caps.get("fallback"),str) or not caps["fallback"].strip():
             issue("V2","invalid capabilities",k)
@@ -289,10 +294,14 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 issue("V7",str(exc),k,file)
             if s.get("status") == "active":
                 check_path("V6",str((file.parent/"evaluations/SCENARIOS.md").relative_to(root)),k)
-        for value in s["references"] + list(s["adapters"].values()):
+        for value in s["references"] + list(s["adapters"].values()) + s.get("scripts", []):
             target = check_path("V6",value,k)
             if file and target and not target.is_relative_to(file.parent):
                 issue("V6","supporting file escapes skill directory",k,value)
+        for value in s.get("scripts", []):
+            target = check_path("V6", value, k)
+            if file and target and (not target.is_relative_to(file.parent / "scripts") or target.suffix != ".py"):
+                issue("V6","scripts must be Python files inside the skill scripts directory",k,value)
         for platform in set(s["platforms"]) | set(s["adapters"]):
             if not isinstance(platform,str) or not ID.fullmatch(platform):
                 issue("V13","invalid platform key",k)

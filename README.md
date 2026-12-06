@@ -27,7 +27,7 @@ The repository is not an automatically installed plugin. The assistant must have
 - [MSDeck](skills/artifact-production/presentations/msdeck/SKILL.md): minimalist interactive 16:9 HTML learning presentations with step navigation, simulations and zoomable media. Invoke with `@msdeck` or `/msdeck`.
 - [Review](skills/quality-assurance/review/SKILL.md): read-only adversarial review and evidence-based scoring with interactive HTML dashboard or requested report format. Invoke with `@review`, `/review`, `@reviewer` or `/reviewer`.
 
-- [Estimate](skills/civil-engineering/construction-management/estimate/SKILL.md): construction cost estimates, BOQ/BOM, unit pricing, Philippine permit/VAT planning and zero-variance reconciliation with mandatory Delegate. Invoke with `@estimate` or `/estimate`.
+- [Estimate](skills/civil-engineering/construction-management/estimate/SKILL.md): construction cost estimates, BOQ/BOM, unit pricing, Philippine permit/VAT planning and zero-variance reconciliation with conditional Delegate. Invoke with `@estimate` or `/estimate`.
 
 - [Count](skills/visualization/image-analysis/count/SKILL.md): verified image object counts and numbered overlays; @count or /count.
 - [Live Browser QA](skills/quality-assurance/technical-audit/live-browser-qa/SKILL.md): read-only live browser evidence; @live-browser-qa or /browser-qa.
@@ -37,6 +37,13 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Analyze](skills/data-analysis/statistics/analyze/SKILL.md): deterministic EDA, statistical/predictive analysis and mobile-friendly summary-first HTML reports with modal filters, PNG export and a 95/100 audit; `@analyze`, `/analyze`, `@analysis`, `/analysis` or `$analyze`.
 - [Handout](skills/education/instructional-materials/handout/SKILL.md): print-ready university lecture handouts, worked-example packets, formula sheets, and guided notes as self-contained HTML with deterministic diagrams and a 95/100 audit; `@handout`, `/handout` or `$handout`.
 - [Structural](skills/civil-engineering/structural/structural/SKILL.md): deterministic structural analysis, sizing and engineering figures; @structural or $structural.
+
+- [Process](skills/visualization/2d-illustration/process/SKILL.md): Map end-to-end system lifecycles into single-file interactive ISO/ANSI SVG flowcharts with clickable step specs, orthogonal routing and progress tracking. Use @process or /process.
+- [Zip Present](skills/education/assessment/zip-present/SKILL.md): Build offline 16:9 classroom quiz HTML slideshows with no embedded answers, length-bias audits, dark/light themes and optional ZipGrade key shading. Use @zip-present or /zip-present.
+- [PR Audit](skills/quality-assurance/code-audit/pr-audit/SKILL.md): Audit the last five merged PRs or recent merged changes directly on the codebase without browser use, score a 10-point rubric and produce a fix plan below 9/10. Use @pr-audit or /pr-audit.
+- [Lit Review](skills/research/literature-review/lit-review/SKILL.md): Conduct systematic or scoping literature reviews with verified DOIs/URLs, PRISMA-lite screening, synthesis matrices and a 95/100 audit. Use @lit-review, /lit-review or @litreview.
+- [Manuscript](skills/research/methodology/manuscript/SKILL.md): Draft IMRaD research manuscripts with numerical reconciliation, verified citations, APA/IEEE formatting and a 95/100 audit. Use @manuscript or /manuscript.
+- [Debug](skills/software-engineering/debugging/debug/SKILL.md): Diagnose software defects through reproduction-first hypothesis logs, root-cause isolation, minimal patches, async/PWA race checks and regression verification. Use @debug or /debug.
 
 ## Optional installation and sync
 
@@ -51,9 +58,11 @@ The invocation above is read-only. Explicit native commands:
 
 See [installation guidance](docs/INSTALLATION.md). Overwrites require explicit confirmation.
 
+Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform codex --output-dir /tmp/teaching`, or `--pack ce --exclude sim`. Available packs: core, ce, dev, research, teaching. Required dependencies cannot be excluded. Release pack ZIPs are opt-in via `build_dist.py --packs`.
+
 ## Status
 
-The active skills are Ask, Delegate, Max, Ultra, 3D, Animate, Count, MSDeck, Review, Live Browser QA, Estimate, Compact, Sim, Structural, Analyze and Handout (16 active skills). Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 22 active skills in 21 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 

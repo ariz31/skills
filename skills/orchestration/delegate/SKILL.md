@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Orchestrate multi-agent execution using structured worker contracts, shared workspace coordination, format-appropriate deliverable assembly, and an evidence-driven Strict Final Auditor gate requiring at least 9/10. Use for explicit delegation, parallelization, agents, swarms, divide and conquer, or complex multi-part deliverables requiring specialized workers.
+description: Orchestrate multi-agent work with worker contracts, shared board coordination, and a strict 9/10 auditor gate. Use @delegate or /delegate.
 ---
 
 # Delegate
@@ -18,10 +18,11 @@ Detect dispatch/status/messaging/workspace/delivery tools; use [Gemini Task adap
 6. On FAIL target listed defects to responsible workers/assembler, preserve accepted work, resubmit revised candidate. Stop blind retries after three consecutive cycles due to hard blockers (or earlier if impossible); report failing verdict, evidence and incomplete results. Deliver only the actual accessible file or requested format, with score and independence disclosure.
 
 ## Composition
+
+With Sim, coordinate solver, UI and verification; retain its separate 95/100 gate.
 Max owns shared cycles and retry budget; no nested coordinators or budget resets. Review's source remains read-only; remediation and Delegate's gate apply to the report, not its separate source verdict. Embedded components share the integrated final candidate, artifact ownership and independent skill gates. Load the mandatory audit contract for full workflow, verification, scoring and recovery details.
 
 
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
-With Sim, coordinate solver, UI and verification; retain its separate 95/100 gate.

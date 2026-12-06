@@ -1,6 +1,6 @@
 ---
 name: 3d
-description: Create engineering-accurate, source-grounded, high-fidelity interactive Three.js models, defaulting to a single HTML file. Activate explicitly with @3d or /3d, or contextually for 3D, three dimensional, Three.js, threejs, WebGL modeling, 3D CAD, building or terrain reconstruction, interactive 3D simulations, parametric geometry, cutaways and exploded models when the task calls for a 3D artifact.
+description: Create source-grounded interactive Three.js 3D models, default single HTML, with a 95/100 gate. Use @3d, /3d, Three.js, WebGL, CAD or cutaway requests.
 ---
 
 # 3D

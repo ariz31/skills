@@ -1,10 +1,10 @@
 ---
 name: handout
-description: Create print-ready university handouts as self-contained HTML with PDF/download controls, textbook prose, Python-verified math, deterministic diagrams, conditional Delegate, and a 95/100 gate. Use @handout or /handout.
+description: Create print-ready university handouts as self-contained HTML with PDF/download controls, verified math and diagrams, and a 95/100 gate. Use @handout or /handout.
 ---
 # Handout
 
-Produce textbook-grade university handouts defaulting to self-contained HTML with built-in export controls (Print/Save PDF and offline download). Honor explicit alternative formats (LaTeX PDF, Markdown, DOCX). Activate for `@handout`, `/handout`, `$handout`, or requests for lecture handouts, worked-example packets, formula sheets, or guided notes. Do not activate for slide decks (`msdeck`), standalone exams/assessments (reserved education/assessment scope, not yet implemented), or bare definitions.
+Produce textbook-grade university handouts defaulting to self-contained HTML with built-in export controls (Print/Save PDF and offline download). Honor explicit alternative formats (LaTeX PDF, Markdown, DOCX). Activate for `@handout`, `/handout`, `$handout`, or requests for lecture handouts, worked-example packets, formula sheets, or guided notes. Do not activate for slide decks (`msdeck`), standalone exams/assessments (projected quizzes belong to `zip-present`), or bare definitions.
 
 ## 1. Activation, intake, and composition
 
@@ -38,3 +38,9 @@ Load [audit protocol](references/audit-protocol.md) and [evaluation scenarios](e
 - **PASS:** >=95/100 across Content & Explanation (30), Math & Unit Verification (25), Pedagogical Structure (20), HTML/Print/Download Controls (15), and Grounding & References (10), with zero critical defects.
 - **Critical defects (veto PASS):** Wrong/unverified math, unit/symbol mismatches, missing setup/formula diagrams, diagram-equation contradictions, fabricated citations/formulas, skeletal explanations, dead print/download controls, raw math delimiters, clipped/overlapping figures, missing Instructor Key mode for guided notes, or fabricated proof.
 - **Fallbacks:** Without browser rendering, run static checks and disclose `STATIC-CHECKED (RUNTIME UNVERIFIED)`. Without Python, disclose unverified math and block PASS on quantitative accuracy. Without sub-agents, run sequential passes labeled `SELF-REVIEW`.
+
+- [antigravity adapter](adapters/antigravity.md)
+
+- [codex adapter](adapters/codex.md)
+
+- [gemini-task adapter](adapters/gemini-task.md)

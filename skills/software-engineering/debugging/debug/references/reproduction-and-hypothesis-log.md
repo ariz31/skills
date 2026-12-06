@@ -1,0 +1,2 @@
+# Reproduction and hypothesis log
+Pin code/environment, inputs, expected and actual results. Minimize to a reproducible failing case; preserve logs and state. Record H1, H2 etc. with suspected cause, evidence, disconfirming experiment and CONFIRMED/REFUTED/INCONCLUSIVE state. Prefer one variable per experiment. Trace actual call paths and distinguish trigger from root cause. If execution forbidden or unavailable, provide static trace with unverified reproduction; do not claim a confirmed runtime fix.

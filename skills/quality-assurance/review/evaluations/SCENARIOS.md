@@ -4,7 +4,7 @@ Specifications, not executed platform tests.
 
 | Scenario | Expected behavior |
 |---|---|
-| /REVIEWER audit this code | Canonical review + Delegate; read-only source. |
+| /REVIEWER audit this code | Canonical Review; Delegate only if multi-file/three lenses/explicitly selected; read-only source. |
 | @review @reviewer | Load Review once. |
 | What is a literature review? | No unsolicited dashboard. |
 | Rewrite this paragraph | No audit unless requested. |

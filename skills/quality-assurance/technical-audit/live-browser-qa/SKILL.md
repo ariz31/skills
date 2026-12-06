@@ -1,6 +1,6 @@
 ---
 name: live-browser-qa
-description: Execute evidence-based live browser QA audits against deployed URLs or local web servers, checking DOM rendering, console and network errors, responsive viewports, and interactive flows with screenshot evidence. Use when invoked with @live-browser-qa, /live-browser-qa, @browser-qa, or when auditing a live web app or site.
+description: Run read-only live browser QA on URLs or local servers for DOM, console, network, viewport and user-flow defects. Use @live-browser-qa or /browser-qa.
 ---
 
 # Live Browser QA
@@ -36,7 +36,7 @@ Perform evidence-based, read-only-by-default quality assurance against a live we
 
 ## 5. Composition & References
 
-- Follows global library invariants (shared library invariants).
+- Apply shared invariants and the [telemetry checklist](references/telemetry-checklist.md).
 - **Optional `delegate`:** Use parallel workers when auditing 4+ independent routes or multi-app suites.
 - **Optional `review`:** Compose when the user wants a scored rubric dashboard alongside live QA evidence.
 - Platform adapter: [Gemini Task adapter](adapters/gemini-task.md).

@@ -1,0 +1,2 @@
+# Debug audit
+Reproduction 20, hypothesis/root cause 25, patch minimality/race safety 25, regression verification 20, authorization/blast radius 10. Require >=95/100 and no critical veto. Veto shotgun edits, silent swallowed errors, timing band-aids, fabricated test results or unauthorized writes. Regression must demonstrate failure before and success after when execution is permitted; otherwise mark static-only and do not certify runtime.

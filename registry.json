@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -109,7 +109,7 @@
       "category": "orchestration",
       "subcategory": "delegation",
       "path": "skills/orchestration/delegate/SKILL.md",
-      "description": "Orchestrate complex work using specialized workers, isolated contracts, shared workspace coordination, and a strict evidence-based 9/10 final auditor gate.",
+      "description": "Orchestrate multi-agent work with worker contracts, shared board coordination, and a strict 9/10 auditor gate. Use @delegate or /delegate.",
       "triggers": [
         "delegate",
         "split the task",
@@ -186,7 +186,7 @@
       "category": "visualization",
       "subcategory": "3d-modeling",
       "path": "skills/visualization/3d-modeling/3d/SKILL.md",
-      "description": "Create engineering-accurate, source-grounded high-fidelity interactive Three.js models, defaulting to single HTML, with parametric geometry and a strict 95/100 audit gate.",
+      "description": "Create source-grounded interactive Three.js 3D models, default single HTML, with a 95/100 gate. Use @3d, /3d, Three.js, WebGL, CAD or cutaway requests.",
       "triggers": [
         "@3d",
         "/3d",
@@ -290,7 +290,7 @@
       "category": "orchestration",
       "subcategory": "planning",
       "path": "skills/orchestration/ask/SKILL.md",
-      "description": "Clarify intent and resolve ambiguity before implementing anything using adaptive 3–8 concise multiple-choice questions, explicit assumptions, and an Intent Check summary.",
+      "description": "Clarify intent with adaptive multiple-choice questions, explicit assumptions and an Intent Check before execution. Use @ask, /ask or high-ambiguity requests.",
       "triggers": [
         "@ask",
         "/ask",
@@ -337,7 +337,7 @@
       "codex": {
         "display_name": "Ask",
         "short_description": "Clarify intent with concise multiple-choice questions",
-        "default_prompt": "Use $ask for clarify intent with concise multiple-choice questions.",
+        "default_prompt": "Use $ask to clarify intent with concise multiple-choice questions.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/orchestration/ask/agents/openai.yaml"
       }
@@ -345,7 +345,7 @@
     {
       "id": "animate",
       "name": "Animate",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "animation",
@@ -443,7 +443,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/max/SKILL.md",
-      "description": "Two coordinated Delegate cycles and a fresh holistic goal audit with a scoped 10/10 gate and at most three outer remediation rounds.",
+      "description": "Run demanding tasks through two Delegate cycles, a fresh 10/10 Goal Audit and bounded remediation. Use @max or /max.",
       "triggers": [
         "@max",
         "/max",
@@ -519,7 +519,7 @@
       "category": "artifact-production",
       "subcategory": "presentations",
       "path": "skills/artifact-production/presentations/msdeck/SKILL.md",
-      "description": "Minimalist interactive single-file 16:9 HTML learning decks with edge-tap/swipe navigation, synchronized stepped solutions, integrated simulations and verified zoomable media.",
+      "description": "Create minimalist single-file 16:9 HTML learning decks with swipe navigation, stepped solutions and embedded media. Use @msdeck or /msdeck.",
       "triggers": [
         "@msdeck",
         "/msdeck",
@@ -591,12 +591,12 @@
     {
       "id": "review",
       "name": "Review",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "active",
       "category": "quality-assurance",
       "subcategory": "artifact-audit",
       "path": "skills/quality-assurance/review/SKILL.md",
-      "description": "Read-only evidence-based adversarial artifact audit using Delegate, adaptive rubrics, actionable findings and an interactive HTML dashboard or requested report format.",
+      "description": "Conduct read-only evidence-based adversarial reviews with adaptive rubrics, conditional Delegate and interactive reports. Use @review or /reviewer.",
       "triggers": [
         "@review",
         "/review",
@@ -623,10 +623,9 @@
         "markdown",
         "structured-chat"
       ],
-      "required_dependencies": [
-        "delegate"
-      ],
+      "required_dependencies": [],
       "optional_dependencies": [
+        "delegate",
         "ask"
       ],
       "capabilities": {
@@ -666,12 +665,12 @@
     {
       "id": "estimate",
       "name": "Estimate",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "status": "active",
       "category": "civil-engineering",
       "subcategory": "construction-management",
       "path": "skills/civil-engineering/construction-management/estimate/SKILL.md",
-      "description": "Prepare source-traceable construction cost estimates, BOQ/BOM, unit price lists and permit-inclusive project pricing with mandatory Delegate, tax normalization and zero-variance reconciliation.",
+      "description": "Produce auditable construction estimates, BOQ/BOM, unit pricing, PH permit/VAT schedules and zero-variance reconciliation. Use @estimate or /estimate.",
       "triggers": [
         "@estimate",
         "/estimate",
@@ -702,10 +701,9 @@
         "xlsx",
         "structured-chat"
       ],
-      "required_dependencies": [
-        "delegate"
-      ],
+      "required_dependencies": [],
       "optional_dependencies": [
+        "delegate",
         "ask",
         "structural"
       ],
@@ -741,17 +739,20 @@
         "default_prompt": "Use $estimate for source-traceable construction boq, bom and pricing.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/civil-engineering/construction-management/estimate/agents/openai.yaml"
-      }
+      },
+      "scripts": [
+        "skills/civil-engineering/construction-management/estimate/scripts/reconcile_boq.py"
+      ]
     },
     {
       "id": "count",
       "name": "Count",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "image-analysis",
       "path": "skills/visualization/image-analysis/count/SKILL.md",
-      "description": "Count clearly identifiable target objects in an uploaded image, render high-contrast numbered overlays directly onto the original image via programmatic drawing, and return a concise tabulated breakdown.",
+      "description": "Count identifiable objects in an uploaded image, render programmatic numbered overlays and output a verified count table. Use @count or /count.",
       "triggers": [
         "@count",
         "/count",
@@ -803,10 +804,13 @@
       "codex": {
         "display_name": "Count",
         "short_description": "Count image objects with numbered overlays",
-        "default_prompt": "Use $count for count image objects with numbered overlays.",
+        "default_prompt": "Use $count to count image objects with numbered overlays.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/visualization/image-analysis/count/agents/openai.yaml"
-      }
+      },
+      "scripts": [
+        "skills/visualization/image-analysis/count/scripts/render_overlay.py"
+      ]
     },
     {
       "id": "live-browser-qa",
@@ -816,7 +820,7 @@
       "category": "quality-assurance",
       "subcategory": "technical-audit",
       "path": "skills/quality-assurance/technical-audit/live-browser-qa/SKILL.md",
-      "description": "Execute evidence-based live browser QA audits against deployed URLs or local web servers, verifying DOM rendering, console/network health, responsive viewports, and interactive user flows without destructive mutations.",
+      "description": "Run read-only live browser QA on URLs or local servers for DOM, console, network, viewport and user-flow defects. Use @live-browser-qa or /browser-qa.",
       "triggers": [
         "@live-browser-qa",
         "/live-browser-qa",
@@ -868,7 +872,9 @@
         "antigravity",
         "codex"
       ],
-      "references": [],
+      "references": [
+        "skills/quality-assurance/technical-audit/live-browser-qa/references/telemetry-checklist.md"
+      ],
       "adapters": {
         "gemini-task": "skills/quality-assurance/technical-audit/live-browser-qa/adapters/gemini-task.md",
         "antigravity": "skills/quality-assurance/technical-audit/live-browser-qa/adapters/antigravity.md",
@@ -890,7 +896,7 @@
       "category": "orchestration",
       "subcategory": "session-handoff",
       "path": "skills/orchestration/compact/SKILL.md",
-      "description": "Compress an active conversation into a lossless-for-execution session checkpoint and cross-thread handoff with verbatim technical anchors, state tags, dead-end capture, secret redaction, and optional downstream skill seeding.",
+      "description": "Compress a conversation into a lossless-for-execution checkpoint with verbatim anchors, state tags, dead ends and redaction. Use @compact or /compact.",
       "triggers": [
         "@compact",
         "/compact",
@@ -913,15 +919,7 @@
         "structured-chat"
       ],
       "required_dependencies": [],
-      "optional_dependencies": [
-        "delegate",
-        "max",
-        "review",
-        "ask",
-        "estimate",
-        "sim",
-        "structural"
-      ],
+      "optional_dependencies": [],
       "capabilities": {
         "preferred": [
           "file-inspection",
@@ -961,7 +959,7 @@
       "category": "visualization",
       "subcategory": "interactive-simulations",
       "path": "skills/visualization/interactive-simulations/sim/SKILL.md",
-      "description": "Build source-grounded interactive simulation labs with deterministic solvers, live parameter sweeps, benchmark validation, numerical stability and a strict 95/100 audit.",
+      "description": "Create interactive numerical simulations with validated equations, live parameter sweeps, deterministic state and a 95/100 audit. Use @sim or /simulate.",
       "triggers": [
         "@sim",
         "/sim",
@@ -1037,12 +1035,12 @@
     {
       "id": "structural",
       "name": "Structural",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "active",
       "category": "civil-engineering",
       "subcategory": "structural",
       "path": "skills/civil-engineering/structural/structural/SKILL.md",
-      "description": "Perform deterministic structural analysis, member sizing and code checks with equilibrium, self-weight convergence, engineering diagrams and source-traceable reports.",
+      "description": "Perform deterministic structural analysis and member design with code checks, engineering figures and structural_model.v1.json. Use @structural or /structural.",
       "triggers": [
         "@structural",
         "/structural",
@@ -1200,12 +1198,12 @@
     {
       "id": "analyze",
       "name": "Analyze",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "active",
       "category": "data-analysis",
       "subcategory": "statistics",
       "path": "skills/data-analysis/statistics/analyze/SKILL.md",
-      "description": "Run deterministic EDA and statistical, diagnostic, or predictive analysis on datasets into a single-file interactive HTML report with a 95/100 audit. Invoke with @analyze, /analyze, @analysis, or /analysis.",
+      "description": "Run deterministic EDA and statistical, diagnostic or predictive analysis into an interactive HTML report with a 95/100 audit. Use @analyze or /analysis.",
       "triggers": [
         "@analyze",
         "/analyze",
@@ -1276,7 +1274,10 @@
         "default_prompt": "Use $analyze for deterministic EDA, statistical analysis, and interactive HTML reports.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/data-analysis/statistics/analyze/agents/openai.yaml"
-      }
+      },
+      "scripts": [
+        "skills/data-analysis/statistics/analyze/scripts/profile_dataset.py"
+      ]
     },
     {
       "id": "handout",
@@ -1286,7 +1287,7 @@
       "category": "education",
       "subcategory": "instructional-materials",
       "path": "skills/education/instructional-materials/handout/SKILL.md",
-      "description": "Create print-ready university handouts as self-contained HTML with PDF/download controls, textbook prose, Python-verified math, deterministic diagrams, conditional Delegate, and a 95/100 gate. Use @handout or /handout.",
+      "description": "Create print-ready university handouts as self-contained HTML with PDF/download controls, verified math and diagrams, and a 95/100 gate. Use @handout or /handout.",
       "triggers": [
         "@handout",
         "/handout",
@@ -1363,6 +1364,441 @@
         "default_prompt": "Use $handout for print-ready university lecture handouts, worked-example packets, formula sheets, or guided notes.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/education/instructional-materials/handout/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "process",
+      "name": "Process",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "2d-illustration",
+      "path": "skills/visualization/2d-illustration/process/SKILL.md",
+      "description": "Map end-to-end system lifecycles into single-file interactive ISO/ANSI SVG flowcharts with clickable step specs, orthogonal routing and progress tracking. Use @process or /process.",
+      "triggers": [
+        "@process",
+        "/process",
+        "process flowchart",
+        "interactive process flowchart",
+        "system lifecycle diagram",
+        "end-to-end development process",
+        "phase-gate workflow",
+        "sop explorer"
+      ],
+      "tags": [
+        "2d-illustration",
+        "visualization",
+        "verification"
+      ],
+      "outputs": [
+        "html",
+        "source-code",
+        "markdown"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "review",
+        "delegate"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "javascript-execution",
+          "browser-rendering",
+          "artifact-verification"
+        ],
+        "fallback": "Static HTML and graph checks; label STATIC-CHECKED (RUNTIME UNVERIFIED)."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/visualization/2d-illustration/process/references/html-blueprint.md"
+      ],
+      "adapters": {
+        "antigravity": "skills/visualization/2d-illustration/process/adapters/antigravity.md",
+        "codex": "skills/visualization/2d-illustration/process/adapters/codex.md",
+        "gemini-task": "skills/visualization/2d-illustration/process/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Process",
+        "short_description": "Interactive ISO/ANSI lifecycle flowcharts",
+        "default_prompt": "Use $process for interactive iso/ansi lifecycle flowcharts.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/2d-illustration/process/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "zip-present",
+      "name": "Zip Present",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "education",
+      "subcategory": "assessment",
+      "path": "skills/education/assessment/zip-present/SKILL.md",
+      "description": "Build offline 16:9 classroom quiz HTML slideshows with no embedded answers, length-bias audits, dark/light themes and optional ZipGrade key shading. Use @zip-present or /zip-present.",
+      "triggers": [
+        "@zip-present",
+        "/zip-present",
+        "@zipresent",
+        "/zipresent",
+        "classroom quiz slideshow",
+        "projected multiple-choice quiz",
+        "zipgrade answer key",
+        "16:9 quiz presentation"
+      ],
+      "tags": [
+        "assessment",
+        "education",
+        "verification"
+      ],
+      "outputs": [
+        "html",
+        "image",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "handout",
+        "msdeck",
+        "review"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "browser-rendering",
+          "image-inspection",
+          "artifact-verification"
+        ],
+        "fallback": "Stdlib quiz audit; missing optional image dependencies block shading. Static HTML checks do not verify runtime."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/education/assessment/zip-present/references/html-stage-and-controls.md",
+        "skills/education/assessment/zip-present/references/zipgrade-shading-protocol.md"
+      ],
+      "adapters": {
+        "antigravity": "skills/education/assessment/zip-present/adapters/antigravity.md",
+        "codex": "skills/education/assessment/zip-present/adapters/codex.md",
+        "gemini-task": "skills/education/assessment/zip-present/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Zip Present",
+        "short_description": "Classroom quiz slides and ZipGrade key shading",
+        "default_prompt": "Use $zip-present for classroom quiz slides and zipgrade key shading.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/education/assessment/zip-present/agents/openai.yaml"
+      },
+      "scripts": [
+        "skills/education/assessment/zip-present/scripts/audit_and_shade.py"
+      ]
+    },
+    {
+      "id": "pr-audit",
+      "name": "PR Audit",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "quality-assurance",
+      "subcategory": "code-audit",
+      "path": "skills/quality-assurance/code-audit/pr-audit/SKILL.md",
+      "description": "Audit the last five merged PRs or recent merged changes directly on the codebase without browser use, score a 10-point rubric and produce a fix plan below 9/10. Use @pr-audit or /pr-audit.",
+      "triggers": [
+        "@pr-audit",
+        "/pr-audit",
+        "@praudit",
+        "/praudit",
+        "audit last 5 merged prs",
+        "verify recent merged changes",
+        "codebase-only pr audit",
+        "merged pr regression audit"
+      ],
+      "tags": [
+        "code-audit",
+        "quality-assurance",
+        "verification"
+      ],
+      "outputs": [
+        "markdown",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "delegate",
+        "review"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-inspection",
+          "file-creation",
+          "artifact-verification"
+        ],
+        "fallback": "Inspect supplied source snapshots; disclose missing history and skipped checks. No browser."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/quality-assurance/code-audit/pr-audit/references/audit-and-fixes-contract.md"
+      ],
+      "adapters": {
+        "antigravity": "skills/quality-assurance/code-audit/pr-audit/adapters/antigravity.md",
+        "codex": "skills/quality-assurance/code-audit/pr-audit/adapters/codex.md",
+        "gemini-task": "skills/quality-assurance/code-audit/pr-audit/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "PR Audit",
+        "short_description": "Codebase-only merged PR audit and fix plan",
+        "default_prompt": "Use $pr-audit for codebase-only merged pr audit and fix plan.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/quality-assurance/code-audit/pr-audit/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "lit-review",
+      "name": "Lit Review",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "research",
+      "subcategory": "literature-review",
+      "path": "skills/research/literature-review/lit-review/SKILL.md",
+      "description": "Conduct systematic or scoping literature reviews with verified DOIs/URLs, PRISMA-lite screening, synthesis matrices and a 95/100 audit. Use @lit-review, /lit-review or @litreview.",
+      "triggers": [
+        "@lit-review",
+        "/lit-review",
+        "@litreview",
+        "/litreview",
+        "literature review",
+        "systematic literature review",
+        "scoping review",
+        "evidence synthesis matrix",
+        "prisma screening",
+        "related work synthesis"
+      ],
+      "tags": [
+        "literature-review",
+        "research",
+        "verification"
+      ],
+      "outputs": [
+        "markdown",
+        "html",
+        "docx",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "delegate",
+        "max",
+        "review"
+      ],
+      "capabilities": {
+        "preferred": [
+          "source-retrieval",
+          "file-creation",
+          "python-execution",
+          "artifact-verification"
+        ],
+        "fallback": "Synthesize supplied sources only or provide SEARCH-UNEXECUTED protocol; never fabricate citations."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/research/literature-review/lit-review/references/search-and-prisma-protocol.md",
+        "skills/research/literature-review/lit-review/references/synthesis-and-citation-verification.md",
+        "skills/research/literature-review/lit-review/references/audit-protocol.md"
+      ],
+      "adapters": {
+        "antigravity": "skills/research/literature-review/lit-review/adapters/antigravity.md",
+        "codex": "skills/research/literature-review/lit-review/adapters/codex.md",
+        "gemini-task": "skills/research/literature-review/lit-review/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Lit Review",
+        "short_description": "DOI-verified literature reviews and evidence matrices",
+        "default_prompt": "Use $lit-review for doi-verified literature reviews and evidence matrices.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/research/literature-review/lit-review/agents/openai.yaml"
+      },
+      "scripts": [
+        "skills/research/literature-review/lit-review/scripts/check_citation_table.py"
+      ]
+    },
+    {
+      "id": "manuscript",
+      "name": "Manuscript",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "research",
+      "subcategory": "methodology",
+      "path": "skills/research/methodology/manuscript/SKILL.md",
+      "description": "Draft IMRaD research manuscripts with numerical reconciliation, verified citations, APA/IEEE formatting and a 95/100 audit. Use @manuscript or /manuscript.",
+      "triggers": [
+        "@manuscript",
+        "/manuscript",
+        "research manuscript",
+        "journal manuscript",
+        "imrad paper",
+        "academic paper draft",
+        "apa manuscript",
+        "ieee manuscript",
+        "peer-review paper draft"
+      ],
+      "tags": [
+        "methodology",
+        "research",
+        "verification"
+      ],
+      "outputs": [
+        "markdown",
+        "docx",
+        "pdf",
+        "latex",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "delegate",
+        "max",
+        "review",
+        "analyze",
+        "lit-review"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "source-retrieval",
+          "artifact-verification"
+        ],
+        "fallback": "Reconcile supplied results only; mark uncompiled source and missing evidence explicitly."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/research/methodology/manuscript/references/imrad-and-style-guides.md",
+        "skills/research/methodology/manuscript/references/numerical-reconciliation-protocol.md",
+        "skills/research/methodology/manuscript/references/audit-protocol.md"
+      ],
+      "adapters": {
+        "antigravity": "skills/research/methodology/manuscript/adapters/antigravity.md",
+        "codex": "skills/research/methodology/manuscript/adapters/codex.md",
+        "gemini-task": "skills/research/methodology/manuscript/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Manuscript",
+        "short_description": "IMRaD manuscripts with reconciled results",
+        "default_prompt": "Use $manuscript for imrad manuscripts with reconciled results.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/research/methodology/manuscript/agents/openai.yaml"
+      },
+      "scripts": [
+        "skills/research/methodology/manuscript/scripts/reconcile_numbers.py"
+      ]
+    },
+    {
+      "id": "debug",
+      "name": "Debug",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "software-engineering",
+      "subcategory": "debugging",
+      "path": "skills/software-engineering/debugging/debug/SKILL.md",
+      "description": "Diagnose software defects through reproduction-first hypothesis logs, root-cause isolation, minimal patches, async/PWA race checks and regression verification. Use @debug or /debug.",
+      "triggers": [
+        "@debug",
+        "/debug",
+        "debug this bug",
+        "root cause analysis bug",
+        "reproduce and fix bug",
+        "minimal diff bugfix",
+        "race condition debugging",
+        "regression fix"
+      ],
+      "tags": [
+        "debugging",
+        "software-engineering",
+        "verification"
+      ],
+      "outputs": [
+        "source-code",
+        "markdown",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "delegate",
+        "max",
+        "review",
+        "live-browser-qa"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-inspection",
+          "shell-execution",
+          "file-creation",
+          "artifact-verification"
+        ],
+        "fallback": "Static root-cause trace and minimal proposed diff; STATIC-TRACE ONLY (REPRO & REGRESSION UNEXECUTED)."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/software-engineering/debugging/debug/references/reproduction-and-hypothesis-log.md",
+        "skills/software-engineering/debugging/debug/references/async-state-and-pwa-races.md",
+        "skills/software-engineering/debugging/debug/references/audit-protocol.md"
+      ],
+      "adapters": {
+        "antigravity": "skills/software-engineering/debugging/debug/adapters/antigravity.md",
+        "codex": "skills/software-engineering/debugging/debug/adapters/codex.md",
+        "gemini-task": "skills/software-engineering/debugging/debug/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Debug",
+        "short_description": "Reproduction-first debugging and minimal-diff fixes",
+        "default_prompt": "Use $debug for reproduction-first debugging and minimal-diff fixes.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/software-engineering/debugging/debug/agents/openai.yaml"
       }
     }
   ]

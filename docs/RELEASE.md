@@ -8,7 +8,7 @@ The v0.7.0 baseline is c5c08751b0827d2de5ff996b1315ac2e589bdf86. The implementat
 
 Before merging or tagging, run:
 
-    python3 scripts/validate_registry.py --check-triggers --format json
+    python3 scripts/validate_registry.py --strict --check-triggers --format json
     python3 -m unittest discover -s tests -v
     python3 scripts/package_skill.py --all --platform gemini-task --format dir --output-dir /tmp/ariz31_staged
     python3 scripts/package_skill.py --all --platform gemini-task --format zip --output-dir /tmp/ariz31_zip
@@ -30,3 +30,7 @@ Validate registry and routing fixtures, run stdlib unittest acceptance suite, st
 ## Structural interoperability verification
 
 Run python3 examples/beam_benchmark.py > /tmp/structural_model.v1.json and python3 scripts/validate_structural_model.py /tmp/structural_model.v1.json. The example is educational, not an accepted engineering design. See [engineering workflow](ENGINEERING_WORKFLOW.md). Strict registry validation permits declared contextual composition edges, not required dependency cycles.
+
+## v1.4.0 release gate
+
+Run `python3 examples/rc_beam_column_benchmark.py > /tmp/rc-model.json` and `python3 scripts/validate_structural_model.py /tmp/rc-model.json`. This example is a limited educational check, not full NSCP compliance. Run `python3 scripts/package_skill.py --pack core --dry-run` and `python3 scripts/package_skill.py --pack ce --exclude sim --dry-run`. On a clean committed candidate run `python3 scripts/build_dist.py --tag v1.4.0 --packs --output-dir /tmp/v140-dist`; verify both checksum manifests. Verify script permissions and hashes, invalid inputs, all deterministic aliases, and real-host semantic behavior separately. Do not tag or publish before merge authorization and verified CI.

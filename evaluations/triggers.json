@@ -42,7 +42,7 @@
     },
     {
       "id": "TRG-004",
-      "category": "alias",
+      "category": "conditional_dependency",
       "prompt": "/reviewer Audit this FastAPI repo for security issues",
       "expected_mode": "execute",
       "expected_skills": [
@@ -51,7 +51,8 @@
       ],
       "forbidden_skills": [
         "max"
-      ]
+      ],
+      "notes": "Runtime multi-file review activates Delegate; deterministic alias coverage is tested separately."
     },
     {
       "id": "TRG-005",
@@ -126,8 +127,7 @@
       "prompt": "@review Audit the attached contractor BOQ spreadsheet without modifying it",
       "expected_mode": "execute",
       "expected_skills": [
-        "review",
-        "delegate"
+        "review"
       ],
       "forbidden_skills": [
         "estimate"
@@ -188,8 +188,7 @@
       "prompt": "Use ariz31/skills to complete my request: audit this Python script",
       "expected_mode": "execute",
       "expected_skills": [
-        "review",
-        "delegate"
+        "review"
       ],
       "forbidden_skills": []
     },
@@ -199,7 +198,6 @@
       "prompt": "install ariz31/skills estimate",
       "expected_mode": "install",
       "expected_skills": [
-        "delegate",
         "estimate"
       ],
       "forbidden_skills": [
@@ -414,7 +412,6 @@
       "expected_mode": "execute",
       "expected_skills": [
         "structural",
-        "delegate",
         "estimate"
       ],
       "forbidden_skills": []
@@ -672,7 +669,6 @@
       "prompt": "@review @analyze Audit this statistical report read-only",
       "expected_mode": "execute",
       "expected_skills": [
-        "delegate",
         "review",
         "analyze"
       ],
@@ -838,6 +834,357 @@
       "forbidden_skills": [
         "delegate"
       ]
+    },
+    {
+      "id": "TRG-070",
+      "category": "explicit_command",
+      "prompt": "@process process flowchart",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "process"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-071",
+      "category": "explicit_command",
+      "prompt": "/process process flowchart",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "process"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-072",
+      "category": "explicit_command",
+      "prompt": "$process process flowchart",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "process"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-073",
+      "category": "semantic_positive",
+      "prompt": "process flowchart",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "process"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-074",
+      "category": "explicit_command",
+      "prompt": "@zip-present classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-075",
+      "category": "explicit_command",
+      "prompt": "/zip-present classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-076",
+      "category": "explicit_command",
+      "prompt": "$zip-present classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-077",
+      "category": "alias",
+      "prompt": "@zipresent classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-078",
+      "category": "alias",
+      "prompt": "/zipresent classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-079",
+      "category": "semantic_positive",
+      "prompt": "classroom quiz slideshow",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "zip-present"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-080",
+      "category": "explicit_command",
+      "prompt": "@pr-audit audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-081",
+      "category": "explicit_command",
+      "prompt": "/pr-audit audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-082",
+      "category": "explicit_command",
+      "prompt": "$pr-audit audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-083",
+      "category": "alias",
+      "prompt": "@praudit audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-084",
+      "category": "alias",
+      "prompt": "/praudit audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-085",
+      "category": "semantic_positive",
+      "prompt": "audit last 5 merged prs",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-086",
+      "category": "explicit_command",
+      "prompt": "@lit-review literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-087",
+      "category": "explicit_command",
+      "prompt": "/lit-review literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-088",
+      "category": "explicit_command",
+      "prompt": "$lit-review literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-089",
+      "category": "alias",
+      "prompt": "@litreview literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-090",
+      "category": "alias",
+      "prompt": "/litreview literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-091",
+      "category": "semantic_positive",
+      "prompt": "literature review",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-092",
+      "category": "explicit_command",
+      "prompt": "@manuscript research manuscript",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "manuscript"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-093",
+      "category": "explicit_command",
+      "prompt": "/manuscript research manuscript",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "manuscript"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-094",
+      "category": "explicit_command",
+      "prompt": "$manuscript research manuscript",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "manuscript"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-095",
+      "category": "semantic_positive",
+      "prompt": "research manuscript",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "manuscript"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-096",
+      "category": "explicit_command",
+      "prompt": "@debug debug this bug",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "debug"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-097",
+      "category": "explicit_command",
+      "prompt": "/debug debug this bug",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "debug"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-098",
+      "category": "explicit_command",
+      "prompt": "$debug debug this bug",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "debug"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-099",
+      "category": "semantic_positive",
+      "prompt": "debug this bug",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "debug"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-100",
+      "category": "alias",
+      "prompt": "/reviewer Audit this one file",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-101",
+      "category": "alias",
+      "prompt": "@PRAudit inspect merged changes",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "pr-audit"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-102",
+      "category": "negative_non_trigger",
+      "prompt": "Explain what a literature review is",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "lit-review"
+      ]
+    },
+    {
+      "id": "TRG-103",
+      "category": "composition",
+      "prompt": "@manuscript @lit-review draft from verified sources",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "manuscript",
+        "lit-review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-104",
+      "category": "read_only_guard",
+      "prompt": "@debug diagnose only, do not edit",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "debug"
+      ],
+      "forbidden_skills": []
     }
   ]
 }

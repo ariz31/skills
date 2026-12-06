@@ -42,7 +42,7 @@ jobs:
             test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$(git rev-parse HEAD)"
             git merge-base --is-ancestor HEAD origin/main
           fi
-          python3 scripts/validate_registry.py --check-triggers
+          python3 scripts/validate_registry.py --strict --check-triggers
           python3 -m unittest discover -s tests -v
           python3 scripts/build_dist.py --tag "$TAG" --output-dir "$RUNNER_TEMP/bundle"
           (cd "$RUNNER_TEMP/bundle/dist" && sha256sum -c SHA256SUMS.txt)
