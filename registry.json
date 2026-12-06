@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "router": "ROUTER.md",
   "categories": [
     {
