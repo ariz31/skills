@@ -7,6 +7,8 @@ description: "Diagnose software defects through reproduction-first hypothesis lo
 
 Diagnose and remediate software defects with reproduction-first evidence. Read-only by default; source edits, branch changes and deployment need authorization. Use explicit Debug or substantive defect investigation; merged-range audit belongs to PR Audit and live browser-specific checks to Live Browser QA.
 
+Run `ask` first if reproduction scope or mutation authority is ambiguous. Use `delegate` for multi-component isolation, `max` for two-cycle verification, `review` for read-only diff critique, and `live-browser-qa` for browser runtime checks.
+
 ## Workflow
 1. Pin code revision, environment and actual observed failure. Define expected behavior and user-excluded checks. Reproduce minimal failing case before patching when permitted.
 2. Build numbered Hypothesis Log with CONFIRMED, REFUTED or INCONCLUSIVE states. Trace actual implementation and falsify alternatives. Follow [reproduction guide](references/reproduction-and-hypothesis-log.md).
