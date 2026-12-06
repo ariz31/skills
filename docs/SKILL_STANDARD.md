@@ -10,14 +10,14 @@ Every active skill has a globally unique lowercase kebab-case ID and a SKILL.md 
 - Inputs, constraints, assumptions and expected deliverables.
 - Ordered execution procedure with evidence requirements.
 - Quality gates, critical defects, fallback and failure recovery.
-- Platform differences only where material.
+- Platform differences only where material. Adapters are host deltas: invocation/tools, execution limits, conditional fallback. Never repeat the shared invariant preamble.
 - References and dependencies using canonical skill IDs for cross-skill dependencies and package-local relative paths.
 
 For engineering skills, require units, governing equations, applicability, assumptions, independent numerical checks where feasible, and authoritative standards/edition when relevant. Never fabricate clauses or claim professional certification. Educational skills must specify learner level, objectives, accuracy and alignment of assessments. Artifact skills must validate the actual output, not merely its description.
 
 ## Registry contract (schema version 1)
 
-Each skill entry includes id, name, version, status, category, subcategory, path, description, triggers, tags, outputs, required_dependencies, optional_dependencies, capabilities, platforms, references, and adapters. Paths are repository-relative. Versions use semantic versioning. Status is active, draft, or deprecated. Only active skills are selectable; required dependencies of active skills must also be active. Category and subcategory must exist in categories. Dependency IDs must exist; required dependency graph must be acyclic. Platform keys must correspond to documented profiles. No duplicated IDs or broken paths.
+Each skill entry includes id, name, version, status, category, subcategory, path, description, triggers, tags, outputs, required_dependencies, optional_dependencies, capabilities, platforms, references, adapters, and optional scripts (registered Python helper paths). Paths are repository-relative. Versions use semantic versioning. Status is active, draft, or deprecated. Only active skills are selectable; required dependencies of active skills must also be active. Category and subcategory must exist in categories. Dependency IDs must exist; required dependency graph must be acyclic. Platform keys must correspond to documented profiles. No duplicated IDs or broken paths. Registry-owned packs declare descriptions and active skills; policies define explicit-only invocation, shared contracts, contextual composition and optional pack exemptions.
 
 ## Maintenance checklist
 
@@ -32,3 +32,5 @@ Native installation is optional and user-controlled. The portable source is cano
 ## Cross-host portability
 
 Agent Skills frontmatter: name <=64 characters, description 1–1024 characters; aim for <=220 characters for new catalog entries. Registry schema 1 permits additive codex metadata (display_name, short_description, optional default_prompt, allow_implicit_invocation, openai_yaml). V13 verifies adapter/platform alignment, V15 verifies metadata parity and explicit-only policy, V16 checks the 8,000-character catalog budget (80% warning; this is a local estimate, host context framing varies). V12 rejects escaped, repo-root and broken local links, including reference-style Markdown and repo-governance paths in prose. Use package-local references; central invariants are injected at packaging. Packaging supports antigravity and codex, --exclude with --all, --layout flat/plugin, optional invariant and YAML emission, and SHA-256 manifests.
+
+V17 validates pack coverage and registry policy consistency. V18 checks Ultra catalog coverage; V19 checks Gemini Task matrix and coordinator parity; V20 requires canonical optional dependency mentions; V21 requires package-local links to every registered reference and script. V13 rejects unconditional verbatim fallback and duplicated invariant preambles. Trigger evaluations distinguish deterministic routes from schema-only behavioral cases.
