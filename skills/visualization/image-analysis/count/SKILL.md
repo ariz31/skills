@@ -46,4 +46,4 @@ Count clearly identifiable target objects in an uploaded image, draw high-contra
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
-Use packaged render_overlay.py for deterministic arithmetic or rendering as applicable. Inspect the actual evidence; a successful helper does not certify scope, identity or completeness.
+Use packaged [scripts/render_overlay.py](scripts/render_overlay.py) for deterministic arithmetic or rendering as applicable. Inspect the actual evidence; a successful helper does not certify scope, identity or completeness.
