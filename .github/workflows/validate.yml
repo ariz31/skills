@@ -59,6 +59,14 @@ jobs:
       - name: Run positive and negative acceptance tests
         run: python3 -m unittest discover -s tests -v
 
+      - name: Install browser smoke dependencies
+        run: |
+          python3 -m pip install "playwright==1.56.0"
+          python3 -m playwright install chromium
+
+      - name: Verify Interview browser behavior
+        run: python3 tests/browser/interview_smoke.py
+
       - name: Verify acceptance suite on read-only source
         run: |
           set -euo pipefail
