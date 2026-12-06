@@ -367,7 +367,11 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                     if token in commands and commands[token] != k: issue("V14","duplicate command "+token,k)
                     commands[token] = k
     # Validate the registry-owned distribution and invocation policies.
-    if "packs" in registry or "policies" in registry:
+    version = registry.get("version", "")
+    requires_policy = isinstance(version, str) and SEMVER.fullmatch(version) and tuple(map(int, version.split("."))) >= (1, 5, 0)
+    if requires_policy or "packs" in registry or "policies" in registry:
+        for key in ("explicit_only", "shared_contracts", "contextual_composition"):
+            if key not in policies: issue("V17", "missing policy: " + key)
         active = {k for k, s in skills.items() if s.get("status") == "active"}
         packs = registry.get("packs")
         covered = set()
@@ -468,10 +472,73 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
     for md in (root / "skills").rglob("*.md"):
         if not any(md.resolve().is_relative_to(d) for d in valid_dirs.values()):
             issue("V12", "Markdown outside registered skill package", path=md)
-    registered_scripts = {resolve_path(root, p) for entry in skills.values() for p in entry.get("scripts", []) if isinstance(p, str) and (root / p).is_file() and (root / p).resolve().is_relative_to(root)}
+    registered_scripts = set()
+    for entry in skills.values():
+        for path in entry.get("scripts", []):
+            try:
+                registered_scripts.add(resolve_path(root, path))
+            except (ValueError, OSError):
+                pass  # The registered-path validation has already reported this defect.
     for py in (root / "skills").rglob("*.py"):
         if py.resolve() not in registered_scripts:
             issue("V12", "Python script outside registered skill scripts", path=py)
+    # Enforce active-catalog, host matrix, composition and local-link parity.
+    active = {k for k, entry in skills.items() if entry.get("status") == "active"}
+    if "ultra" in active:
+        ultra = skills["ultra"]
+        uncovered = active - {"ultra"} - set(ultra["required_dependencies"] + ultra["optional_dependencies"])
+        if uncovered:
+            issue("V18", "ultra missing active skills: " + ", ".join(sorted(uncovered)), "ultra")
+    matrix = root / "platforms/gemini-task.md"
+    if matrix.is_file():
+        try:
+            matrix_text = matrix.read_text(encoding="utf-8")
+            for k in sorted(active):
+                adapter = skills[k]["adapters"].get("gemini-task")
+                if not adapter: continue
+                rows = [line for line in matrix_text.splitlines() if line.startswith("| " + chr(96) + k + chr(96) + " |")]
+                if len(rows) != 1 or "(../" + adapter + ")" not in rows[0]:
+                    issue("V19", "missing, duplicate or incorrect Gemini Task matrix row", k, matrix)
+            coordinator = next((line for line in matrix_text.splitlines() if "never nest sub-agents" in line.lower()), "")
+            for k in sorted(active & {"delegate", "max", "ultra"}):
+                if not re.search(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", coordinator):
+                    issue("V19", "missing top-level coordinator: " + k, path=matrix)
+        except (OSError, UnicodeError) as exc:
+            issue("V19", str(exc), path=matrix)
+    for k in sorted(active):
+        entry = skills[k]
+        directory = valid_dirs.get(k)
+        if directory is None: continue
+        try:
+            body = prose((directory / "SKILL.md").read_text(encoding="utf-8"))
+        except (OSError, UnicodeError):
+            continue
+        if k != "ultra":
+            for dep in entry["optional_dependencies"]:
+                if not re.search(r"(?<![a-z0-9-])" + re.escape(dep) + r"(?![a-z0-9-])", body, re.I):
+                    issue("V20", "optional dependency not mentioned in canonical skill: " + dep, k)
+        for ref in entry["references"] + entry.get("scripts", []):
+            try:
+                relative = resolve_path(root, ref).relative_to(directory).as_posix()
+            except (ValueError, OSError):
+                continue
+            if "(" + relative + ")" not in body:
+                issue("V21", "registered reference or script missing package-local link: " + relative, k)
+        caps = entry.get("capabilities")
+        fallback = caps.get("fallback") if isinstance(caps, dict) else None
+        for adapter in entry["adapters"].values():
+            try:
+                path = resolve_path(root, adapter)
+                text = prose(path.read_text(encoding="utf-8"))
+            except (ValueError, OSError, UnicodeError):
+                continue
+            if "Apply the canonical workflow and shared invariants." in text:
+                issue("V13", "duplicated invariant preamble; adapters must contain host deltas only", k, path)
+            if isinstance(fallback, str) and fallback:
+                for match in re.finditer(re.escape(fallback), text):
+                    prefix = re.split(r"[.\n!?]", text[:match.start()])[-1]
+                    if not re.search(r"\b(?:if|when|without|unavailable|absent|fallback)\b", prefix + match.group(), re.I):
+                        issue("V13", "unconditional registry fallback in host adapter", k, path)
     triggers_routed = triggers_schema_only = 0
     if trigger_file is not None:
         try:
