@@ -31,6 +31,8 @@ def validate_model(model, max_force_residual=1e-2, max_moment_residual=1e-2):
     lengths, areas = {}, {}
     def number(v):
         return type(v) in (int, float) and math.isfinite(v)
+    for maximum in (max_force_residual, max_moment_residual):
+        require(number(maximum) and maximum >= 0, "invalid equilibrium tolerance")
     for m in g["members"]:
         require(m["start_node"] in nodes and m["end_node"] in nodes and m["start_node"] != m["end_node"],"invalid member connectivity")
         require(m["material_id"] in materials,"unknown material")
@@ -78,13 +80,24 @@ def validate_model(model, max_force_residual=1e-2, max_moment_residual=1e-2):
     if model["project_meta"]["analysis_status"] == "verified":
         require(bool(results["members"]),"verified model missing results")
         require(bool(model["member_designs"]), "verified model missing designs")
+        require(bool(combinations) and seen == {(m, c) for m in members for c in combinations},
+                "verified model missing member/combination results")
+        for item in results["members"]:
+            x = item["x"]
+            length = lengths.get(item["member_id"])
+            if x and length is not None and all(number(v) for v in x):
+                require(abs(x[0]) <= 1e-6 and abs(x[-1] - length) <= 1e-6,
+                        "verified model missing member endpoint stations")
+        for design in model["member_designs"]:
+            require((design["member_id"], design["governing_demand"]["combination_id"]) in seen,
+                    "governing design result missing")
         require(all(number(d["dcr"]) and 0 <= d["dcr"] <= 1 for d in model["member_designs"]), "verified model has failed DCR")
         require(all(number(d["Delta_M"]) and number(d["limit"]) and abs(d["Delta_M"]) <= d["limit"] and d["limit"] > 0 for d in results["story_drifts"]), "verified model exceeds drift limit")
         residual = results["equilibrium_residual"]
         for field, maximum in (("force_kN", max_force_residual), ("moment_kNm", max_moment_residual)):
             v = residual[field]
-            require(number(v) and 0 <= v <= maximum, "verified model exceeds equilibrium residual: " + field)
-        require({d["member_id"] for d in model["member_designs"]} == {q["member_id"] for q in model["quantity_takeoff"]}, "verified takeoff/design member mismatch")
+            require(number(v) and number(maximum) and 0 <= v <= maximum, "verified model exceeds equilibrium residual: " + field)
+        require({d["member_id"] for d in model["member_designs"]} == {q["member_id"] for q in model["quantity_takeoff"]} == members, "verified takeoff/design member mismatch")
         for q in model["quantity_takeoff"]:
             key = q["member_id"]
             volume = q["concrete_m3"]
@@ -101,7 +114,7 @@ if __name__ == "__main__":
     try:
         with open(args.model_file, encoding="utf-8") as f:
             errors = validate_model(json.load(f))
-    except (KeyError, TypeError, ValueError, OSError, IndexError) as e:
+    except (KeyError, TypeError, ValueError, OSError, IndexError, OverflowError) as e:
         errors = [str(e)]
     print(json.dumps({"status":"fail" if errors else "pass","errors":errors}))
     sys.exit(bool(errors))
