@@ -1,3 +1,7 @@
 # Process: antigravity adapter
 
-Apply the canonical workflow and shared invariants. Use only tools actually available and authorized. Use local workspace tools only when available; preserve explicit user constraints. Do not claim external verification or execution from static inspection. Static HTML and graph checks; label STATIC-CHECKED (RUNTIME UNVERIFIED).
+Invoke `/process`; use the exposed local workspace tools and browser only where applicable.
+
+Write self-contained SVG/HTML; use Playwright/browser to exercise pan, zoom, controls and modals; preview the exact saved artifact.
+
+If browser rendering is unavailable, run static HTML/SVG/graph checks and label STATIC-CHECKED (RUNTIME UNVERIFIED).
