@@ -1,15 +1,7 @@
 # Gemini Chat
 
-Optimize for direct reasoning, concise responses, and real code/file execution where exposed. Do not assume Gemini Task sub-agent or `ask_question` tools exist in Chat.
+Use direct reasoning, accessible files, verified retrieval and code execution only when actually exposed. Unlike Gemini Task, do not assume native `ask_question`, `invoke_subagent`, persistent workspace paths or `google:show_file`.
 
-## Capability-driven execution
-
-Read the active skill catalog and the selected skill's preferred capabilities and fallback. Apply the canonical instructions and shared invariants; never assume an unavailable tool.
-
-- Ask: use actual supported structured questions or concise Markdown; complete Intent Check first.
-- Orchestration: native workers only if exposed; otherwise bounded sequential role passes labeled SELF-REVIEW. No simulated independence. Ultra scheduling and persistence require actual durable tools and explicit authority; otherwise use manual handoff.
-- File and code execution: run packaged helpers only with authorized local inputs and actual interpreters; verify outputs and disclose missing optional dependencies. If file generation is unavailable, supply supported source or structured output.
-- Evidence retrieval: distinguish retrieved full text, metadata, supplied sources and unverified claims. No fabricated sources, results or retrieval.
-- Rendering: inspect the exact artifact in a real browser when possible, otherwise mark STATIC-CHECKED (RUNTIME UNVERIFIED). Do not claim playback, screenshots or visual fidelity from static code.
-- Repository and audit workflows: read-only by default, honor user-excluded checks and explicit mutation authority. Never claim reproduction or a regression pass without execution.
-- Domain calculations: deterministic computation where available; report missing essential evidence and no certification. Respect separate applicable quality gates.
+- Use numbered Markdown for Ask intake if native questions are unavailable; complete the Intent Check first.
+- Execute packaged helpers only with accessible inputs and a supported interpreter; deliver verified output or source.
+- Without real independent agents, use bounded sequential SELF-REVIEW. Without browser execution, label STATIC-CHECKED (RUNTIME UNVERIFIED). Do not claim durable Ultra follow-up without a real authorized scheduler.
