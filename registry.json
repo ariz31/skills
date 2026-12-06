@@ -1807,5 +1807,171 @@
         "openai_yaml": "skills/software-engineering/debugging/debug/agents/openai.yaml"
       }
     }
-  ]
+  ],
+  "packs": {
+    "core": {
+      "description": "Core coordination and review",
+      "skills": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "compact",
+        "review"
+      ]
+    },
+    "ce": {
+      "description": "Civil engineering design, simulation and estimating",
+      "skills": [
+        "ask",
+        "delegate",
+        "structural",
+        "estimate",
+        "sim",
+        "3d",
+        "handout",
+        "msdeck"
+      ]
+    },
+    "dev": {
+      "description": "Software engineering and quality assurance",
+      "skills": [
+        "ask",
+        "delegate",
+        "review",
+        "pr-audit",
+        "debug",
+        "live-browser-qa",
+        "process",
+        "compact"
+      ]
+    },
+    "research": {
+      "description": "Research analysis, synthesis and publication",
+      "skills": [
+        "ask",
+        "delegate",
+        "analyze",
+        "lit-review",
+        "manuscript",
+        "handout",
+        "msdeck",
+        "process"
+      ]
+    },
+    "teaching": {
+      "description": "Instruction, assessment and visualization",
+      "skills": [
+        "ask",
+        "delegate",
+        "handout",
+        "msdeck",
+        "zip-present",
+        "animate",
+        "3d",
+        "sim",
+        "process",
+        "count"
+      ]
+    }
+  },
+  "policies": {
+    "explicit_only": [
+      "delegate",
+      "max",
+      "estimate",
+      "review",
+      "compact",
+      "ultra"
+    ],
+    "shared_contracts": {
+      "contracts/structural_model.v1.schema.json": [
+        "structural",
+        "sim",
+        "3d",
+        "estimate"
+      ]
+    },
+    "contextual_composition": {
+      "sim": [
+        "3d",
+        "animate",
+        "delegate",
+        "max",
+        "msdeck",
+        "ask",
+        "review",
+        "structural"
+      ],
+      "structural": [
+        "delegate",
+        "sim",
+        "3d",
+        "estimate",
+        "ask",
+        "review"
+      ],
+      "3d": [
+        "sim",
+        "structural"
+      ],
+      "animate": [
+        "sim"
+      ],
+      "delegate": [
+        "sim"
+      ],
+      "max": [
+        "sim"
+      ],
+      "msdeck": [
+        "sim"
+      ],
+      "estimate": [
+        "structural"
+      ],
+      "analyze": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "sim",
+        "msdeck",
+        "review",
+        "live-browser-qa"
+      ],
+      "handout": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "msdeck",
+        "structural",
+        "sim",
+        "review",
+        "live-browser-qa"
+      ],
+      "ultra": [
+        "ask",
+        "review",
+        "live-browser-qa",
+        "3d",
+        "animate",
+        "sim",
+        "structural",
+        "estimate",
+        "msdeck",
+        "count",
+        "analyze",
+        "handout",
+        "process",
+        "zip-present",
+        "pr-audit",
+        "lit-review",
+        "manuscript",
+        "debug"
+      ]
+    },
+    "pack_exempt": []
+  }
 }
