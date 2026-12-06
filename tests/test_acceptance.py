@@ -290,7 +290,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_pack_packaging_and_dependencies(self):
         args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
         report=subprocess.run(args,check=True,capture_output=True,text=True)
-        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","compact","review"})
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","compact","review","interview"})
         bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
         self.assertNotEqual(bad.returncode,0)
         self.assertIn("excluded required dependencies",bad.stderr)
