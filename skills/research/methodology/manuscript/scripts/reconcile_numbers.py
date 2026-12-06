@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import sys
 def reconcile(results, claims):
+    if not isinstance(results["results"], list) or not results["results"]:
+        raise ValueError("results must be nonempty")
     by_id={}
     for row in results["results"]:
         key=row["id"]
@@ -19,11 +21,12 @@ def reconcile(results, claims):
         key=claim["result_id"]
         val,places,unit=by_id[key]
         loc=claim["location"]
-        if not isinstance(loc,str) or not loc or loc in locations: raise ValueError("missing or repeated occurrence location")
-        locations.add(loc)
-        actual=Decimal(str(claim["displayed"]))
+        if not isinstance(loc,str) or not loc or (key, loc) in locations: raise ValueError("missing or repeated occurrence location")
+        locations.add((key, loc))
+        raw_displayed=str(claim["displayed"]).strip()
+        actual=Decimal(raw_displayed)
         expected=val.quantize(Decimal(1).scaleb(-places),rounding=ROUND_HALF_UP)
-        if not actual.is_finite() or actual!=expected or claim["unit"]!=unit: raise ValueError("numeric/unit drift at "+loc)
+        if not actual.is_finite() or actual!=expected or raw_displayed != f"{expected:.{places}f}" or claim["unit"]!=unit: raise ValueError("numeric/precision/unit drift at "+loc)
         seen.add(key)
     if seen!=set(by_id): raise ValueError("unmapped results")
     return {"matched_occurrences":len(locations),"all_results_mapped":True,"manuscript_completeness_verified":False}
