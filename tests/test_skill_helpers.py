@@ -35,9 +35,17 @@ class HelperTests(unittest.TestCase):
         with self.assertRaises(ValueError): m.reconcile(results,claims)
     def test_estimate(self):
         m=load("estimate")
-        d={"lines":[{"id":"A","kind":"material","quantity":"3","rate":"20","waste_fraction":"0.1","purchase_quantity":"5","purchase_basis":"pack","amount":"100","taxable":True}],
+        d={"vat_rate":"0.12","lines":[{"id":"A","kind":"material","quantity":"3","rate":"20","waste_fraction":"0.1","purchase_quantity":"5","purchase_basis":"pack","amount":"100","taxable":True}],
            "bom":[{"purchase_quantity":"5","rate":"20"}],"summary":{"direct":"100","materials":"100","indirects":"0","vat":"12","total":"112"}}
         self.assertEqual(m.reconcile(d)["totals"]["total"],"112.00")
+        no_rate=dict(d); no_rate.pop("vat_rate")
+        with self.assertRaises(ValueError): m.reconcile(no_rate)
+        d["bom"][0]["amount"]="99"
+        with self.assertRaises(ValueError): m.reconcile(d)
+        d["bom"][0]["amount"]="100"
+        d["lines"][0]["waste_fraction"]="1"
+        with self.assertRaises(ValueError): m.reconcile(d)
+        d["lines"][0]["waste_fraction"]="0.1"
         d["summary"]["total"]="111"
         with self.assertRaises(ValueError): m.reconcile(d)
     def test_profile(self):
