@@ -87,3 +87,22 @@ class StructuralContractTests(unittest.TestCase):
         model = build_rc_model()
         model["member_designs"][0]["rho"] = 1.5
         self.assertTrue(list(validator.iter_errors(model)))
+
+    def test_verified_model_cannot_omit_members_or_endpoints(self):
+        model = build_rc_model()
+        model["project_meta"]["analysis_status"] = "verified"
+        # A complete fixture may pass contract checks, not engineering certification.
+        self.assertEqual(validate_model(model), [])
+        missing = copy.deepcopy(model)
+        missing["analysis_results"]["members"].pop()
+        self.assertIn("verified model missing member/combination results", validate_model(missing))
+        missing = copy.deepcopy(model)
+        missing["member_designs"].pop()
+        missing["quantity_takeoff"].pop()
+        self.assertIn("verified takeoff/design member mismatch", validate_model(missing))
+        missing = copy.deepcopy(model)
+        result = missing["analysis_results"]["members"][0]
+        for field in ("x", "V", "M", "P", "delta"):
+            result[field].pop()
+        self.assertIn("verified model missing member endpoint stations", validate_model(missing))
+        self.assertIn("invalid equilibrium tolerance", validate_model(model, max_force_residual=float("nan")))
