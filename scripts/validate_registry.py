@@ -15,7 +15,6 @@ MODES = set("execute clarify_first install sync update ordinary_assistance".spli
 
 
 CODEX_FIELDS = {"display_name","short_description","default_prompt","allow_implicit_invocation","openai_yaml"}
-EXPLICIT_ONLY = {"delegate","max","estimate","review","compact","ultra"}
 REPO_PATH = re.compile(r"(?<![\w/.:-])(?:(?:docs|platforms|scripts|skills|evaluations|tests)/[A-Za-z0-9._/-]+\.(?:md|json|py|ya?ml)|ROUTER\.md|registry\.json)(?![\w/-])")
 GOVERNANCE = {"docs/INVARIANTS.md","docs/INSTALLATION.md","docs/SKILL_STANDARD.md","docs/TAXONOMY.md","docs/RELEASE.md","ROUTER.md","registry.json"}
 
@@ -220,8 +219,20 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
         issue("V1", "invalid library version")
     check_path("V1", registry.get("router"))
     check_path("V6", "docs/INVARIANTS.md")
-    if any(isinstance(s,dict) and s.get("id") in ("sim","structural") for s in registry.get("skills",[]) if isinstance(registry.get("skills"),list)):
-        check_path("V6", "contracts/structural_model.v1.schema.json")
+    policies = registry.get("policies", {})
+    if not isinstance(policies, dict):
+        issue("V17", "policies must be an object")
+        policies = {}
+    explicit_only = policies.get("explicit_only", [])
+    if not string_list(explicit_only):
+        issue("V17", "invalid explicit_only policy")
+        explicit_only = []
+    shared_contracts = policies.get("shared_contracts", {})
+    if not isinstance(shared_contracts, dict):
+        issue("V17", "invalid shared_contracts policy")
+        shared_contracts = {}
+    for contract in shared_contracts:
+        check_path("V17", contract)
     cats = {}
     category_list = registry.get("categories")
     if not isinstance(category_list, list) or not category_list:
@@ -328,7 +339,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                         issue("V15","invalid codex."+field,k)
                 if type(codex.get("allow_implicit_invocation")) is not bool:
                     issue("V15","implicit invocation policy must be boolean",k)
-                if k in EXPLICIT_ONLY and codex.get("allow_implicit_invocation") is not False:
+                if k in explicit_only and codex.get("allow_implicit_invocation") is not False:
                     issue("V15","explicit-only policy required",k)
                 if file:
                     expected=file.parent/"agents/openai.yaml"
@@ -355,6 +366,43 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                     token = token.lower()
                     if token in commands and commands[token] != k: issue("V14","duplicate command "+token,k)
                     commands[token] = k
+    # Validate the registry-owned distribution and invocation policies.
+    if "packs" in registry or "policies" in registry:
+        active = {k for k, s in skills.items() if s.get("status") == "active"}
+        packs = registry.get("packs")
+        covered = set()
+        if not isinstance(packs, dict) or not packs:
+            issue("V17", "packs must be a nonempty object")
+        else:
+            for name, pack in packs.items():
+                if not ID.fullmatch(name) or not isinstance(pack, dict):
+                    issue("V17", "invalid pack: " + name)
+                    continue
+                selected = pack.get("skills")
+                if not isinstance(pack.get("description"), str) or not pack["description"].strip() or not string_list(selected) or not selected:
+                    issue("V17", "invalid pack description or skills: " + name)
+                    continue
+                if len(set(selected)) != len(selected) or set(selected) - active:
+                    issue("V17", "duplicate or inactive pack members: " + name)
+                covered.update(selected)
+        exempt = policies.get("pack_exempt", [])
+        if not string_list(exempt) or set(exempt) - active:
+            issue("V17", "invalid pack_exempt policy")
+            exempt = []
+        if active - covered - set(exempt):
+            issue("V17", "active skills absent from packs: " + ", ".join(sorted(active - covered - set(exempt))))
+        if set(explicit_only) - active:
+            issue("V17", "unknown or inactive explicit-only skills")
+        for contract, consumers in shared_contracts.items():
+            if not string_list(consumers) or not consumers or set(consumers) - active:
+                issue("V17", "invalid shared contract consumers: " + contract)
+        contextual_policy = policies.get("contextual_composition", {})
+        if not isinstance(contextual_policy, dict):
+            issue("V17", "invalid contextual composition policy")
+        else:
+            for k, dependencies in contextual_policy.items():
+                if k not in skills or not string_list(dependencies) or set(dependencies) - set(skills[k]["optional_dependencies"]):
+                    issue("V17", "contextual composition must be declared optional dependencies: " + k)
     for k,s in skills.items():
         for dep in s["required_dependencies"] + s["optional_dependencies"]:
             if dep == k or dep not in skills: issue("V9","invalid dependency "+dep,k)
@@ -370,15 +418,11 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
         # is advisory; only required dependency cycles are a hard V11 error.
         try:
             # Explicit contextual composition links never recursively install or dispatch.
-            contextual = {
-                "sim": {"3d", "animate", "delegate", "max", "msdeck", "ask", "review", "structural"},
-                "structural": {"delegate", "sim", "3d", "estimate", "ask", "review"},
-                "3d": {"sim", "structural"}, "animate": {"sim"}, "delegate": {"sim"},
-                "max": {"sim"}, "msdeck": {"sim"}, "estimate": {"structural"},
-                "analyze": {"ask", "delegate", "max", "ultra", "sim", "msdeck", "review", "live-browser-qa"},
-                "handout": {"ask", "delegate", "max", "ultra", "msdeck", "structural", "sim", "review", "live-browser-qa"},
-                "ultra": {"analyze", "handout"},
-            }
+            contextual = policies.get("contextual_composition", {})
+            if not isinstance(contextual, dict):
+                issue("V17", "invalid contextual_composition policy")
+                contextual = {}
+            contextual = {k: values for k, values in contextual.items() if string_list(values)}
             advisory = {k: {**s, "optional_dependencies": [
                 d for d in s["optional_dependencies"] if d not in contextual.get(k, set())
             ]} for k, s in skills.items()}
