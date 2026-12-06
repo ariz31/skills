@@ -29,4 +29,6 @@ Optimize for autonomous deliverable execution, isolated worker scopes, shared wo
 | `manuscript` | [adapter](../skills/research/methodology/manuscript/adapters/gemini-task.md) | view_file, execute_bash for numeric reconciliation and compiled-output inspection | Reconcile supplied data only; disclose unverified claims |
 | `debug` | [adapter](../skills/software-engineering/debugging/debug/adapters/gemini-task.md) | execute_bash for reproduction and regression tests, view_file for pinned source | STATIC-TRACE ONLY; reproduction and regression unexecuted |
 
+| `interview` | [adapter](../skills/core/discovery/interview/adapters/gemini-task.md) | Context gate via chat/ask_question; execute_bash and google:show_file for offline HTML | Inline HTML or structured chat; disclose unverified runtime |
+
 Do not install or overwrite native skills unless explicitly requested. Keep one top-level coordinator for `delegate`/`max`/`ultra`; never nest sub-agents.
