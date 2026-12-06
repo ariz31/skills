@@ -44,3 +44,5 @@ Perform evidence-based, read-only-by-default quality assurance against a live we
 
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
+
+See [evaluation scenarios](evaluations/SCENARIOS.md).
