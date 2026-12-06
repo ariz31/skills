@@ -59,6 +59,16 @@ jobs:
       - name: Run positive and negative acceptance tests
         run: python3 -m unittest discover -s tests -v
 
+      - name: Verify acceptance suite on read-only source
+        run: |
+          set -euo pipefail
+          readonly_root=$(mktemp -d "$RUNNER_TEMP/readonly.XXXXXX")
+          trap 'chmod -R u+w "$readonly_root"; rm -rf "$readonly_root"' EXIT
+          mkdir "$readonly_root/repo"
+          git archive HEAD | tar -x -C "$readonly_root/repo"
+          chmod -R a-w "$readonly_root/repo"
+          (cd "$readonly_root/repo" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v)
+
       - name: Smoke-test deterministic skill packaging (dir & zip)
         run: |
           for platform in gemini-task chatgpt-work antigravity codex portable; do
