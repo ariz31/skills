@@ -630,14 +630,14 @@
               "number",
               "null"
             ],
-            "minimum": 0
+            "minimum": 0, "maximum": 1
           },
           "rho_g": {
             "type": [
               "number",
               "null"
             ],
-            "minimum": 0
+            "minimum": 0, "maximum": 1
           }
         },
         "required": [
