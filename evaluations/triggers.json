@@ -1497,6 +1497,128 @@
         "analyze"
       ],
       "forbidden_skills": []
+    },
+    {
+      "id": "TRG-133",
+      "category": "explicit_command",
+      "prompt": "@interview Plan a campus scheduling app",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview"
+      ],
+      "forbidden_skills": [
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-134",
+      "category": "explicit_command",
+      "prompt": "/interview",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview"
+      ],
+      "forbidden_skills": [
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-135",
+      "category": "explicit_command",
+      "prompt": "$interview Design a teaching workflow",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview"
+      ],
+      "forbidden_skills": [
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-136",
+      "category": "explicit_command",
+      "prompt": "@ask @interview Define a research portal",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask",
+        "interview"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-137",
+      "category": "explicit_command",
+      "prompt": "@interview @ultra Plan an application",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview",
+        "max",
+        "delegate",
+        "compact",
+        "ultra"
+      ],
+      "forbidden_skills": [
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-138",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills interview",
+      "expected_mode": "install",
+      "expected_skills": [
+        "interview"
+      ],
+      "forbidden_skills": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-139",
+      "category": "semantic_positive",
+      "prompt": "Create a multi-round interactive HTML requirements questionnaire for an offline grading tool",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview"
+      ],
+      "forbidden_skills": [
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-140",
+      "category": "negative_non_trigger",
+      "prompt": "Help me prepare for a job interview",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "interview"
+      ]
+    },
+    {
+      "id": "TRG-141",
+      "category": "negative_non_trigger",
+      "prompt": "Brainstorm three quick ideas and ask me a few focused questions",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask"
+      ],
+      "forbidden_skills": [
+        "interview"
+      ]
+    },
+    {
+      "id": "TRG-142",
+      "category": "negative_non_trigger",
+      "prompt": "Summarize the interview transcript",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "interview"
+      ]
     }
   ]
 }
