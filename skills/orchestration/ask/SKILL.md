@@ -30,7 +30,7 @@ PASS requires zero premature implementation, genuinely crucial concise questions
 
 If the user says “just go ahead” or “you decide,” lock disclosed defaults and proceed. For partial answers default secondary choices, disclose them, and cap clarification at 1–2 rounds unless a hard blocker remains. Never loop or interrogate. Three sharp questions beat eight mediocre ones.
 
-When composing, run Ask first and pass verified intent into downstream skills. Count domain-specific questions within the overall budget; for each domain cap C, ask at most max(0, C - domain_questions_already_asked) further questions. Never repeat answers or bypass confirmation.
+When composing, run Ask first and pass verified intent into downstream skills. Count domain-specific questions within the overall budget; for each domain cap C, ask at most max(0, C - domain_questions_already_asked) further questions. Never repeat answers or bypass confirmation. Hand off confirmed multi-stream implementation to `delegate` when parallel execution is selected.
 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
 
