@@ -23,3 +23,5 @@ Select the profile matching the actual host, then verify real tool availability 
 | Manual invocation | @skill or /skill | @skill or /skill | @skill or /skill | @skill or /skill | /skill; /handoff-compact | $skill or /skills |
 
 Common rules: verify real tools at runtime, honor authorization, load only relevant skills, never fabricate agents/tool outputs/links, and fall back to portable sequential execution with explicit `SELF-REVIEW` disclosure when native orchestration is absent.
+
+Interview has optimized Gemini Task, Codex and Antigravity adapters. Other hosts may use the canonical workflow, stdlib renderer when available, and disclosed chat fallback; this does not imply native installation or browser parity.
