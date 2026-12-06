@@ -287,11 +287,13 @@
     {
       "id": "TRG-024",
       "category": "negative_non_trigger",
-      "prompt": "Review my Python sorting function for Big-O performance bugs",
+      "prompt": "Explain the Big-O time and space complexity of Python's Timsort algorithm",
       "expected_mode": "ordinary_assistance",
       "expected_skills": [],
       "forbidden_skills": [
-        "live-browser-qa"
+        "live-browser-qa",
+        "review",
+        "debug"
       ]
     },
     {
@@ -695,8 +697,10 @@
       "expected_mode": "ordinary_assistance",
       "expected_skills": [],
       "forbidden_skills": [
-        "analyze"
-      ]
+        "analyze",
+        "debug"
+      ],
+      "notes": "Trivial inline Q&A, not a repository defect investigation."
     },
     {
       "id": "TRG-059",
@@ -868,12 +872,16 @@
     {
       "id": "TRG-073",
       "category": "semantic_positive",
-      "prompt": "process flowchart",
+      "prompt": "Map our end-to-end municipal building permit workflow into an interactive ISO/ANSI SVG flowchart with clickable step modals",
       "expected_mode": "execute",
       "expected_skills": [
         "process"
       ],
-      "forbidden_skills": []
+      "forbidden_skills": [
+        "3d",
+        "animate",
+        "msdeck"
+      ]
     },
     {
       "id": "TRG-074",
@@ -928,12 +936,15 @@
     {
       "id": "TRG-079",
       "category": "semantic_positive",
-      "prompt": "classroom quiz slideshow",
+      "prompt": "Build a 16:9 projected 15-item multiple-choice quiz slideshow for undergraduate statics with a silent auto-advancing timer and ZipGrade answer key",
       "expected_mode": "execute",
       "expected_skills": [
         "zip-present"
       ],
-      "forbidden_skills": []
+      "forbidden_skills": [
+        "msdeck",
+        "handout"
+      ]
     },
     {
       "id": "TRG-080",
@@ -988,12 +999,15 @@
     {
       "id": "TRG-085",
       "category": "semantic_positive",
-      "prompt": "audit last 5 merged prs",
+      "prompt": "Verify and audit the last five merged pull requests directly against this repository codebase and list concrete implementation fixes",
       "expected_mode": "execute",
       "expected_skills": [
         "pr-audit"
       ],
-      "forbidden_skills": []
+      "forbidden_skills": [
+        "live-browser-qa",
+        "debug"
+      ]
     },
     {
       "id": "TRG-086",
@@ -1048,12 +1062,15 @@
     {
       "id": "TRG-091",
       "category": "semantic_positive",
-      "prompt": "literature review",
+      "prompt": "Synthesize 2018-2026 peer-reviewed studies on seismic retrofitting of masonry buildings with PRISMA screening counts and verified DOIs",
       "expected_mode": "execute",
       "expected_skills": [
         "lit-review"
       ],
-      "forbidden_skills": []
+      "forbidden_skills": [
+        "manuscript",
+        "analyze"
+      ]
     },
     {
       "id": "TRG-092",
@@ -1088,12 +1105,15 @@
     {
       "id": "TRG-095",
       "category": "semantic_positive",
-      "prompt": "research manuscript",
+      "prompt": "Draft an IMRaD journal manuscript from our verified regression output with a claim-to-result reconciliation table and target journal checklist",
       "expected_mode": "execute",
       "expected_skills": [
         "manuscript"
       ],
-      "forbidden_skills": []
+      "forbidden_skills": [
+        "lit-review",
+        "handout"
+      ]
     },
     {
       "id": "TRG-096",
@@ -1128,12 +1148,15 @@
     {
       "id": "TRG-099",
       "category": "semantic_positive",
-      "prompt": "debug this bug",
+      "prompt": "Reproduce why our offline service worker drops queued form submissions after reconnect, log falsified hypotheses, and propose a minimal regression-tested patch",
       "expected_mode": "execute",
       "expected_skills": [
         "debug"
       ],
-      "forbidden_skills": []
+      "forbidden_skills": [
+        "pr-audit",
+        "live-browser-qa"
+      ]
     },
     {
       "id": "TRG-100",
@@ -1183,6 +1206,292 @@
       "expected_mode": "execute",
       "expected_skills": [
         "debug"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-105",
+      "category": "negative_non_trigger",
+      "prompt": "What is the difference between a process and a thread in Linux?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "process"
+      ]
+    },
+    {
+      "id": "TRG-106",
+      "category": "negative_non_trigger",
+      "prompt": "How do I unzip a password-protected .zip archive on Ubuntu?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "zip-present"
+      ]
+    },
+    {
+      "id": "TRG-107",
+      "category": "negative_non_trigger",
+      "prompt": "How do I write a concise pull request description template for my team?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "pr-audit",
+        "review"
+      ]
+    },
+    {
+      "id": "TRG-108",
+      "category": "negative_non_trigger",
+      "prompt": "What is the difference between IEEE and APA bibliography formats?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "manuscript",
+        "lit-review"
+      ]
+    },
+    {
+      "id": "TRG-109",
+      "category": "negative_non_trigger",
+      "prompt": "What does a NullPointerException mean conceptually in Java?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "debug"
+      ]
+    },
+    {
+      "id": "TRG-110",
+      "category": "explicit_command",
+      "prompt": "@delegate Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-111",
+      "category": "explicit_command",
+      "prompt": "/delegate Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-112",
+      "category": "alias",
+      "prompt": "/threejs-modeling Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "3d"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-113",
+      "category": "explicit_command",
+      "prompt": "/ask Apply the requested workflow.",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-114",
+      "category": "explicit_command",
+      "prompt": "@animate Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "animate"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-115",
+      "category": "explicit_command",
+      "prompt": "/animate Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "animate"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-116",
+      "category": "explicit_command",
+      "prompt": "/max Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-117",
+      "category": "explicit_command",
+      "prompt": "@msdeck Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "msdeck"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-118",
+      "category": "explicit_command",
+      "prompt": "/msdeck Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "msdeck"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-119",
+      "category": "explicit_command",
+      "prompt": "/review Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-120",
+      "category": "alias",
+      "prompt": "@reviewer Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "review"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-121",
+      "category": "explicit_command",
+      "prompt": "/estimate Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "estimate"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-122",
+      "category": "explicit_command",
+      "prompt": "/count Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "count"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-123",
+      "category": "explicit_command",
+      "prompt": "/live-browser-qa Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "live-browser-qa"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-124",
+      "category": "alias",
+      "prompt": "@browser-qa Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "live-browser-qa"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-125",
+      "category": "explicit_command",
+      "prompt": "@compact Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "compact"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-126",
+      "category": "alias",
+      "prompt": "@handoff-compact Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "compact"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-127",
+      "category": "explicit_command",
+      "prompt": "/sim Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "sim"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-128",
+      "category": "alias",
+      "prompt": "@simulate Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "sim"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-129",
+      "category": "explicit_command",
+      "prompt": "/structural Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-130",
+      "category": "explicit_command",
+      "prompt": "/ultra Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-131",
+      "category": "explicit_command",
+      "prompt": "/analyze Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "analyze"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-132",
+      "category": "alias",
+      "prompt": "@analysis Apply the requested workflow.",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "analyze"
       ],
       "forbidden_skills": []
     }
