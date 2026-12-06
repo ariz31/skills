@@ -168,7 +168,8 @@
       "expected_skills": [],
       "forbidden_skills": [
         "3d",
-        "animate"
+        "animate",
+        "ask"
       ]
     },
     {
@@ -596,7 +597,8 @@
       "expected_mode": "ordinary_assistance",
       "expected_skills": [],
       "forbidden_skills": [
-        "ultra"
+        "ultra",
+        "max"
       ]
     },
     {
@@ -824,7 +826,8 @@
       "expected_mode": "ordinary_assistance",
       "expected_skills": [],
       "forbidden_skills": [
-        "handout"
+        "handout",
+        "msdeck"
       ]
     },
     {
