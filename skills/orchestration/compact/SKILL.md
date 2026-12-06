@@ -32,3 +32,5 @@ Check exact anchors, latest-wins, tag honesty, dead-end/blocker completeness, se
 
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
+
+See [evaluation scenarios](evaluations/SCENARIOS.md).
