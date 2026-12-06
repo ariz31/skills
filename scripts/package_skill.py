@@ -56,6 +56,29 @@ def source_revision(root):
         return None
 
 
+def _fenced_segments(text):
+    """Yield (is_fenced, text) without modifying line endings."""
+    fence = None
+    current = []
+    for line in text.splitlines(keepends=True):
+        m = re.match(r"^\s{0,3}(\x60{3,}|~{3,})(.*)$", line.rstrip("\r\n"))
+        if fence is None and m:
+            if current:
+                yield False, "".join(current)
+            current = [line]
+            fence = m.group(1)
+        elif fence is not None:
+            current.append(line)
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not m.group(2).strip():
+                yield True, "".join(current)
+                current = []
+                fence = None
+        else:
+            current.append(line)
+    if current:
+        yield fence is not None, "".join(current)
+
+
 def package_files(root, s, target, platform, bundle, include_evals, emit_openai_yaml=False):
     directory=resolve_path(root,s["path"]).parent
     files={}
@@ -128,18 +151,21 @@ def package_files(root, s, target, platform, bundle, include_evals, emit_openai_
                 return ""
             return match.group(0)
 
-        body=re.sub(ref_pattern,rewrite_definition,body)
+        segments = [(fenced, segment if fenced else re.sub(ref_pattern, rewrite_definition, segment))
+                    for fenced, segment in _fenced_segments(body)]
         def rewrite_reference(match):
             label,key=match.groups()
             if " ".join((key or label).lower().split()) in missing:
                 return label+" (not bundled; see canonical repository)"
             return match.group(0)
-        body=re.sub(r"\[([^\]\n]+)\]\[([^\]\n]*)\]",rewrite_reference,body)
-        if missing:
-            body=re.sub(r"(?<![!\[])\[([^\]\n]+)\](?![\[(])",
-                lambda m: m.group(1)+" (not bundled; see canonical repository)"
-                    if " ".join(m.group(1).lower().split()) in missing else m.group(0),body)
-        body=re.sub(r"\[([^\]]+)\]\((?:<([^>\n]+)>|([^)\s]+))(?:\s+[^)]*)?\)",rewrite,body)
+        def rewrite_segment(segment):
+            segment=re.sub(r"\[([^\]\n]+)\]\[([^\]\n]*)\]",rewrite_reference,segment)
+            if missing:
+                segment=re.sub(r"(?<![!\[])\[([^\]\n]+)\](?![\[(])",
+                    lambda m: m.group(1)+" (not bundled; see canonical repository)"
+                        if " ".join(m.group(1).lower().split()) in missing else m.group(0),segment)
+            return re.sub(r"\[([^\]]+)\]\((?:<([^>\n]+)>|([^)\s]+))(?:\s+[^)]*)?\)",rewrite,segment)
+        body="".join(segment if fenced else rewrite_segment(segment) for fenced, segment in segments)
         # Verify remaining package-local link destinations after filtering.
         visible=prose(body)
         links=[a or b for a,b in re.findall(r"\]\((?:<([^>\n]+)>|([^)\s]+))(?:\s+[^)]*)?\)",visible)]
@@ -159,7 +185,7 @@ def main():
     group.add_argument("--all",action="store_true")
     group.add_argument("--pack",choices=sorted(PACKS))
     p.add_argument("--registry",type=Path,default=Path("registry.json"))
-    p.add_argument("--output-dir",type=Path,default=Path("/tmp/ariz31_staged"))
+    p.add_argument("--output-dir",type=Path,default=Path(tempfile.gettempdir()) / "ariz31_staged")
     p.add_argument("--format",choices=("dir","zip"),default="dir")
     p.add_argument("--platform",choices=SUPPORTED_PLATFORMS,default="portable")
     p.add_argument("--rename")
@@ -219,7 +245,10 @@ def main():
                 raise ValueError("unsupported skill platform: "+k+" / "+a.platform)
             if skills[k]["status"]!="active" and not (a.allow_draft and skills[k]["status"]=="draft"):
                 raise ValueError("non-active skill: "+k)
+        if a.output_dir.is_symlink(): raise ValueError("refuse symlink output: " + str(a.output_dir))
         out=a.output_dir.resolve()
+        if out == root or out.is_relative_to(root) or root.is_relative_to(out):
+            raise ValueError("unsafe output path: " + str(out))
         bundle=a.bundle_invariants if a.bundle_invariants is not None else a.platform in STANDALONE
         emit=a.emit_openai_yaml if a.emit_openai_yaml is not None else a.platform in OPENAI
         stage_root=out/"skills" if a.layout=="plugin" else out
@@ -233,10 +262,9 @@ def main():
             stage=stage_root/target
             archive=out/f"{target}-v{s['version']}.zip"
             # Never overwrite source paths or an ancestor of the repository.
-            protected = tuple(root / name for name in ("skills", "docs", "contracts", "examples", "scripts", "platforms", ".github", "evaluations", "tests", ".git"))
             for dest in (stage,archive):
                 resolved = dest.resolve()
-                if root.is_relative_to(resolved) or any(resolved.is_relative_to(p) or p.is_relative_to(resolved) for p in protected):
+                if resolved == root or resolved.is_relative_to(root) or root.is_relative_to(resolved):
                     raise ValueError("unsafe output path: "+str(dest))
                 if dest.is_symlink(): raise ValueError("refuse symlink output: "+str(dest))
             files=package_files(root,s,target,a.platform,bundle,a.include_evals,emit)
