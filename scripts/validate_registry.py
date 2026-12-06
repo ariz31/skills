@@ -54,7 +54,7 @@ def parse_openai_yaml(text):
         if key in data[section]: raise ValueError("duplicate YAML key")
         if raw in ("true","false"): value=raw=="true"
         elif raw.startswith('"'): value=json.loads(raw)
-        elif raw.startswith("'") and raw.endswith("'"): value=raw[1:-1].replace("''","'")
+        elif len(raw) >= 2 and raw.startswith("'") and raw.endswith("'"): value=raw[1:-1].replace("''","'")
         elif re.fullmatch(r"[A-Za-z$][^#\[\]{}:]*",raw): value=raw
         else: raise ValueError("unsupported YAML scalar")
         if type(value) not in (str,bool): raise ValueError("invalid YAML scalar type")
@@ -95,7 +95,7 @@ def frontmatter(text):
             except json.JSONDecodeError as exc:
                 raise ValueError("invalid quoted frontmatter") from exc
         elif value.startswith("'"):
-            if not value.endswith("'"):
+            if len(value) < 2 or not value.endswith("'"):
                 raise ValueError("invalid quoted frontmatter")
             value = value[1:-1].replace("''", "'")
         if not isinstance(value, str):
@@ -164,7 +164,11 @@ def deterministic_route(prompt, skills):
     if command:
         mode, tail = command.group(1).lower(), command.group(2)
         if tail:
-            targets = [aliases[x.lower().lstrip("@/$")] for x in re.split(r"[\s,]+", tail.strip()) if x]
+            tokens = [x.lower().lstrip("@/$") for x in re.split(r"[\s,]+", tail.strip()) if x]
+            for token in tokens:
+                if token not in aliases:
+                    raise ValueError("unknown skill or alias: " + token)
+            targets = [aliases[token] for token in tokens]
         elif mode == "install":
             targets = [k for k,s in skills.items() if s["status"] == "active"]
         else:
@@ -240,6 +244,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
         if not isinstance(s,dict):
             issue("V2","skill entry must be object")
             continue
+        s = dict(s)
         k = s.get("id")
         missing = FIELDS - s.keys()
         unknown=s.keys()-FIELDS-{"codex","scripts"}
@@ -419,6 +424,11 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
     for md in (root / "skills").rglob("*.md"):
         if not any(md.resolve().is_relative_to(d) for d in valid_dirs.values()):
             issue("V12", "Markdown outside registered skill package", path=md)
+    registered_scripts = {resolve_path(root, p) for entry in skills.values() for p in entry.get("scripts", []) if isinstance(p, str) and (root / p).is_file() and (root / p).resolve().is_relative_to(root)}
+    for py in (root / "skills").rglob("*.py"):
+        if py.resolve() not in registered_scripts:
+            issue("V12", "Python script outside registered skill scripts", path=py)
+    triggers_routed = triggers_schema_only = 0
     if trigger_file is not None:
         try:
             data = json.loads(trigger_file.read_text(encoding="utf-8"))
@@ -438,18 +448,22 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 if (set(expected)|set(forbidden))-skills.keys() or set(expected)&set(forbidden):
                     raise ValueError(cid+": unknown or overlapping skill IDs")
                 if category in ("explicit_command","alias","install_protocol"):
+                    triggers_routed += 1
                     actual_mode, actual = deterministic_route(prompt,skills)
                     if actual_mode != mode or set(actual)!=set(expected) or set(actual)&set(forbidden):
                         issue("V14",cid+": expected "+str((mode,expected))+" got "+str((actual_mode,actual)))
                     if category=="install_protocol" and actual!=expected:
                         issue("V14",cid+": incorrect dependency install order")
+                else:
+                    triggers_schema_only += 1
         except (ValueError,KeyError,TypeError,OSError) as exc:
             issue("V14",str(exc))
     if catalog>max_catalog_chars: issue("V16","Codex catalog exceeds budget")
     elif catalog>int(max_catalog_chars*0.8): issue("V16","Codex catalog exceeds 80% of budget",warn=True)
     return {"codex_catalog_chars":catalog,"status":"fail" if errors else "pass","registry_version":registry.get("version"),
             "skills_checked":len(entries),"active_skills":sum(s.get("status")=="active" for s in skills.values()),
-            "word_counts":counts,"errors":errors,"warnings":warnings}
+            "word_counts":counts,"errors":errors,"warnings":warnings,
+            "triggers_routed":triggers_routed,"triggers_schema_only":triggers_schema_only}
 
 
 def main():
@@ -478,6 +492,7 @@ def main():
     if args.format=="json": print(json.dumps(result,indent=2))
     else:
         print(f'{result["status"].upper()}: {result["active_skills"]} active skills; {len(result["errors"])} errors, {len(result["warnings"])} warnings')
+        print(f'Triggers: {result["triggers_routed"]} deterministically routed; {result["triggers_schema_only"]} schema-only')
         for severity in ("errors","warnings"):
             for item in result[severity]: print(severity[:-1].upper(),item)
         for k,n in result["word_counts"].items(): print(f"{k}: {n} words")
