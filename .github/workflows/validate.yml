@@ -38,7 +38,7 @@ jobs:
             --format text
 
       - name: Install verification dependencies
-        run: python3 -m pip install "jsonschema>=4.20,<5" Pillow opencv-python-headless
+        run: python3 -m pip install "jsonschema==4.26.0" "Pillow==13.0.0" "opencv-python-headless==5.1.0.95" "numpy==2.5.5"
 
       - name: Verify educational structural benchmark
         run: |
