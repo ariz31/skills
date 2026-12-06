@@ -1,3 +1,7 @@
 # Process: gemini-task adapter
 
-Apply the canonical workflow and shared invariants. Use only tools actually available and authorized. Use available task workspace and artifact tools; resolve paths relative to the actual workspace. Do not claim external verification or execution from static inspection. Static HTML and graph checks; label STATIC-CHECKED (RUNTIME UNVERIFIED).
+Use exposed Gemini Task workspace tools (execute_bash, view_file, write_to_file, google:show_file and search where applicable).
+
+Write self-contained SVG/HTML; use Playwright/browser to exercise pan, zoom, controls and modals; preview the exact saved artifact.
+
+If browser rendering is unavailable, run static HTML/SVG/graph checks and label STATIC-CHECKED (RUNTIME UNVERIFIED).

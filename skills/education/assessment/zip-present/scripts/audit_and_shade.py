@@ -15,7 +15,12 @@ def audit(data):
     flags=[]
     distribution={}
     for item in items:
-        key=item["id"]
+        raw_key=item["id"]
+        if type(raw_key) not in (str, int) or not str(raw_key).strip():
+            raise ValueError("invalid item ID")
+        key=str(raw_key).strip()
+        if not isinstance(item["stem"], str):
+            raise ValueError("stem must be a string")
         if key in seen: raise ValueError("duplicate item ID")
         seen.add(key)
         stem=" ".join(item["stem"].casefold().split())
@@ -34,7 +39,10 @@ def audit(data):
         distribution[str(answer)]=distribution.get(str(answer),0)+1
     return {"items":len(items),"flags":flags,"answer_distribution":distribution}
 
-def shade(data, source, output):
+def shade(data, source, output, *, allow_audit_flags=False):
+    report = audit(data)
+    if report["flags"] and not allow_audit_flags:
+        raise ValueError("audit flags block shading; use --allow-audit-flags to override")
     try:
         import cv2
         import numpy as np
@@ -45,12 +53,12 @@ def shade(data, source, output):
     image=cv2.imread(str(source),cv2.IMREAD_UNCHANGED)
     if image is None: raise ValueError("cannot read source image")
     rows=data["bubbles"]
-    if set(rows)!={str(i["id"]) for i in data["items"]}: raise ValueError("bubble/item mismatch")
+    if set(rows)!={str(i["id"]).strip() for i in data["items"]}: raise ValueError("bubble/item mismatch")
     h,w=image.shape[:2]
     circles=[]
     marks=[]
     for item in data["items"]:
-        opts=rows[str(item["id"])]
+        opts=rows[str(item["id"]).strip()]
         if len(opts)!=len(item["options"]): raise ValueError("bubble option mismatch")
         for index,bubble in enumerate(opts):
             x,y,r=(bubble[k] for k in ("x","y","r"))
@@ -62,7 +70,7 @@ def shade(data, source, output):
         color=0 if image.ndim==2 else (0,0,0,255) if image.shape[2]==4 else (0,0,0)
         cv2.circle(image,(x,y),r,color,-1)
     if not cv2.imwrite(str(output),image): raise ValueError("failed to write output")
-    print(json.dumps({"shaded":len(marks),"scanner_verified":False}))
+    print(json.dumps({"shaded":len(marks),"scanner_verified":False,"audit_flags":report["flags"]}))
     return 0
 
 def main():
@@ -73,6 +81,7 @@ def main():
     p.add_argument("manifest",type=Path)
     p.add_argument("--source",type=Path)
     p.add_argument("--output",type=Path)
+    p.add_argument("--allow-audit-flags", action="store_true")
     a=p.parse_args()
     try:
         d=json.loads(a.manifest.read_text(encoding="utf-8"))
@@ -81,7 +90,7 @@ def main():
             print(json.dumps(report,indent=2,sort_keys=True))
             return 0
         if not a.source or not a.output: p.error("--shade requires --source and --output")
-        return shade(d,a.source,a.output)
+        return shade(d,a.source,a.output,allow_audit_flags=a.allow_audit_flags)
     except (ValueError,KeyError,TypeError,OSError) as exc:
         print("INVALID: "+str(exc),file=sys.stderr)
         return 1

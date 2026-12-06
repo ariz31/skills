@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -104,7 +104,7 @@
     {
       "id": "delegate",
       "name": "Delegate",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "status": "active",
       "category": "orchestration",
       "subcategory": "delegation",
@@ -181,7 +181,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.2.1",
+      "version": "2.2.2",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -285,7 +285,7 @@
     {
       "id": "ask",
       "name": "Ask",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "status": "active",
       "category": "orchestration",
       "subcategory": "planning",
@@ -345,7 +345,7 @@
     {
       "id": "animate",
       "name": "Animate",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "animation",
@@ -665,7 +665,7 @@
     {
       "id": "estimate",
       "name": "Estimate",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "category": "civil-engineering",
       "subcategory": "construction-management",
@@ -747,7 +747,7 @@
     {
       "id": "count",
       "name": "Count",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "image-analysis",
@@ -815,7 +815,7 @@
     {
       "id": "live-browser-qa",
       "name": "Live Browser QA",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "quality-assurance",
       "subcategory": "technical-audit",
@@ -891,7 +891,7 @@
     {
       "id": "compact",
       "name": "Compact",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "session-handoff",
@@ -954,7 +954,7 @@
     {
       "id": "sim",
       "name": "Sim",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "interactive-simulations",
@@ -1035,7 +1035,7 @@
     {
       "id": "structural",
       "name": "Structural",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "category": "civil-engineering",
       "subcategory": "structural",
@@ -1115,7 +1115,7 @@
     {
       "id": "ultra",
       "name": "Ultra",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -1159,7 +1159,13 @@
         "msdeck",
         "count",
         "analyze",
-        "handout"
+        "handout",
+        "process",
+        "zip-present",
+        "pr-audit",
+        "lit-review",
+        "manuscript",
+        "debug"
       ],
       "capabilities": {
         "preferred": [
@@ -1198,7 +1204,7 @@
     {
       "id": "analyze",
       "name": "Analyze",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "category": "data-analysis",
       "subcategory": "statistics",
@@ -1282,7 +1288,7 @@
     {
       "id": "handout",
       "name": "Handout",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "education",
       "subcategory": "instructional-materials",
@@ -1369,7 +1375,7 @@
     {
       "id": "process",
       "name": "Process",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "2d-illustration",
@@ -1437,7 +1443,7 @@
     {
       "id": "zip-present",
       "name": "Zip Present",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "education",
       "subcategory": "assessment",
@@ -1511,7 +1517,7 @@
     {
       "id": "pr-audit",
       "name": "PR Audit",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "quality-assurance",
       "subcategory": "code-audit",
@@ -1576,7 +1582,7 @@
     {
       "id": "lit-review",
       "name": "Lit Review",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "research",
       "subcategory": "literature-review",
@@ -1653,7 +1659,7 @@
     {
       "id": "manuscript",
       "name": "Manuscript",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "research",
       "subcategory": "methodology",
@@ -1732,7 +1738,7 @@
     {
       "id": "debug",
       "name": "Debug",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "software-engineering",
       "subcategory": "debugging",
@@ -1801,5 +1807,171 @@
         "openai_yaml": "skills/software-engineering/debugging/debug/agents/openai.yaml"
       }
     }
-  ]
+  ],
+  "packs": {
+    "core": {
+      "description": "Core coordination and review",
+      "skills": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "compact",
+        "review"
+      ]
+    },
+    "ce": {
+      "description": "Civil engineering design, simulation and estimating",
+      "skills": [
+        "ask",
+        "delegate",
+        "structural",
+        "estimate",
+        "sim",
+        "3d",
+        "handout",
+        "msdeck"
+      ]
+    },
+    "dev": {
+      "description": "Software engineering and quality assurance",
+      "skills": [
+        "ask",
+        "delegate",
+        "review",
+        "pr-audit",
+        "debug",
+        "live-browser-qa",
+        "process",
+        "compact"
+      ]
+    },
+    "research": {
+      "description": "Research analysis, synthesis and publication",
+      "skills": [
+        "ask",
+        "delegate",
+        "analyze",
+        "lit-review",
+        "manuscript",
+        "handout",
+        "msdeck",
+        "process"
+      ]
+    },
+    "teaching": {
+      "description": "Instruction, assessment and visualization",
+      "skills": [
+        "ask",
+        "delegate",
+        "handout",
+        "msdeck",
+        "zip-present",
+        "animate",
+        "3d",
+        "sim",
+        "process",
+        "count"
+      ]
+    }
+  },
+  "policies": {
+    "explicit_only": [
+      "delegate",
+      "max",
+      "estimate",
+      "review",
+      "compact",
+      "ultra"
+    ],
+    "shared_contracts": {
+      "contracts/structural_model.v1.schema.json": [
+        "structural",
+        "sim",
+        "3d",
+        "estimate"
+      ]
+    },
+    "contextual_composition": {
+      "sim": [
+        "3d",
+        "animate",
+        "delegate",
+        "max",
+        "msdeck",
+        "ask",
+        "review",
+        "structural"
+      ],
+      "structural": [
+        "delegate",
+        "sim",
+        "3d",
+        "estimate",
+        "ask",
+        "review"
+      ],
+      "3d": [
+        "sim",
+        "structural"
+      ],
+      "animate": [
+        "sim"
+      ],
+      "delegate": [
+        "sim"
+      ],
+      "max": [
+        "sim"
+      ],
+      "msdeck": [
+        "sim"
+      ],
+      "estimate": [
+        "structural"
+      ],
+      "analyze": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "sim",
+        "msdeck",
+        "review",
+        "live-browser-qa"
+      ],
+      "handout": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "msdeck",
+        "structural",
+        "sim",
+        "review",
+        "live-browser-qa"
+      ],
+      "ultra": [
+        "ask",
+        "review",
+        "live-browser-qa",
+        "3d",
+        "animate",
+        "sim",
+        "structural",
+        "estimate",
+        "msdeck",
+        "count",
+        "analyze",
+        "handout",
+        "process",
+        "zip-present",
+        "pr-audit",
+        "lit-review",
+        "manuscript",
+        "debug"
+      ]
+    },
+    "pack_exempt": []
+  }
 }

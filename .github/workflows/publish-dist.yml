@@ -24,14 +24,17 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           ref: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && inputs.tag || github.ref }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
+      - name: Install verification dependencies
+        run: python3 -m pip install "jsonschema==4.26.0" "Pillow==13.0.0" "opencv-python-headless==5.1.0.95" "numpy==2.5.5"
       - name: Validate and build
         env:
           TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
@@ -44,10 +47,15 @@ jobs:
           fi
           python3 scripts/validate_registry.py --strict --check-triggers
           python3 -m unittest discover -s tests -v
-          python3 scripts/build_dist.py --tag "$TAG" --output-dir "$RUNNER_TEMP/bundle"
+          python3 examples/beam_benchmark.py > "$RUNNER_TEMP/beam-model.json"
+          python3 examples/rc_beam_column_benchmark.py > "$RUNNER_TEMP/rc-model.json"
+          python3 scripts/validate_structural_model.py "$RUNNER_TEMP/beam-model.json"
+          python3 scripts/validate_structural_model.py "$RUNNER_TEMP/rc-model.json"
+          python3 scripts/build_dist.py --packs --tag "$TAG" --output-dir "$RUNNER_TEMP/bundle"
           (cd "$RUNNER_TEMP/bundle/dist" && sha256sum -c SHA256SUMS.txt)
           (cd "$RUNNER_TEMP/bundle/assets" && sha256sum -c SHA256SUMS.txt)
-      - uses: actions/upload-artifact@v4
+          (cd "$RUNNER_TEMP/bundle/assets/packs" && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: verified-dist
           path: ${{ runner.temp }}/bundle
@@ -57,13 +65,14 @@ jobs:
     if: github.event_name == 'push' || !inputs.dry_run
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: verified-dist
           path: ${{ runner.temp }}/bundle
@@ -77,12 +86,18 @@ jobs:
           sha256sum -c SHA256SUMS.txt
           cd "$RUNNER_TEMP/bundle/dist"
           sha256sum -c SHA256SUMS.txt
+          (cd "$RUNNER_TEMP/bundle/assets/packs" && sha256sum -c SHA256SUMS.txt)
+          mkdir -p "$RUNNER_TEMP/release-assets"
+          cp -p "$RUNNER_TEMP/bundle/assets/"*.zip "$RUNNER_TEMP/release-assets/"
+          cp -p "$RUNNER_TEMP/bundle/assets/SHA256SUMS.txt" "$RUNNER_TEMP/release-assets/"
+          cp -p "$RUNNER_TEMP/bundle/assets/packs/"*.zip "$RUNNER_TEMP/release-assets/"
+          cp -p "$RUNNER_TEMP/bundle/assets/packs/SHA256SUMS.txt" "$RUNNER_TEMP/release-assets/PACKS-SHA256SUMS.txt"
           cd "$GITHUB_WORKSPACE"
           if gh release view "$TAG" >/dev/null 2>&1; then
             # Existing release assets are immutable; verify rather than clobber.
             mkdir -p "$RUNNER_TEMP/previous"
             gh release download "$TAG" --dir "$RUNNER_TEMP/previous"
-            for asset in "$RUNNER_TEMP/bundle/assets/"*; do
+            for asset in "$RUNNER_TEMP/release-assets/"*; do
               cmp "$asset" "$RUNNER_TEMP/previous/${asset##*/}"
             done
           fi
@@ -106,5 +121,5 @@ jobs:
           fi
           git push origin HEAD:refs/heads/dist
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" "$RUNNER_TEMP/bundle/assets/"* --verify-tag --title "$TAG" --generate-notes
+            gh release create "$TAG" "$RUNNER_TEMP/release-assets/"* --verify-tag --title "$TAG" --generate-notes
           fi

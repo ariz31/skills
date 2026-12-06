@@ -10,15 +10,20 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
 
@@ -32,30 +37,52 @@ jobs:
             --triggers-file evaluations/triggers.json \
             --format text
 
+      - name: Install verification dependencies
+        run: python3 -m pip install "jsonschema==4.26.0" "Pillow==13.0.0" "opencv-python-headless==5.1.0.95" "numpy==2.5.5"
+
       - name: Verify educational structural benchmark
         run: |
-          python3 examples/beam_benchmark.py > /tmp/structural_model.v1.json
-          python3 scripts/validate_structural_model.py /tmp/structural_model.v1.json
-          python3 examples/rc_beam_column_benchmark.py > /tmp/rc-model.json
-          python3 scripts/validate_structural_model.py /tmp/rc-model.json
+          python3 examples/beam_benchmark.py > "$RUNNER_TEMP/structural_model.v1.json"
+          python3 scripts/validate_structural_model.py "$RUNNER_TEMP/structural_model.v1.json"
+          python3 examples/rc_beam_column_benchmark.py > "$RUNNER_TEMP/rc-model.json"
+          python3 scripts/validate_structural_model.py "$RUNNER_TEMP/rc-model.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          schema = json.loads(Path("contracts/structural_model.v1.schema.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          for name in ("structural_model.v1.json", "rc-model.json"):
+              Draft202012Validator(schema).validate(json.loads((Path(os.environ["RUNNER_TEMP"])/name).read_text()))
+          PY
 
       - name: Run positive and negative acceptance tests
         run: python3 -m unittest discover -s tests -v
 
+      - name: Verify acceptance suite on read-only source
+        run: |
+          set -euo pipefail
+          readonly_root=$(mktemp -d "$RUNNER_TEMP/readonly.XXXXXX")
+          trap 'chmod -R u+w "$readonly_root"; rm -rf "$readonly_root"' EXIT
+          mkdir "$readonly_root/repo"
+          git archive HEAD | tar -x -C "$readonly_root/repo"
+          chmod -R a-w "$readonly_root/repo"
+          (cd "$readonly_root/repo" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v)
+
       - name: Smoke-test deterministic skill packaging (dir & zip)
         run: |
-          for platform in gemini-task antigravity codex portable; do
-            python3 scripts/package_skill.py --all --platform "$platform" --format dir --output-dir "/tmp/dist-dir/$platform"
-            python3 scripts/package_skill.py --all --platform "$platform" --format zip --output-dir "/tmp/dist-zip/$platform"
+          for platform in gemini-task chatgpt-work antigravity codex portable; do
+            python3 scripts/package_skill.py --all --platform "$platform" --format dir --output-dir "$RUNNER_TEMP/dist-dir/$platform"
+            python3 scripts/package_skill.py --all --platform "$platform" --format zip --output-dir "$RUNNER_TEMP/dist-zip/$platform"
           done
-          python3 scripts/package_skill.py --all --platform portable --bundle-invariants --layout plugin --output-dir /tmp/plugin
+          python3 scripts/package_skill.py --all --platform portable --bundle-invariants --layout plugin --output-dir "$RUNNER_TEMP/plugin"
 
       - name: Verify deterministic ZIP reproducibility
         run: |
-          for platform in gemini-task antigravity codex portable; do
-            python3 scripts/package_skill.py --all --platform "$platform" --format zip --output-dir "/tmp/dist-zip-2/$platform"
-            for archive in /tmp/dist-zip/"$platform"/*.zip; do
-              cmp "$archive" "/tmp/dist-zip-2/$platform/${archive##*/}"
+          for platform in gemini-task chatgpt-work antigravity codex portable; do
+            python3 scripts/package_skill.py --all --platform "$platform" --format zip --output-dir "$RUNNER_TEMP/dist-zip-2/$platform"
+            for archive in "$RUNNER_TEMP/dist-zip/$platform/"*.zip; do
+              cmp "$archive" "$RUNNER_TEMP/dist-zip-2/$platform/${archive##*/}"
             done
           done
 
@@ -89,8 +116,8 @@ jobs:
 
       - name: Upload packaged ZIPs on manual dispatch
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ariz31-skills-packages
-          path: /tmp/dist-zip/**/*.zip
+          path: ${{ runner.temp }}/dist-zip/**/*.zip
           retention-days: 14

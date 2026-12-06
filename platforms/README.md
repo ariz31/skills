@@ -20,7 +20,6 @@ Select the profile matching the actual host, then verify real tool availability 
 | Live web & source retrieval | `google:search`, `google:browse` | Search / URL fetch | Web / connectors | Web search | Host search/browser when exposed | Probe network; offline fallback |
 | Native skill installation | Optional (`skills:save_skill` / `update_skill`) | Optional / UI | Optional / Custom GPTs | Optional / Manual | Flat .agents/skills or local plugin | Flat .agents/skills, agents/openai.yaml or local plugin |
 | Deliverable presentation | `google:show_file` (Canvas/chip) & Drive | Inline / download | File export / Workspace | Inline / file download | Workspace files and preview | Workspace files and diff/preview |
-
 | Manual invocation | @skill or /skill | @skill or /skill | @skill or /skill | @skill or /skill | /skill; /handoff-compact | $skill or /skills |
 
 Common rules: verify real tools at runtime, honor authorization, load only relevant skills, never fabricate agents/tool outputs/links, and fall back to portable sequential execution with explicit `SELF-REVIEW` disclosure when native orchestration is absent.

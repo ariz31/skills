@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -24,7 +25,10 @@ class AcceptanceTests(unittest.TestCase):
     def validate_copy(self, mutation=None, registry_mutation=None):
         with tempfile.TemporaryDirectory() as td:
             copyroot = Path(td) / "repo"
-            shutil.copytree(ROOT, copyroot, ignore=shutil.ignore_patterns(".git", "__pycache__", "dist"))
+            shutil.copytree(ROOT, copyroot, ignore=shutil.ignore_patterns(".git", "__pycache__", "dist"), copy_function=shutil.copyfile)
+            for directory in [copyroot, *copyroot.rglob("*")]:
+                if directory.is_dir():
+                    directory.chmod(0o755)
             data = copy.deepcopy(self.registry)
             if mutation:
                 mutation(copyroot)
@@ -71,8 +75,11 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_optional_cycle_is_advisory(self):
         def mutate(data):
-            next(s for s in data["skills"] if s["id"] == "delegate")["optional_dependencies"] = ["ask"]
-        result = self.validate_copy(registry_mutation=mutate)
+            next(s for s in data["skills"] if s["id"] == "delegate")["optional_dependencies"].append("ask")
+        def prose_mutation(root):
+            p = root / self.skills["delegate"]["path"]
+            with p.open("a", encoding="utf-8") as f: f.write("\nUse ask in this synthetic fixture.\n")
+        result = self.validate_copy(prose_mutation, mutate)
         self.assertEqual(result["status"], "pass", result)
         self.assertTrue(any(x["rule"] == "V11" and "cycle" in x["message"] for x in result["warnings"]), result)
 
@@ -320,6 +327,90 @@ class AcceptanceTests(unittest.TestCase):
             subprocess.run(args+sum((["--skill",key] for key in ids),[]),check=True,capture_output=True)
             for key in ids:
                 self.assertTrue((Path(td)/key/"agents/openai.yaml").is_file())
+
+
+    def test_v18_ultra_missing_active_skill(self):
+        def mutation(data):
+            next(s for s in data["skills"] if s["id"] == "ultra")["optional_dependencies"].remove("count")
+            data["policies"]["contextual_composition"]["ultra"].remove("count")
+        self.assertTrue(any(e["rule"] == "V18" for e in self.validate_copy(registry_mutation=mutation)["errors"]))
+
+    def test_v19_gemini_task_matrix_drift(self):
+        def mutation(root):
+            p = root / "platforms/gemini-task.md"
+            p.write_text("\n".join(l for l in p.read_text().splitlines() if not l.startswith("| " + chr(96) + "count" + chr(96) + " |")) + "\n")
+        self.assertTrue(any(e["rule"] == "V19" for e in self.validate_copy(mutation)["errors"]))
+
+    def test_v20_unreferenced_optional_dependency(self):
+        def mutation(data):
+            next(s for s in data["skills"] if s["id"] == "ask")["optional_dependencies"].append("manuscript")
+        self.assertTrue(any(e["rule"] == "V20" for e in self.validate_copy(registry_mutation=mutation)["errors"]))
+
+    def test_v21_orphaned_reference_and_bare_script(self):
+        def mutation(root):
+            p = root / self.skills["count"]["path"]
+            p.write_text(p.read_text().replace("[scripts/render_overlay.py](scripts/render_overlay.py)", "render_overlay.py"))
+        self.assertTrue(any(e["rule"] == "V21" for e in self.validate_copy(mutation)["errors"]))
+
+    def test_v13_unconditional_adapter_fallback(self):
+        def mutation(root):
+            skill = self.skills["process"]
+            p = root / skill["adapters"]["codex"]
+            with p.open("a", encoding="utf-8") as f: f.write("\n" + skill["capabilities"]["fallback"] + "\n")
+        self.assertTrue(any(e["rule"] == "V13" for e in self.validate_copy(mutation)["errors"]))
+
+    def test_v17_pack_coverage(self):
+        def mutation(data):
+            data["packs"]["teaching"]["skills"].remove("count")
+        self.assertTrue(any(e["rule"] == "V17" for e in self.validate_copy(registry_mutation=mutation)["errors"]))
+
+    def test_trigger_suite_coverage_completeness(self):
+        cases = json.loads((ROOT / "evaluations/triggers.json").read_text())["cases"]
+        for k, skill in self.skills.items():
+            if skill["status"] != "active": continue
+            with self.subTest(skill=k):
+                self.assertTrue(any(c["category"] == "explicit_command" and k in c["expected_skills"] for c in cases))
+                self.assertTrue(any(c["category"] == "negative_non_trigger" and k in c["forbidden_skills"] for c in cases))
+                for token in skill["triggers"]:
+                    if token.startswith(("@", "/")):
+                        pattern = r"(?<![\w@/$])" + re.escape(token) + r"(?![A-Za-z0-9_-])"
+                        self.assertTrue(any(re.search(pattern, c["prompt"], re.I) for c in cases), token)
+
+    def test_registry_purity_and_unknown_install(self):
+        registry = copy.deepcopy(self.registry)
+        registry["skills"][0]["scripts"] = None
+        original = copy.deepcopy(registry)
+        self.assertEqual(validate(ROOT, registry)["status"], "fail")
+        self.assertEqual(registry, original)
+        with self.assertRaisesRegex(ValueError, "unknown skill or alias"):
+            deterministic_route("install ariz31/skills nonexistent-skill", self.skills)
+
+    def test_distribution_pack_identity_and_determinism(self):
+        from build_dist import build, zip_tree
+        with tempfile.TemporaryDirectory() as td:
+            temp = Path(td)
+            archives = []
+            for label in ("first", "second"):
+                root = temp / label
+                build(root, "portable", self.registry["version"], "fixture-revision", "teaching", registry=self.registry)
+                manifest = json.loads((root / "BUNDLE_MANIFEST.json").read_text())
+                self.assertEqual(manifest["pack"], "teaching")
+                self.assertEqual(json.loads((root / ".codex-plugin/plugin.json").read_text())["name"], "ariz31-skills-teaching")
+                self.assertTrue((root / "skills/count/SKILL.md").is_file())
+                archive = temp / (label + ".zip")
+                zip_tree(root, archive)
+                archives.append(archive)
+            self.assertEqual(archives[0].read_bytes(), archives[1].read_bytes())
+            (temp / "first" / "unsafe-link").symlink_to(temp / "second", target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                zip_tree(temp / "first", temp / "blocked.zip")
+
+    def test_package_root_protected(self):
+        for output in (ROOT, ROOT / "tmp-output"):
+            result = subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", "ask",
+                "--dry-run", "--output-dir", str(output)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("unsafe output path", result.stderr)
 
 if __name__ == "__main__":
     unittest.main()

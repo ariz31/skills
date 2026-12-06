@@ -1,3 +1,9 @@
 # OpenAI Codex
 
-Flat .agents/skills directories, agents/openai.yaml metadata, $skill or /skills. Explicit-only delegate, max, estimate, review, compact and ultra. Native subagents depend on configuration; fallback SELF-REVIEW. Probe network reachability; use local assets, and report BLOCKED (CODEX NETWORK-OFF SANDBOX) or STATIC-ONLY (RUNTIME UNVERIFIED) when appropriate. https://developers.openai.com/plugins/build/skills
+Invoke native `$skill` or the `/skills` picker after installation. Use flat `.agents/skills` or local plugin roots and generated `agents/openai.yaml`; explicit-only policy is registry-owned. Check the actual sandbox, network and worker configuration.
+
+- Use permitted shell and repository tools for pinned source inspection, reproducible tests and authorized diffs. Respect user-excluded checks.
+- If network is unavailable, use supplied sources/local assets and label retrieval BLOCKED (CODEX NETWORK-OFF SANDBOX). If browser rendering is unavailable, label STATIC-CHECKED (RUNTIME UNVERIFIED).
+- Native independent subagents are configuration-dependent; otherwise use bounded SELF-REVIEW. Keep one top-level coordinator.
+
+See https://developers.openai.com/plugins/build/skills.

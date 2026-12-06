@@ -17,7 +17,7 @@ Inventory installed user:<id> before writes. For existing skills or already_exis
 Inspect actual signatures. Single-file packages: skills:save_skill(content=...), or confirmed skills:update_skill(name=..., content=...). Multi-file: python3 scripts/package_skill.py --skill <id> --platform gemini-task --format dir --output-dir /tmp/ariz31_staged; use its resolved absolute skill_dir with skills:save_skill or confirmed skills:update_skill(name=..., skill_dir=...). Bundle invariants by default. Check response status: created/updated record ID, version, commit and files; already_exists stop and confirm; error disclose exact error and fallback. Verify installed contents, enabled status and version using real inventory tools (lookup_skills/get_skill_resources where exposed); never claim parity without checking.
 
 ## ChatGPT and manual ZIP fallback
-If native tools unavailable, python3 scripts/package_skill.py --skill <id> --platform portable --format zip --output-dir dist (or --all, preferably with --bundle-invariants). Deliver verified ZIP for manual host import/Project Files/Custom GPT Knowledge, not a claim of native installation. If shell unavailable, provide pinned raw.githubusercontent.com/ariz31/skills/<commit_sha>/<path> URLs for SKILL.md, invariants, adapters and references. Host support varies. Dynamic read-only invocation remains available.
+If native tools unavailable, python3 scripts/package_skill.py --skill <id> --platform portable --format zip --output-dir /tmp/ariz31_staged (or --all, preferably with --bundle-invariants). Deliver verified ZIP for manual host import/Project Files/Custom GPT Knowledge, not a claim of native installation. If shell unavailable, provide pinned raw.githubusercontent.com/ariz31/skills/<commit_sha>/<path> URLs for SKILL.md, invariants, adapters and references. Host support varies. Dynamic read-only invocation remains available.
 
 ## Antigravity and Codex
 
@@ -25,12 +25,13 @@ Stage from a pinned checkout and inspect existing local copies before replacing.
 
 ```sh
 # Antigravity-only (collision-safe)
-python3 scripts/package_skill.py --all --exclude compact --exclude ultra --platform antigravity --output-dir .agents/skills
-python3 scripts/package_skill.py --skill compact --rename handoff-compact --platform antigravity --output-dir .agents/skills
+STAGE=$(mktemp -d)
+python3 scripts/package_skill.py --all --exclude compact --exclude ultra --platform antigravity --output-dir "$STAGE"
+python3 scripts/package_skill.py --skill compact --rename handoff-compact --platform antigravity --output-dir "$STAGE"
 # Codex-only
-python3 scripts/package_skill.py --all --platform codex --output-dir .agents/skills
+python3 scripts/package_skill.py --all --platform codex --output-dir "$STAGE"
 # Shared tree
-python3 scripts/package_skill.py --all --platform portable --bundle-invariants --output-dir .agents/skills
+python3 scripts/package_skill.py --all --platform portable --bundle-invariants --output-dir "$STAGE"
 ```
 
 The collision-safe renamed Compact installation above excludes Ultra, which requires the canonical Compact ID. To install Ultra, use the canonical full package and invoke Compact by explicit natural-language skill mention rather than the colliding built-in command; do not pretend a renamed dependency satisfies canonical resolution.
@@ -40,3 +41,7 @@ Use /handoff-compact in the optional collision-safe Antigravity subset, $compact
 Official references: https://antigravity.google/docs/skills, https://antigravity.google/docs/plugins, https://developers.openai.com/plugins/build/skills, https://developers.openai.com/plugins/build/plugins.
 
 The packager refuses foreign or locally modified managed directories, and --all --exclude fails if it would omit a required dependency. Keep native installation confirmation separate from generating a staging tree.
+
+### v1.5.0 pack and output-path migration
+
+The packager rejects the canonical checkout, its descendants and ancestors, including direct `.agents/skills` output in that checkout. Use a fresh external staging directory, inspect manifests and hashes, and then install into the host's authorized skill directory. Do not copy over local modifications. Full plugins retain `ariz31-skills`; pack plugin IDs are `ariz31-skills-<pack>` (for example, `ariz31-skills-teaching`). Inventory existing installations before replacing an old unsuffixed pack. All release pack ZIPs have independent checksums in `PACKS-SHA256SUMS.txt`.

@@ -26,3 +26,4 @@ Max owns shared cycles and retry budget; no nested coordinators or budget resets
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
+See [evaluation scenarios](evaluations/SCENARIOS.md).

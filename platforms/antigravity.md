@@ -1,3 +1,9 @@
 # Google Antigravity
 
-Flat skill folders, project .agents/skills, host-specific user directories, or plugins. Invoke /skill where supported; use /handoff-compact instead of built-in /compact. Native terminal, browser and agents depend on host. No nested coordinator, unauthorized installation or invented verification. https://antigravity.google/docs/skills
+Use flat skill folders, project `.agents/skills`, supported user directories or local plugins. Invoke `/skill` where supported. Native `/compact` is reserved; use `/handoff-compact` for the explicitly installed collision-safe subset. Ultra requires canonical `compact`.
+
+- Use exposed workspace shell, browser and independent agent tools only with authorization; do not nest coordinators or infer successful installation.
+- If native agents are absent, use bounded SELF-REVIEW. If browser rendering is unavailable, label STATIC-CHECKED (RUNTIME UNVERIFIED).
+- Stage and verify packages outside the canonical checkout, then install only after user confirmation.
+
+See https://antigravity.google/docs/skills.

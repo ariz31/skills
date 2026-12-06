@@ -1,3 +1,7 @@
 # Lit Review: codex adapter
 
-Apply the canonical workflow and shared invariants. Use only tools actually available and authorized. Use the native $lit-review command; use shell or local files only when permitted. Do not claim external verification or execution from static inspection. Synthesize supplied sources only or provide SEARCH-UNEXECUTED protocol; never fabricate citations.
+Invoke native `$lit-review`; use permitted shell and workspace tools.
+
+Retrieve and verify literature/DOIs using exposed search/retrieval tools; execute `scripts/check_citation_table.py` to reconcile screening counts.
+
+If live retrieval is unavailable, synthesize supplied sources only or return a SEARCH-UNEXECUTED protocol and empty matrix; never fabricate citations.

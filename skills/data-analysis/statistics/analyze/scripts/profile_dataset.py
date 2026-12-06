@@ -13,20 +13,23 @@ def profile(path):
     raw=path.read_bytes()
     reader=csv.reader(io.StringIO(raw.decode("utf-8-sig"),newline=""))
     header=next(reader,None)
-    if not header or any(not h.strip() for h in header) or len(set(header))!=len(header): raise ValueError("missing/duplicate headers")
+    header = [h.strip() for h in header] if header else []
+    if not header or any(not h for h in header) or len(set(header))!=len(header): raise ValueError("missing/duplicate headers")
     rows=list(reader)
     if any(len(row)!=len(header) for row in rows): raise ValueError("ragged CSV")
     fields=[]
     for i,name in enumerate(header):
         vals=[r[i].strip() for r in rows]
-        observed=[x for x in vals if x]
+        observed=[x for x in vals if x.casefold() not in {"", "na", "nan", "null", "none"}]
         numeric=[]
         for x in observed:
             try:
                 n=float(x)
-                if not math.isfinite(n): raise ValueError("nonfinite")
-                numeric.append(n)
-            except ValueError: break
+            except ValueError:
+                continue
+            if not math.isfinite(n):
+                raise ValueError("nonfinite numeric value in column " + name)
+            numeric.append(n)
         field={"name":name,"missing":len(rows)-len(observed),"distinct_nonmissing":len(set(observed)),"type":"numeric" if observed and len(numeric)==len(observed) else "text" if observed else "empty"}
         if field["type"]=="numeric":
             field.update(min=min(numeric),max=max(numeric),median=statistics.median(numeric))

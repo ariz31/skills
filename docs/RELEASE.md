@@ -6,6 +6,12 @@ The canonical source is the pinned repository commit. Native skill synchronizati
 
 The v0.7.0 baseline is c5c08751b0827d2de5ff996b1315ac2e589bdf86. The implementation blueprint separates v0.8.0 (adaptive Ask, portability and platform parity) and v0.9.0 (invariants, lean skills, installation, automation, Count and Live Browser QA). For a consolidated PR, the v0.8.0 changes are an intermediate implementation milestone, not a claim that a v0.8.0 release tag was published. Publish only a reviewed, merged version whose registry version matches its tag.
 
+The v1.1.0–v1.3.x development series expanded the skill catalog, composition and engineering interoperability before the v1.4.0 baseline; verify actual published tags separately.
+
+### Historical migration notes (v0.9.0)
+
+Ask and Estimate legacy adapters required question-budget reconciliation. Existing `user:count` and local-only `live-browser-qa-audit` installations needed explicit review before replacement or retirement. These are historical migration considerations, not new installation requirements.
+
 Before merging or tagging, run:
 
     python3 scripts/validate_registry.py --strict --check-triggers --format json
@@ -17,7 +23,7 @@ Verify all active skills, package contents and hashes, required and optional dep
 
 ## Native sync
 
-Follow [installation guidance](INSTALLATION.md). Inventory installed skills and compare versions/files before mutation. Ask and Estimate may have legacy drift: the Ask adapter must enforce the three-question native call limit and Estimate must cap standalone intake at two questions total, not rounds. Stage the tagged release; use --include-evals if scenario files are needed for full package parity. Confirm all replacements and disabled-skill changes, install required dependencies first, and verify actual installed resources and behavior. Count may already be installed under user:count; never overwrite it without confirmation. Install Live Browser QA only on explicit request; retire the local-only live-browser-qa-audit only after explicit confirmation. Native tools may not exist on every host; provide verified ZIPs or pinned source links instead.
+Follow [installation guidance](INSTALLATION.md). Inventory installed skills and compare versions/files before mutation. Check current question budgets against canonical skill and adapter contracts. Stage the tagged release; use --include-evals if scenario files are needed for full package parity. Confirm all replacements and disabled-skill changes, install required dependencies first, and verify actual installed resources and behavior. Never overwrite or retire local skills without confirmation. Native tools may not exist on every host; provide verified ZIPs or pinned source links instead.
 
 ## Rollback
 
@@ -33,4 +39,10 @@ Run python3 examples/beam_benchmark.py > /tmp/structural_model.v1.json and pytho
 
 ## v1.4.0 release gate
 
-Run `python3 examples/rc_beam_column_benchmark.py > /tmp/rc-model.json` and `python3 scripts/validate_structural_model.py /tmp/rc-model.json`. This example is a limited educational check, not full NSCP compliance. Run `python3 scripts/package_skill.py --pack core --dry-run` and `python3 scripts/package_skill.py --pack ce --exclude sim --dry-run`. On a clean committed candidate run `python3 scripts/build_dist.py --tag v1.4.0 --packs --output-dir /tmp/v140-dist`; verify both checksum manifests. Verify script permissions and hashes, invalid inputs, all deterministic aliases, and real-host semantic behavior separately. Do not tag or publish before merge authorization and verified CI.
+Run `python3 examples/rc_beam_column_benchmark.py > /tmp/rc-model.json` and `python3 scripts/validate_structural_model.py /tmp/rc-model.json`. This example is a limited educational check, not full NSCP compliance. Run `python3 scripts/package_skill.py --pack core --dry-run` and `python3 scripts/package_skill.py --pack ce --exclude sim --dry-run`. On a clean committed candidate run `python3 scripts/build_dist.py --tag v1.4.0 --packs --output-dir /tmp/v140-dist`; verify all applicable checksum manifests. Verify script permissions and hashes, invalid inputs, all deterministic aliases, and real-host semantic behavior separately. Do not tag or publish before merge authorization and verified CI.
+
+## v1.5.0 audit remediation candidate
+
+The v1.4.1 hardening work and v1.5.0 compatibility changes are staged in one reviewable PR. No intermediate release is implied. Run strict registry validation, the full acceptance suite on writable and read-only source, both educational schema benchmarks, platform package smoke checks, byte-for-byte ZIP reproducibility, and complete distribution dry-run. The registry owns pack and policy definitions. Verify the four full ZIPs, twenty pack ZIPs, all three checksum manifests, and five distinct pack plugin IDs. Require the manual `publish-dist.yml` dry run before tagging. Real-host semantic evaluations are separate from deterministic fixture validation.
+
+Compatibility changes: package output must be external to the checkout; BOQ inputs require explicit VAT; invalid structural models and inconsistent manuscript numeric text are rejected; quiz shading requires explicit override of audit flags; pack IDs become suffixed. See [installation migration](INSTALLATION.md). Never force-push or move published tags.

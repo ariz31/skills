@@ -1,3 +1,7 @@
 # PR Audit: codex adapter
 
-Apply the canonical workflow and shared invariants. Use only tools actually available and authorized. Use the native $pr-audit command; use shell or local files only when permitted. Do not claim external verification or execution from static inspection. Inspect supplied source snapshots; disclose missing history and skipped checks. No browser.
+Invoke native `$pr-audit`; use permitted shell and workspace tools.
+
+Inspect pinned git history and source read-only using git log, git show and git diff; do not use browser. Delegate only with actual worker tools.
+
+If git or PR metadata is unavailable, inspect supplied source snapshots and disclose snapshot-only scope and skipped checks. If independent workers are unavailable, label SELF-REVIEW.

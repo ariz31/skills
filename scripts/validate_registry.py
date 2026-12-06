@@ -15,7 +15,6 @@ MODES = set("execute clarify_first install sync update ordinary_assistance".spli
 
 
 CODEX_FIELDS = {"display_name","short_description","default_prompt","allow_implicit_invocation","openai_yaml"}
-EXPLICIT_ONLY = {"delegate","max","estimate","review","compact","ultra"}
 REPO_PATH = re.compile(r"(?<![\w/.:-])(?:(?:docs|platforms|scripts|skills|evaluations|tests)/[A-Za-z0-9._/-]+\.(?:md|json|py|ya?ml)|ROUTER\.md|registry\.json)(?![\w/-])")
 GOVERNANCE = {"docs/INVARIANTS.md","docs/INSTALLATION.md","docs/SKILL_STANDARD.md","docs/TAXONOMY.md","docs/RELEASE.md","ROUTER.md","registry.json"}
 
@@ -54,7 +53,7 @@ def parse_openai_yaml(text):
         if key in data[section]: raise ValueError("duplicate YAML key")
         if raw in ("true","false"): value=raw=="true"
         elif raw.startswith('"'): value=json.loads(raw)
-        elif raw.startswith("'") and raw.endswith("'"): value=raw[1:-1].replace("''","'")
+        elif len(raw) >= 2 and raw.startswith("'") and raw.endswith("'"): value=raw[1:-1].replace("''","'")
         elif re.fullmatch(r"[A-Za-z$][^#\[\]{}:]*",raw): value=raw
         else: raise ValueError("unsupported YAML scalar")
         if type(value) not in (str,bool): raise ValueError("invalid YAML scalar type")
@@ -95,7 +94,7 @@ def frontmatter(text):
             except json.JSONDecodeError as exc:
                 raise ValueError("invalid quoted frontmatter") from exc
         elif value.startswith("'"):
-            if not value.endswith("'"):
+            if len(value) < 2 or not value.endswith("'"):
                 raise ValueError("invalid quoted frontmatter")
             value = value[1:-1].replace("''", "'")
         if not isinstance(value, str):
@@ -164,7 +163,11 @@ def deterministic_route(prompt, skills):
     if command:
         mode, tail = command.group(1).lower(), command.group(2)
         if tail:
-            targets = [aliases[x.lower().lstrip("@/$")] for x in re.split(r"[\s,]+", tail.strip()) if x]
+            tokens = [x.lower().lstrip("@/$") for x in re.split(r"[\s,]+", tail.strip()) if x]
+            for token in tokens:
+                if token not in aliases:
+                    raise ValueError("unknown skill or alias: " + token)
+            targets = [aliases[token] for token in tokens]
         elif mode == "install":
             targets = [k for k,s in skills.items() if s["status"] == "active"]
         else:
@@ -216,8 +219,20 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
         issue("V1", "invalid library version")
     check_path("V1", registry.get("router"))
     check_path("V6", "docs/INVARIANTS.md")
-    if any(isinstance(s,dict) and s.get("id") in ("sim","structural") for s in registry.get("skills",[]) if isinstance(registry.get("skills"),list)):
-        check_path("V6", "contracts/structural_model.v1.schema.json")
+    policies = registry.get("policies", {})
+    if not isinstance(policies, dict):
+        issue("V17", "policies must be an object")
+        policies = {}
+    explicit_only = policies.get("explicit_only", [])
+    if not string_list(explicit_only):
+        issue("V17", "invalid explicit_only policy")
+        explicit_only = []
+    shared_contracts = policies.get("shared_contracts", {})
+    if not isinstance(shared_contracts, dict):
+        issue("V17", "invalid shared_contracts policy")
+        shared_contracts = {}
+    for contract in shared_contracts:
+        check_path("V17", contract)
     cats = {}
     category_list = registry.get("categories")
     if not isinstance(category_list, list) or not category_list:
@@ -240,6 +255,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
         if not isinstance(s,dict):
             issue("V2","skill entry must be object")
             continue
+        s = dict(s)
         k = s.get("id")
         missing = FIELDS - s.keys()
         unknown=s.keys()-FIELDS-{"codex","scripts"}
@@ -323,7 +339,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                         issue("V15","invalid codex."+field,k)
                 if type(codex.get("allow_implicit_invocation")) is not bool:
                     issue("V15","implicit invocation policy must be boolean",k)
-                if k in EXPLICIT_ONLY and codex.get("allow_implicit_invocation") is not False:
+                if k in explicit_only and codex.get("allow_implicit_invocation") is not False:
                     issue("V15","explicit-only policy required",k)
                 if file:
                     expected=file.parent/"agents/openai.yaml"
@@ -350,6 +366,47 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                     token = token.lower()
                     if token in commands and commands[token] != k: issue("V14","duplicate command "+token,k)
                     commands[token] = k
+    # Validate the registry-owned distribution and invocation policies.
+    version = registry.get("version", "")
+    requires_policy = isinstance(version, str) and SEMVER.fullmatch(version) and tuple(map(int, version.split("."))) >= (1, 5, 0)
+    if requires_policy or "packs" in registry or "policies" in registry:
+        for key in ("explicit_only", "shared_contracts", "contextual_composition"):
+            if key not in policies: issue("V17", "missing policy: " + key)
+        active = {k for k, s in skills.items() if s.get("status") == "active"}
+        packs = registry.get("packs")
+        covered = set()
+        if not isinstance(packs, dict) or not packs:
+            issue("V17", "packs must be a nonempty object")
+        else:
+            for name, pack in packs.items():
+                if not ID.fullmatch(name) or not isinstance(pack, dict):
+                    issue("V17", "invalid pack: " + name)
+                    continue
+                selected = pack.get("skills")
+                if not isinstance(pack.get("description"), str) or not pack["description"].strip() or not string_list(selected) or not selected:
+                    issue("V17", "invalid pack description or skills: " + name)
+                    continue
+                if len(set(selected)) != len(selected) or set(selected) - active:
+                    issue("V17", "duplicate or inactive pack members: " + name)
+                covered.update(selected)
+        exempt = policies.get("pack_exempt", [])
+        if not string_list(exempt) or set(exempt) - active:
+            issue("V17", "invalid pack_exempt policy")
+            exempt = []
+        if active - covered - set(exempt):
+            issue("V17", "active skills absent from packs: " + ", ".join(sorted(active - covered - set(exempt))))
+        if set(explicit_only) - active:
+            issue("V17", "unknown or inactive explicit-only skills")
+        for contract, consumers in shared_contracts.items():
+            if not string_list(consumers) or not consumers or set(consumers) - active:
+                issue("V17", "invalid shared contract consumers: " + contract)
+        contextual_policy = policies.get("contextual_composition", {})
+        if not isinstance(contextual_policy, dict):
+            issue("V17", "invalid contextual composition policy")
+        else:
+            for k, dependencies in contextual_policy.items():
+                if k not in skills or not string_list(dependencies) or set(dependencies) - set(skills[k]["optional_dependencies"]):
+                    issue("V17", "contextual composition must be declared optional dependencies: " + k)
     for k,s in skills.items():
         for dep in s["required_dependencies"] + s["optional_dependencies"]:
             if dep == k or dep not in skills: issue("V9","invalid dependency "+dep,k)
@@ -365,15 +422,11 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
         # is advisory; only required dependency cycles are a hard V11 error.
         try:
             # Explicit contextual composition links never recursively install or dispatch.
-            contextual = {
-                "sim": {"3d", "animate", "delegate", "max", "msdeck", "ask", "review", "structural"},
-                "structural": {"delegate", "sim", "3d", "estimate", "ask", "review"},
-                "3d": {"sim", "structural"}, "animate": {"sim"}, "delegate": {"sim"},
-                "max": {"sim"}, "msdeck": {"sim"}, "estimate": {"structural"},
-                "analyze": {"ask", "delegate", "max", "ultra", "sim", "msdeck", "review", "live-browser-qa"},
-                "handout": {"ask", "delegate", "max", "ultra", "msdeck", "structural", "sim", "review", "live-browser-qa"},
-                "ultra": {"analyze", "handout"},
-            }
+            contextual = policies.get("contextual_composition", {})
+            if not isinstance(contextual, dict):
+                issue("V17", "invalid contextual_composition policy")
+                contextual = {}
+            contextual = {k: values for k, values in contextual.items() if string_list(values)}
             advisory = {k: {**s, "optional_dependencies": [
                 d for d in s["optional_dependencies"] if d not in contextual.get(k, set())
             ]} for k, s in skills.items()}
@@ -419,6 +472,74 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
     for md in (root / "skills").rglob("*.md"):
         if not any(md.resolve().is_relative_to(d) for d in valid_dirs.values()):
             issue("V12", "Markdown outside registered skill package", path=md)
+    registered_scripts = set()
+    for entry in skills.values():
+        for path in entry.get("scripts", []):
+            try:
+                registered_scripts.add(resolve_path(root, path))
+            except (ValueError, OSError):
+                pass  # The registered-path validation has already reported this defect.
+    for py in (root / "skills").rglob("*.py"):
+        if py.resolve() not in registered_scripts:
+            issue("V12", "Python script outside registered skill scripts", path=py)
+    # Enforce active-catalog, host matrix, composition and local-link parity.
+    active = {k for k, entry in skills.items() if entry.get("status") == "active"}
+    if "ultra" in active:
+        ultra = skills["ultra"]
+        uncovered = active - {"ultra"} - set(ultra["required_dependencies"] + ultra["optional_dependencies"])
+        if uncovered:
+            issue("V18", "ultra missing active skills: " + ", ".join(sorted(uncovered)), "ultra")
+    matrix = root / "platforms/gemini-task.md"
+    if matrix.is_file():
+        try:
+            matrix_text = matrix.read_text(encoding="utf-8")
+            for k in sorted(active):
+                adapter = skills[k]["adapters"].get("gemini-task")
+                if not adapter: continue
+                rows = [line for line in matrix_text.splitlines() if line.startswith("| " + chr(96) + k + chr(96) + " |")]
+                if len(rows) != 1 or "(../" + adapter + ")" not in rows[0]:
+                    issue("V19", "missing, duplicate or incorrect Gemini Task matrix row", k, matrix)
+            coordinator = next((line for line in matrix_text.splitlines() if "never nest sub-agents" in line.lower()), "")
+            for k in sorted(active & {"delegate", "max", "ultra"}):
+                if not re.search(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", coordinator):
+                    issue("V19", "missing top-level coordinator: " + k, path=matrix)
+        except (OSError, UnicodeError) as exc:
+            issue("V19", str(exc), path=matrix)
+    for k in sorted(active):
+        entry = skills[k]
+        directory = valid_dirs.get(k)
+        if directory is None: continue
+        try:
+            body = prose((directory / "SKILL.md").read_text(encoding="utf-8"))
+        except (OSError, UnicodeError):
+            continue
+        if k != "ultra":
+            for dep in entry["optional_dependencies"]:
+                if not re.search(r"(?<![a-z0-9-])" + re.escape(dep) + r"(?![a-z0-9-])", body, re.I):
+                    issue("V20", "optional dependency not mentioned in canonical skill: " + dep, k)
+        for ref in entry["references"] + entry.get("scripts", []):
+            try:
+                relative = resolve_path(root, ref).relative_to(directory).as_posix()
+            except (ValueError, OSError):
+                continue
+            if "(" + relative + ")" not in body:
+                issue("V21", "registered reference or script missing package-local link: " + relative, k)
+        caps = entry.get("capabilities")
+        fallback = caps.get("fallback") if isinstance(caps, dict) else None
+        for adapter in entry["adapters"].values():
+            try:
+                path = resolve_path(root, adapter)
+                text = prose(path.read_text(encoding="utf-8"))
+            except (ValueError, OSError, UnicodeError):
+                continue
+            if "Apply the canonical workflow and shared invariants." in text:
+                issue("V13", "duplicated invariant preamble; adapters must contain host deltas only", k, path)
+            if isinstance(fallback, str) and fallback:
+                for match in re.finditer(re.escape(fallback), text):
+                    prefix = re.split(r"[.\n!?]", text[:match.start()])[-1]
+                    if not re.search(r"\b(?:if|when|without|unavailable|absent|fallback)\b", prefix + match.group(), re.I):
+                        issue("V13", "unconditional registry fallback in host adapter", k, path)
+    triggers_routed = triggers_schema_only = 0
     if trigger_file is not None:
         try:
             data = json.loads(trigger_file.read_text(encoding="utf-8"))
@@ -438,18 +559,22 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 if (set(expected)|set(forbidden))-skills.keys() or set(expected)&set(forbidden):
                     raise ValueError(cid+": unknown or overlapping skill IDs")
                 if category in ("explicit_command","alias","install_protocol"):
+                    triggers_routed += 1
                     actual_mode, actual = deterministic_route(prompt,skills)
                     if actual_mode != mode or set(actual)!=set(expected) or set(actual)&set(forbidden):
                         issue("V14",cid+": expected "+str((mode,expected))+" got "+str((actual_mode,actual)))
                     if category=="install_protocol" and actual!=expected:
                         issue("V14",cid+": incorrect dependency install order")
+                else:
+                    triggers_schema_only += 1
         except (ValueError,KeyError,TypeError,OSError) as exc:
             issue("V14",str(exc))
     if catalog>max_catalog_chars: issue("V16","Codex catalog exceeds budget")
     elif catalog>int(max_catalog_chars*0.8): issue("V16","Codex catalog exceeds 80% of budget",warn=True)
     return {"codex_catalog_chars":catalog,"status":"fail" if errors else "pass","registry_version":registry.get("version"),
             "skills_checked":len(entries),"active_skills":sum(s.get("status")=="active" for s in skills.values()),
-            "word_counts":counts,"errors":errors,"warnings":warnings}
+            "word_counts":counts,"errors":errors,"warnings":warnings,
+            "triggers_routed":triggers_routed,"triggers_schema_only":triggers_schema_only}
 
 
 def main():
@@ -478,6 +603,7 @@ def main():
     if args.format=="json": print(json.dumps(result,indent=2))
     else:
         print(f'{result["status"].upper()}: {result["active_skills"]} active skills; {len(result["errors"])} errors, {len(result["warnings"])} warnings')
+        print(f'Triggers: {result["triggers_routed"]} deterministically routed; {result["triggers_schema_only"]} schema-only')
         for severity in ("errors","warnings"):
             for item in result[severity]: print(severity[:-1].upper(),item)
         for k,n in result["word_counts"].items(): print(f"{k}: {n} words")

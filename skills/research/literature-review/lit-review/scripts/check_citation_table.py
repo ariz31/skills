@@ -19,11 +19,15 @@ def check(data):
         if not isinstance(key,str) or not key.strip() or key in seen: raise ValueError("missing or duplicate citation ID")
         seen.add(key)
         if row["tier"] not in ("VERIFIED-FULLTEXT","VERIFIED-ABSTRACT-METADATA","USER-SUPPLIED"): raise ValueError("invalid evidence tier")
-        doi=row.get("doi","").strip().lower().removeprefix("https://doi.org/")
+        for field in ("doi", "url", "source_location"):
+            value = row.get(field)
+            if value is not None and not isinstance(value, str):
+                raise ValueError(field + " must be string or null")
+        doi=re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", (row.get("doi") or "").strip(), flags=re.I).lower()
         if doi:
             if not re.fullmatch(r"10\.\d{4,9}/\S+",doi) or doi in dois: raise ValueError("malformed or duplicate DOI")
             dois.add(doi)
-        if not doi and not row.get("url") and not row.get("source_location"): raise ValueError("missing traceable source")
+        if not doi and not (row.get("url") or "").strip() and not (row.get("source_location") or "").strip(): raise ValueError("missing traceable source")
     return {"included":len(rows),"arithmetic_verified":True,"doi_resolution_verified":False}
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("manifest",type=Path);a=p.parse_args()
