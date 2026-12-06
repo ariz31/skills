@@ -38,17 +38,24 @@ def identifier(value, seen):
 
 
 def numeric(value):
-    return type(value) in (int, float) and math.isfinite(value)
+    return type(value) in (int, float) and abs(value) <= 2**53 - 1 and math.isfinite(value)
 
 
 def matching_value(q, value):
     kind = q["type"]
     if kind in ("single", "multi"):
-        return isinstance(value, str) and (value in q["options"] or q.get("allow_other", True))
+        return isinstance(value, str) and bool(value.strip()) and (value in q["options"] or q.get("allow_other", True))
     if kind == "boolean":
         return type(value) is bool
     if kind in ("number", "range"):
-        return numeric(value) and q.get("min", -math.inf) <= value <= q.get("max", math.inf)
+        if not numeric(value) or not q.get("min", -math.inf) <= value <= q.get("max", math.inf):
+            return False
+        step = q.get("step", 1 if kind == "range" else None)
+        if step is None:
+            return True
+        # Use decimal strings to match the HTML step grid without binary float drift.
+        from fractions import Fraction
+        return (Fraction(str(value)) - Fraction(str(q.get("min", 0)))) % Fraction(str(step)) == 0
     return isinstance(value, str) and bool(value.strip())
 
 
@@ -57,7 +64,7 @@ def validate_round(data):
                "locked_decisions", "contradictions_to_resolve", "sections"), ("conflict_rules",))
     string(data["project_title"])
     string(data["vision_summary"])
-    need(type(data["round_number"]) is int and data["round_number"] >= 1, "invalid round_number")
+    need(type(data["round_number"]) is int and 1 <= data["round_number"] <= 2**53 - 1, "invalid round_number")
     need(data["mode_default"] in ("refinement", "acceptance"), "invalid mode_default")
     locked, contradictions = array(data["locked_decisions"]), array(data["contradictions_to_resolve"])
     need(data["round_number"] > 1 or not locked, "round 1 cannot contain locked decisions")
@@ -164,17 +171,18 @@ function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefine
 function answer(id){return answers.get(id)||{value:null,delegated:false};}
 function valid(q,a){
  if(a.delegated)return q.allow_delegate===true;
+ if(a.incomplete)return false;
  const v=a.value;
  if(q.type==="multi")return Array.isArray(v)&&v.length>0&&v.every(x=>typeof x==="string"&&x.trim());
  if(q.type==="boolean")return typeof v==="boolean";
- if(q.type==="number"||q.type==="range")return typeof v==="number"&&Number.isFinite(v)&&v>=(q.min??-Infinity)&&v<=(q.max??Infinity);
+ if(q.type==="number"||q.type==="range")return typeof v==="number"&&Number.isFinite(v)&&Math.abs(v)<=Number.MAX_SAFE_INTEGER&&v>=(q.min??-Infinity)&&v<=(q.max??Infinity);
  return typeof v==="string"&&v.trim().length>0;
 }
 function matches(q,a,value){return !a.delegated&&valid(q,a)&&(q.type==="multi"?a.value.includes(value):a.value===value);}
-function visible(q){if(!q.depends_on)return true;const parent=questions.get(q.depends_on.question_id);return visible(parent)&&matches(parent,answer(parent.id),q.depends_on.equals);}
+function visible(q){while(q.depends_on){const parent=questions.get(q.depends_on.question_id);if(!matches(parent,answer(parent.id),q.depends_on.equals))return false;q=parent;}return true;}
 function activeConflicts(){return (data.conflict_rules||[]).filter(r=>r.when.every(p=>{const q=questions.get(p.q);return visible(q)&&matches(q,answer(q.id),p.value);}));}
-function blockers(){const required=[...questions.values()].filter(q=>visible(q)&&q.required&&!valid(q,answer(q.id)));const unresolved=data.contradictions_to_resolve.filter(c=>!(resolutions.get(c.id)||"").trim());return {required,unresolved,conflicts:activeConflicts()};}
-function valueText(q){if(!visible(q))return "[NOT APPLICABLE: conditional question hidden]";const a=answer(q.id);if(a.delegated)return "[DELEGATED: Decide for me]";if(!valid(q,a))return "[UNANSWERED]";return JSON.stringify(a.value);}
+function blockers(){const required=[...questions.values()].filter(q=>visible(q)&&(q.required||answer(q.id).incomplete)&&!valid(q,answer(q.id)));const unresolved=data.contradictions_to_resolve.filter(c=>!(resolutions.get(c.id)||"").trim());return {required,unresolved,conflicts:activeConflicts()};}
+function valueText(q){if(!visible(q))return "[NOT APPLICABLE: conditional question hidden]";const a=answer(q.id);if(a.delegated)return "[DELEGATED: Decide for me]";if(a.incomplete)return "[INCOMPLETE OTHER: specify value] "+JSON.stringify(a.value);if(!valid(q,a))return "[UNANSWERED]";return JSON.stringify(a.value);}
 function prompt(mode,b){
  const lines=["# Interview Round "+data.round_number+" Responses: "+JSON.stringify(data.project_title),"","Vision: "+JSON.stringify(data.vision_summary),"","## Locked decisions"];
  if(!data.locked_decisions.length)lines.push("- None");
@@ -190,14 +198,14 @@ function prompt(mode,b){
  else lines.push("Run Round "+(data.round_number+1)+" Ambiguity & Contradiction Audit. Lock only confirmed decisions, reconcile contradictions explicitly, preserve delegations, and generate the next HTML questionnaire for material gaps. If none remain, request final acceptance. Do not execute.");
  return lines.join("\n")+"\n";
 }
-function change(q,value,delegated=false){answers.set(q.id,{value,delegated});refresh();}
+function change(q,value,delegated=false,incomplete=false){answers.set(q.id,{value,delegated,incomplete});refresh();}
 function choice(container,label,type,name,value,handler){const l=el("label",undefined,"choice"), i=el("input");i.type=type;i.name=name;i.value=value;i.addEventListener("change",handler);l.append(i,el("span",label));container.append(l);return i;}
 function renderQuestion(q,section){
  const f=el("fieldset"), legend=el("legend",q.prompt+(q.required?" *":""));f.append(legend,el("p",q.why_it_matters,"muted"));
  const controls=el("div");f.append(controls);
  if(q.type==="single"||q.type==="multi"){
   const inputs=[];let other,otherText;
-  function update(){const vals=inputs.filter(x=>x.checked).map(x=>x.value);if(other?.checked&&otherText.value.trim())vals.push(otherText.value.trim());change(q,q.type==="single"?(vals[0]??null):[...new Set(vals)]);}
+  function update(){const vals=inputs.filter(x=>x.checked).map(x=>x.value);if(other?.checked&&otherText.value.trim())vals.push(otherText.value.trim());change(q,q.type==="single"?(vals[0]??null):[...new Set(vals)],false,Boolean(other?.checked&&!otherText.value.trim()));}
   for(const option of q.options)inputs.push(choice(controls,option,q.type==="single"?"radio":"checkbox",q.id,option,update));
   if(q.allow_other!==false){other=choice(controls,"Other",q.type==="single"?"radio":"checkbox",q.id,"",update);otherText=el("input");otherText.type="text";otherText.placeholder="Specify other";otherText.setAttribute("aria-label","Other: "+q.prompt);otherText.addEventListener("input",()=>{other.checked=true;update();});controls.append(otherText);}
  }else if(q.type==="boolean"){for(const [label,value] of [["Yes",true],["No",false]])choice(controls,label,"radio",q.id,String(value),()=>change(q,value));}
@@ -208,7 +216,7 @@ function renderQuestion(q,section){
   i.addEventListener("input",read);i.addEventListener("change",read);controls.append(i);
   if(q.type==="range"){const b=el("button","Use displayed value");b.type="button";b.addEventListener("click",read);const out=el("output",i.value);i.addEventListener("input",()=>out.textContent=i.value);controls.append(out,b);}
  }
- if(q.allow_delegate){const d=choice(f,"Decide for me (use best practice)","checkbox","delegate-"+q.id,"",()=>{for(const i of controls.querySelectorAll("input,textarea,button"))i.disabled=d.checked;answers.set(q.id,{value:answer(q.id).value,delegated:d.checked});refresh();});}
+ if(q.allow_delegate){const d=choice(f,"Decide for me (use best practice)","checkbox","delegate-"+q.id,"",()=>{for(const i of controls.querySelectorAll("input,textarea,button"))i.disabled=d.checked;answers.set(q.id,{...answer(q.id),delegated:d.checked});refresh();});}
  section.append(f);views.set(q.id,f);
 }
 function refresh(){
@@ -217,7 +225,7 @@ function refresh(){
  $("progress").textContent=done+"/"+total;$("bar").max=Math.max(total,1);$("bar").value=done;
  const b=blockers(),count=b.conflicts.length+b.unresolved.length,blocked=count+b.required.length>0;
  $("conflicts").textContent=count+" conflicts";
- $("issues").textContent=[...b.required.map(q=>"Required: "+q.prompt),...b.unresolved.map(c=>"Resolve: "+c.summary),...b.conflicts.map(r=>r.message)].join(" • ");
+ $("issues").textContent=[...b.required.map(q=>(answer(q.id).incomplete?"Incomplete Other: ":"Required: ")+q.prompt),...b.unresolved.map(c=>"Resolve: "+c.summary),...b.conflicts.map(r=>r.message)].join(" • ");
  const available=!blocked||$("override").checked;$("mode").options[1].disabled=!available;if(!available&&$("mode").value==="acceptance")$("mode").value="refinement";
  $("preview").value=prompt($("mode").value,b);
 }
@@ -245,13 +253,21 @@ def render(data):
     return HTML.replace("__LOCKED__", locked).replace("__CONTRADICTIONS__", contradictions).replace("__DATA__", payload)
 
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        need(key not in result, "duplicate JSON key: " + key)
+        result[key] = value
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("round_json", type=Path)
     parser.add_argument("--output", "-o", type=Path)
     args = parser.parse_args()
     try:
-        data = json.loads(args.round_json.read_text(encoding="utf-8"))
+        data = json.loads(args.round_json.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         html = render(data)
         out = args.output or args.round_json.with_name("interview-round-%d.html" % data["round_number"])
         need(out.suffix.lower() == ".html", "output must be HTML")
