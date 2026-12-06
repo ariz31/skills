@@ -32,3 +32,5 @@ Fix and recheck actual candidate. When composed under `max`, share its unified 3
 - [Codex adapter](adapters/codex.md)
 
 With Sim, consume verified numerical state; 3D owns geometry/camera, never a duplicate solver. With Structural, preserve member IDs and design dimensions.
+
+See [evaluation scenarios](evaluations/SCENARIOS.md).
