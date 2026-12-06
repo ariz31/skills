@@ -1,3 +1,7 @@
 # Zip Present: gemini-task adapter
 
-Apply the canonical workflow and shared invariants. Use only tools actually available and authorized. Use available task workspace and artifact tools; resolve paths relative to the actual workspace. Do not claim external verification or execution from static inspection. Stdlib quiz audit; missing optional image dependencies block shading. Static HTML checks do not verify runtime.
+Use exposed Gemini Task workspace tools (execute_bash, view_file, write_to_file, google:show_file and search where applicable).
+
+Execute `scripts/audit_and_shade.py` for bias audit and calibrated key shading; inspect the 16:9 student HTML separately from the instructor key.
+
+If OpenCV or verified bubble coordinates are unavailable, return the stdlib quiz audit and block shading only. If browser rendering is unavailable, label STATIC-CHECKED (RUNTIME UNVERIFIED).
