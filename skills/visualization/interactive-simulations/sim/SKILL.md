@@ -24,3 +24,5 @@ Apply [audit protocol](references/audit-protocol.md) on exact candidate: >=95/10
 
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
+
+See [evaluation scenarios](evaluations/SCENARIOS.md).
