@@ -1159,7 +1159,13 @@
         "msdeck",
         "count",
         "analyze",
-        "handout"
+        "handout",
+        "process",
+        "zip-present",
+        "pr-audit",
+        "lit-review",
+        "manuscript",
+        "debug"
       ],
       "capabilities": {
         "preferred": [
