@@ -5,7 +5,7 @@ description: Orchestrate multi-agent work with worker contracts, shared board co
 
 # Delegate
 
-Use for explicit delegation, parallel agents, swarms, divide-and-conquer or complex specialized multi-part deliverables. Avoid unnecessary delegation for simple single-step work. Resolve critical ambiguity before dispatch; if Ask is selected, finish its Intent Check.
+Use for explicit delegation, parallel agents, swarms, divide-and-conquer or complex specialized multi-part deliverables. Avoid unnecessary delegation for simple single-step work. Resolve critical ambiguity before dispatch; if Interview is selected, complete its discovery and acceptance gate; otherwise, if Ask is selected, finish its Intent Check.
 
 Detect dispatch/status/messaging/workspace/delivery tools; use [Gemini Task adapter](adapters/gemini-task.md) if applicable. Without native workers use separate sequential role passes and label non-independent SELF-REVIEW; disclose if independence is mandatory.
 
