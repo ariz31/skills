@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.56 supports this runner image
     timeout-minutes: 20
     steps:
       - name: Checkout repository
@@ -38,7 +38,7 @@ jobs:
             --format text
 
       - name: Install verification dependencies
-        run: python3 -m pip install "jsonschema==4.26.0" "Pillow==13.0.0" "opencv-python-headless==5.1.0.95" "numpy==2.5.5"
+        run: python3 -m pip install "jsonschema==4.26.0" "Pillow==13.0.0" "opencv-python-headless==5.1.0.95" "numpy==2.5.5" "pytest==9.0.2" "ezdxf==1.4.4" "matplotlib==3.10.8"
 
       - name: Verify educational structural benchmark
         run: |
@@ -59,6 +59,17 @@ jobs:
       - name: Run positive and negative acceptance tests
         run: python3 -m unittest discover -s tests -v
 
+      - name: Run CAD and MCQ audit regression tests
+        run: python3 -m pytest -q tests/test_cad_audit.py tests/test_mcq_audit.py
+
+      - name: Install browser smoke dependencies
+        run: |
+          python3 -m pip install "playwright==1.56.0"
+          python3 -m playwright install chromium
+
+      - name: Verify Interview browser behavior
+        run: python3 tests/browser/interview_smoke.py
+
       - name: Verify acceptance suite on read-only source
         run: |
           set -euo pipefail
@@ -68,6 +79,7 @@ jobs:
           git archive HEAD | tar -x -C "$readonly_root/repo"
           chmod -R a-w "$readonly_root/repo"
           (cd "$readonly_root/repo" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v)
+          (cd "$readonly_root/repo" && PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -p no:cacheprovider -q tests/test_cad_audit.py tests/test_mcq_audit.py)
 
       - name: Smoke-test deterministic skill packaging (dir & zip)
         run: |
@@ -113,6 +125,29 @@ jobs:
                       assert ".codex-plugin/plugin.json" in names
                       assert sum(n.endswith("/agents/openai.yaml") for n in names)==len(active)
           PY
+
+      - name: Upload verified distribution for artifact round-trip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-dist-ci-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verified-bundle
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Download verified distribution for artifact round-trip
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: verified-dist-ci-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verified-bundle-roundtrip
+
+      - name: Verify complete artifact round-trip
+        run: |
+          set -euo pipefail
+          diff -qr "$RUNNER_TEMP/verified-bundle" "$RUNNER_TEMP/verified-bundle-roundtrip"
+          (cd "$RUNNER_TEMP/verified-bundle-roundtrip/dist" && sha256sum -c SHA256SUMS.txt)
+          (cd "$RUNNER_TEMP/verified-bundle-roundtrip/assets" && sha256sum -c SHA256SUMS.txt)
+          (cd "$RUNNER_TEMP/verified-bundle-roundtrip/assets/packs" && sha256sum -c SHA256SUMS.txt)
 
       - name: Upload packaged ZIPs on manual dispatch
         if: github.event_name == 'workflow_dispatch'

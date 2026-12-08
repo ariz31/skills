@@ -18,11 +18,14 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Platform profiles](platforms/README.md): capability-aware execution.
 - [Release runbook](docs/RELEASE.md): verification, staged version history and rollback.
 - [Ask](skills/orchestration/ask/SKILL.md): intent clarification, multiple-choice disambiguation, explicit assumptions, and pre-implementation verification. Commands: `@ask`, `/ask`.
+- [Interview](skills/core/discovery/interview/SKILL.md): exhaustive multi-round offline HTML questionnaires, locked decisions, conflict resolution and copyable prompts. Commands: `@interview`, `/interview`, `$interview`. Use Ask for concise clarification, Interview for deep requirements discovery.
+- [Good Morning](skills/orchestration/good-morning/SKILL.md): authorized timestamp-based five-hour anchor recommendation and recalibration. Commands: `@good-morning`, `/good-morning`.
+- [Plan](skills/orchestration/plan/SKILL.md): read-only ten-section implementation blueprints. Commands: `@plan`, `/plan`.
 - [Delegate](skills/orchestration/delegate/SKILL.md): multi-agent coordination and strict auditing. Commands: `@delegate`, `/delegate`.
 - [3D](skills/visualization/3d-modeling/3d/SKILL.md): source-grounded interactive 3D models with a 95/100 technical quality gate. Commands: `@3d`, `/3d`, `@threejs-modeling`, `/threejs-modeling`.
 - [Animate](skills/visualization/animation/animate/SKILL.md): phase-based animations and simulations with deterministic playback, minimal fullscreen UI and a 95/100 audit; conditionally composes with Delegate and 3D. Commands: `@animate`, `/animate`.
 
-- [Ultra](skills/orchestration/ultra/SKILL.md): top-level multi-skill execution, bounded cold-start verification and drift-safe handoff. Commands: `@ultra`, `/ultra`.
+- [Ultra](skills/orchestration/ultra/SKILL.md): top-level multi-skill execution, ten Cycle-1 roles and ten cold-start verification roles and drift-safe handoff. Commands: `@ultra`, `/ultra`.
 - [Max](skills/orchestration/max/SKILL.md): two coordinated Delegate cycles, holistic 10/10 goal audit and bounded remediation. Commands: `@max`, `/max`.
 - [MSDeck](skills/artifact-production/presentations/msdeck/SKILL.md): minimalist interactive 16:9 HTML learning presentations with step navigation, simulations and zoomable media. Commands: `@msdeck`, `/msdeck`.
 - [Review](skills/quality-assurance/review/SKILL.md): read-only adversarial review and evidence-based scoring with interactive HTML dashboard or requested report format. Commands: `@review`, `/review`, `@reviewer`, `/reviewer`.
@@ -45,7 +48,10 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Manuscript](skills/research/methodology/manuscript/SKILL.md): Draft IMRaD research manuscripts with numerical reconciliation, verified citations, APA/IEEE formatting and a 95/100 audit. Commands: `@manuscript`, `/manuscript`.
 - [Debug](skills/software-engineering/debugging/debug/SKILL.md): Diagnose software defects through reproduction-first hypothesis logs, root-cause isolation, minimal patches, async/PWA race checks and regression verification. Commands: `@debug`, `/debug`.
 
-Codex invokes all 22 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+- [CAD](skills/visualization/cad/cad/SKILL.md): verified DXF/DWG drafting, plotted sheets and CAD scripts. Commands: `@cad`, `/cad`, `$cad`.
+- [MCQ](skills/education/assessment/mcq/SKILL.md): bias-audited multiple-choice assessments, Instructor Notes and exports. Commands: `@mcq`, `/mcq`, `$mcq`.
+
+Codex invokes all 27 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -64,7 +70,7 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
-The registry contains 22 active skills in 21 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 27 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 

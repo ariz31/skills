@@ -60,6 +60,7 @@ jobs:
           name: verified-dist
           path: ${{ runner.temp }}/bundle
           include-hidden-files: true
+          if-no-files-found: error
 
   publish:
     if: github.event_name == 'push' || !inputs.dry_run
