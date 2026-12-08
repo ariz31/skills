@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.5.0",
+  "version": "1.7.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -11,7 +11,8 @@
         "delegation",
         "planning",
         "execution",
-        "session-handoff"
+        "session-handoff",
+        "scheduling"
       ]
     },
     {
@@ -98,13 +99,20 @@
         "artifact-audit",
         "remediation"
       ]
+    },
+    {
+      "id": "core",
+      "description": "Cross-domain requirements discovery",
+      "subcategories": [
+        "discovery"
+      ]
     }
   ],
   "skills": [
     {
       "id": "delegate",
       "name": "Delegate",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "status": "active",
       "category": "orchestration",
       "subcategory": "delegation",
@@ -285,7 +293,7 @@
     {
       "id": "ask",
       "name": "Ask",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "status": "active",
       "category": "orchestration",
       "subcategory": "planning",
@@ -438,7 +446,7 @@
     {
       "id": "max",
       "name": "Max",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -1115,12 +1123,12 @@
     {
       "id": "ultra",
       "name": "Ultra",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra/SKILL.md",
-      "description": "Coordinate high-rigor multi-skill delivery through Max and one bounded fresh verification pass. Invoke with @ultra, /ultra or explicit two-phase verification intent.",
+      "description": "Coordinate high-rigor multi-skill delivery through Max with 10 mandatory subagents in Cycle 1 and 10 in the bounded follow-up pass. Invoke with @ultra, /ultra or explicit two-phase verification intent.",
       "triggers": [
         "@ultra",
         "/ultra",
@@ -1165,7 +1173,12 @@
         "pr-audit",
         "lit-review",
         "manuscript",
-        "debug"
+        "debug",
+        "interview",
+        "good-morning",
+        "plan",
+        "cad",
+        "mcq"
       ],
       "capabilities": {
         "preferred": [
@@ -1806,6 +1819,398 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/software-engineering/debugging/debug/agents/openai.yaml"
       }
+    },
+    {
+      "id": "interview",
+      "name": "Interview",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "core",
+      "subcategory": "discovery",
+      "path": "skills/core/discovery/interview/SKILL.md",
+      "description": "Exhaustive multi-round requirements discovery via offline interactive HTML questionnaires, contradiction audits and copyable execution prompts. Use @interview or /interview.",
+      "triggers": [
+        "@interview",
+        "/interview",
+        "exhaustive requirements discovery",
+        "interactive HTML requirements questionnaire"
+      ],
+      "tags": [
+        "requirements",
+        "discovery",
+        "clarification",
+        "html"
+      ],
+      "outputs": [
+        "html",
+        "markdown",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "delegate",
+        "max",
+        "ultra",
+        "ask",
+        "plan"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "browser-rendering"
+        ],
+        "fallback": "Inline offline HTML if Python is unavailable; structured chat if files are unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/core/discovery/interview/references/html-blueprint.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/core/discovery/interview/adapters/gemini-task.md",
+        "codex": "skills/core/discovery/interview/adapters/codex.md",
+        "antigravity": "skills/core/discovery/interview/adapters/antigravity.md"
+      },
+      "scripts": [
+        "skills/core/discovery/interview/scripts/render_interview_html.py"
+      ],
+      "codex": {
+        "display_name": "Interview",
+        "short_description": "Exhaustive interactive requirements discovery",
+        "default_prompt": "Use $interview to discover requirements through iterative HTML questionnaires.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/core/discovery/interview/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "good-morning",
+      "name": "Good Morning",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "scheduling",
+      "path": "skills/orchestration/good-morning/SKILL.md",
+      "description": "Analyze authorized conversation timestamps to recommend a five-hour daily work-window anchor and recalibration; never change schedules without approval. Use @good-morning or /good-morning.",
+      "triggers": [
+        "@good-morning",
+        "/good-morning",
+        "optimize five-hour quota window",
+        "recalibrate daily work-window anchor"
+      ],
+      "tags": [
+        "scheduling",
+        "productivity",
+        "time-analysis"
+      ],
+      "outputs": [
+        "markdown",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "conversation-history",
+          "one-off-scheduling"
+        ],
+        "fallback": "Analyze supplied local timestamps and propose schedules without claiming native access."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/good-morning/references/window-optimization.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/good-morning/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/good-morning/adapters/antigravity.md",
+        "codex": "skills/orchestration/good-morning/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Good Morning",
+        "short_description": "Daily five-hour work-window optimization",
+        "default_prompt": "Use $good-morning to analyze activity and recommend a five-hour window.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/orchestration/good-morning/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "plan",
+      "name": "Plan",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "planning",
+      "path": "skills/orchestration/plan/SKILL.md",
+      "description": "Create a comprehensive read-only implementation blueprint with file-level changes, verification, risks, rollout and an execution handoff. Use @plan or /plan.",
+      "triggers": [
+        "@plan",
+        "/plan",
+        "full implementation plan",
+        "technical remediation roadmap"
+      ],
+      "tags": [
+        "planning",
+        "architecture",
+        "implementation",
+        "verification"
+      ],
+      "outputs": [
+        "markdown",
+        "html",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "interview",
+        "ask",
+        "debug",
+        "review",
+        "pr-audit",
+        "delegate",
+        "max",
+        "ultra"
+      ],
+      "capabilities": {
+        "preferred": [
+          "repository-read",
+          "file-creation",
+          "technical-research"
+        ],
+        "fallback": "Use supplied snapshots, flag unavailable verification, and deliver a read-only blueprint."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/plan/references/ten-section-blueprint.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/plan/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/plan/adapters/antigravity.md",
+        "codex": "skills/orchestration/plan/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Plan",
+        "short_description": "Read-only ten-section implementation blueprints",
+        "default_prompt": "Use $plan to create a verified, implementation-ready roadmap.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/orchestration/plan/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "cad",
+      "name": "CAD",
+      "version": "1.1.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "cad",
+      "path": "skills/visualization/cad/cad/SKILL.md",
+      "description": "Create AutoCAD/DXF/DWG 2D plans, details, and 3D CAD or AutoLISP scripts with deterministic Python audit and a 95/100 gate. Use @cad, /cad, or CAD drafting requests.",
+      "triggers": [
+        "@cad",
+        "/cad",
+        "cad",
+        "autocad",
+        "dxf",
+        "dwg",
+        "autolisp",
+        "technical drafting",
+        "cad drawing",
+        "cad drawings",
+        "2d cad",
+        "engineering sheet",
+        "engineering drawing",
+        "dxf drawing",
+        "dwg drawing",
+        "autocad script",
+        "cad script"
+      ],
+      "tags": [
+        "cad",
+        "autocad",
+        "dxf",
+        "dwg",
+        "drafting",
+        "2d",
+        "3d-cad",
+        "autolisp",
+        "engineering",
+        "civil-engineering",
+        "structural",
+        "architecture",
+        "mechanical",
+        "pdf",
+        "verification"
+      ],
+      "outputs": [
+        "dxf",
+        "dwg",
+        "pdf",
+        "scr",
+        "lsp",
+        "source-code",
+        "json"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "structural",
+        "3d",
+        "estimate",
+        "review"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "artifact-verification",
+          "native-subagents",
+          "shared-workspace"
+        ],
+        "fallback": "Deliver verified .dxf transparently when .dwg converters are absent; label unaudited renders STATIC-CHECKED (VISUAL UNVERIFIED) and sequential passes SELF-REVIEW; block PASS without Python verification."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/visualization/cad/cad/references/drafting-standards.md",
+        "skills/visualization/cad/cad/references/geometry-and-entities.md",
+        "skills/visualization/cad/cad/references/audit-protocol.md"
+      ],
+      "scripts": [
+        "skills/visualization/cad/cad/scripts/cad_audit.py"
+      ],
+      "adapters": {
+        "antigravity": "skills/visualization/cad/cad/adapters/antigravity.md",
+        "codex": "skills/visualization/cad/cad/adapters/codex.md",
+        "gemini-task": "skills/visualization/cad/cad/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "CAD",
+        "short_description": "AutoCAD/DXF/DWG 2D plans, details, and verified CAD sheets",
+        "default_prompt": "Use $cad for AutoCAD/DXF/DWG 2D plans, sections, details, plotted PDF sheets, or 3D CAD and AutoLISP scripts.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/cad/cad/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "mcq",
+      "name": "MCQ",
+      "version": "1.1.0",
+      "status": "active",
+      "category": "education",
+      "subcategory": "assessment",
+      "path": "skills/education/assessment/mcq/SKILL.md",
+      "description": "Create high-entropy, bias-free MCQ sets in HTML or Text Mode with automatic @ask intake, detailed Instructor Notes, exports, and a 95/100 gate. Use @mcq or /mcq.",
+      "triggers": [
+        "@mcq",
+        "/mcq",
+        "multiple-choice questions",
+        "mcq quiz",
+        "exam bank",
+        "test bank",
+        "moodle gift quiz",
+        "multiple-choice exam"
+      ],
+      "tags": [
+        "education",
+        "assessment",
+        "mcq",
+        "multiple-choice",
+        "quiz",
+        "exam-bank",
+        "psychometrics",
+        "moodle-gift",
+        "html",
+        "verification"
+      ],
+      "outputs": [
+        "html",
+        "text",
+        "pdf",
+        "markdown",
+        "csv",
+        "gift",
+        "json",
+        "docx"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "handout",
+        "zip-present",
+        "msdeck",
+        "review",
+        "live-browser-qa"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "artifact-verification",
+          "javascript-execution",
+          "browser-rendering",
+          "native-subagents",
+          "shared-workspace"
+        ],
+        "fallback": "Sequential role passes with non-independent SELF-REVIEW when sub-agents are unavailable; static HTML/JS inspection labeled STATIC-CHECKED (RUNTIME UNVERIFIED) without browser; manual tally/length audit labeled MANUAL-AUDIT (PYTHON UNAVAILABLE) without Python."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/education/assessment/mcq/references/html-and-exports.md",
+        "skills/education/assessment/mcq/references/audit-protocol.md"
+      ],
+      "scripts": [
+        "skills/education/assessment/mcq/scripts/mcq_audit.py"
+      ],
+      "adapters": {
+        "antigravity": "skills/education/assessment/mcq/adapters/antigravity.md",
+        "codex": "skills/education/assessment/mcq/adapters/codex.md",
+        "gemini-task": "skills/education/assessment/mcq/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "MCQ",
+        "short_description": "High-entropy HTML/Text MCQs with Instructor Notes and audit",
+        "default_prompt": "Use $mcq to build psychometrically rigorous HTML or Text Mode multiple-choice question sets with automatic @ask intake, high key entropy, length parity, detailed Instructor Notes, and a 95/100 audit gate.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/education/assessment/mcq/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -1817,7 +2222,10 @@
         "max",
         "ultra",
         "compact",
-        "review"
+        "review",
+        "interview",
+        "good-morning",
+        "plan"
       ]
     },
     "ce": {
@@ -1830,7 +2238,8 @@
         "sim",
         "3d",
         "handout",
-        "msdeck"
+        "msdeck",
+        "cad"
       ]
     },
     "dev": {
@@ -1843,7 +2252,9 @@
         "debug",
         "live-browser-qa",
         "process",
-        "compact"
+        "compact",
+        "interview",
+        "plan"
       ]
     },
     "research": {
@@ -1871,7 +2282,8 @@
         "3d",
         "sim",
         "process",
-        "count"
+        "count",
+        "mcq"
       ]
     }
   },
@@ -1889,7 +2301,8 @@
         "structural",
         "sim",
         "3d",
-        "estimate"
+        "estimate",
+        "cad"
       ]
     },
     "contextual_composition": {
@@ -1969,7 +2382,49 @@
         "pr-audit",
         "lit-review",
         "manuscript",
-        "debug"
+        "debug",
+        "interview",
+        "good-morning",
+        "plan",
+        "cad",
+        "mcq"
+      ],
+      "interview": [
+        "delegate",
+        "max",
+        "ultra",
+        "plan"
+      ],
+      "plan": [
+        "interview",
+        "ask",
+        "debug",
+        "review",
+        "pr-audit",
+        "delegate",
+        "max",
+        "ultra"
+      ],
+      "cad": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "structural",
+        "3d",
+        "estimate",
+        "review"
+      ],
+      "mcq": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "handout",
+        "zip-present",
+        "msdeck",
+        "review",
+        "live-browser-qa"
       ]
     },
     "pack_exempt": []

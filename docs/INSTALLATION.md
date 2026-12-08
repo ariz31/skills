@@ -45,3 +45,6 @@ The packager refuses foreign or locally modified managed directories, and --all 
 ### v1.5.0 pack and output-path migration
 
 The packager rejects the canonical checkout, its descendants and ancestors, including direct `.agents/skills` output in that checkout. Use a fresh external staging directory, inspect manifests and hashes, and then install into the host's authorized skill directory. Do not copy over local modifications. Full plugins retain `ariz31-skills`; pack plugin IDs are `ariz31-skills-<pack>` (for example, `ariz31-skills-teaching`). Inventory existing installations before replacing an old unsuffixed pack. All release pack ZIPs have independent checksums in `PACKS-SHA256SUMS.txt`.
+
+### Interview installation
+Stage `python3 scripts/package_skill.py --skill interview --platform gemini-task --output-dir /tmp/interview-stage`; the packager emits the manifest and bundles shared invariants. Compare the installed record and diff before any native update; use the verified absolute staged interview directory rather than the canonical source directory. For Antigravity, a thin optional workflow may invoke the installed skill by canonical ID; do not install wrappers without approval. Codex uses the generated agents/openai.yaml. Never claim a native install based on staging alone.

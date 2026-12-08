@@ -1,0 +1,6 @@
+interface:
+  display_name: "CAD"
+  short_description: "AutoCAD/DXF/DWG 2D plans, details, and verified CAD sheets"
+  default_prompt: "Use $cad for AutoCAD/DXF/DWG 2D plans, sections, details, plotted PDF sheets, or 3D CAD and AutoLISP scripts."
+policy:
+  allow_implicit_invocation: true
