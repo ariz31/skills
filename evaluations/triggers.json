@@ -1497,6 +1497,411 @@
         "analyze"
       ],
       "forbidden_skills": []
+    },
+    {
+      "id": "TRG-133",
+      "category": "explicit_command",
+      "prompt": "@interview Plan a campus scheduling app",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview"
+      ],
+      "forbidden_skills": [
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-134",
+      "category": "explicit_command",
+      "prompt": "/interview",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview"
+      ],
+      "forbidden_skills": [
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-135",
+      "category": "explicit_command",
+      "prompt": "$interview Design a teaching workflow",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview"
+      ],
+      "forbidden_skills": [
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-136",
+      "category": "explicit_command",
+      "prompt": "@ask @interview Define a research portal",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask",
+        "interview"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-137",
+      "category": "explicit_command",
+      "prompt": "@interview @ultra Plan an application",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview",
+        "max",
+        "delegate",
+        "compact",
+        "ultra"
+      ],
+      "forbidden_skills": [
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-138",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills interview",
+      "expected_mode": "install",
+      "expected_skills": [
+        "interview"
+      ],
+      "forbidden_skills": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-139",
+      "category": "semantic_positive",
+      "prompt": "Create a multi-round interactive HTML requirements questionnaire for an offline grading tool",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview"
+      ],
+      "forbidden_skills": [
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-140",
+      "category": "negative_non_trigger",
+      "prompt": "Help me prepare for a job interview",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "interview"
+      ]
+    },
+    {
+      "id": "TRG-141",
+      "category": "negative_non_trigger",
+      "prompt": "Brainstorm three quick ideas and ask me a few focused questions",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask"
+      ],
+      "forbidden_skills": [
+        "interview"
+      ]
+    },
+    {
+      "id": "TRG-142",
+      "category": "negative_non_trigger",
+      "prompt": "Summarize the interview transcript",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "interview"
+      ]
+    },
+    {
+      "id": "TRG-143",
+      "category": "explicit_command",
+      "prompt": "@good-morning Optimize my five-hour work window",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "good-morning"
+      ],
+      "forbidden_skills": [
+        "interview",
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-144",
+      "category": "explicit_command",
+      "prompt": "/good-morning Optimize my five-hour work window",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "good-morning"
+      ],
+      "forbidden_skills": [
+        "interview",
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-145",
+      "category": "explicit_command",
+      "prompt": "$good-morning Optimize my five-hour work window",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "good-morning"
+      ],
+      "forbidden_skills": [
+        "interview",
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-146",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills good-morning",
+      "expected_mode": "install",
+      "expected_skills": [
+        "good-morning"
+      ],
+      "forbidden_skills": [
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-147",
+      "category": "explicit_command",
+      "prompt": "@plan Create a full implementation blueprint",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "plan"
+      ],
+      "forbidden_skills": [
+        "interview",
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-148",
+      "category": "explicit_command",
+      "prompt": "/plan Create a full implementation blueprint",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "plan"
+      ],
+      "forbidden_skills": [
+        "interview",
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-149",
+      "category": "explicit_command",
+      "prompt": "$plan Create a full implementation blueprint",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "plan"
+      ],
+      "forbidden_skills": [
+        "interview",
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-150",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills plan",
+      "expected_mode": "install",
+      "expected_skills": [
+        "plan"
+      ],
+      "forbidden_skills": [
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-151",
+      "category": "semantic_positive",
+      "prompt": "Create a complete technical remediation roadmap with file impacts",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "plan"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-152",
+      "category": "semantic_positive",
+      "prompt": "Recalibrate my five-hour work-window anchor",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "good-morning"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-153",
+      "category": "negative_non_trigger",
+      "prompt": "Good morning! How do I calculate concrete slump?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "good-morning"
+      ]
+    },
+    {
+      "id": "TRG-154",
+      "category": "negative_non_trigger",
+      "prompt": "Help me plan a five-day travel itinerary for Kyoto",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "plan"
+      ]
+    },
+    {
+      "id": "TRG-155",
+      "category": "negative_non_trigger",
+      "prompt": "Give me a meal plan for the week",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "plan"
+      ]
+    },
+    {
+      "id": "TRG-156",
+      "category": "negative_non_trigger",
+      "prompt": "Give me five quick interview questions for a junior React developer",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "interview"
+      ]
+    },
+    {
+      "id": "TRG-157",
+      "category": "explicit_command",
+      "prompt": "@cad Draft a 2D reinforced concrete rectangular beam section DXF at 1:1 mm scale with title block",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "cad"
+      ],
+      "forbidden_skills": [
+        "3d"
+      ]
+    },
+    {
+      "id": "TRG-158",
+      "category": "explicit_command",
+      "prompt": "/cad Create an AutoLISP routine to draw stirrup hooks on structural framing layers",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "cad"
+      ],
+      "forbidden_skills": [
+        "3d",
+        "structural"
+      ]
+    },
+    {
+      "id": "TRG-159",
+      "category": "semantic_positive",
+      "prompt": "Generate a DXF engineering drawing sheet of a steel baseplate connection with dimensions and paper-space viewport",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "cad"
+      ],
+      "forbidden_skills": [
+        "3d"
+      ]
+    },
+    {
+      "id": "TRG-160",
+      "category": "composition",
+      "prompt": "@structural @cad Design this simply supported RC beam and draft the verified reinforcement detail DXF sheet",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural",
+        "cad"
+      ],
+      "forbidden_skills": [
+        "3d"
+      ]
+    },
+    {
+      "id": "TRG-161",
+      "category": "negative_non_trigger",
+      "prompt": "What is the difference between DXF and DWG file formats in general?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "cad"
+      ]
+    },
+    {
+      "id": "TRG-162",
+      "category": "explicit_command",
+      "prompt": "@mcq Build a 15-item reinforced concrete beam design quiz in HTML mode with Instructor Notes",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "mcq"
+      ],
+      "forbidden_skills": [
+        "zip-present"
+      ]
+    },
+    {
+      "id": "TRG-163",
+      "category": "explicit_command",
+      "prompt": "/mcq Create a 10-question Moodle GIFT exam bank on soil mechanics in Text Mode",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "mcq"
+      ],
+      "forbidden_skills": [
+        "zip-present",
+        "handout"
+      ]
+    },
+    {
+      "id": "TRG-164",
+      "category": "semantic_positive",
+      "prompt": "Create a psychometrically balanced multiple-choice exam bank with CSV and Moodle GIFT exports for statics",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "mcq"
+      ],
+      "forbidden_skills": [
+        "zip-present"
+      ]
+    },
+    {
+      "id": "TRG-165",
+      "category": "composition",
+      "prompt": "@handout @mcq Prepare a shear-moment diagram lecture handout and a companion 12-item multiple-choice quiz",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "handout",
+        "mcq"
+      ],
+      "forbidden_skills": [
+        "zip-present"
+      ]
+    },
+    {
+      "id": "TRG-166",
+      "category": "negative_non_trigger",
+      "prompt": "Give me one quick trivia question about the Eiffel Tower",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "mcq",
+        "zip-present"
+      ]
     }
   ]
 }

@@ -46,3 +46,11 @@ Run `python3 examples/rc_beam_column_benchmark.py > /tmp/rc-model.json` and `pyt
 The v1.4.1 hardening work and v1.5.0 compatibility changes are staged in one reviewable PR. No intermediate release is implied. Run strict registry validation, the full acceptance suite on writable and read-only source, both educational schema benchmarks, platform package smoke checks, byte-for-byte ZIP reproducibility, and complete distribution dry-run. The registry owns pack and policy definitions. Verify the four full ZIPs, twenty pack ZIPs, all three checksum manifests, and five distinct pack plugin IDs. Require the manual `publish-dist.yml` dry run before tagging. Real-host semantic evaluations are separate from deterministic fixture validation.
 
 Compatibility changes: package output must be external to the checkout; BOQ inputs require explicit VAT; invalid structural models and inconsistent manuscript numeric text are rejected; quiz shading requires explicit override of audit flags; pack IDs become suffixed. See [installation migration](INSTALLATION.md). Never force-push or move published tags.
+
+## v1.6.0 Interview gate
+
+Interview v1.0.0 adds a stdlib HTML renderer, explicit discovery routing, three host adapters and core pack coverage. Check strict registry and trigger validation, two-round fixtures, XSS encoding, conditional visibility and conflict/acceptance logic, generated manifest/invariants, and browser smoke tests where supported. A passing static or browser test is not proof of semantic host behavior. Tagging, publishing and native skill installation remain separate.
+
+## v1.6.0 alignment gate
+
+25 active skills. Preserve the existing Interview renderer and discovery taxonomy; add Good Morning and Plan, upgrade Ultra to 1.1.0 with ten Cycle-1 and ten follow-up roles, retain replay/drift protection. Verify strict registry and trigger checks, unit tests, structural benchmarks, deterministic Gemini packages and all-platform distribution checksums. The native Gemini definitions were not available for exact comparison of Good Morning score components; the reference marks provisional operational definitions. No tag, native install or existing schedule changes without separate authorization.
