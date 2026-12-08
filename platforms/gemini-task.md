@@ -19,7 +19,7 @@ Optimize for autonomous deliverable execution, isolated worker scopes, shared wo
 | `compact` | [adapter](../skills/orchestration/compact/adapters/gemini-task.md) | Read conversation/workspace state and produce a structured handoff | Return a concise chat handoff |
 | `sim` | [adapter](../skills/visualization/interactive-simulations/sim/adapters/gemini-task.md) | execute_bash, write_to_file and browser/Playwright runtime checks | Static solver and UI inspection; disclose runtime unverified |
 | `structural` | [adapter](../skills/civil-engineering/structural/structural/adapters/gemini-task.md) | execute_bash for benchmark, solver and cross-field validation; write_to_file for model/report | Educational calculations with explicit unverified assumptions |
-| `ultra` | [adapter](../skills/orchestration/ultra/adapters/gemini-task.md) | invoke_subagent and coordinator-level delegate/max/compact execution | Sequential SELF-REVIEW with gap report |
+| `ultra` | [adapter](../skills/orchestration/ultra/adapters/gemini-task.md) | invoke_subagent: 10 distinct Cycle-1 roles and 10 follow-up roles; coordinator-level delegate/max/compact execution | 10 sequential SELF-REVIEW passes per applicable phase with gap report |
 | `analyze` | [adapter](../skills/data-analysis/statistics/analyze/adapters/gemini-task.md) | execute_bash for reproducible statistics, write_to_file and browser checks | Profile supplied data only; disclose computation gaps |
 | `handout` | [adapter](../skills/education/instructional-materials/handout/adapters/gemini-task.md) | write_to_file and browser/print inspection, google:show_file | Static content and layout checks |
 | `process` | [adapter](../skills/visualization/2d-illustration/process/adapters/gemini-task.md) | write_to_file for SVG/HTML, browser/Playwright and google:show_file | Static HTML/SVG/graph checks; runtime unverified |
@@ -28,5 +28,8 @@ Optimize for autonomous deliverable execution, isolated worker scopes, shared wo
 | `lit-review` | [adapter](../skills/research/literature-review/lit-review/adapters/gemini-task.md) | google:search and execute_bash for citation reconciliation | Supplied sources only; SEARCH-UNEXECUTED if retrieval absent |
 | `manuscript` | [adapter](../skills/research/methodology/manuscript/adapters/gemini-task.md) | view_file, execute_bash for numeric reconciliation and compiled-output inspection | Reconcile supplied data only; disclose unverified claims |
 | `debug` | [adapter](../skills/software-engineering/debugging/debug/adapters/gemini-task.md) | execute_bash for reproduction and regression tests, view_file for pinned source | STATIC-TRACE ONLY; reproduction and regression unexecuted |
+| `interview` | [adapter](../skills/core/discovery/interview/adapters/gemini-task.md) | Context gate via chat/ask_question; execute_bash and google:show_file for offline HTML | Inline HTML or structured chat; disclose unverified runtime |
+| `good-morning` | [adapter](../skills/orchestration/good-morning/adapters/gemini-task.md) | Authorized conversation timestamps and schedule inventory; approved schedule actions only | Local export and manual proposal, NOT SCHEDULED |
+| `plan` | [adapter](../skills/orchestration/plan/adapters/gemini-task.md) | Read-only pinned file/repo inspection and blueprint artifact | Supplied snapshots; unverified labels |
 
 Do not install or overwrite native skills unless explicitly requested. Keep one top-level coordinator for `delegate`/`max`/`ultra`; never nest sub-agents.

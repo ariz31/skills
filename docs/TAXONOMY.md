@@ -4,7 +4,8 @@ Categories and subcategories organize the library; they are not executable instr
 
 | Category | Active Subcategories (Implemented Skills) | Planned / Reserved Subcategories (Not Implemented) |
 |---|---|---|
-| `orchestration` | `delegation` (`delegate`), `planning` (`ask`), `execution` (`max`, `ultra`), `session-handoff` (`compact`) | — |
+| `core` | `discovery` (`interview`) | — |
+| `orchestration` | `delegation` (`delegate`), `planning` (`ask`, `plan`), `execution` (`max`, `ultra`), `session-handoff` (`compact`), `scheduling` (`good-morning`) | — |
 | `civil-engineering` | `construction-management` (`estimate`), `structural` (`structural`) | `geotechnical`, `hydraulics`, `surveying`, `transportation`, `materials-testing`, `environmental` |
 | `visualization` | `3d-modeling` (`3d`), `animation` (`animate`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`) | `cad` |
 | `artifact-production` | `presentations` (`msdeck`) | `html`, `documents`, `spreadsheets`, `pdf` |
@@ -22,11 +23,11 @@ Example: a future interactive RC beam teaching simulation could combine reinforc
 
 ## Execution coordinators
 
-Ultra → Max → Delegate: use Delegate for scoped worker execution, Max for a single primary two-cycle adversarial delivery, and Ultra for selective multi-skill composition with one bounded fresh verification pass. Compact supports checkpoint extraction; it is not another coordinator.
+Ultra → Max → Delegate: use Delegate for scoped worker execution, Max for a single primary two-cycle adversarial delivery, and Ultra for selective multi-skill composition with ten Cycle-1 roles and one bounded ten-role fresh verification pass. Compact supports checkpoint extraction; it is not another coordinator.
 
 ## Expansion
 
 Add new subcategories to registry.json as needed. Prefer separate skills when the execution contract, prerequisites or deliverable materially differs; use references for variants that share the same workflow. Avoid category-level catch-all skills containing unrelated procedures.
 
 
-9 categories, 41 subcategories: 21 active and 20 planned/reserved.
+10 categories, 42 subcategories: 22 active and 20 planned/reserved.

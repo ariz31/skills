@@ -6,7 +6,7 @@ description: Clarify intent with adaptive multiple-choice questions, explicit as
 # Ask
 
 ## Activation and preflight
-Use for explicit @ask or /ask, brainstorming/ideation, or high-impact ambiguity in goals, scope, architecture, audience, constraints or format. Do not activate for clear low-risk tasks unless explicitly invoked, or repeat an already confirmed intent. Read available context first. Use the [Gemini Task adapter](adapters/gemini-task.md) only if actual tools exist; otherwise use numbered Markdown questions with lettered options.
+Use for explicit @ask or /ask, brainstorming/ideation, or high-impact ambiguity in goals, scope, architecture, audience, constraints or format. For explicit Interview or exhaustive multi-round HTML requirements discovery, use Interview instead; reuse existing answers if both are selected. Do not activate for clear low-risk tasks unless explicitly invoked, or repeat an already confirmed intent. Read available context first. Use the [Gemini Task adapter](adapters/gemini-task.md) only if actual tools exist; otherwise use numbered Markdown questions with lettered options.
 
 ## Intake contract
 Do not write deliverables, edit files, perform mutating actions or dispatch implementation workers before intent confirmation. Identify crucial unknowns versus defaultable details. Do not ask about facts already available or trivial preferences.

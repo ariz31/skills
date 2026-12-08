@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -11,7 +11,8 @@
         "delegation",
         "planning",
         "execution",
-        "session-handoff"
+        "session-handoff",
+        "scheduling"
       ]
     },
     {
@@ -98,13 +99,20 @@
         "artifact-audit",
         "remediation"
       ]
+    },
+    {
+      "id": "core",
+      "description": "Cross-domain requirements discovery",
+      "subcategories": [
+        "discovery"
+      ]
     }
   ],
   "skills": [
     {
       "id": "delegate",
       "name": "Delegate",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "status": "active",
       "category": "orchestration",
       "subcategory": "delegation",
@@ -285,7 +293,7 @@
     {
       "id": "ask",
       "name": "Ask",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "status": "active",
       "category": "orchestration",
       "subcategory": "planning",
@@ -438,7 +446,7 @@
     {
       "id": "max",
       "name": "Max",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -1115,12 +1123,12 @@
     {
       "id": "ultra",
       "name": "Ultra",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra/SKILL.md",
-      "description": "Coordinate high-rigor multi-skill delivery through Max and one bounded fresh verification pass. Invoke with @ultra, /ultra or explicit two-phase verification intent.",
+      "description": "Coordinate high-rigor multi-skill delivery through Max with 10 mandatory subagents in Cycle 1 and 10 in the bounded follow-up pass. Invoke with @ultra, /ultra or explicit two-phase verification intent.",
       "triggers": [
         "@ultra",
         "/ultra",
@@ -1165,7 +1173,10 @@
         "pr-audit",
         "lit-review",
         "manuscript",
-        "debug"
+        "debug",
+        "interview",
+        "good-morning",
+        "plan"
       ],
       "capabilities": {
         "preferred": [
@@ -1806,6 +1817,201 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/software-engineering/debugging/debug/agents/openai.yaml"
       }
+    },
+    {
+      "id": "interview",
+      "name": "Interview",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "core",
+      "subcategory": "discovery",
+      "path": "skills/core/discovery/interview/SKILL.md",
+      "description": "Exhaustive multi-round requirements discovery via offline interactive HTML questionnaires, contradiction audits and copyable execution prompts. Use @interview or /interview.",
+      "triggers": [
+        "@interview",
+        "/interview",
+        "exhaustive requirements discovery",
+        "interactive HTML requirements questionnaire"
+      ],
+      "tags": [
+        "requirements",
+        "discovery",
+        "clarification",
+        "html"
+      ],
+      "outputs": [
+        "html",
+        "markdown",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "delegate",
+        "max",
+        "ultra",
+        "ask",
+        "plan"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "browser-rendering"
+        ],
+        "fallback": "Inline offline HTML if Python is unavailable; structured chat if files are unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/core/discovery/interview/references/html-blueprint.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/core/discovery/interview/adapters/gemini-task.md",
+        "codex": "skills/core/discovery/interview/adapters/codex.md",
+        "antigravity": "skills/core/discovery/interview/adapters/antigravity.md"
+      },
+      "scripts": [
+        "skills/core/discovery/interview/scripts/render_interview_html.py"
+      ],
+      "codex": {
+        "display_name": "Interview",
+        "short_description": "Exhaustive interactive requirements discovery",
+        "default_prompt": "Use $interview to discover requirements through iterative HTML questionnaires.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/core/discovery/interview/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "good-morning",
+      "name": "Good Morning",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "scheduling",
+      "path": "skills/orchestration/good-morning/SKILL.md",
+      "description": "Analyze authorized conversation timestamps to recommend a five-hour daily work-window anchor and recalibration; never change schedules without approval. Use @good-morning or /good-morning.",
+      "triggers": [
+        "@good-morning",
+        "/good-morning",
+        "optimize five-hour quota window",
+        "recalibrate daily work-window anchor"
+      ],
+      "tags": [
+        "scheduling",
+        "productivity",
+        "time-analysis"
+      ],
+      "outputs": [
+        "markdown",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "conversation-history",
+          "one-off-scheduling"
+        ],
+        "fallback": "Analyze supplied local timestamps and propose schedules without claiming native access."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/good-morning/references/window-optimization.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/good-morning/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/good-morning/adapters/antigravity.md",
+        "codex": "skills/orchestration/good-morning/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Good Morning",
+        "short_description": "Daily five-hour work-window optimization",
+        "default_prompt": "Use $good-morning to analyze activity and recommend a five-hour window.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/orchestration/good-morning/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "plan",
+      "name": "Plan",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "planning",
+      "path": "skills/orchestration/plan/SKILL.md",
+      "description": "Create a comprehensive read-only implementation blueprint with file-level changes, verification, risks, rollout and an execution handoff. Use @plan or /plan.",
+      "triggers": [
+        "@plan",
+        "/plan",
+        "full implementation plan",
+        "technical remediation roadmap"
+      ],
+      "tags": [
+        "planning",
+        "architecture",
+        "implementation",
+        "verification"
+      ],
+      "outputs": [
+        "markdown",
+        "html",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "interview",
+        "ask",
+        "debug",
+        "review",
+        "pr-audit",
+        "delegate",
+        "max",
+        "ultra"
+      ],
+      "capabilities": {
+        "preferred": [
+          "repository-read",
+          "file-creation",
+          "technical-research"
+        ],
+        "fallback": "Use supplied snapshots, flag unavailable verification, and deliver a read-only blueprint."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/plan/references/ten-section-blueprint.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/plan/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/plan/adapters/antigravity.md",
+        "codex": "skills/orchestration/plan/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Plan",
+        "short_description": "Read-only ten-section implementation blueprints",
+        "default_prompt": "Use $plan to create a verified, implementation-ready roadmap.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/orchestration/plan/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -1817,7 +2023,10 @@
         "max",
         "ultra",
         "compact",
-        "review"
+        "review",
+        "interview",
+        "good-morning",
+        "plan"
       ]
     },
     "ce": {
@@ -1843,7 +2052,9 @@
         "debug",
         "live-browser-qa",
         "process",
-        "compact"
+        "compact",
+        "interview",
+        "plan"
       ]
     },
     "research": {
@@ -1969,7 +2180,26 @@
         "pr-audit",
         "lit-review",
         "manuscript",
-        "debug"
+        "debug",
+        "interview",
+        "good-morning",
+        "plan"
+      ],
+      "interview": [
+        "delegate",
+        "max",
+        "ultra",
+        "plan"
+      ],
+      "plan": [
+        "interview",
+        "ask",
+        "debug",
+        "review",
+        "pr-audit",
+        "delegate",
+        "max",
+        "ultra"
       ]
     },
     "pack_exempt": []
