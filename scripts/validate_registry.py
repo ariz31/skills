@@ -188,7 +188,7 @@ def deterministic_route(prompt, skills):
     for token in re.findall(r"(?<![\w@/$])[@/$][a-z0-9]+(?:-[a-z0-9]+)*(?![\w-])", prompt.lower()):
         if token in commands and commands[token] not in explicit:
             explicit.append(commands[token])
-    return ("clarify_first" if "ask" in explicit else "execute"), dependency_order(skills, explicit)
+    return ("clarify_first" if {"ask", "interview"} & set(explicit) else "execute"), dependency_order(skills, explicit)
 
 
 def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_catalog_chars=8000):

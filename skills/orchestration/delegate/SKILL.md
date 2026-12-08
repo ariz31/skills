@@ -5,12 +5,12 @@ description: Orchestrate multi-agent work with worker contracts, shared board co
 
 # Delegate
 
-Use for explicit delegation, parallel agents, swarms, divide-and-conquer or complex specialized multi-part deliverables. Avoid unnecessary delegation for simple single-step work. Resolve critical ambiguity before dispatch; if Ask is selected, finish its Intent Check.
+Use for explicit delegation, parallel agents, swarms, divide-and-conquer or complex specialized multi-part deliverables. Avoid unnecessary delegation for simple single-step work. Resolve critical ambiguity before dispatch; if Interview is selected, complete its discovery and acceptance gate; otherwise, if Ask is selected, finish its Intent Check.
 
 Detect dispatch/status/messaging/workspace/delivery tools; use [Gemini Task adapter](adapters/gemini-task.md) if applicable. Without native workers use separate sequential role passes and label non-independent SELF-REVIEW; disclose if independence is mandatory.
 
 ## Workflow
-1. Triage: Parallel Fan-Out (2–6 non-overlapping workstreams) for separable work, or Iterative Challenge Loop (Builder → Adversarial Challenger → Fixer) for tightly coupled tasks. Respect prerequisites and preserve completed verified work.
+1. Triage: Parallel Fan-Out (2–6 non-overlapping workstreams) for separable work (Ultra Cycle 1 overrides this range with ten distinct roles), or Iterative Challenge Loop (Builder → Adversarial Challenger → Fixer) for tightly coupled tasks. Respect prerequisites and preserve completed verified work.
 2. Freeze objective, constraints and output format. Record requirement IDs and evidence in shared board.md with conventions, interfaces and work/<worker-slug>/ scratch paths (or equivalent structured context). Give each worker **Owns / Must Not Touch / Done Criteria + Evidence** contracts. Avoid collisions and inconsistent terminology.
 3. Dispatch independent workers concurrently if supported, with self-contained briefs and 2–5 word roles. On every wakeup check all workers and read completed outputs; re-task only stalled or failing workstreams. For 4–6 workers optionally use a Workstream Verifier per 2–3 workers.
 4. Assemble verified outputs, offloading large multi-file deliverables to a dedicated assembler when available. Apply pre-audit format checks from the mandatory [audit contract](references/audit-contract.md): HTML layout/assets; Markdown headings/tables/links; code/data syntax and runnable completeness; PDF/DOCX/XLSX rendering or integrity/formulas. Save exact file candidates.

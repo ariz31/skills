@@ -290,7 +290,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_pack_packaging_and_dependencies(self):
         args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
         report=subprocess.run(args,check=True,capture_output=True,text=True)
-        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","compact","review"})
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","compact","review","interview","good-morning","plan"})
         bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
         self.assertNotEqual(bad.returncode,0)
         self.assertIn("excluded required dependencies",bad.stderr)
@@ -384,6 +384,45 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(registry, original)
         with self.assertRaisesRegex(ValueError, "unknown skill or alias"):
             deterministic_route("install ariz31/skills nonexistent-skill", self.skills)
+
+
+    def test_v170_alignment(self):
+        self.assertEqual(self.registry["version"], "1.7.0")
+        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 27)
+        self.assertIn("cad", self.registry["packs"]["ce"]["skills"])
+        self.assertIn("mcq", self.registry["packs"]["teaching"]["skills"])
+        self.assertIn("cad", self.registry["policies"]["shared_contracts"]["contracts/structural_model.v1.schema.json"])
+        for key in ("cad", "mcq"):
+            self.assertIn(key, self.skills["ultra"]["optional_dependencies"])
+            self.assertTrue((ROOT / self.skills[key]["codex"]["openai_yaml"]).is_file())
+            for command in ("@" + key, "/" + key, "$" + key):
+                mode, ids = deterministic_route(command, self.skills)
+                self.assertEqual(ids, [key])
+                self.assertEqual(mode, "execute")
+        self.assertEqual(self.skills["ultra"]["version"], "1.1.0")
+        for key in ("good-morning", "plan", "interview"):
+            self.assertIn(key, self.skills["ultra"]["optional_dependencies"])
+            self.assertIn(key, self.registry["packs"]["core"]["skills"])
+            self.assertTrue((ROOT / self.skills[key]["codex"]["openai_yaml"]).is_file())
+            for command in ("@" + key, "/" + key, "$" + key):
+                mode, ids = deterministic_route(command, self.skills)
+                self.assertEqual(ids, [key])
+                self.assertEqual(mode, "clarify_first" if key == "interview" else "execute")
+        for key in ("good-morning", "plan"):
+            with tempfile.TemporaryDirectory() as td:
+                subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"),
+                                "--skill", key, "--platform", "gemini-task",
+                                "--format", "dir", "--output-dir", td],
+                               check=True, capture_output=True)
+                manifests = list(Path(td).rglob("PACKAGE_MANIFEST.json"))
+                self.assertEqual(len(manifests), 1)
+                self.assertTrue((manifests[0].parent / "SKILL.md").is_file())
+        ultra = (ROOT / self.skills["ultra"]["path"]).read_text()
+        contract = (ROOT / self.skills["ultra"]["references"][0]).read_text()
+        self.assertIn("exactly 10 distinct", ultra)
+        self.assertIn("exactly ten distinct Phase-2", ultra)
+        for field in ("ULTRA_RUN_ID", "cycle_1_roster", "FOLLOWUP_ROSTER", "SELF-REVIEW"):
+            self.assertIn(field, contract)
 
     def test_distribution_pack_identity_and_determinism(self):
         from build_dist import build, zip_tree

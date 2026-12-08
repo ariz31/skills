@@ -55,11 +55,12 @@ jobs:
           (cd "$RUNNER_TEMP/bundle/dist" && sha256sum -c SHA256SUMS.txt)
           (cd "$RUNNER_TEMP/bundle/assets" && sha256sum -c SHA256SUMS.txt)
           (cd "$RUNNER_TEMP/bundle/assets/packs" && sha256sum -c SHA256SUMS.txt)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: verified-dist
           path: ${{ runner.temp }}/bundle
           include-hidden-files: true
+          if-no-files-found: error
 
   publish:
     if: github.event_name == 'push' || !inputs.dry_run
@@ -76,6 +77,7 @@ jobs:
         with:
           name: verified-dist
           path: ${{ runner.temp }}/bundle
+          digest-mismatch: error
       - name: Publish non-force snapshot and immutable release assets
         env:
           GH_TOKEN: ${{ github.token }}

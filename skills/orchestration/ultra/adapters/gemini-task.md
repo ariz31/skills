@@ -10,3 +10,5 @@ Reuse the pinned Max and Delegate Gemini Task adapters for worker lifecycle and 
 | Live verification | Live Browser QA adapter or actual URL fetch | STATIC-ONLY or UNVERIFIED, not runtime PASS |
 
 Never schedule Phase 2 from a continuation. Use the contract's atomic reservation/claim and revision-conditional write rules; if the exposed tools cannot enforce them, use read-only manual continuation. A fresh session alone does not prove independence. No implicit installation or source changes.
+
+For Ultra Cycle 1 and Phase 2, dispatch exactly ten distinct roles each as specified in the follow-up contract using actual exposed native worker tools; check actual worker identities and outputs, run integration/audit after evidence collection. Cycle 2 and the primary Goal Auditor are separate. Without native workers use ten sequential SELF-REVIEW passes per phase, report actual counts and independence limitation. No filler, nested dispatch, extra remediation batch, or writes on a clean follow-up.
