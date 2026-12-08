@@ -20,6 +20,10 @@ When the user invokes ariz31/skills, use this procedure for their current task. 
 
 Interview first establishes the overall vision, then produces offline round HTML, resolves material ambiguities and contradictions, and hands off an explicitly accepted specification. Job interview practice and transcript analysis are not Interview triggers. No execution or dispatch before acceptance and action authorization. When both Ask and Interview are selected, Interview owns the discovery loop; use existing confirmed answers and honor domain intake caps. Delegate, Max and Ultra may receive accepted intent but must not dispatch during discovery.
 
+## Planning and scheduling selection
+
+Plan owns full read-only technical implementation blueprints, not casual personal plans. Interview owns accepted requirements discovery before Plan; Plan hands off to execution only with separate authorization. Good Morning owns explicit five-hour anchor optimization/recalibration, never casual greetings; native schedule mutations require specific permission. Ultra overrides Delegate's normal worker range for Cycle 1 and requires ten distinct follow-up roles; sequential fallback is SELF-REVIEW.
+
 ## Simulation and structural composition
 
 Structural owns code combinations, sizing and compliance; Sim owns numerical evolution, sweeps, stability and live plots. 3D owns geometry, Animate presentation and MSDeck the shell. Use immutable structural_model.v1.json for downstream geometry, plots and takeoff; hypothetical sweeps never overwrite design. Structural allows at most two critical intake questions total; with Ask, count those questions during Intent Check and cap remaining at max(0, 2 - structural_questions_already_asked). Preserve Estimate intake and conditional Delegate. Optional composition does not cause recursive dispatch. Apply Sim's 95/100, Structural acceptance and all other selected gates separately. Retrieve the canonical contract at contracts/structural_model.v1.schema.json when composing; standalone packages include the same schema. Missing essential evidence blocks certification.

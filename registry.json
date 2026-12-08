@@ -11,7 +11,8 @@
         "delegation",
         "planning",
         "execution",
-        "session-handoff"
+        "session-handoff",
+        "scheduling"
       ]
     },
     {
@@ -1122,12 +1123,12 @@
     {
       "id": "ultra",
       "name": "Ultra",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra/SKILL.md",
-      "description": "Coordinate high-rigor multi-skill delivery through Max and one bounded fresh verification pass. Invoke with @ultra, /ultra or explicit two-phase verification intent.",
+      "description": "Coordinate high-rigor multi-skill delivery through Max with 10 mandatory subagents in Cycle 1 and 10 in the bounded follow-up pass. Invoke with @ultra, /ultra or explicit two-phase verification intent.",
       "triggers": [
         "@ultra",
         "/ultra",
@@ -1173,7 +1174,9 @@
         "lit-review",
         "manuscript",
         "debug",
-        "interview"
+        "interview",
+        "good-morning",
+        "plan"
       ],
       "capabilities": {
         "preferred": [
@@ -1845,7 +1848,9 @@
       "optional_dependencies": [
         "delegate",
         "max",
-        "ultra"
+        "ultra",
+        "ask",
+        "plan"
       ],
       "capabilities": {
         "preferred": [
@@ -1878,7 +1883,134 @@
         "display_name": "Interview",
         "short_description": "Exhaustive interactive requirements discovery",
         "default_prompt": "Use $interview to discover requirements through iterative HTML questionnaires.",
-        "allow_implicit_invocation": true
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/core/discovery/interview/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "good-morning",
+      "name": "Good Morning",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "scheduling",
+      "path": "skills/orchestration/good-morning/SKILL.md",
+      "description": "Analyze authorized conversation timestamps to recommend a five-hour daily work-window anchor and recalibration; never change schedules without approval. Use @good-morning or /good-morning.",
+      "triggers": [
+        "@good-morning",
+        "/good-morning",
+        "optimize five-hour quota window",
+        "recalibrate daily work-window anchor"
+      ],
+      "tags": [
+        "scheduling",
+        "productivity",
+        "time-analysis"
+      ],
+      "outputs": [
+        "markdown",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "conversation-history",
+          "one-off-scheduling"
+        ],
+        "fallback": "Analyze supplied local timestamps and propose schedules without claiming native access."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/good-morning/references/window-optimization.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/good-morning/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/good-morning/adapters/antigravity.md",
+        "codex": "skills/orchestration/good-morning/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Good Morning",
+        "short_description": "Daily five-hour work-window optimization",
+        "default_prompt": "Use $good-morning to analyze activity and recommend a five-hour window.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/orchestration/good-morning/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "plan",
+      "name": "Plan",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "planning",
+      "path": "skills/orchestration/plan/SKILL.md",
+      "description": "Create a comprehensive read-only implementation blueprint with file-level changes, verification, risks, rollout and an execution handoff. Use @plan or /plan.",
+      "triggers": [
+        "@plan",
+        "/plan",
+        "full implementation plan",
+        "technical remediation roadmap"
+      ],
+      "tags": [
+        "planning",
+        "architecture",
+        "implementation",
+        "verification"
+      ],
+      "outputs": [
+        "markdown",
+        "html",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "interview",
+        "ask",
+        "debug",
+        "review",
+        "pr-audit",
+        "delegate",
+        "max",
+        "ultra"
+      ],
+      "capabilities": {
+        "preferred": [
+          "repository-read",
+          "file-creation",
+          "technical-research"
+        ],
+        "fallback": "Use supplied snapshots, flag unavailable verification, and deliver a read-only blueprint."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/plan/references/ten-section-blueprint.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/plan/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/plan/adapters/antigravity.md",
+        "codex": "skills/orchestration/plan/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Plan",
+        "short_description": "Read-only ten-section implementation blueprints",
+        "default_prompt": "Use $plan to create a verified, implementation-ready roadmap.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/orchestration/plan/agents/openai.yaml"
       }
     }
   ],
@@ -1892,7 +2024,9 @@
         "ultra",
         "compact",
         "review",
-        "interview"
+        "interview",
+        "good-morning",
+        "plan"
       ]
     },
     "ce": {
@@ -1918,7 +2052,9 @@
         "debug",
         "live-browser-qa",
         "process",
-        "compact"
+        "compact",
+        "interview",
+        "plan"
       ]
     },
     "research": {
@@ -2045,9 +2181,22 @@
         "lit-review",
         "manuscript",
         "debug",
-        "interview"
+        "interview",
+        "good-morning",
+        "plan"
       ],
       "interview": [
+        "delegate",
+        "max",
+        "ultra",
+        "plan"
+      ],
+      "plan": [
+        "interview",
+        "ask",
+        "debug",
+        "review",
+        "pr-audit",
         "delegate",
         "max",
         "ultra"
