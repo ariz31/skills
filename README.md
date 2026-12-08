@@ -48,7 +48,10 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Manuscript](skills/research/methodology/manuscript/SKILL.md): Draft IMRaD research manuscripts with numerical reconciliation, verified citations, APA/IEEE formatting and a 95/100 audit. Commands: `@manuscript`, `/manuscript`.
 - [Debug](skills/software-engineering/debugging/debug/SKILL.md): Diagnose software defects through reproduction-first hypothesis logs, root-cause isolation, minimal patches, async/PWA race checks and regression verification. Commands: `@debug`, `/debug`.
 
-Codex invokes all 25 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+- [CAD](skills/visualization/cad/cad/SKILL.md): verified DXF/DWG drafting, plotted sheets and CAD scripts. Commands: `@cad`, `/cad`, `$cad`.
+- [MCQ](skills/education/assessment/mcq/SKILL.md): bias-audited multiple-choice assessments, Instructor Notes and exports. Commands: `@mcq`, `/mcq`, `$mcq`.
+
+Codex invokes all 27 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -67,7 +70,7 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
-The registry contains 25 active skills in 23 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 27 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 
