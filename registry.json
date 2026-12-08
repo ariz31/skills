@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1176,7 +1176,9 @@
         "debug",
         "interview",
         "good-morning",
-        "plan"
+        "plan",
+        "cad",
+        "mcq"
       ],
       "capabilities": {
         "preferred": [
@@ -2012,6 +2014,203 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/orchestration/plan/agents/openai.yaml"
       }
+    },
+    {
+      "id": "cad",
+      "name": "CAD",
+      "version": "1.1.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "cad",
+      "path": "skills/visualization/cad/cad/SKILL.md",
+      "description": "Create AutoCAD/DXF/DWG 2D plans, details, and 3D CAD or AutoLISP scripts with deterministic Python audit and a 95/100 gate. Use @cad, /cad, or CAD drafting requests.",
+      "triggers": [
+        "@cad",
+        "/cad",
+        "cad",
+        "autocad",
+        "dxf",
+        "dwg",
+        "autolisp",
+        "technical drafting",
+        "cad drawing",
+        "cad drawings",
+        "2d cad",
+        "engineering sheet",
+        "engineering drawing",
+        "dxf drawing",
+        "dwg drawing",
+        "autocad script",
+        "cad script"
+      ],
+      "tags": [
+        "cad",
+        "autocad",
+        "dxf",
+        "dwg",
+        "drafting",
+        "2d",
+        "3d-cad",
+        "autolisp",
+        "engineering",
+        "civil-engineering",
+        "structural",
+        "architecture",
+        "mechanical",
+        "pdf",
+        "verification"
+      ],
+      "outputs": [
+        "dxf",
+        "dwg",
+        "pdf",
+        "scr",
+        "lsp",
+        "source-code",
+        "json"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "structural",
+        "3d",
+        "estimate",
+        "review"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "artifact-verification",
+          "native-subagents",
+          "shared-workspace"
+        ],
+        "fallback": "Deliver verified .dxf transparently when .dwg converters are absent; label unaudited renders STATIC-CHECKED (VISUAL UNVERIFIED) and sequential passes SELF-REVIEW; block PASS without Python verification."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/visualization/cad/cad/references/drafting-standards.md",
+        "skills/visualization/cad/cad/references/geometry-and-entities.md",
+        "skills/visualization/cad/cad/references/audit-protocol.md"
+      ],
+      "scripts": [
+        "skills/visualization/cad/cad/scripts/cad_audit.py"
+      ],
+      "adapters": {
+        "antigravity": "skills/visualization/cad/cad/adapters/antigravity.md",
+        "codex": "skills/visualization/cad/cad/adapters/codex.md",
+        "gemini-task": "skills/visualization/cad/cad/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "CAD",
+        "short_description": "AutoCAD/DXF/DWG 2D plans, details, and verified CAD sheets",
+        "default_prompt": "Use $cad for AutoCAD/DXF/DWG 2D plans, sections, details, plotted PDF sheets, or 3D CAD and AutoLISP scripts.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/cad/cad/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "mcq",
+      "name": "MCQ",
+      "version": "1.1.0",
+      "status": "active",
+      "category": "education",
+      "subcategory": "assessment",
+      "path": "skills/education/assessment/mcq/SKILL.md",
+      "description": "Create high-entropy, bias-free MCQ sets in HTML or Text Mode with automatic @ask intake, detailed Instructor Notes, exports, and a 95/100 gate. Use @mcq or /mcq.",
+      "triggers": [
+        "@mcq",
+        "/mcq",
+        "multiple-choice questions",
+        "mcq quiz",
+        "exam bank",
+        "test bank",
+        "moodle gift quiz",
+        "multiple-choice exam"
+      ],
+      "tags": [
+        "education",
+        "assessment",
+        "mcq",
+        "multiple-choice",
+        "quiz",
+        "exam-bank",
+        "psychometrics",
+        "moodle-gift",
+        "html",
+        "verification"
+      ],
+      "outputs": [
+        "html",
+        "text",
+        "pdf",
+        "markdown",
+        "csv",
+        "gift",
+        "json",
+        "docx"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "handout",
+        "zip-present",
+        "msdeck",
+        "review",
+        "live-browser-qa"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "artifact-verification",
+          "javascript-execution",
+          "browser-rendering",
+          "native-subagents",
+          "shared-workspace"
+        ],
+        "fallback": "Sequential role passes with non-independent SELF-REVIEW when sub-agents are unavailable; static HTML/JS inspection labeled STATIC-CHECKED (RUNTIME UNVERIFIED) without browser; manual tally/length audit labeled MANUAL-AUDIT (PYTHON UNAVAILABLE) without Python."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/education/assessment/mcq/references/html-and-exports.md",
+        "skills/education/assessment/mcq/references/audit-protocol.md"
+      ],
+      "scripts": [
+        "skills/education/assessment/mcq/scripts/mcq_audit.py"
+      ],
+      "adapters": {
+        "antigravity": "skills/education/assessment/mcq/adapters/antigravity.md",
+        "codex": "skills/education/assessment/mcq/adapters/codex.md",
+        "gemini-task": "skills/education/assessment/mcq/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "MCQ",
+        "short_description": "High-entropy HTML/Text MCQs with Instructor Notes and audit",
+        "default_prompt": "Use $mcq to build psychometrically rigorous HTML or Text Mode multiple-choice question sets with automatic @ask intake, high key entropy, length parity, detailed Instructor Notes, and a 95/100 audit gate.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/education/assessment/mcq/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -2039,7 +2238,8 @@
         "sim",
         "3d",
         "handout",
-        "msdeck"
+        "msdeck",
+        "cad"
       ]
     },
     "dev": {
@@ -2082,7 +2282,8 @@
         "3d",
         "sim",
         "process",
-        "count"
+        "count",
+        "mcq"
       ]
     }
   },
@@ -2100,7 +2301,8 @@
         "structural",
         "sim",
         "3d",
-        "estimate"
+        "estimate",
+        "cad"
       ]
     },
     "contextual_composition": {
@@ -2183,7 +2385,9 @@
         "debug",
         "interview",
         "good-morning",
-        "plan"
+        "plan",
+        "cad",
+        "mcq"
       ],
       "interview": [
         "delegate",
@@ -2200,6 +2404,27 @@
         "delegate",
         "max",
         "ultra"
+      ],
+      "cad": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "structural",
+        "3d",
+        "estimate",
+        "review"
+      ],
+      "mcq": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "handout",
+        "zip-present",
+        "msdeck",
+        "review",
+        "live-browser-qa"
       ]
     },
     "pack_exempt": []

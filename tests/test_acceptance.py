@@ -386,9 +386,19 @@ class AcceptanceTests(unittest.TestCase):
             deterministic_route("install ariz31/skills nonexistent-skill", self.skills)
 
 
-    def test_v160_alignment(self):
-        self.assertEqual(self.registry["version"], "1.6.0")
-        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 25)
+    def test_v170_alignment(self):
+        self.assertEqual(self.registry["version"], "1.7.0")
+        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 27)
+        self.assertIn("cad", self.registry["packs"]["ce"]["skills"])
+        self.assertIn("mcq", self.registry["packs"]["teaching"]["skills"])
+        self.assertIn("cad", self.registry["policies"]["shared_contracts"]["contracts/structural_model.v1.schema.json"])
+        for key in ("cad", "mcq"):
+            self.assertIn(key, self.skills["ultra"]["optional_dependencies"])
+            self.assertTrue((ROOT / self.skills[key]["codex"]["openai_yaml"]).is_file())
+            for command in ("@" + key, "/" + key, "$" + key):
+                mode, ids = deterministic_route(command, self.skills)
+                self.assertEqual(ids, [key])
+                self.assertEqual(mode, "execute")
         self.assertEqual(self.skills["ultra"]["version"], "1.1.0")
         for key in ("good-morning", "plan", "interview"):
             self.assertIn(key, self.skills["ultra"]["optional_dependencies"])

@@ -1781,6 +1781,127 @@
       "forbidden_skills": [
         "interview"
       ]
+    },
+    {
+      "id": "TRG-157",
+      "category": "explicit_command",
+      "prompt": "@cad Draft a 2D reinforced concrete rectangular beam section DXF at 1:1 mm scale with title block",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "cad"
+      ],
+      "forbidden_skills": [
+        "3d"
+      ]
+    },
+    {
+      "id": "TRG-158",
+      "category": "explicit_command",
+      "prompt": "/cad Create an AutoLISP routine to draw stirrup hooks on structural framing layers",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "cad"
+      ],
+      "forbidden_skills": [
+        "3d",
+        "structural"
+      ]
+    },
+    {
+      "id": "TRG-159",
+      "category": "semantic_positive",
+      "prompt": "Generate a DXF engineering drawing sheet of a steel baseplate connection with dimensions and paper-space viewport",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "cad"
+      ],
+      "forbidden_skills": [
+        "3d"
+      ]
+    },
+    {
+      "id": "TRG-160",
+      "category": "composition",
+      "prompt": "@structural @cad Design this simply supported RC beam and draft the verified reinforcement detail DXF sheet",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural",
+        "cad"
+      ],
+      "forbidden_skills": [
+        "3d"
+      ]
+    },
+    {
+      "id": "TRG-161",
+      "category": "negative_non_trigger",
+      "prompt": "What is the difference between DXF and DWG file formats in general?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "cad"
+      ]
+    },
+    {
+      "id": "TRG-162",
+      "category": "explicit_command",
+      "prompt": "@mcq Build a 15-item reinforced concrete beam design quiz in HTML mode with Instructor Notes",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "mcq"
+      ],
+      "forbidden_skills": [
+        "zip-present"
+      ]
+    },
+    {
+      "id": "TRG-163",
+      "category": "explicit_command",
+      "prompt": "/mcq Create a 10-question Moodle GIFT exam bank on soil mechanics in Text Mode",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "mcq"
+      ],
+      "forbidden_skills": [
+        "zip-present",
+        "handout"
+      ]
+    },
+    {
+      "id": "TRG-164",
+      "category": "semantic_positive",
+      "prompt": "Create a psychometrically balanced multiple-choice exam bank with CSV and Moodle GIFT exports for statics",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "mcq"
+      ],
+      "forbidden_skills": [
+        "zip-present"
+      ]
+    },
+    {
+      "id": "TRG-165",
+      "category": "composition",
+      "prompt": "@handout @mcq Prepare a shear-moment diagram lecture handout and a companion 12-item multiple-choice quiz",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "handout",
+        "mcq"
+      ],
+      "forbidden_skills": [
+        "zip-present"
+      ]
+    },
+    {
+      "id": "TRG-166",
+      "category": "negative_non_trigger",
+      "prompt": "Give me one quick trivia question about the Eiffel Tower",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "mcq",
+        "zip-present"
+      ]
     }
   ]
 }

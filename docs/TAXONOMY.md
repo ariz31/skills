@@ -7,10 +7,10 @@ Categories and subcategories organize the library; they are not executable instr
 | `core` | `discovery` (`interview`) | — |
 | `orchestration` | `delegation` (`delegate`), `planning` (`ask`, `plan`), `execution` (`max`, `ultra`), `session-handoff` (`compact`), `scheduling` (`good-morning`) | — |
 | `civil-engineering` | `construction-management` (`estimate`), `structural` (`structural`) | `geotechnical`, `hydraulics`, `surveying`, `transportation`, `materials-testing`, `environmental` |
-| `visualization` | `3d-modeling` (`3d`), `animation` (`animate`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`) | `cad` |
+| `visualization` | `3d-modeling` (`3d`), `animation` (`animate`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`), `cad` (`cad`) | — |
 | `artifact-production` | `presentations` (`msdeck`) | `html`, `documents`, `spreadsheets`, `pdf` |
 | `quality-assurance` | `artifact-audit` (`review`), `technical-audit` (`live-browser-qa`) , `code-audit` (`pr-audit`) | `remediation` |
-| `education` | `instructional-materials` (`handout`) , `assessment` (`zip-present`) | `curriculum`, `pedagogy` |
+| `education` | `instructional-materials` (`handout`), `assessment` (`mcq`, `zip-present`) | `curriculum`, `pedagogy` |
 | `research` | `literature-review` (`lit-review`), `methodology` (`manuscript`) | `source-verification` |
 | `data-analysis` | `statistics` (`analyze`) | `data-cleaning`, `data-visualization` |
 | `software-engineering` | `debugging` (`debug`) | `implementation`, `architecture`, `performance` |
@@ -30,4 +30,4 @@ Ultra → Max → Delegate: use Delegate for scoped worker execution, Max for a 
 Add new subcategories to registry.json as needed. Prefer separate skills when the execution contract, prerequisites or deliverable materially differs; use references for variants that share the same workflow. Avoid category-level catch-all skills containing unrelated procedures.
 
 
-10 categories, 42 subcategories: 22 active and 20 planned/reserved.
+10 categories, 43 subcategories: 24 active and 19 planned/reserved.
