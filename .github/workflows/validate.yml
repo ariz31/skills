@@ -126,9 +126,32 @@ jobs:
                       assert sum(n.endswith("/agents/openai.yaml") for n in names)==len(active)
           PY
 
+      - name: Upload verified distribution for artifact round-trip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-dist-ci-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verified-bundle
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Download verified distribution for artifact round-trip
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: verified-dist-ci-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verified-bundle-roundtrip
+
+      - name: Verify complete artifact round-trip
+        run: |
+          set -euo pipefail
+          diff -qr "$RUNNER_TEMP/verified-bundle" "$RUNNER_TEMP/verified-bundle-roundtrip"
+          (cd "$RUNNER_TEMP/verified-bundle-roundtrip/dist" && sha256sum -c SHA256SUMS.txt)
+          (cd "$RUNNER_TEMP/verified-bundle-roundtrip/assets" && sha256sum -c SHA256SUMS.txt)
+          (cd "$RUNNER_TEMP/verified-bundle-roundtrip/assets/packs" && sha256sum -c SHA256SUMS.txt)
+
       - name: Upload packaged ZIPs on manual dispatch
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ariz31-skills-packages
           path: ${{ runner.temp }}/dist-zip/**/*.zip
