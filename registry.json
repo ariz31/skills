@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1178,7 +1178,8 @@
         "good-morning",
         "plan",
         "cad",
-        "mcq"
+        "mcq",
+        "update"
       ],
       "capabilities": {
         "preferred": [
@@ -2211,6 +2212,68 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/education/assessment/mcq/agents/openai.yaml"
       }
+    },
+    {
+      "id": "update",
+      "name": "Update",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/update/SKILL.md",
+      "description": "Synchronize installed user skills with pinned ariz31/skills using four modes, a read-only diff, explicit confirmation and verified full-directory updates. Use @update or /update.",
+      "triggers": [
+        "@update",
+        "/update",
+        "sync local skills against ariz31/skills",
+        "update installed skills from ariz31/skills"
+      ],
+      "tags": [
+        "skills",
+        "sync",
+        "installation",
+        "diff",
+        "verification"
+      ],
+      "outputs": [
+        "structured-chat",
+        "markdown"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask"
+      ],
+      "capabilities": {
+        "preferred": [
+          "source-retrieval",
+          "file-creation",
+          "artifact-verification"
+        ],
+        "fallback": "Request a repository ZIP when upstream retrieval fails; provide a read-only plan or verified manual package when native mutation is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/update/references/sync-safety.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/update/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/update/adapters/antigravity.md",
+        "codex": "skills/orchestration/update/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Update",
+        "short_description": "Confirm and verify installed user skill synchronization",
+        "default_prompt": "Use $update to compare and synchronize installed user skills.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/update/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -2225,7 +2288,8 @@
         "review",
         "interview",
         "good-morning",
-        "plan"
+        "plan",
+        "update"
       ]
     },
     "ce": {
@@ -2294,7 +2358,8 @@
       "estimate",
       "review",
       "compact",
-      "ultra"
+      "ultra",
+      "update"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -2387,7 +2452,8 @@
         "good-morning",
         "plan",
         "cad",
-        "mcq"
+        "mcq",
+        "update"
       ],
       "interview": [
         "delegate",

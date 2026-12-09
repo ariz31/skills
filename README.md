@@ -51,7 +51,9 @@ The repository is not an automatically installed plugin. The assistant must have
 - [CAD](skills/visualization/cad/cad/SKILL.md): verified DXF/DWG drafting, plotted sheets and CAD scripts. Commands: `@cad`, `/cad`, `$cad`.
 - [MCQ](skills/education/assessment/mcq/SKILL.md): bias-audited multiple-choice assessments, Instructor Notes and exports. Commands: `@mcq`, `/mcq`, `$mcq`.
 
-Codex invokes all 27 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+- [Update](skills/orchestration/update/SKILL.md): four-mode installed user skill reconciliation with explicit diff confirmation. Commands: `@update`, `/update`, `$update`.
+
+Codex invokes all 28 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -63,6 +65,7 @@ The invocation above is read-only. Explicit native commands:
 | `install ariz31/skills <id>` | Install selected skills and required dependencies |
 | `sync ariz31/skills` | Reconcile missing/drifted skills |
 | `update ariz31/skills [id]` | Refresh existing skills only |
+| `@update` / `/update` / `$update` | Interactive four-mode reconciliation; read-only until plan confirmed |
 
 See [installation guidance](docs/INSTALLATION.md). Overwrites require explicit confirmation.
 
@@ -70,7 +73,7 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
-The registry contains 27 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 28 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 

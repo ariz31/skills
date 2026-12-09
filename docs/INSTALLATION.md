@@ -1,7 +1,7 @@
 # Invocation and optional installation
 
 ## Dynamic invocation (read-only default)
-Use the README prompt; pin the default-branch commit and retrieve ROUTER.md, registry.json, docs/INVARIANTS.md and selected skills/references. Runtime invocation never calls native save/update. No installation is required.
+Use the README prompt; pin the default-branch commit and retrieve ROUTER.md, registry.json, docs/INVARIANTS.md and selected skills/references. Runtime invocation never calls native save/update without explicit authorization of a concrete reconciliation plan. `@update`, `/update` and `$update` select the Update skill; command selection is not consent to write. No installation is required.
 
 ## Explicit install, sync, and update commands
 Commands are case-insensitive. Only explicit user requests trigger writes:
@@ -9,6 +9,10 @@ Commands are case-insensitive. Only explicit user requests trigger writes:
 - install ariz31/skills <id> (space/comma-separated IDs or aliases): selected skills and transitive required dependencies; ask whether relevant optional dependencies should be installed.
 - sync ariz31/skills: inventory missing and drifted active skills; show missing-install and drift-update lists plus the local-versus-remote diff; obtain one explicit confirmation of the reconciliation plan before writes. Leave local-only skills untouched.
 - update ariz31/skills [id]: refresh matching already-installed skills only; show local vs remote version/commit/content and obtain confirmation.
+
+## Interactive Update skill
+
+[Update](../skills/orchestration/update/SKILL.md) offers current-only, full alignment, selective and dry-run modes. Show Add, Update, Unchanged and Local-only plus exact stale-file removals before approval. Use the pinned canonical source and the appropriate host package (including generated manifest and bundled invariants where supported); compare actual package bytes, not just versions. Protect local-only skills, exclude system skills at the inventory boundary, keep disabled skills disabled and apply Update itself last. If full-directory replacement cannot be verified, provide a manual package rather than claiming synchronization. No mutation in dry-run mode.
 
 ## Duplicate protection and dependency order
 Inventory installed user:<id> before writes. For existing skills or already_exists, stop for that skill and present ID, local file/version state, pinned remote version and key differences. Ask Update, Skip or Install under a user-supplied alternate name. Never auto-overwrite, re-enable disabled skills, or delete local-only skills. Report disabled status and seek separate explicit permission before enabling. If removal is requested and no delete tool exists, direct the user to the host Skills Manager. Install required dependencies first in topological order. Conditional Animate dependencies are resolved at runtime (see its SKILL.md). For alternate names use --rename <new_name> with one selected skill. Retire superseded local browser QA only on explicit confirmation, through available enable/disable tools or host UI.
@@ -36,7 +40,7 @@ python3 scripts/package_skill.py --all --platform portable --bundle-invariants -
 
 The collision-safe renamed Compact installation above excludes Ultra, which requires the canonical Compact ID. To install Ultra, use the canonical full package and invoke Compact by explicit natural-language skill mention rather than the colliding built-in command; do not pretend a renamed dependency satisfies canonical resolution.
 
-Use /handoff-compact in the optional collision-safe Antigravity subset, $compact in Codex, and explicit natural-language skill mention for canonical compact in the shared tree. Delegate, Max, Ultra, Estimate, Review and Compact have explicit-only Codex invocation policy. The host's own configuration and tool availability remain controlling. Complete release ZIPs retain all canonical IDs, including Compact and Ultra. Release ZIPs provide local plugin roots with .codex-plugin/plugin.json or .antigravity-plugin/plugin.json; unpack and verify checksums, then use the documented host install UI or CLI. The shared dist branch retains canonical compact and both manifests; avoid native /compact collision. Never overwrite local-only folders or update native user:compact without comparing the diff and explicit confirmation.
+Use /handoff-compact in the optional collision-safe Antigravity subset, $compact in Codex, and explicit natural-language skill mention for canonical compact in the shared tree. Delegate, Max, Ultra, Estimate, Review, Compact and Update have explicit-only Codex invocation policy. The host's own configuration and tool availability remain controlling. Complete release ZIPs retain all canonical IDs, including Compact and Ultra. Release ZIPs provide local plugin roots with .codex-plugin/plugin.json or .antigravity-plugin/plugin.json; unpack and verify checksums, then use the documented host install UI or CLI. The shared dist branch retains canonical compact and both manifests; avoid native /compact collision. Never overwrite local-only folders or update native user:compact without comparing the diff and explicit confirmation.
 
 Official references: https://antigravity.google/docs/skills, https://antigravity.google/docs/plugins, https://developers.openai.com/plugins/build/skills, https://developers.openai.com/plugins/build/plugins.
 

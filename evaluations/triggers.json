@@ -1902,6 +1902,66 @@
         "mcq",
         "zip-present"
       ]
+    },
+    {
+      "id": "TRG-167",
+      "category": "explicit_command",
+      "prompt": "@update dry-run",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "update"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-168",
+      "category": "explicit_command",
+      "prompt": "/update",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "update"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-169",
+      "category": "explicit_command",
+      "prompt": "$update selective",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "update"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-170",
+      "category": "semantic_positive",
+      "prompt": "Compare my installed user skills against ariz31/skills and show a dry-run diff",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "update"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-171",
+      "category": "negative_non_trigger",
+      "prompt": "Update my application dependencies and fix the UI",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "update"
+      ]
+    },
+    {
+      "id": "TRG-172",
+      "category": "install_protocol",
+      "prompt": "update ariz31/skills update",
+      "expected_mode": "update",
+      "expected_skills": [
+        "update"
+      ],
+      "forbidden_skills": []
     }
   ]
 }

@@ -33,5 +33,6 @@ Optimize for autonomous deliverable execution, isolated worker scopes, shared wo
 | `plan` | [adapter](../skills/orchestration/plan/adapters/gemini-task.md) | Read-only pinned file/repo inspection and blueprint artifact | Supplied snapshots; unverified labels |
 | `cad` | [adapter](../skills/visualization/cad/cad/adapters/gemini-task.md) | `execute_bash` (ezdxf/matplotlib/cad_audit.py), `write_to_file`, `view_file`, `google:show_file` | Verified `.dxf` when `.dwg` converter absent; `STATIC-CHECKED (VISUAL UNVERIFIED)` without render; block PASS without Python |
 | `mcq` | [adapter](../skills/education/assessment/mcq/adapters/gemini-task.md) | `ask_question` (`@ask` intake), `execute_bash` (mcq_audit.py/Playwright), `write_to_file`, `google:show_file` | Sequential `SELF-REVIEW`; `STATIC-CHECKED (RUNTIME UNVERIFIED)` without browser; `MANUAL-AUDIT (PYTHON UNAVAILABLE)` without Python |
+| `update` | [adapter](../skills/orchestration/update/adapters/gemini-task.md) | `ask_question`, user-only skill inventory/resources, confirmed native save/update of staged directory | Markdown mode menu, ZIP/manual package or read-only diff; no unverified writes |
 
 Do not install or overwrite native skills unless explicitly requested. Keep one top-level coordinator for `delegate`/`max`/`ultra`; never nest sub-agents.

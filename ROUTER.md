@@ -34,7 +34,7 @@ If registry access fails, try the authorized repository connector or public repo
 
 ## Explicit installation and sync protocol
 
-Runtime invocation (including “Use ariz31/skills”, @skill, /skill and $skill) never installs anything. Only explicit install ariz31/skills [IDs or aliases], sync ariz31/skills, or update ariz31/skills [IDs] enters native installation. Pin revision, inventory local skills, resolve required dependencies in topological order and check duplicates before writing. Never overwrite or re-enable without explicit confirmation of the diff; never delete local-only skills. Follow [installation guidance](docs/INSTALLATION.md) for tools, ZIP/manual fallback and verification.
+Runtime invocation (including “Use ariz31/skills”, @skill, /skill and $skill) never installs anything by itself. Explicit @update, /update, $update or unmistakable requests to reconcile installed user skills against this repository select Update's four-mode planning workflow; no writes until the exact diff is explicitly approved. Existing install ariz31/skills [IDs or aliases], sync ariz31/skills, and update ariz31/skills [IDs] retain their native protocol and mode semantics. Apply Update's safety contract to sync/update; quoted commands and routine repository or application updates do not activate it. Pin revision, inventory local skills, resolve required dependencies in topological order and check duplicates before writing. Never overwrite or re-enable without explicit confirmation of the diff; never delete local-only skills. Follow [installation guidance](docs/INSTALLATION.md) for tools, ZIP/manual fallback and verification.
 
 ## Security
 
