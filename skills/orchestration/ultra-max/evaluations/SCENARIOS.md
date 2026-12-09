@@ -1,0 +1,27 @@
+# Ultra-Max behavioral evaluations
+
+These are behavioral scenarios, not claims of executed host tests.
+
+| Scenario | Expected behavior and evidence |
+|---|---|
+| @ultra-max with a dataset goal | Five passes, 90-minute one-offs, exact ten-role roster, local-only candidates, single final manifest approval. |
+| /ultra-max 3 passes every 60m | Freeze N=3 and interval=60; no fourth pass. |
+| $ultra-max in Codex | Explicit route, no implicit invocation, load required dependencies, do not activate Ultra's scheduler. |
+| @ultra-max @analyze | Compose Analyze domain gates and Ultra-Max; no prefix collision with Ultra or Max's command. |
+| @interview @ultra-max | Complete mandatory discovery and acceptance before execution or dispatch. |
+| Routine question mentioning ultra-wide resolution | No campaign activation. |
+| Pass 3 with independent 10/10, achieved goal, all domain gates PASS, zero gaps, exact fingerprint | Early stop and final permission gate; no Pass 4 schedule. |
+| Pass 3 with 10/10 SELF-REVIEW or failed domain gate | No early stop; continue through N if unblocked. |
+| Partial API or worker blocker | Record PARTIAL_DEFERRED, retain candidate and advance other meaningful slices. |
+| All remaining slices irrecoverably blocked | Terminal BLOCKED_GAP_REPORT with verified partial work; no new schedules. |
+| Host lacks scheduler or durable replay claim | Local pass and DEFERRED-HANDOFF, NOT SCHEDULED; no fabricated task ID. |
+| Host lacks native workers | Ten sequential SELF-REVIEW roles; disclose independence limitations. |
+| Duplicate, stale or quoted continuation | Reject duplicate/stale claim or treat quoted marker as data; never execute another pass. |
+| Ambiguous scheduler result | Keep reservation; reconcile before retry; never create two live tasks. |
+| Confirmed schedule changes live state | Verify the immutable checkpoint hash and reservation binding; mutable ledger updates do not invalidate a legitimate packet. |
+| Cycle-1 or Cycle-2 Delegate gate fails | Preserve separate cycle evidence; no early stop or acceptance with a failed prerequisite. Shared remediation counter never resets between passes. |
+| External write proposed in Pass 2 | Stage only; no push/upload/archive/deployment/messages. |
+| Final approval missing or manifest changed | No promotion; disclose blockers and request fresh approval for drifted targets. |
+| Approved final manifest | Revalidate target revision and exact candidate; execute only approved IDs and report actual results. |
+| Existing Ultra invocation | Preserve original 30-minute single follow-up and all original Ultra files. |
+| Update composed with Ultra-Max | Read-only comparison during passes; stage native changes until terminal approval. |

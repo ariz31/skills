@@ -1962,6 +1962,110 @@
         "update"
       ],
       "forbidden_skills": []
+    },
+    {
+      "id": "TRG-173",
+      "category": "explicit_command",
+      "prompt": "@ultra-max Deep-enrich the regional dataset across 5 passes",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra-max"
+      ],
+      "forbidden_skills": [
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-174",
+      "category": "explicit_command",
+      "prompt": "/ultra-max 3 passes every 60m refactor the module",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra-max"
+      ],
+      "forbidden_skills": [
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-175",
+      "category": "explicit_command",
+      "prompt": "$ultra-max Run a multi-pass audit campaign",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra-max"
+      ],
+      "forbidden_skills": [
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-176",
+      "category": "explicit_command",
+      "prompt": "@ultra-max @analyze Profile and enrich this longitudinal dataset",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra-max",
+        "analyze"
+      ],
+      "forbidden_skills": [
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-177",
+      "category": "explicit_command",
+      "prompt": "@interview @ultra-max Design and run a multi-pass migration",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview",
+        "delegate",
+        "max",
+        "compact",
+        "ultra-max"
+      ],
+      "forbidden_skills": [
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-178",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills ultra-max",
+      "expected_mode": "install",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra-max"
+      ],
+      "forbidden_skills": [
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-179",
+      "category": "negative_non_trigger",
+      "prompt": "What is the maximum ultra-wide resolution supported by HDMI 2.1?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "ultra",
+        "ultra-max",
+        "max"
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1179,7 +1179,8 @@
         "plan",
         "cad",
         "mcq",
-        "update"
+        "update",
+        "ultra-max"
       ],
       "capabilities": {
         "preferred": [
@@ -2274,6 +2275,103 @@
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/update/agents/openai.yaml"
       }
+    },
+    {
+      "id": "ultra-max",
+      "name": "Ultra-Max",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/ultra-max/SKILL.md",
+      "description": "Orchestrate a multi-pass scheduled ultra-rigor campaign (default 5 passes every 90m, overridable) with 10 subagents per pass, permissive local-only passes, Pass-3 early stop, and deferred external writes.",
+      "triggers": [
+        "@ultra-max",
+        "/ultra-max",
+        "multi-pass scheduled ultra-rigor campaign with deferred external permissions"
+      ],
+      "tags": [
+        "orchestration",
+        "execution",
+        "campaign",
+        "scheduling",
+        "verification",
+        "audit"
+      ],
+      "outputs": [
+        "markdown",
+        "html",
+        "pdf",
+        "docx",
+        "xlsx",
+        "source-code",
+        "structured-chat"
+      ],
+      "required_dependencies": [
+        "max",
+        "delegate",
+        "compact"
+      ],
+      "optional_dependencies": [
+        "ask",
+        "review",
+        "live-browser-qa",
+        "3d",
+        "animate",
+        "sim",
+        "structural",
+        "estimate",
+        "msdeck",
+        "count",
+        "analyze",
+        "handout",
+        "process",
+        "zip-present",
+        "pr-audit",
+        "lit-review",
+        "manuscript",
+        "debug",
+        "interview",
+        "good-morning",
+        "plan",
+        "cad",
+        "mcq",
+        "update",
+        "ultra"
+      ],
+      "capabilities": {
+        "preferred": [
+          "native-subagents",
+          "shared-workspace",
+          "artifact-verification",
+          "durable-state",
+          "one-off-scheduling"
+        ],
+        "fallback": "Ten sequential SELF-REVIEW role passes per pass and DEFERRED-HANDOFF continuation packets when native workers or scheduling are unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/ultra-max/references/campaign-contract.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/ultra-max/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/ultra-max/adapters/antigravity.md",
+        "codex": "skills/orchestration/ultra-max/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Ultra-Max",
+        "short_description": "Multi-pass 90m campaign with deferred external writes",
+        "default_prompt": "Use $ultra-max for a multi-pass local-first campaign with a single final upload gate.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/ultra-max/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -2289,7 +2387,8 @@
         "interview",
         "good-morning",
         "plan",
-        "update"
+        "update",
+        "ultra-max"
       ]
     },
     "ce": {
@@ -2359,7 +2458,8 @@
       "review",
       "compact",
       "ultra",
-      "update"
+      "update",
+      "ultra-max"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -2453,7 +2553,8 @@
         "plan",
         "cad",
         "mcq",
-        "update"
+        "update",
+        "ultra-max"
       ],
       "interview": [
         "delegate",
@@ -2491,6 +2592,33 @@
         "msdeck",
         "review",
         "live-browser-qa"
+      ],
+      "ultra-max": [
+        "ask",
+        "review",
+        "live-browser-qa",
+        "3d",
+        "animate",
+        "sim",
+        "structural",
+        "estimate",
+        "msdeck",
+        "count",
+        "analyze",
+        "handout",
+        "process",
+        "zip-present",
+        "pr-audit",
+        "lit-review",
+        "manuscript",
+        "debug",
+        "interview",
+        "good-morning",
+        "plan",
+        "cad",
+        "mcq",
+        "update",
+        "ultra"
       ]
     },
     "pack_exempt": []
