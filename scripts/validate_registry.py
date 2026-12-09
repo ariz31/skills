@@ -484,11 +484,12 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
             issue("V12", "Python script outside registered skill scripts", path=py)
     # Enforce active-catalog, host matrix, composition and local-link parity.
     active = {k for k, entry in skills.items() if entry.get("status") == "active"}
-    if "ultra" in active:
-        ultra = skills["ultra"]
-        uncovered = active - {"ultra"} - set(ultra["required_dependencies"] + ultra["optional_dependencies"])
-        if uncovered:
-            issue("V18", "ultra missing active skills: " + ", ".join(sorted(uncovered)), "ultra")
+    for coord in ("ultra", "ultra-max"):
+        if coord in active:
+            entry = skills[coord]
+            uncovered = active - {coord} - set(entry["required_dependencies"] + entry["optional_dependencies"])
+            if uncovered:
+                issue("V18", f"{coord} missing active skills: " + ", ".join(sorted(uncovered)), coord)
     matrix = root / "platforms/gemini-task.md"
     if matrix.is_file():
         try:
@@ -500,7 +501,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 if len(rows) != 1 or "(../" + adapter + ")" not in rows[0]:
                     issue("V19", "missing, duplicate or incorrect Gemini Task matrix row", k, matrix)
             coordinator = next((line for line in matrix_text.splitlines() if "never nest sub-agents" in line.lower()), "")
-            for k in sorted(active & {"delegate", "max", "ultra"}):
+            for k in sorted(active & {"delegate", "max", "ultra", "ultra-max"}):
                 if not re.search(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", coordinator):
                     issue("V19", "missing top-level coordinator: " + k, path=matrix)
         except (OSError, UnicodeError) as exc:
@@ -513,7 +514,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
             body = prose((directory / "SKILL.md").read_text(encoding="utf-8"))
         except (OSError, UnicodeError):
             continue
-        if k != "ultra":
+        if k not in {"ultra", "ultra-max"}:
             for dep in entry["optional_dependencies"]:
                 if not re.search(r"(?<![a-z0-9-])" + re.escape(dep) + r"(?![a-z0-9-])", body, re.I):
                     issue("V20", "optional dependency not mentioned in canonical skill: " + dep, k)

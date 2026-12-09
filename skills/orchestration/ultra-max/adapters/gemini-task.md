@@ -1,0 +1,5 @@
+# Gemini Task adapter
+
+- Detect invoke_subagent, conversations:list with only_return_subagents: true, and conversations:read before using them. Dispatch the ten distinct roles from the top-level coordinator, wait for their real results, and integrate on the shared local workspace. If native workers are unavailable, perform ten sequential SELF-REVIEW role passes.
+- Use write_to_file, execute_bash and read-only file inspection for authorized local creation and verification; use google:search, google:browse and Drive reads only when actually exposed and authorized. Defer drive:create_file, drive:update_file, docs_agent:call, gmail:send_message and all external mutations until final approval.
+- Probe schedules:create_one_off and durable shared workspace/atomic replay support; schedule only an authorized reserved next pass at the configured interval (90 minutes default). Never use a recurring schedule or Ultra's follow-up. If any prerequisite is unavailable, emit a redacted DEFERRED-HANDOFF marked NOT SCHEDULED with the checkpoint; never fabricate a task ID. Confirm actual task identity before marking scheduled.

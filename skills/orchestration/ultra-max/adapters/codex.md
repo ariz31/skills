@@ -1,0 +1,3 @@
+# Codex adapter
+
+Invoke explicitly with $ultra-max; implicit activation is disabled. Use the exposed local workspace, terminal and worker tools under actual sandbox permissions. If native workers are unavailable, run ten sequential SELF-REVIEW roles and report the independence limitation. Do not request escalated external write access during campaign passes; remote pushes, uploads and deployment remain staged until final manifest approval. If native one-off scheduling, durable checkpoint sharing or authorization is unavailable, produce a redacted DEFERRED-HANDOFF marked NOT SCHEDULED with the verified checkpoint and continuation marker. Never claim scheduled work or a task ID without host confirmation.

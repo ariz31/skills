@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ultra-Max"
+  short_description: "Multi-pass 90m campaign with deferred external writes"
+  default_prompt: "Use $ultra-max for a multi-pass local-first campaign with a single final upload gate."
+policy:
+  allow_implicit_invocation: false

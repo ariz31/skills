@@ -237,7 +237,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_compact_collision_safe(self):
         with tempfile.TemporaryDirectory() as td:
             args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--platform","antigravity","--output-dir",td,"--layout","plugin"]
-            subprocess.run(args+["--all","--exclude","compact","--exclude","ultra"],check=True,capture_output=True)
+            subprocess.run(args+["--all","--exclude","compact","--exclude","ultra","--exclude","ultra-max"],check=True,capture_output=True)
             subprocess.run(args+["--skill","compact","--rename","handoff-compact","--emit-openai-yaml"],check=True,capture_output=True)
             p=Path(td)/"skills"/"handoff-compact"
             self.assertFalse((p.parent/"compact").exists())
@@ -290,7 +290,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_pack_packaging_and_dependencies(self):
         args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
         report=subprocess.run(args,check=True,capture_output=True,text=True)
-        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","compact","review","interview","good-morning","plan","update"})
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update"})
         bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
         self.assertNotEqual(bad.returncode,0)
         self.assertIn("excluded required dependencies",bad.stderr)
@@ -328,6 +328,48 @@ class AcceptanceTests(unittest.TestCase):
             for key in ids:
                 self.assertTrue((Path(td)/key/"agents/openai.yaml").is_file())
 
+
+    def test_v190_ultra_max_routes_contracts_and_packaging(self):
+        expected = ["delegate", "max", "compact", "ultra-max"]
+        for prefix in ("@", "/", "$"):
+            self.assertEqual(deterministic_route(prefix + "ultra-max", self.skills), ("execute", expected))
+        self.assertEqual(deterministic_route("@ULTRA-MAX @analyze", self.skills), ("execute", expected + ["analyze"]))
+        self.assertEqual(deterministic_route("@interview @ultra-max", self.skills), ("clarify_first", ["interview"] + expected))
+        self.assertEqual(deterministic_route("install ariz31/skills ultra-max", self.skills), ("install", expected))
+        self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
+        self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
+        self.assertEqual(self.registry["version"], "1.9.0")
+        active = {k for k, s in self.skills.items() if s["status"] == "active"}
+        self.assertEqual(len(active), 29)
+        entry = self.skills["ultra-max"]
+        self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"})
+        self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
+        self.assertFalse(entry["codex"]["allow_implicit_invocation"])
+        self.assertIn("ultra-max", self.skills["ultra"]["optional_dependencies"])
+        body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+        contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+        self.assertLessEqual(len(body.split()), 750)
+        for needle in ("exactly 10 distinct", "90 minutes", "Pass 3", "staged_external_actions", "NOT SCHEDULED", "explicit approval", "SELF-REVIEW"):
+            self.assertIn(needle, body)
+        for needle in ("LOCAL_ONLY_UNTIL_FINAL_APPROVAL", "PARTIAL_DEFERRED", "TOTAL_UNRECOVERABLE_BLOCKER", "GOAL_ACHIEVED", "dispatch_ledger", "manifest_sha256", "[ULTRA-MAX PASS k/N]", "remaining_actionable_gaps"):
+            self.assertIn(needle, contract)
+        for platform in ("codex", "gemini-task"):
+            with tempfile.TemporaryDirectory() as td:
+                subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", "ultra-max", "--platform", platform, "--format", "dir", "--output-dir", td], check=True, capture_output=True)
+                package = Path(td) / "ultra-max"
+                manifest = json.loads((package / "PACKAGE_MANIFEST.json").read_text())
+                self.assertEqual(manifest["id"], "ultra-max")
+                self.assertTrue((package / "references/campaign-contract.md").is_file())
+                self.assertEqual((package / "agents/openai.yaml").is_file(), platform == "codex")
+                for path, digest in manifest["files"].items():
+                    self.assertEqual(digest, "sha256:" + hashlib.sha256((package / path).read_bytes()).hexdigest())
+
+    def test_v18_ultra_max_missing_active_skill(self):
+        def mutation(data):
+            next(s for s in data["skills"] if s["id"] == "ultra-max")["optional_dependencies"].remove("count")
+            data["policies"]["contextual_composition"]["ultra-max"].remove("count")
+        result = self.validate_copy(registry_mutation=mutation)
+        self.assertTrue(any(e["rule"] == "V18" and e.get("skill_id") == "ultra-max" for e in result["errors"]), result)
 
     def test_v18_ultra_missing_active_skill(self):
         def mutation(data):
@@ -387,8 +429,6 @@ class AcceptanceTests(unittest.TestCase):
 
 
     def test_v180_alignment(self):
-        self.assertEqual(self.registry["version"], "1.8.0")
-        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 28)
         self.assertIn("cad", self.registry["packs"]["ce"]["skills"])
         self.assertIn("mcq", self.registry["packs"]["teaching"]["skills"])
         self.assertIn("cad", self.registry["policies"]["shared_contracts"]["contracts/structural_model.v1.schema.json"])
