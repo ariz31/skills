@@ -290,7 +290,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_pack_packaging_and_dependencies(self):
         args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
         report=subprocess.run(args,check=True,capture_output=True,text=True)
-        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","compact","review","interview","good-morning","plan"})
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","compact","review","interview","good-morning","plan","update"})
         bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
         self.assertNotEqual(bad.returncode,0)
         self.assertIn("excluded required dependencies",bad.stderr)
@@ -386,9 +386,9 @@ class AcceptanceTests(unittest.TestCase):
             deterministic_route("install ariz31/skills nonexistent-skill", self.skills)
 
 
-    def test_v170_alignment(self):
-        self.assertEqual(self.registry["version"], "1.7.0")
-        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 27)
+    def test_v180_alignment(self):
+        self.assertEqual(self.registry["version"], "1.8.0")
+        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 28)
         self.assertIn("cad", self.registry["packs"]["ce"]["skills"])
         self.assertIn("mcq", self.registry["packs"]["teaching"]["skills"])
         self.assertIn("cad", self.registry["policies"]["shared_contracts"]["contracts/structural_model.v1.schema.json"])
@@ -400,7 +400,7 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual(ids, [key])
                 self.assertEqual(mode, "execute")
         self.assertEqual(self.skills["ultra"]["version"], "1.1.0")
-        for key in ("good-morning", "plan", "interview"):
+        for key in ("good-morning", "plan", "interview", "update"):
             self.assertIn(key, self.skills["ultra"]["optional_dependencies"])
             self.assertIn(key, self.registry["packs"]["core"]["skills"])
             self.assertTrue((ROOT / self.skills[key]["codex"]["openai_yaml"]).is_file())
@@ -408,7 +408,7 @@ class AcceptanceTests(unittest.TestCase):
                 mode, ids = deterministic_route(command, self.skills)
                 self.assertEqual(ids, [key])
                 self.assertEqual(mode, "clarify_first" if key == "interview" else "execute")
-        for key in ("good-morning", "plan"):
+        for key in ("good-morning", "plan", "update"):
             with tempfile.TemporaryDirectory() as td:
                 subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"),
                                 "--skill", key, "--platform", "gemini-task",
