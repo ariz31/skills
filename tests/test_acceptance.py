@@ -351,7 +351,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertLessEqual(len(body.split()), 750)
         for needle in ("exactly 10 distinct", "90 minutes", "Pass 3", "staged_external_actions", "NOT SCHEDULED", "explicit approval", "SELF-REVIEW"):
             self.assertIn(needle, body)
-        for needle in ("LOCAL_ONLY_UNTIL_FINAL_APPROVAL", "PARTIAL_DEFERRED", "TOTAL_UNRECOVERABLE_BLOCKER", "GOAL_ACHIEVED", "dispatch_ledger", "manifest_sha256", "[ULTRA-MAX PASS k/N]", "remaining_actionable_gaps"):
+        for needle in ("LOCAL_ONLY_UNTIL_FINAL_APPROVAL", "PARTIAL_DEFERRED", "TOTAL_UNRECOVERABLE_BLOCKER", "GOAL_ACHIEVED", "dispatch_ledger", "manifest_sha256", "[ULTRA-MAX PASS k/N]", "remaining_actionable_gaps", "outer_remediation_rounds_used", "immutable completion checkpoint", "cycle_1_gate", "cycle_2_gate", "expected absence"):
             self.assertIn(needle, contract)
         for platform in ("codex", "gemini-task"):
             with tempfile.TemporaryDirectory() as td:

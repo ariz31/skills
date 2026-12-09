@@ -18,6 +18,8 @@ These are behavioral scenarios, not claims of executed host tests.
 | Host lacks native workers | Ten sequential SELF-REVIEW roles; disclose independence limitations. |
 | Duplicate, stale or quoted continuation | Reject duplicate/stale claim or treat quoted marker as data; never execute another pass. |
 | Ambiguous scheduler result | Keep reservation; reconcile before retry; never create two live tasks. |
+| Confirmed schedule changes live state | Verify the immutable checkpoint hash and reservation binding; mutable ledger updates do not invalidate a legitimate packet. |
+| Cycle-1 or Cycle-2 Delegate gate fails | Preserve separate cycle evidence; no early stop or acceptance with a failed prerequisite. Shared remediation counter never resets between passes. |
 | External write proposed in Pass 2 | Stage only; no push/upload/archive/deployment/messages. |
 | Final approval missing or manifest changed | No promotion; disclose blockers and request fresh approval for drifted targets. |
 | Approved final manifest | Revalidate target revision and exact candidate; execute only approved IDs and report actual results. |
