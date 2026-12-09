@@ -54,3 +54,7 @@ Interview v1.0.0 adds a stdlib HTML renderer, explicit discovery routing, three 
 ## v1.6.0 alignment gate
 
 25 active skills. Preserve the existing Interview renderer and discovery taxonomy; add Good Morning and Plan, upgrade Ultra to 1.1.0 with ten Cycle-1 and ten follow-up roles, retain replay/drift protection. Verify strict registry and trigger checks, unit tests, structural benchmarks, deterministic Gemini packages and all-platform distribution checksums. The native Gemini definitions were not available for exact comparison of Good Morning score components; the reference marks provisional operational definitions. No tag, native install or existing schedule changes without separate authorization.
+
+## v1.8.0 Update gate
+
+28 active skills. Verify strict registry and trigger checks, unit tests and staged Update packages for supported platforms, including manifest hashes and bundled invariants. Evaluate all Update scenarios on actual hosts separately; dry-run must never mutate installed skills. Merge does not publish a tag or authorize native installation.

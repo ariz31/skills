@@ -1,0 +1,6 @@
+interface:
+  display_name: "Update"
+  short_description: "Confirm and verify installed user skill synchronization"
+  default_prompt: "Use $update to compare and synchronize installed user skills."
+policy:
+  allow_implicit_invocation: false

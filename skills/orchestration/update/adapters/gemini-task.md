@@ -1,0 +1,5 @@
+# Update — Gemini Task
+
+If exposed, use ask_question for one single-select question with exactly four canonical modes and no Other option. Inspect its actual schema; if absent or incompatible, show a numbered Markdown menu. Skip the question for an explicit mode.
+
+Use authorized repository retrieval or a user-uploaded ZIP; inspect in memory for dry-run. Use native user-scoped inventory/resource tools only if their signatures support user-only scope; never enumerate system skills. If no such scope exists, request a user-only export. Use confirmed native skills:save_skill or skills:update_skill with the verified staged directory when supported. Check actual tool signatures, disabled-state preservation, replacement/removal semantics and readback before applying. A single-file-only tool is insufficient for multi-file parity. Stage only after exact-plan approval. On missing native capabilities, provide a read-only diff or verified manual ZIP after separate authorization; never claim native install from a package.

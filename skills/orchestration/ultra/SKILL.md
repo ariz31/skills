@@ -29,7 +29,7 @@ Validate packet, pin and scope; claim the run's single follow-up where durable s
 
 Require exactly ten distinct Phase-2 subagents per the contract: six verification auditors, two defect-only hardening workers, one integration re-verifier and one fresh Follow-Up Goal Auditor. No filler or speculative writes; when clean, hardening roles return evidenced no-op findings. With no workers, perform ten sequential SELF-REVIEW passes. Withhold prior scores and conclusions from fresh auditors. Check all selected gates separately and settled external evidence. If clean and all pass, return VERIFIED — NO CHANGES REQUIRED with zero artifact rewrites. If evidenced defects exist, allow at most one coordinated defect-only remediation round with targeted regression/gate rechecks, no new full audit cycle, and no budget resets. Do not overwrite drifted artifacts. Report REMEDIATED_AND_VERIFIED only if all essential gates pass on the final revision; otherwise BLOCKED_GAP_REPORT. Never imply certification, repeat verification scheduling, or hide missing checks.
 
-Catalog additions: good-morning, interview, plan. See [evaluation scenarios](evaluations/SCENARIOS.md).
+Catalog additions: good-morning, interview, plan. Update is explicit-only for installed skill reconciliation; never dispatch it as an implicit worker or bypass its separate exact-diff approval. See [evaluation scenarios](evaluations/SCENARIOS.md).
 
 - [gemini-task adapter](adapters/gemini-task.md)
 

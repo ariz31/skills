@@ -5,7 +5,7 @@ Categories and subcategories organize the library; they are not executable instr
 | Category | Active Subcategories (Implemented Skills) | Planned / Reserved Subcategories (Not Implemented) |
 |---|---|---|
 | `core` | `discovery` (`interview`) | — |
-| `orchestration` | `delegation` (`delegate`), `planning` (`ask`, `plan`), `execution` (`max`, `ultra`), `session-handoff` (`compact`), `scheduling` (`good-morning`) | — |
+| `orchestration` | `delegation` (`delegate`), `planning` (`ask`, `plan`), `execution` (`max`, `ultra`, `update`), `session-handoff` (`compact`), `scheduling` (`good-morning`) | — |
 | `civil-engineering` | `construction-management` (`estimate`), `structural` (`structural`) | `geotechnical`, `hydraulics`, `surveying`, `transportation`, `materials-testing`, `environmental` |
 | `visualization` | `3d-modeling` (`3d`), `animation` (`animate`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`), `cad` (`cad`) | — |
 | `artifact-production` | `presentations` (`msdeck`) | `html`, `documents`, `spreadsheets`, `pdf` |
