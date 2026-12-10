@@ -290,7 +290,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_pack_packaging_and_dependencies(self):
         args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
         report=subprocess.run(args,check=True,capture_output=True,text=True)
-        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update"})
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast"})
         bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
         self.assertNotEqual(bad.returncode,0)
         self.assertIn("excluded required dependencies",bad.stderr)
@@ -338,9 +338,9 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("install ariz31/skills ultra-max", self.skills), ("install", expected))
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
-        self.assertEqual(self.registry["version"], "1.9.0")
+        self.assertEqual(self.registry["version"], "1.10.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 29)
+        self.assertEqual(len(active), 30)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -363,6 +363,151 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual((package / "agents/openai.yaml").is_file(), platform == "codex")
                 for path, digest in manifest["files"].items():
                     self.assertEqual(digest, "sha256:" + hashlib.sha256((package / path).read_bytes()).hexdigest())
+
+    def test_v1100_fast_routes_contracts_and_packaging(self):
+        # 1. Deterministic routing: explicit commands, composition, discovery, install, non-triggers.
+        for prefix in ("@", "/", "$"):
+            self.assertEqual(
+                deterministic_route(prefix + "fast build unit converter", self.skills),
+                ("execute", ["fast"]),
+            )
+        self.assertEqual(
+            deterministic_route("@FAST @analyze profile dataset", self.skills),
+            ("execute", ["fast", "analyze"]),
+        )
+        self.assertEqual(
+            deterministic_route("@ask @fast compare 6 cloud databases", self.skills),
+            ("clarify_first", ["ask", "fast"]),
+        )
+        self.assertEqual(
+            deterministic_route("@interview @fast build multi-file report", self.skills),
+            ("clarify_first", ["interview", "fast"]),
+        )
+        self.assertEqual(
+            deterministic_route("install ariz31/skills fast", self.skills),
+            ("install", ["fast"]),
+        )
+        self.assertEqual(
+            deterministic_route("Implement a fast merge sort algorithm in Python", self.skills),
+            ("execute", []),
+        )
+        self.assertEqual(
+            deterministic_route("Run a fast-forward git merge and explain breakfast speed", self.skills),
+            ("execute", []),
+        )
+
+        # 2. Registry, pack, policy, and V18 coordinator parity assertions.
+        self.assertEqual(self.registry["version"], "1.10.0")
+        active = {k for k, s in self.skills.items() if s["status"] == "active"}
+        self.assertEqual(len(active), 30)
+        entry = self.skills["fast"]
+        self.assertEqual(entry["category"], "orchestration")
+        self.assertEqual(entry["subcategory"], "execution")
+        self.assertEqual(entry["required_dependencies"], [])
+        self.assertEqual(entry["optional_dependencies"], ["delegate", "max"])
+        self.assertIn("fast", self.registry["packs"]["core"]["skills"])
+        self.assertIn("fast", self.registry["policies"]["explicit_only"])
+        self.assertEqual(
+            self.registry["policies"]["contextual_composition"].get("fast"),
+            ["delegate", "max"],
+        )
+        self.assertFalse(entry["codex"]["allow_implicit_invocation"])
+        self.assertIn("fast", self.skills["ultra"]["optional_dependencies"])
+        self.assertIn("fast", self.skills["ultra-max"]["optional_dependencies"])
+        self.assertIn("fast", self.registry["policies"]["contextual_composition"]["ultra"])
+        self.assertIn("fast", self.registry["policies"]["contextual_composition"]["ultra-max"])
+
+        # 3. Canonical SKILL.md word budget, description cap, and behavioral needles.
+        body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+        contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+        self.assertLessEqual(len(body.split()), 750)
+        self.assertLessEqual(len(entry["description"]), 220)
+        for needle in (
+            "Speed-First Bypass Gate",
+            "4-10",
+            "Double-Emission Tax",
+            "programmatically",
+            "delegate",
+            "max",
+            "UNAUDITED / INCOMPLETE",
+            "(references/fanout-contract.md)",
+        ):
+            self.assertIn(needle, body)
+        for needle in ("1,000", "150-300", "Double-Emission", "sanity check"):
+            self.assertIn(needle, contract)
+
+        # 4. Cross-platform packaging, manifest digests, invariants, and openai.yaml gating.
+        for platform in ("codex", "gemini-task", "antigravity", "chatgpt-work", "portable"):
+            with tempfile.TemporaryDirectory() as td:
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(ROOT / "scripts/package_skill.py"),
+                        "--skill", "fast",
+                        "--platform", platform,
+                        "--format", "dir",
+                        "--output-dir", td,
+                    ],
+                    cwd=ROOT,
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                package = Path(td) / "fast"
+                manifest = json.loads((package / "PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["id"], "fast")
+                self.assertEqual(manifest["version"], entry["version"])
+                self.assertEqual(manifest["required_dependencies"], [])
+                self.assertTrue((package / "references/fanout-contract.md").is_file())
+                self.assertEqual(
+                    (package / "agents/openai.yaml").is_file(),
+                    platform in ("codex", "portable"),
+                )
+                self.assertEqual(
+                    (package / "references/invariants.md").is_file(),
+                    platform in ("gemini-task", "antigravity", "codex"),
+                )
+                if platform in ("codex", "portable"):
+                    self.assertFalse(manifest["allow_implicit_invocation"])
+                self.assertNotIn("evaluations/SCENARIOS.md", manifest["files"])
+                for rel_path, digest in manifest["files"].items():
+                    self.assertEqual(
+                        digest,
+                        "sha256:" + hashlib.sha256((package / rel_path).read_bytes()).hexdigest(),
+                    )
+
+    def test_v1100_fast_negative_validator_regressions(self):
+        # V13: Unconditional fallback verbatim in fast's codex adapter must fail.
+        def mutate_v13(root):
+            skill = self.skills["fast"]
+            p = root / skill["adapters"]["codex"]
+            with p.open("a", encoding="utf-8") as f:
+                f.write("\n" + skill["capabilities"]["fallback"] + "\n")
+        res_v13 = self.validate_copy(mutation=mutate_v13)
+        self.assertTrue(
+            any(e["rule"] == "V13" and e.get("skill_id") == "fast" for e in res_v13["errors"]),
+            res_v13,
+        )
+
+        # V15: Flipping allow_implicit_invocation to true in fast's openai.yaml must fail.
+        def mutate_v15(root):
+            p = root / self.skills["fast"]["codex"]["openai_yaml"]
+            p.write_text(p.read_text(encoding="utf-8").replace("false", "true"), encoding="utf-8")
+        res_v15 = self.validate_copy(mutation=mutate_v15)
+        self.assertTrue(
+            any(e["rule"] == "V15" and e.get("skill_id") == "fast" for e in res_v15["errors"]),
+            res_v15,
+        )
+
+        # V18: Removing "fast" from ultra-max optional_dependencies must fail V18.
+        def mutate_v18(data):
+            next(s for s in data["skills"] if s["id"] == "ultra-max")["optional_dependencies"].remove("fast")
+            data["policies"]["contextual_composition"]["ultra-max"].remove("fast")
+        res_v18 = self.validate_copy(registry_mutation=mutate_v18)
+        self.assertTrue(
+            any(e["rule"] == "V18" and e.get("skill_id") == "ultra-max" for e in res_v18["errors"]),
+            res_v18,
+        )
 
     def test_v18_ultra_max_missing_active_skill(self):
         def mutation(data):

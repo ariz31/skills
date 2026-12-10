@@ -2066,6 +2066,167 @@
         "ultra-max",
         "max"
       ]
+    },
+    {
+      "id": "TRG-180",
+      "category": "explicit_command",
+      "prompt": "@fast Build a single-file unit converter HTML tool",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "fast"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-181",
+      "category": "explicit_command",
+      "prompt": "/fast Research 8 competing cloud databases in parallel",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "fast"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max"
+      ]
+    },
+    {
+      "id": "TRG-182",
+      "category": "explicit_command",
+      "prompt": "$fast Sweep this repository for deprecated API calls",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "fast"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max"
+      ]
+    },
+    {
+      "id": "TRG-183",
+      "category": "explicit_command",
+      "prompt": "@ask @fast Build a quick multi-section comparison report",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask",
+        "fast"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "interview"
+      ]
+    },
+    {
+      "id": "TRG-184",
+      "category": "explicit_command",
+      "prompt": "@interview @fast Gather requirements before a fast parallel build",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "interview",
+        "fast"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "ask"
+      ]
+    },
+    {
+      "id": "TRG-185",
+      "category": "explicit_command",
+      "prompt": "@fast @analyze Profile this CSV dataset with fast parallel EDA and a single-pass 95/100 check",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "fast",
+        "analyze"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max"
+      ]
+    },
+    {
+      "id": "TRG-186",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills fast",
+      "expected_mode": "install",
+      "expected_skills": [
+        "fast"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-187",
+      "category": "semantic_positive",
+      "prompt": "Use a faster alternative to delegate with quick parallel fan-out and no audit loop",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "fast"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max"
+      ]
+    },
+    {
+      "id": "TRG-188",
+      "category": "composition",
+      "prompt": "@fast @3d Build a parametric steel truss Three.js viewer with a single-pass technical gate check",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "fast",
+        "3d"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max"
+      ]
+    },
+    {
+      "id": "TRG-189",
+      "category": "read_only_guard",
+      "prompt": "@fast @plan Inspect this repository in parallel and write a read-only implementation plan without editing source files",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "fast",
+        "plan"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max"
+      ]
+    },
+    {
+      "id": "TRG-190",
+      "category": "negative_non_trigger",
+      "prompt": "Implement a fast merge sort algorithm in Python",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "fast",
+        "delegate"
+      ]
+    },
+    {
+      "id": "TRG-191",
+      "category": "negative_non_trigger",
+      "prompt": "Run a fast-forward git merge and explain what breakfast foods are fastest to cook",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "fast",
+        "delegate"
+      ]
     }
   ]
 }

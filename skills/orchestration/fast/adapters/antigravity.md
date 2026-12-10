@@ -1,0 +1,3 @@
+# Antigravity adapter
+
+Detect host worker, terminal, and workspace file tools before dispatching. Apply the Speed-First Bypass Gate first: author single self-contained files (`<= ~1,000` lines) directly in one shot. When fan-out is warranted, launch 4 to 10 non-nested top-level workers with disjoint intermediate workspace paths and self-contained briefs, inspect all worker results before consolidation, fill any failed slice directly without retry loops, stitch slices programmatically via terminal, and run a quick syntax/format sanity check before delivery. When native subagents are unavailable, execute directly in one shot or via sequential slices and explicitly disclose non-parallel execution and skipped formal audit.

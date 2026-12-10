@@ -58,3 +58,7 @@ Interview v1.0.0 adds a stdlib HTML renderer, explicit discovery routing, three 
 ## v1.8.0 Update gate
 
 28 active skills. Verify strict registry and trigger checks, unit tests and staged Update packages for supported platforms, including manifest hashes and bundled invariants. Evaluate all Update scenarios on actual hosts separately; dry-run must never mutate installed skills. Merge does not publish a tag or authorize native installation.
+
+## v1.10.0 Fast gate
+
+30 active skills. Require strict V1–V21 registry and trigger validation with zero errors and warnings and `codex_catalog_chars <= 6400`; run `test_v1100_fast_routes_contracts_and_packaging` and `test_v1100_fast_negative_validator_regressions` on writable and read-only archived source. Verify deterministic ZIPs across five platforms and all checksums from a clean committed `python3 scripts/build_dist.py --packs --tag v1.10.0` build. Confirm Fast appears in full and core-pack archives. Behavioral scenarios remain specifications until exercised on real hosts. Merge does not authorize tagging, publishing or native installation.

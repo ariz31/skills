@@ -30,7 +30,7 @@ Stage from a pinned checkout and inspect existing local copies before replacing.
 ```sh
 # Antigravity-only (collision-safe)
 STAGE=$(mktemp -d)
-python3 scripts/package_skill.py --all --exclude compact --exclude ultra --platform antigravity --output-dir "$STAGE"
+python3 scripts/package_skill.py --all --exclude compact --exclude ultra --exclude ultra-max --platform antigravity --output-dir "$STAGE"
 python3 scripts/package_skill.py --skill compact --rename handoff-compact --platform antigravity --output-dir "$STAGE"
 # Codex-only
 python3 scripts/package_skill.py --all --platform codex --output-dir "$STAGE"
@@ -38,9 +38,9 @@ python3 scripts/package_skill.py --all --platform codex --output-dir "$STAGE"
 python3 scripts/package_skill.py --all --platform portable --bundle-invariants --output-dir "$STAGE"
 ```
 
-The collision-safe renamed Compact installation above excludes Ultra, which requires the canonical Compact ID. To install Ultra, use the canonical full package and invoke Compact by explicit natural-language skill mention rather than the colliding built-in command; do not pretend a renamed dependency satisfies canonical resolution.
+The collision-safe renamed Compact installation above excludes Ultra and Ultra-Max, which require the canonical Compact ID. To install Ultra or Ultra-Max, use the canonical full package and invoke Compact by explicit natural-language skill mention rather than the colliding built-in command; do not pretend a renamed dependency satisfies canonical resolution.
 
-Use /handoff-compact in the optional collision-safe Antigravity subset, $compact in Codex, and explicit natural-language skill mention for canonical compact in the shared tree. Delegate, Max, Ultra, Estimate, Review, Compact and Update have explicit-only Codex invocation policy. The host's own configuration and tool availability remain controlling. Complete release ZIPs retain all canonical IDs, including Compact and Ultra. Release ZIPs provide local plugin roots with .codex-plugin/plugin.json or .antigravity-plugin/plugin.json; unpack and verify checksums, then use the documented host install UI or CLI. The shared dist branch retains canonical compact and both manifests; avoid native /compact collision. Never overwrite local-only folders or update native user:compact without comparing the diff and explicit confirmation.
+Use /handoff-compact in the optional collision-safe Antigravity subset, $compact in Codex, and explicit natural-language skill mention for canonical compact in the shared tree. Delegate, Max, Ultra, Ultra-Max, Fast, Estimate, Review, Compact and Update have explicit-only Codex invocation policy. The host's own configuration and tool availability remain controlling. Complete release ZIPs retain all canonical IDs, including Compact and Ultra. Release ZIPs provide local plugin roots with .codex-plugin/plugin.json or .antigravity-plugin/plugin.json; unpack and verify checksums, then use the documented host install UI or CLI. The shared dist branch retains canonical compact and both manifests; avoid native /compact collision. Never overwrite local-only folders or update native user:compact without comparing the diff and explicit confirmation.
 
 Official references: https://antigravity.google/docs/skills, https://antigravity.google/docs/plugins, https://developers.openai.com/plugins/build/skills, https://developers.openai.com/plugins/build/plugins.
 
