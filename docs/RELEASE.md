@@ -62,3 +62,7 @@ Interview v1.0.0 adds a stdlib HTML renderer, explicit discovery routing, three 
 ## v1.10.0 Fast gate
 
 30 active skills. Require strict V1–V21 registry and trigger validation with zero errors and warnings and `codex_catalog_chars <= 6400`; run `test_v1100_fast_routes_contracts_and_packaging` and `test_v1100_fast_negative_validator_regressions` on writable and read-only archived source. Verify deterministic ZIPs across five platforms and all checksums from a clean committed `python3 scripts/build_dist.py --packs --tag v1.10.0` build. Confirm Fast appears in full and core-pack archives. Behavioral scenarios remain specifications until exercised on real hosts. Merge does not authorize tagging, publishing or native installation.
+
+## v1.11.0 Concise gate
+
+31 active skills; 13 core skills. Require strict registry and trigger validation with zero errors and warnings, writable and read-only acceptance suites including the two Concise regression methods, deterministic ZIP packaging across all five supported platforms, full/core archive inclusion and distribution checksum and artifact round-trip verification. Sticky state, one-turn expansion, exits and composition scenarios are behavioral specifications pending real-host verification. Merging does not authorize tagging, publishing or native installation.

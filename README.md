@@ -56,7 +56,9 @@ The repository is not an automatically installed plugin. The assistant must have
 
 - [Fast](skills/orchestration/fast/SKILL.md): speed-first execution via a single-file bypass gate or single-wave 4-10 worker parallel fan-out with disk-first programmatic stitching and no audit loops. Commands: `@fast`, `/fast`, `$fast`.
 
-Codex invokes all 30 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+- [Concise](skills/orchestration/concise/SKILL.md): sticky ultra-terse chat replies with one-turn detail expansion; preserves full deliverable depth. Commands: `@concise`, `/concise`, `$concise`.
+
+Codex invokes all 31 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -76,7 +78,7 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
-The registry contains 30 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 31 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 

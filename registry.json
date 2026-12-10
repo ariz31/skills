@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1181,7 +1181,8 @@
         "mcq",
         "update",
         "ultra-max",
-        "fast"
+        "fast",
+        "concise"
       ],
       "capabilities": {
         "preferred": [
@@ -2339,7 +2340,8 @@
         "mcq",
         "update",
         "ultra",
-        "fast"
+        "fast",
+        "concise"
       ],
       "capabilities": {
         "preferred": [
@@ -2443,6 +2445,63 @@
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/fast/agents/openai.yaml"
       }
+    },
+    {
+      "id": "concise",
+      "name": "Concise",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/concise/SKILL.md",
+      "description": "Enforce ultra-terse sticky chat replies with opt-in detail expansion while keeping file, report, and code deliverables at full depth. Use @concise, /concise, or $concise.",
+      "triggers": [
+        "@concise",
+        "/concise",
+        "keep replies concise",
+        "ultra-terse chat mode",
+        "brief chat responses"
+      ],
+      "tags": [
+        "orchestration",
+        "execution",
+        "formatting",
+        "concise",
+        "brevity",
+        "chat"
+      ],
+      "outputs": [
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "conversation-memory"
+        ],
+        "fallback": "Apply ultra-terse formatting to the current reply and remind the user to re-invoke @concise if session memory resets."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {
+        "gemini-task": "skills/orchestration/concise/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/concise/adapters/antigravity.md",
+        "codex": "skills/orchestration/concise/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Concise",
+        "short_description": "Ultra-terse sticky chat replies with opt-in detail expansion",
+        "default_prompt": "Use $concise for ultra-terse sticky chat replies while preserving full deliverable depth.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/concise/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -2460,7 +2519,8 @@
         "plan",
         "update",
         "ultra-max",
-        "fast"
+        "fast",
+        "concise"
       ]
     },
     "ce": {
@@ -2532,7 +2592,8 @@
       "ultra",
       "update",
       "ultra-max",
-      "fast"
+      "fast",
+      "concise"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -2628,7 +2689,8 @@
         "mcq",
         "update",
         "ultra-max",
-        "fast"
+        "fast",
+        "concise"
       ],
       "interview": [
         "delegate",
@@ -2693,7 +2755,8 @@
         "mcq",
         "update",
         "ultra",
-        "fast"
+        "fast",
+        "concise"
       ],
       "fast": [
         "delegate",

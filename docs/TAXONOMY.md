@@ -5,7 +5,7 @@ Categories and subcategories organize the library; they are not executable instr
 | Category | Active Subcategories (Implemented Skills) | Planned / Reserved Subcategories (Not Implemented) |
 |---|---|---|
 | `core` | `discovery` (`interview`) | — |
-| `orchestration` | `delegation` (`delegate`), `planning` (`ask`, `plan`), `execution` (`max`, `ultra`, `ultra-max`, `update`, `fast`), `session-handoff` (`compact`), `scheduling` (`good-morning`) | — |
+| `orchestration` | `delegation` (`delegate`), `planning` (`ask`, `plan`), `execution` (`max`, `ultra`, `ultra-max`, `update`, `fast`, `concise`), `session-handoff` (`compact`), `scheduling` (`good-morning`) | — |
 | `civil-engineering` | `construction-management` (`estimate`), `structural` (`structural`) | `geotechnical`, `hydraulics`, `surveying`, `transportation`, `materials-testing`, `environmental` |
 | `visualization` | `3d-modeling` (`3d`), `animation` (`animate`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`), `cad` (`cad`) | — |
 | `artifact-production` | `presentations` (`msdeck`) | `html`, `documents`, `spreadsheets`, `pdf` |
@@ -23,7 +23,7 @@ Example: a future interactive RC beam teaching simulation could combine reinforc
 
 ## Execution coordinators
 
-Ultra → Max → Delegate: use Delegate for scoped worker execution, Max for a single primary two-cycle adversarial delivery, and Ultra for selective multi-skill composition with ten Cycle-1 roles and one bounded ten-role fresh verification pass. Ultra-Max owns explicit multi-pass scheduled local-first campaigns. Fast owns explicit speed-first direct execution or single-wave 4-10 worker parallel fan-out without formal audit loops. Compact supports checkpoint extraction; it is not another coordinator.
+Ultra → Max → Delegate: use Delegate for scoped worker execution, Max for a single primary two-cycle adversarial delivery, and Ultra for selective multi-skill composition with ten Cycle-1 roles and one bounded ten-role fresh verification pass. Ultra-Max owns explicit multi-pass scheduled local-first campaigns. Fast owns explicit speed-first direct execution or single-wave 4-10 worker parallel fan-out without formal audit loops. Compact supports checkpoint extraction; it is not another coordinator. Concise modifies chat reply formatting only, not execution coordination or artifact quality.
 
 ## Expansion
 

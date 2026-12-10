@@ -290,7 +290,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_pack_packaging_and_dependencies(self):
         args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
         report=subprocess.run(args,check=True,capture_output=True,text=True)
-        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast"})
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast","concise"})
         bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
         self.assertNotEqual(bad.returncode,0)
         self.assertIn("excluded required dependencies",bad.stderr)
@@ -338,9 +338,9 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("install ariz31/skills ultra-max", self.skills), ("install", expected))
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
-        self.assertEqual(self.registry["version"], "1.10.0")
+        self.assertEqual(self.registry["version"], "1.11.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 30)
+        self.assertEqual(len(active), 31)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -432,9 +432,9 @@ class AcceptanceTests(unittest.TestCase):
         )
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
-        self.assertEqual(self.registry["version"], "1.10.0")
+        self.assertEqual(self.registry["version"], "1.11.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 30)
+        self.assertEqual(len(active), 31)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -543,6 +543,78 @@ class AcceptanceTests(unittest.TestCase):
             any(e["rule"] == "V18" and e.get("skill_id") == "ultra-max" for e in res_v18["errors"]),
             res_v18,
         )
+
+    def test_v1110_concise_routes_contracts_and_packaging(self):
+        for prefix in ("@", "/", "$"):
+            self.assertEqual(deterministic_route(prefix + "CoNcIsE enable terse mode", self.skills), ("execute", ["concise"]))
+        self.assertEqual(deterministic_route("@concise @plan write a full plan", self.skills), ("execute", ["concise", "plan"]))
+        self.assertEqual(deterministic_route("@ask @concise clarify requirements", self.skills), ("clarify_first", ["ask", "concise"]))
+        self.assertEqual(deterministic_route("@concise @handout build a handout", self.skills), ("execute", ["concise", "handout"]))
+        self.assertEqual(deterministic_route("install ariz31/skills concise", self.skills), ("install", ["concise"]))
+        for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
+            self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
+        entry = self.skills["concise"]
+        self.assertEqual(self.registry["version"], "1.11.0")
+        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 31)
+        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 13)
+        self.assertIn("concise", self.registry["packs"]["core"]["skills"])
+        self.assertIn("concise", self.registry["policies"]["explicit_only"])
+        self.assertFalse(entry["codex"]["allow_implicit_invocation"])
+        self.assertEqual(entry["required_dependencies"], [])
+        self.assertEqual(entry["optional_dependencies"], [])
+        for coord in ("ultra", "ultra-max"):
+            self.assertIn("concise", self.skills[coord]["optional_dependencies"])
+            self.assertIn("concise", self.registry["policies"]["contextual_composition"][coord])
+        body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+        self.assertLessEqual(len(body.split()), 750)
+        self.assertLessEqual(len(entry["description"]), 220)
+        for needle in ("1-3 crisp sentences", "3-5 tight bullets", "details", "expand", "more",
+                       "normal", "verbose", "that turn only", "current conversation",
+                       "chat-only formatting modifier", "quality gates", "citations and URLs",
+                       "Do not claim durable cross-session storage", "material limitations and blockers"):
+            self.assertIn(needle, body)
+        for platform in ("codex", "gemini-task", "antigravity", "chatgpt-work", "portable"):
+            with tempfile.TemporaryDirectory() as td:
+                subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"),
+                                "--skill", "concise", "--platform", platform, "--format", "dir",
+                                "--output-dir", td], cwd=ROOT, check=True, capture_output=True, text=True)
+                package = Path(td) / "concise"
+                manifest = json.loads((package / "PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["id"], "concise")
+                self.assertEqual(manifest["version"], "1.0.0")
+                self.assertEqual(manifest["required_dependencies"], [])
+                self.assertEqual((package / "agents/openai.yaml").is_file(), platform in ("codex", "portable"))
+                self.assertEqual((package / "references/invariants.md").is_file(), platform in ("gemini-task", "antigravity", "codex"))
+                if platform in ("codex", "portable"):
+                    self.assertFalse(manifest["allow_implicit_invocation"])
+                self.assertNotIn("evaluations/SCENARIOS.md", manifest["files"])
+                for relative, digest in manifest["files"].items():
+                    self.assertEqual(digest, "sha256:" + hashlib.sha256((package / relative).read_bytes()).hexdigest())
+
+    def test_v1110_concise_negative_validator_regressions(self):
+        def mutate_v13(root):
+            skill = self.skills["concise"]
+            with (root / skill["adapters"]["codex"]).open("a", encoding="utf-8") as f:
+                f.write("\n" + skill["capabilities"]["fallback"] + "\n")
+        def mutate_v15(root):
+            p = root / self.skills["concise"]["codex"]["openai_yaml"]
+            p.write_text(p.read_text(encoding="utf-8").replace("false", "true"), encoding="utf-8")
+        def mutate_v18(data):
+            next(s for s in data["skills"] if s["id"] == "ultra-max")["optional_dependencies"].remove("concise")
+            data["policies"]["contextual_composition"]["ultra-max"].remove("concise")
+        def mutate_v19(root):
+            p = root / "platforms/gemini-task.md"
+            p.write_text("\n".join(l for l in p.read_text(encoding="utf-8").splitlines()
+                                    if not l.startswith("| `concise` |")) + "\n", encoding="utf-8")
+        for rule, skill, mutation, registry_mutation in (
+            ("V13", "concise", mutate_v13, None),
+            ("V15", "concise", mutate_v15, None),
+            ("V18", "ultra-max", None, mutate_v18),
+            ("V19", "concise", mutate_v19, None),
+        ):
+            with self.subTest(rule=rule):
+                result = self.validate_copy(mutation=mutation, registry_mutation=registry_mutation)
+                self.assertTrue(any(e["rule"] == rule and e.get("skill_id") == skill for e in result["errors"]), result)
 
     def test_v18_ultra_max_missing_active_skill(self):
         def mutation(data):
