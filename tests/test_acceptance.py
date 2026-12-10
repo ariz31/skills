@@ -364,6 +364,41 @@ class AcceptanceTests(unittest.TestCase):
                 for path, digest in manifest["files"].items():
                     self.assertEqual(digest, "sha256:" + hashlib.sha256((package / path).read_bytes()).hexdigest())
 
+    def test_good_morning_conciseness_contract_and_packaging(self):
+        entry = self.skills["good-morning"]
+        self.assertEqual(entry["version"], "1.1.0")
+        body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+        reference = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+        self.assertLessEqual(len(body.split()), 750)
+        self.assertLessEqual(len(entry["description"]), 220)
+        for needle in ("## Output Formats", "zero Markdown headings", "0 tool calls",
+                       "<= 20 words", "<= 5 words", "<= 60 words", "<= 30 words",
+                       "<= 25 words", "details, breakdown, table, scores, audit, or full report",
+                       "provisional <15", "NOT SCHEDULED", "explicit authorization",
+                       "Good morning.", "next windows", "never change schedules without approval"):
+            self.assertIn(needle, body)
+        for needle in ("0.50*(FreshPeak(a)/max_FreshPeak)", "0.30*Cov(a)",
+                       "0.20*Balance(a)", "Compare unrounded values",
+                       "circular distance >= 1 hour AND score gain >= 0.03",
+                       "keep the current anchor", "Existing Good Morning Anchor and Good Morning Recalibration schedules are preserved during sync"):
+            self.assertIn(needle, reference)
+        for platform in ("gemini-task", "antigravity", "codex", "portable"):
+            with tempfile.TemporaryDirectory() as td:
+                args = [sys.executable, str(ROOT / "scripts/package_skill.py"),
+                        "--skill", "good-morning", "--platform", platform, "--format", "dir",
+                        "--output-dir", td]
+                subprocess.run(args, cwd=ROOT, check=True, capture_output=True, text=True)
+                package = Path(td) / "good-morning"
+                manifest = json.loads((package / "PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["version"], "1.1.0")
+                self.assertIn("## Output Formats", (package / "SKILL.md").read_text(encoding="utf-8"))
+                self.assertEqual((package / "references/window-optimization.md").read_text(encoding="utf-8"), reference)
+                for relative, digest in manifest["files"].items():
+                    self.assertEqual(digest, "sha256:" + hashlib.sha256((package / relative).read_bytes()).hexdigest())
+                self.assertEqual((package / "agents/openai.yaml").is_file(), platform in ("codex", "portable"))
+                if platform in ("codex", "portable"):
+                    self.assertTrue(manifest["allow_implicit_invocation"])
+
     def test_v1100_fast_routes_contracts_and_packaging(self):
         # 1. Deterministic routing: explicit commands, composition, discovery, install, non-triggers.
         for prefix in ("@", "/", "$"):
