@@ -1,0 +1,6 @@
+interface:
+  display_name: "Fast"
+  short_description: "Speed-first bypass gate or 4-10 worker parallel fan-out"
+  default_prompt: "Use $fast for speed-first direct execution or a single-wave 4-10 worker parallel fan-out without audit loops."
+policy:
+  allow_implicit_invocation: false

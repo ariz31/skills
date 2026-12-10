@@ -118,6 +118,7 @@ jobs:
                   assert "skills/analyze/SKILL.md" in names
                   assert "skills/ultra/SKILL.md" in names
                   assert "skills/ultra-max/SKILL.md" in names
+                  assert "skills/fast/SKILL.md" in names
                   if manifest["platform"]=="antigravity":
                       assert "skills/compact/SKILL.md" in names
                       assert "skills/handoff-compact/SKILL.md" not in names

@@ -54,7 +54,9 @@ The repository is not an automatically installed plugin. The assistant must have
 
 - [Update](skills/orchestration/update/SKILL.md): four-mode installed user skill reconciliation with explicit diff confirmation. Commands: `@update`, `/update`, `$update`.
 
-Codex invokes all 29 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+- [Fast](skills/orchestration/fast/SKILL.md): speed-first execution via a single-file bypass gate or single-wave 4-10 worker parallel fan-out with disk-first programmatic stitching and no audit loops. Commands: `@fast`, `/fast`, `$fast`.
+
+Codex invokes all 30 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -74,7 +76,7 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
-The registry contains 29 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 30 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 
@@ -88,6 +90,10 @@ Ultra-Max → Max / Delegate / Compact / selected domain skills
           → up to five local passes (90-minute one-off interval, configurable)
           → independent Pass-3 early stop or final pass
           → explicit approval before external promotion
+
+Fast → Bypass Gate (single-shot for self-contained single files <= ~1,000 lines)
+     → OR single-wave 4-10 token-balanced workers (disk-first programmatic stitch)
+     → quick syntax/format sanity check (no audit/rework loops; single-pass domain gate if composed)
 ```
 
 ## Design principles

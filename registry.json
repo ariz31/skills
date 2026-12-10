@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1180,7 +1180,8 @@
         "cad",
         "mcq",
         "update",
-        "ultra-max"
+        "ultra-max",
+        "fast"
       ],
       "capabilities": {
         "preferred": [
@@ -2337,7 +2338,8 @@
         "cad",
         "mcq",
         "update",
-        "ultra"
+        "ultra",
+        "fast"
       ],
       "capabilities": {
         "preferred": [
@@ -2372,6 +2374,75 @@
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/ultra-max/agents/openai.yaml"
       }
+    },
+    {
+      "id": "fast",
+      "name": "Fast",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/fast/SKILL.md",
+      "description": "Execute tasks at maximum wall-clock speed via a bypass gate for single-file builds or a single-wave 4-10 worker parallel fan-out with disk-first stitching and no audit loops. Use @fast, /fast, or $fast.",
+      "triggers": [
+        "@fast",
+        "/fast",
+        "fast parallel execution",
+        "quick fan-out",
+        "faster alternative to delegate"
+      ],
+      "tags": [
+        "orchestration",
+        "execution",
+        "parallel",
+        "speed",
+        "fan-out"
+      ],
+      "outputs": [
+        "markdown",
+        "html",
+        "pdf",
+        "docx",
+        "xlsx",
+        "source-code",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "delegate",
+        "max"
+      ],
+      "capabilities": {
+        "preferred": [
+          "native-subagents",
+          "shared-workspace",
+          "shell-execution"
+        ],
+        "fallback": "direct single-shot or sequential slice execution with non-parallel execution and skipped formal audit explicitly disclosed"
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/fast/references/fanout-contract.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/fast/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/fast/adapters/antigravity.md",
+        "codex": "skills/orchestration/fast/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Fast",
+        "short_description": "Speed-first bypass gate or 4-10 worker parallel fan-out",
+        "default_prompt": "Use $fast for speed-first direct execution or a single-wave 4-10 worker parallel fan-out without audit loops.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/fast/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -2388,7 +2459,8 @@
         "good-morning",
         "plan",
         "update",
-        "ultra-max"
+        "ultra-max",
+        "fast"
       ]
     },
     "ce": {
@@ -2459,7 +2531,8 @@
       "compact",
       "ultra",
       "update",
-      "ultra-max"
+      "ultra-max",
+      "fast"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -2554,7 +2627,8 @@
         "cad",
         "mcq",
         "update",
-        "ultra-max"
+        "ultra-max",
+        "fast"
       ],
       "interview": [
         "delegate",
@@ -2618,7 +2692,12 @@
         "cad",
         "mcq",
         "update",
-        "ultra"
+        "ultra",
+        "fast"
+      ],
+      "fast": [
+        "delegate",
+        "max"
       ]
     },
     "pack_exempt": []

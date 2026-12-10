@@ -501,7 +501,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 if len(rows) != 1 or "(../" + adapter + ")" not in rows[0]:
                     issue("V19", "missing, duplicate or incorrect Gemini Task matrix row", k, matrix)
             coordinator = next((line for line in matrix_text.splitlines() if "never nest sub-agents" in line.lower()), "")
-            for k in sorted(active & {"delegate", "max", "ultra", "ultra-max"}):
+            for k in sorted(active & {"delegate", "max", "ultra", "ultra-max", "fast"}):
                 if not re.search(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", coordinator):
                     issue("V19", "missing top-level coordinator: " + k, path=matrix)
         except (OSError, UnicodeError) as exc:
