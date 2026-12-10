@@ -1,6 +1,6 @@
 interface:
   display_name: "Good Morning"
   short_description: "Daily five-hour work-window optimization"
-  default_prompt: "Use $good-morning to analyze activity and recommend a five-hour window."
+  default_prompt: "Use $good-morning to analyze activity and concisely recommend a five-hour window."
 policy:
   allow_implicit_invocation: true

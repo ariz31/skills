@@ -10,3 +10,9 @@
 | Missing native tools | Export/manual proposal, NOT SCHEDULED |
 | Existing schedules during sync | No schedule mutations |
 | Casual greeting | No activation |
+| Daily ping (compact-window default) | 1 line, <= 20 words, 0 tool calls, zero headings/tables, no quota-reset claim; approved times precomputed |
+| Daily ping (bare-minimal option) | 1 line: `Good morning.`, 0 tool calls, no extra text |
+| Setup/manual run (default) | <= 3 short lines, <= 60 words, zero headings/tables, actual schedule state |
+| Weekly recalibration (kept or recommend change) | 1 line, <= 30 words, zero headings/tables, both scores when available, no unapproved mutation; sparse keeps current |
+| Pause/resume/delete/override | 1 line, <= 25 words, zero headings/tables, exact diff and approval before mutation or verified post-action state |
+| @good-morning details (opt-in breakdown) | Full counts, exclusions, candidate table, baseline comparison, DST/evidence limitations, diff/rollback |

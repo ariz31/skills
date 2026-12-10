@@ -1895,12 +1895,12 @@
     {
       "id": "good-morning",
       "name": "Good Morning",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "scheduling",
       "path": "skills/orchestration/good-morning/SKILL.md",
-      "description": "Analyze authorized conversation timestamps to recommend a five-hour daily work-window anchor and recalibration; never change schedules without approval. Use @good-morning or /good-morning.",
+      "description": "Concisely analyze authorized conversation timestamps to recommend a five-hour daily work-window anchor and recalibration; never change schedules without approval. Use @good-morning or /good-morning.",
       "triggers": [
         "@good-morning",
         "/good-morning",
@@ -1944,7 +1944,7 @@
       "codex": {
         "display_name": "Good Morning",
         "short_description": "Daily five-hour work-window optimization",
-        "default_prompt": "Use $good-morning to analyze activity and recommend a five-hour window.",
+        "default_prompt": "Use $good-morning to analyze activity and concisely recommend a five-hour window.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/orchestration/good-morning/agents/openai.yaml"
       }
