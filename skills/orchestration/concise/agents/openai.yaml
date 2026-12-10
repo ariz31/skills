@@ -1,0 +1,6 @@
+interface:
+  display_name: "Concise"
+  short_description: "Ultra-terse sticky chat replies with opt-in detail expansion"
+  default_prompt: "Use $concise for ultra-terse sticky chat replies while preserving full deliverable depth."
+policy:
+  allow_implicit_invocation: false

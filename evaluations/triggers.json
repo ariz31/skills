@@ -2227,6 +2227,139 @@
         "fast",
         "delegate"
       ]
+    },
+    {
+      "id": "TRG-192",
+      "category": "explicit_command",
+      "prompt": "@concise Explain Young's modulus",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "concise"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-193",
+      "category": "explicit_command",
+      "prompt": "/concise Enable brief chat replies",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "concise"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-194",
+      "category": "explicit_command",
+      "prompt": "$concise Keep this conversation terse",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "concise"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-195",
+      "category": "explicit_command",
+      "prompt": "@concise @plan Write a full implementation plan",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "concise",
+        "plan"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-196",
+      "category": "explicit_command",
+      "prompt": "@ask @concise Clarify requirements for a report",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask",
+        "concise"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-197",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills concise",
+      "expected_mode": "install",
+      "expected_skills": [
+        "concise"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-198",
+      "category": "semantic_positive",
+      "prompt": "Enable sticky ultra-terse chat mode for the rest of this conversation",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "concise"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-199",
+      "category": "composition",
+      "prompt": "@concise @handout Produce a complete engineering handout",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "concise",
+        "handout"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-200",
+      "category": "negative_non_trigger",
+      "prompt": "What is a concise definition of Young's modulus?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "concise"
+      ]
     }
   ]
 }
