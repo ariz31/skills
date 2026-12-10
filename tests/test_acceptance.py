@@ -592,10 +592,15 @@ class AcceptanceTests(unittest.TestCase):
                     self.assertEqual(digest, "sha256:" + hashlib.sha256((package / relative).read_bytes()).hexdigest())
 
     def test_v1110_concise_negative_validator_regressions(self):
+        # The real fallback contains an explicit conditional; create an
+        # unconditional synthetic fallback in the copied registry and adapter.
+        unconditional = "Apply ultra-terse formatting and remind the user to re-invoke @concise."
+        def mutate_v13_registry(data):
+            next(s for s in data["skills"] if s["id"] == "concise")["capabilities"]["fallback"] = unconditional
         def mutate_v13(root):
             skill = self.skills["concise"]
             with (root / skill["adapters"]["codex"]).open("a", encoding="utf-8") as f:
-                f.write("\n" + skill["capabilities"]["fallback"] + "\n")
+                f.write("\n" + unconditional + "\n")
         def mutate_v15(root):
             p = root / self.skills["concise"]["codex"]["openai_yaml"]
             p.write_text(p.read_text(encoding="utf-8").replace("false", "true"), encoding="utf-8")
@@ -607,7 +612,7 @@ class AcceptanceTests(unittest.TestCase):
             p.write_text("\n".join(l for l in p.read_text(encoding="utf-8").splitlines()
                                     if not l.startswith("| `concise` |")) + "\n", encoding="utf-8")
         for rule, skill, mutation, registry_mutation in (
-            ("V13", "concise", mutate_v13, None),
+            ("V13", "concise", mutate_v13, mutate_v13_registry),
             ("V15", "concise", mutate_v15, None),
             ("V18", "ultra-max", None, mutate_v18),
             ("V19", "concise", mutate_v19, None),
