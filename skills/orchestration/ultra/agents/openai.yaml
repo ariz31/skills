@@ -1,6 +1,6 @@
 interface:
   display_name: "Ultra"
   short_description: "5-8 adaptive workers, 2 reserved auditors, cold-start check"
-  default_prompt: "Use $ultra for high-rigor multi-skill delivery through Max with 5-8 adaptive workers, 2 reserved independent auditors, and bounded cold-start verification."
+  default_prompt: "Use $ultra for 5-8 adaptive workers, 2 reserved independent auditors, separate turn/session caps, static-first audits, and bounded cold-start verification."
 policy:
   allow_implicit_invocation: false

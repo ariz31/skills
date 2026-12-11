@@ -19,3 +19,9 @@ Specifications, not executed platform tests.
 | @max @3d @animate | One coordinator; all separate gates on final revision. |
 | @max @review read-only source audit | Report is candidate; no changes to reviewed source. |
 | User prohibits runtime tests | Respect exclusion; distinguish static evidence and unverified essentials. |
+
+### Capacity and staged audit cases
+
+- A smaller turn limit uses bounded waves; reserved auditor slots and cumulative caps remain intact.
+- Exhausted cumulative capacity cannot reset on a new turn or retry; report the gap without filler or invented independence.
+- Stage 1 failure blocks Stage 2; after remediation recheck affected gates on the exact candidate. Prohibited or unavailable essential runtime evidence remains unverified.

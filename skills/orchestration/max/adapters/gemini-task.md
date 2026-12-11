@@ -1,5 +1,7 @@
 # Gemini Task adapter: Max
 
+Before dispatch, reserve the canonical auditor slots and deduct them from available host capacity; launch auditors only on an exact candidate. Separate per-turn concurrency from cumulative session/pass limits; record both and actual launches/identities. Use bounded waves without resetting caps. No filler or fabricated independence. Stage 1 static/contract/focused unit checks precede authorized Stage 2 targeted runtime/visual/WebGL checks. Respect repository/user prohibitions; missing essential evidence blocks PASS.
+
 Use only real exposed tools and inspect their signatures. Reuse canonical skill `delegate`'s `adapters/gemini-task.md` for all worker lifecycle operations. The top-level coordinator owns both cycles and outer remediation; workers and auditors never invoke nested workers.
 
 | Portable operation | Gemini Task mapping if available |

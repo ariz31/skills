@@ -5,7 +5,7 @@ description: Coordinate high-rigor multi-skill delivery through Max with 5-8 ada
 
 # Ultra
 
-Ultra is the sole outer coordinator for demanding multi-skill deliverables: primary Max delivery, then one optional cold-start verification. It inherits library invariants. Use for whole-token, case-insensitive @ultra or /ultra, explicit native $ultra, or unmistakable requests for both high-rigor orchestration and follow-up verification. Incidental mentions and routine edits do not activate it. Ask for missing objectives.
+Ultra is the sole outer coordinator for demanding multi-skill deliverables: primary Max delivery, then one optional cold-start verification. Use for whole-token, case-insensitive @ultra or /ultra, explicit native $ultra, or unmistakable requests for both high-rigor orchestration and follow-up verification. Exclude incidental/routine use; ask for missing objectives.
 
 ## Preflight and composition
 
@@ -16,6 +16,8 @@ Ultra is the sole outer coordinator for demanding multi-skill deliverables: prim
 - Select relevant active skills, required dependencies and explicit selections. Apply domain ownership and router composition rules. Deduplicate dispatch; Ultra owns orchestration, Max owns its two cycles; no nesting. Gates are conjunctive on the exact candidate, not averaged; strictest compatible constraint wins. Review sources remain read-only; the report is the candidate.
 
 ## Phase 1 — primary delivery
+
+Reserve auditor capacity before dispatch; separate per-turn concurrency from cumulative session/pass caps; static pre-audit precedes authorized targeted runtime checks.
 
 For each phase use 5-8 adaptive workers + 2 reserved independent auditor slots, never builders in auditor slots. Override Max's range; meaningful scoped roles only, no filler. Board contracts, no nesting; execute Max's two cycles and fresh Goal Audit with at most three shared outer rounds. Retain separate gates and evidence. Without native workers use distinct sequential SELF-REVIEW role passes, actual worker/auditor count zero; missing essential evidence or required independence blocks acceptance. Deliver the accepted candidate or verified partial work plus Gap Report. Persist only when authorized; fingerprint exact artifacts and capture pending external checks. Use Compact's redaction and state discipline to create the contract packet; never include credentials.
 

@@ -721,6 +721,32 @@ class AcceptanceTests(unittest.TestCase):
         for field in ("ULTRA_RUN_ID", "cycle_1_roster", "FOLLOWUP_ROSTER", "SELF-REVIEW"):
             self.assertIn(field, contract)
 
+    def test_v1120_adaptive_capacity_and_audit_order(self):
+        ranges = {"delegate": "3-6", "max": "4-7", "ultra": "5-8", "ultra-max": "5-8"}
+        for key, worker_range in ranges.items():
+            entry = self.skills[key]
+            body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+            contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+            self.assertLessEqual(len(body.split()), 730, key)
+            self.assertIn(worker_range, body)
+            for token in ("Reserve auditor capacity before dispatch", "per-turn concurrency", "static pre-audit precedes"):
+                self.assertIn(token, body)
+            for token in ("Deduct reserved auditor capacity", "cumulative session", "Stage 1:", "Stage 2:", "Missing essential evidence vetoes PASS"):
+                self.assertIn(token, contract, (key, token))
+            for host in ("gemini-task", "antigravity", "codex"):
+                adapter = ROOT / f"skills/orchestration/{key}/adapters/{host}.md"
+                adapter_body = adapter.read_text(encoding="utf-8")
+                self.assertIn("deduct them from available host capacity", adapter_body)
+                self.assertIn("Stage 1 static/contract", adapter_body)
+        ultra_max = (ROOT / self.skills["ultra-max"]["path"]).read_text(encoding="utf-8")
+        campaign = (ROOT / self.skills["ultra-max"]["references"][0]).read_text(encoding="utf-8")
+        for token in ("max_passes >= 5", "at least three full passes", "Pass 4, then Pass 5", "without mid-run prompts"):
+            self.assertIn(token, ultra_max)
+        for token in ("contiguous history", "k == 3", "max_passes >= 5", "audit_mode == INDEPENDENT", "run Pass 4 then Pass 5"):
+            self.assertIn(token, campaign)
+        mcq = (ROOT / self.skills["mcq"]["path"]).read_text(encoding="utf-8")
+        self.assertLessEqual(len(mcq.split()), 730)
+
     def test_v1120_mcq_pdf_packaging(self):
         entry = self.skills["mcq"]
         template = ROOT / "skills/education/assessment/mcq/references/pdf-exam-template.html"
