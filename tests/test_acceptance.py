@@ -729,7 +729,7 @@ class AcceptanceTests(unittest.TestCase):
         for platform in ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable"):
             with tempfile.TemporaryDirectory() as td:
                 subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", "mcq", "--platform", platform, "--format", "zip", "--output-dir", td], check=True, capture_output=True)
-                with zipfile.ZipFile(Path(td) / "mcq.zip") as archive:
+                with zipfile.ZipFile(Path(td) / f"mcq-v{entry['version']}.zip") as archive:
                     matches = [n for n in archive.namelist() if n.endswith("references/pdf-exam-template.html")]
                     self.assertEqual(len(matches), 1)
                     self.assertEqual(archive.read(matches[0]), template.read_bytes())
