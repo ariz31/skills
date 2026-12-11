@@ -1,14 +1,14 @@
 ---
 name: mcq
-description: Create high-entropy, bias-free MCQ sets in HTML or Text Mode with automatic @ask intake, detailed Instructor Notes, exports, and a 95/100 gate. Use @mcq or /mcq.
+description: Create high-entropy, bias-free MCQ sets in HTML, PDF, or Text Mode with automatic @ask intake, detailed Instructor Notes, exports, and a 95/100 gate. Use @mcq or /mcq.
 ---
 # MCQ
 
-Create psychometrically rigorous MCQ sets, quizzes, and exam banks in **HTML Mode** or **Text Mode** (honoring explicit LaTeX PDF, DOCX, MD, CSV, GIFT, or JSON requests). Activate for `@mcq`, `/mcq`, `$mcq`, or MCQ/quiz/exam-bank authoring, refinement, or audits. Exclude projected 16:9 classroom quiz slideshows with zero embedded answers and ZipGrade shading (`zip-present`), lecture handouts/worked-example packets (`handout`), slide decks (`msdeck`), essay exams, and bare explanations.
+Create psychometrically rigorous MCQ sets, quizzes, and exam banks in **HTML, PDF, or Text Mode** (honor explicit alternative formats). Activate for `@mcq`, `/mcq`, `$mcq`, or MCQ/quiz/exam-bank authoring, refinement, or audits. Exclude projected 16:9 classroom quiz slideshows with zero embedded answers and ZipGrade shading (`zip-present`), lecture handouts/worked-example packets (`handout`), slide decks (`msdeck`), essay exams, and bare explanations.
 
 ## 1. Activation, `@ask` intake, and composition
 
-Check five specs: (1) topic/sources, (2) learner level, (3) item count and options `k` (default 4: A–D; 3–5), (4) difficulty/Bloom blueprint, and (5) **output mode (HTML vs. Text Mode or alternative)**.
+Check five specs: (1) topic/sources, (2) learner level, (3) item count and options `k` (default 4: A–D; 3–5), (4) difficulty/Bloom blueprint, and (5) **output mode (HTML, PDF, Text or alternative)**.
 
 - **Automatic `@ask` gate:** If any spec is missing, run `ask` first (multiple-choice intake, **Assumptions**, **Intent Check**) before authoring or dispatching workers. Skip only if all specs are explicit or defaults are requested.
 - **Conditional `delegate`:** Mandatory for `>=15` items, `>=3` topics, or multi-form sets (Form A/B); optional fast path for compact sets (`<15` items, 1–2 topics).
@@ -34,6 +34,7 @@ Test meaningful objectives with unambiguous stems (understanding, application, s
 Follow [HTML and exports](references/html-and-exports.md).
 
 - **HTML Mode:** Minimalist offline HTML with academic typography, `@media print` (`break-inside: avoid`; break before Instructor Notes), and a **strictly single-row top bar** (`flex-wrap: nowrap`, print-hidden, SVG icons + short labels, no dark bars or `MODE:` badges): `Student`/`Notes` pill toggle, `PDF` button, and `Export` menu (`HTML`, `TXT`, `MD`, `CSV`, `GIFT`). Strip keys and Instructor Notes from markup/script/data for student-only files.
+- **PDF Mode:** Use [offline compact A4 template](references/pdf-exam-template.html): two columns, invisible divider, adaptive choices, unsplit items, no em dashes. Student PDFs exclude keys/notes; separate instructor sheet unless combined requested. Strict item-bank audit and rendered-page inspection required.
 - **Text Mode (`.txt`):** Clean UTF-8 plain text (zero HTML/Markdown), uniform blocks (`1. Stem`, `A.`–`D.`, blank line between items; optional Aiken), Answer Key Summary, and separated `INSTRUCTOR NOTES & COMPLETE SOLUTIONS` at bottom (omitted for student-only `.txt`).
 
 ## 5. Verification gate (>=95/100)
@@ -41,7 +42,7 @@ Follow [HTML and exports](references/html-and-exports.md).
 Run [MCQ audit script](scripts/mcq_audit.py) (`--strict`); follow [audit protocol](references/audit-protocol.md) and [evaluation scenarios](evaluations/SCENARIOS.md). Evaluate conjunctively.
 
 - **PASS:** `>=95/100` across Psychometric Quality & Anti-Bias (30), Key Entropy (20), Sequencing & Blueprint (15), Instructor Notes & Grounding (20), and Formatting & Exports (15), zero critical defects.
-- **Critical defects (veto PASS):** Skipped `ask`; ambiguous/wrong/multi-key items; longest-choice bias; rationale-stuffed options; thin Instructor Notes/missing solutions; `H_norm < 0.95` (`N >= 8`) or run `>= 3`; cueing; "All/None of the above"; wrapped toolbar; broken controls/exports; stray Text Mode markup; leaked student-only answers; fabricated citations; unverified math.
+- **Critical defects (veto PASS):** Skipped `ask`; ambiguous/wrong/multi-key items; longest-choice bias; rationale-stuffed options; thin Instructor Notes/missing solutions; `H_norm < 0.95` (`N >= 8`) or run `>= 3`; cueing; "All/None of the above"; wrapped toolbar; broken controls/exports; malformed PDF layout/split items/em dashes; stray Text Mode markup; leaked student-only answers; fabricated citations; unverified math.
 - **Fallbacks:** Disclose `STATIC-CHECKED (RUNTIME UNVERIFIED)` without browser, `MANUAL-AUDIT (PYTHON UNAVAILABLE)` without Python, and `SELF-REVIEW` without sub-agents.
 
 - [antigravity adapter](adapters/antigravity.md)

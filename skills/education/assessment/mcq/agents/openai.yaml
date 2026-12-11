@@ -1,6 +1,6 @@
 interface:
   display_name: "MCQ"
-  short_description: "High-entropy HTML/Text MCQs with Instructor Notes and audit"
-  default_prompt: "Use $mcq to build psychometrically rigorous HTML or Text Mode multiple-choice question sets with automatic @ask intake, high key entropy, length parity, detailed Instructor Notes, and a 95/100 audit gate."
+  short_description: "High-entropy HTML/PDF/Text MCQs with Notes and audit"
+  default_prompt: "Use $mcq to build psychometrically rigorous HTML, PDF, or Text Mode multiple-choice question sets with automatic @ask intake, high key entropy, length parity, detailed Instructor Notes, and a 95/100 audit gate."
 policy:
   allow_implicit_invocation: true

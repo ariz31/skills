@@ -11,4 +11,4 @@ Use these mappings only when the actual tool interface exposes them. Do not inve
 | Replace failed worker | invoke_subagent |
 | Deliver a workspace file | google:show_file or available Workspace link |
 
-Launch 2–6 independent workers concurrently when appropriate. Keep the coordinator responsible for dispatch and retry loops; no nested delegation. Provide file paths to the assembler rather than importing all drafts. On every wakeup inspect all dispatched workers. If a named tool is unavailable, use a real equivalent or the canonical sequential fallback. Do not claim an independent audit if the host cannot supply it.
+Launch 3-6 adaptive workers + 1 reserved fresh auditor slot concurrently when appropriate. Keep the coordinator responsible for dispatch and retry loops; no nested delegation. Provide file paths to the assembler rather than importing all drafts. On every wakeup inspect all dispatched workers. If a named tool is unavailable, use a real equivalent or the canonical sequential fallback. Do not claim an independent audit if the host cannot supply it.

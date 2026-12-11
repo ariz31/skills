@@ -10,4 +10,4 @@ Use only real exposed tools and inspect their signatures. Reuse canonical skill 
 | Re-task | send_message |
 | Deliver verified workspace file | google:show_file or actual Workspace link |
 
-Use distinct worker roles and separate candidate revisions; keep both cycle reports and goal audit evidence. Do not pass prior scores to the fresh goal auditor. Do not re-use the candidate builder as independent auditor. If a tool or genuine independence is unavailable, use the canonical bounded sequential fallback. Never fabricate a conversation ID, status, audit, or artifact link.
+Dispatch 4-7 adaptive workers + 2 reserved independent auditor slots; use distinct worker roles and separate candidate revisions; keep both cycle reports and goal audit evidence. Do not pass prior scores to the fresh goal auditor. Do not re-use the candidate builder as independent auditor. If a tool or genuine independence is unavailable, use the canonical bounded sequential fallback. Never fabricate a conversation ID, status, audit, or artifact link.

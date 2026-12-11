@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Orchestrate multi-agent work with worker contracts, shared board coordination, and a strict 9/10 auditor gate. Use @delegate or /delegate.
+description: Orchestrate multi-agent work with 3-6 adaptive workers, 1 reserved independent auditor slot, shared board coordination, and a strict 9/10 auditor gate. Use @delegate or /delegate.
 ---
 
 # Delegate
@@ -10,11 +10,11 @@ Use for explicit delegation, parallel agents, swarms, divide-and-conquer or comp
 Detect dispatch/status/messaging/workspace/delivery tools; use [Gemini Task adapter](adapters/gemini-task.md) if applicable. Without native workers use separate sequential role passes and label non-independent SELF-REVIEW; disclose if independence is mandatory.
 
 ## Workflow
-1. Triage: Parallel Fan-Out (2–6 non-overlapping workstreams) for separable work (Ultra Cycle 1 overrides this range with ten distinct roles), or Iterative Challenge Loop (Builder → Adversarial Challenger → Fixer) for tightly coupled tasks. Respect prerequisites and preserve completed verified work.
+1. Triage: Parallel Fan-Out (3-6 adaptive workers + 1 reserved independent auditor slot) for separable work; higher-order coordinators override the range, or Iterative Challenge Loop (Builder → Adversarial Challenger → Fixer) for tightly coupled tasks. Respect prerequisites and preserve completed verified work.
 2. Freeze objective, constraints and output format. Record requirement IDs and evidence in shared board.md with conventions, interfaces and work/<worker-slug>/ scratch paths (or equivalent structured context). Give each worker **Owns / Must Not Touch / Done Criteria + Evidence** contracts. Avoid collisions and inconsistent terminology.
-3. Dispatch independent workers concurrently if supported, with self-contained briefs and 2–5 word roles. On every wakeup check all workers and read completed outputs; re-task only stalled or failing workstreams. For 4–6 workers optionally use a Workstream Verifier per 2–3 workers.
+3. Dispatch independent workers concurrently if supported, with self-contained briefs and 2–5 word roles. On every wakeup check all workers and read completed outputs; re-task only stalled or failing workstreams. Choose meaningful scopes, never filler; report actual worker and auditor counts separately. The reserved auditor slot is never consumed by builders. Below the floor disclose the compliance gap.
 4. Assemble verified outputs, offloading large multi-file deliverables to a dedicated assembler when available. Apply pre-audit format checks from the mandatory [audit contract](references/audit-contract.md): HTML layout/assets; Markdown headings/tables/links; code/data syntax and runnable completeness; PDF/DOCX/XLSX rendering or integrity/formulas. Save exact file candidates.
-5. Dispatch a fresh independent Strict Final Auditor where possible, with original request, constraints and exact artifact. Require actual verification evidence, respecting user test limits. Apply the audit contract's rubric (coverage 3, accuracy 3, format 2, polish 2). Output SCORE, VERDICT, PROOF, DEFECTS. PASS only at ≥9/10 with zero critical defects or unverified essential requirements. Deduct for every gap; no rubber stamps.
+5. Dispatch the reserved fresh independent Strict Final Auditor where possible, with original request, constraints and exact artifact. Require actual verification evidence, respecting user test limits. Apply the audit contract's rubric (coverage 3, accuracy 3, format 2, polish 2). Output SCORE, VERDICT, PROOF, DEFECTS. PASS only at ≥9/10 with zero critical defects or unverified essential requirements. Deduct for every gap; no rubber stamps.
 6. On FAIL target listed defects to responsible workers/assembler, preserve accepted work, resubmit revised candidate. Stop blind retries after three consecutive cycles due to hard blockers (or earlier if impossible); report failing verdict, evidence and incomplete results. Deliver only the actual accessible file or requested format, with score and independence disclosure.
 
 ## Composition

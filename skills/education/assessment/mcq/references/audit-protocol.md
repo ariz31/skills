@@ -2,7 +2,7 @@
 
 ## 1. Exact-candidate audit and 100-point rubric
 
-Freeze scope, level, item count, options per item (`k`), learning objectives, difficulty mix, output mode (`HTML Mode`, `Text Mode`, or explicit alternative), sources, and artifact identity before scoring. Confirm `ask` intake was run whenever any required parameter was initially missing (unless the user explicitly gave a "just go ahead" override). Inspect the exact saved candidate, justify every deduction from observed evidence, and never award unsupported points.
+Freeze scope, level, item count, options per item (`k`), learning objectives, difficulty mix, output mode (`HTML Mode`, `PDF Mode`, `Text Mode`, or explicit alternative), sources, and artifact identity before scoring. Confirm `ask` intake was run whenever any required parameter was initially missing (unless the user explicitly gave a "just go ahead" override). Inspect the exact saved candidate, justify every deduction from observed evidence, and never award unsupported points.
 
 | Criterion | Points | Required evidence |
 |---|---:|---|
@@ -10,7 +10,7 @@ Freeze scope, level, item count, options per item (`k`), learning objectives, di
 | Key Entropy & Randomization | 20 | Normalized Shannon entropy `H_norm >= 0.98` (`N >= 8`) or balanced counts `max - min <= 1` (`N < 8`), max consecutive identical key run `<= 2`, no periodic patterns, no topic/difficulty-to-key correlation |
 | Sequencing & Blueprint Alignment | 15 | Deliberate topic/objective grouping, progressive Bloom/difficulty ramp (warm-up -> core -> stretch), smooth transitions, zero cross-item cueing |
 | Instructor Notes & Content Grounding | 20 | Detailed explanation of the correct answer, complete step-by-step solution (or logical elimination chain), explicit per-distractor misconception diagnostics, practical teaching/debrief notes, factual accuracy, verified sources, and Python math verification for quantitative items |
-| Output Formatting & Export Controls | 15 | HTML Mode: minimalist editorial layout, strictly single-row `flex-wrap: nowrap` top bar on desktop (`1280px`) and mobile (`375px`), safe escaping, clean print pagination, working `Student`/`Notes` toggle + `PDF` + `HTML`/`TXT`/`MD`/`CSV`/`GIFT` exports, zero student-only leakage. Text Mode: clean UTF-8 plain text, zero stray HTML/Markdown, clean numbering and section breaks |
+| Output Formatting & Export Controls | 15 | HTML Mode: minimalist editorial layout, strictly single-row `flex-wrap: nowrap` top bar on desktop (`1280px`) and mobile (`375px`), safe escaping, clean print pagination, working `Student`/`Notes` toggle + `PDF` + `HTML`/`TXT`/`MD`/`CSV`/`GIFT` exports, zero student-only leakage. PDF Mode: compact A4 two-column template, adaptive choice grids, unsplit items, correct pagination, no em dashes, separated keys and notes. Text Mode: clean UTF-8 plain text, zero stray HTML/Markdown, clean numbering and section breaks |
 
 ## 2. Critical-defect veto list
 
@@ -27,6 +27,7 @@ Freeze scope, level, item count, options per item (`k`), learning objectives, di
 - Cross-item cueing (one item's stem or options give away another item's answer).
 - Cluttered or wrapped multi-row HTML toolbar on desktop (`1280px`) or mobile (`375px`), redundant mode status badges, or verbose multi-word toolbar labels.
 - Broken `PDF`, `Student`/`Notes` toggle, or `HTML`/`TXT`/`MD`/`CSV`/`GIFT` export controls; leaked answers in `Student` print view or a requested `--student-only` answer-free export; unsafe interpolation of untrusted text into raw `innerHTML` or executable JS.
+- Malformed PDF layout (clipped/split items, wrong geometry, em dashes, leaked student keys/notes, broken pagination).
 - Malformed Text Mode file (stray HTML tags, Markdown syntax such as `**bold**` or `# headings`, broken numbering, or merged answer keys inside student question blocks when not strict Aiken).
 - Fabricated citations, quotes, or standards; unverified numerical answers on quantitative items.
 
@@ -69,6 +70,7 @@ Automated metrics do not replace pedagogical or browser verification:
 
 - **Pedagogical & anti-cueing review:** Verify single defensible keys, objective-to-item coverage, progressive Bloom/difficulty sequencing per section, grammatical parallelism, distractor plausibility, zero cross-item cueing, and verified numerical computations.
 - **HTML Mode runtime check (use `live-browser-qa` when available):** Render the exact saved HTML at both desktop (`1280px`) and mobile (`375px`) viewports. Confirm minimalist editorial styling, strictly single-row top bar (`<= 52px` tall, `flex-wrap: nowrap`, inline icons + short labels, zero second-row wrap), working `Student`/`Notes` toggle, clean print preview (`break-inside: avoid` per item, `break-before: page` for consolidated Notes, hidden chrome, zero leaked keys in `Student` view), and valid downloaded `HTML`, `TXT`, `MD`, `CSV`, and `GIFT` outputs. Static inspection is not runtime proof.
+- **PDF Mode check:** Run `scripts/mcq_audit.py --strict` on the exact structured item bank; inspect every rendered A4 page for header layout, adaptive choices, clipping, item splits, pagination, em dashes and student-only leakage. Check instructor pages separately. Unrendered essential PDF checks block PASS.
 - **Text Mode (`.txt` / Aiken) check:** Inspect the exact saved `.txt` file for strict UTF-8 plain text, clean line breaks, parser-clean Aiken blocks (when requested), and properly separated Answer Key and Instructor Notes sections.
 
 ## 5. Remediation and reporting
@@ -78,7 +80,7 @@ Automated metrics do not replace pedagogical or browser verification:
 
 ```text
 MCQ Audit Report
-- Artifact: <filename> | Mode: <HTML / Text / Aiken / Student-Only> | Items: <N> (k=<k>) | Fingerprint: <SHA-256 or byte size>
+- Artifact: <filename> | Mode: <HTML / PDF / Text / Aiken / Student-Only> | Items: <N> (k=<k>) | Fingerprint: <SHA-256 or byte size>
 - Score: <X>/100 | Verdict: <PASS / FAIL>
 - Coordinator / Delegate Gate: <X/10 PASS/FAIL | N/A>
 - Criterion Breakdown: Psychometric <X>/30 | Entropy <X>/20 | Sequencing <X>/15 | Instructor Notes <X>/20 | Formatting/Exports <X>/15

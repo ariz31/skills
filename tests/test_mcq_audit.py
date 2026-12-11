@@ -476,3 +476,25 @@ def test_missing_distractor_diagnostics_fails_strict(tmp_path: Path) -> None:
     res_strict = run_cli(str(p), "--strict")
     assert res_strict.returncode == 1
     assert "missing_distractor_diagnostics" in res_strict.stdout
+
+
+def test_pdf_exam_template_layout_and_hygiene() -> None:
+    template = SCRIPT_PATH.parent.parent / "references" / "pdf-exam-template.html"
+    html = template.read_text(encoding="utf-8")
+    assert "\u2014" not in html
+    assert "http://" not in html and "https://" not in html
+    for token in (
+        "@page", "size: A4", "margin: 11mm 12mm 13mm", "@bottom-right",
+        'content: "Page " counter(page) " of " counter(pages)',
+        "display: flex", "flex-wrap: nowrap", "border-bottom: 1pt solid var(--rule)",
+        "h1.exam-title", "text-align: center", "font-size: 12pt", "border: none",
+        ".exam-instructions", "text-align: left", "font-size: 10pt",
+        "column-count: 2", "column-gap: 16pt", "column-rule: none", "line-height: 1.26",
+        "break-inside: avoid", "margin-bottom: 6pt",
+        ".choices-4col", ".choices-2col", ".choices-1col",
+        "C#:", "Name:", "Date:", "Schedule:", "Course:", "Course Number:", "Instructions:",
+    ):
+        assert token in html, token
+    assert html.count('class="meta-row"') == 2
+    assert "<script" not in html.lower() and "@import" not in html.lower()
+    assert "Answer Key" not in html and "Instructor Notes" not in html
