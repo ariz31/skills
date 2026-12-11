@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -112,12 +112,12 @@
     {
       "id": "delegate",
       "name": "Delegate",
-      "version": "1.1.3",
+      "version": "1.2.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "delegation",
       "path": "skills/orchestration/delegate/SKILL.md",
-      "description": "Orchestrate multi-agent work with worker contracts, shared board coordination, and a strict 9/10 auditor gate. Use @delegate or /delegate.",
+      "description": "Orchestrate multi-agent work with 3-6 adaptive workers, 1 reserved independent auditor slot, shared board coordination, and a strict 9/10 auditor gate. Use @delegate or /delegate.",
       "triggers": [
         "delegate",
         "split the task",
@@ -180,8 +180,8 @@
       },
       "codex": {
         "display_name": "Delegate",
-        "short_description": "Multi-agent orchestration with strict 9/10 auditor gate",
-        "default_prompt": "Use $delegate for multi-agent orchestration with strict 9/10 auditor gate.",
+        "short_description": "3-6 adaptive workers, 1 reserved auditor, 9/10 gate",
+        "default_prompt": "Use $delegate for 3-6 adaptive workers, 1 reserved independent auditor, shared board coordination, and a strict 9/10 gate.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/delegate/agents/openai.yaml"
       }
@@ -446,12 +446,12 @@
     {
       "id": "max",
       "name": "Max",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/max/SKILL.md",
-      "description": "Run demanding tasks through two Delegate cycles, a fresh 10/10 Goal Audit and bounded remediation. Use @max or /max.",
+      "description": "Run demanding tasks through two Delegate cycles (4-7 adaptive workers + 2 reserved independent auditor slots), a fresh 10/10 Goal Audit and bounded remediation. Use @max or /max.",
       "triggers": [
         "@max",
         "/max",
@@ -513,8 +513,8 @@
       },
       "codex": {
         "display_name": "Max",
-        "short_description": "Two Delegate cycles and a fresh 10/10 holistic audit",
-        "default_prompt": "Use $max for two delegate cycles and a fresh 10/10 holistic audit.",
+        "short_description": "Two cycles, 4-7 adaptive workers, 2 reserved auditors",
+        "default_prompt": "Use $max for two Delegate cycles with 4-7 adaptive workers, 2 reserved independent auditors, and a fresh 10/10 Goal Audit.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/max/agents/openai.yaml"
       }
@@ -1123,12 +1123,12 @@
     {
       "id": "ultra",
       "name": "Ultra",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra/SKILL.md",
-      "description": "Coordinate high-rigor multi-skill delivery through Max with 10 mandatory subagents in Cycle 1 and 10 in the bounded follow-up pass. Invoke with @ultra, /ultra or explicit two-phase verification intent.",
+      "description": "Coordinate high-rigor multi-skill delivery through Max with 5-8 adaptive specialist workers, 2 reserved independent auditor slots, cap separation, and bounded cold-start verification. Invoke with @ultra, /ultra or explicit two-phase verification intent.",
       "triggers": [
         "@ultra",
         "/ultra",
@@ -1212,8 +1212,8 @@
       },
       "codex": {
         "display_name": "Ultra",
-        "short_description": "Multi-skill delivery and bounded cold-start verification",
-        "default_prompt": "Use $ultra for high-rigor multi-skill delivery and one fresh verification pass.",
+        "short_description": "5-8 adaptive workers, 2 reserved auditors, cold-start check",
+        "default_prompt": "Use $ultra for high-rigor multi-skill delivery through Max with 5-8 adaptive workers, 2 reserved independent auditors, and bounded cold-start verification.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/ultra/agents/openai.yaml"
       }
@@ -2126,12 +2126,12 @@
     {
       "id": "mcq",
       "name": "MCQ",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "active",
       "category": "education",
       "subcategory": "assessment",
       "path": "skills/education/assessment/mcq/SKILL.md",
-      "description": "Create high-entropy, bias-free MCQ sets in HTML or Text Mode with automatic @ask intake, detailed Instructor Notes, exports, and a 95/100 gate. Use @mcq or /mcq.",
+      "description": "Create high-entropy, bias-free MCQ sets in HTML, PDF, or Text Mode with automatic @ask intake, detailed Instructor Notes, exports, and a 95/100 gate. Use @mcq or /mcq.",
       "triggers": [
         "@mcq",
         "/mcq",
@@ -2198,7 +2198,8 @@
       ],
       "references": [
         "skills/education/assessment/mcq/references/html-and-exports.md",
-        "skills/education/assessment/mcq/references/audit-protocol.md"
+        "skills/education/assessment/mcq/references/audit-protocol.md",
+        "skills/education/assessment/mcq/references/pdf-exam-template.html"
       ],
       "scripts": [
         "skills/education/assessment/mcq/scripts/mcq_audit.py"
@@ -2210,8 +2211,8 @@
       },
       "codex": {
         "display_name": "MCQ",
-        "short_description": "High-entropy HTML/Text MCQs with Instructor Notes and audit",
-        "default_prompt": "Use $mcq to build psychometrically rigorous HTML or Text Mode multiple-choice question sets with automatic @ask intake, high key entropy, length parity, detailed Instructor Notes, and a 95/100 audit gate.",
+        "short_description": "High-entropy HTML/PDF/Text MCQs with Notes and audit",
+        "default_prompt": "Use $mcq to build psychometrically rigorous HTML, PDF, or Text Mode multiple-choice question sets with automatic @ask intake, high key entropy, length parity, detailed Instructor Notes, and a 95/100 audit gate.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/education/assessment/mcq/agents/openai.yaml"
       }
@@ -2281,12 +2282,12 @@
     {
       "id": "ultra-max",
       "name": "Ultra-Max",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra-max/SKILL.md",
-      "description": "Orchestrate a multi-pass scheduled ultra-rigor campaign (default 5 passes every 90m, overridable) with 10 subagents per pass, permissive local-only passes, Pass-3 early stop, and deferred external writes.",
+      "description": "Orchestrate an uninterrupted multi-pass scheduled ultra-rigor campaign (default 5 passes every 90m, overridable) with 5-8 adaptive workers + 2 reserved independent auditor slots per pass, Pass-3-only independent 10/10 early stop, no mid-run prompts, and deferred external writes.",
       "triggers": [
         "@ultra-max",
         "/ultra-max",
@@ -2371,8 +2372,8 @@
       },
       "codex": {
         "display_name": "Ultra-Max",
-        "short_description": "Multi-pass 90m campaign with deferred external writes",
-        "default_prompt": "Use $ultra-max for a multi-pass local-first campaign with a single final upload gate.",
+        "short_description": "Uninterrupted Pass 1-5, 5-8 workers, 2 auditors/pass",
+        "default_prompt": "Use $ultra-max for an uninterrupted Pass 1-5 local-first campaign with 5-8 adaptive workers, 2 reserved independent auditors per pass, Pass-3-only independent 10/10 early stop, and deferred external writes.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/ultra-max/agents/openai.yaml"
       }

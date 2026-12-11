@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam template</title>
+<style>
+:root { --ink: #111827; --rule: #334155; --paper: #ffffff; }
+* { box-sizing: border-box; }
+@page { size: A4; margin: 11mm 12mm 13mm; @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; } }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, sans-serif; font-size: 10pt; }
+.meta-row { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 9pt; margin-bottom: 5pt; }
+.meta-field { display: flex; align-items: baseline; gap: 3pt; flex: 1 1 0; min-width: 0; white-space: nowrap; }
+.meta-field.wide { flex: 2 1 0; }
+.write-in { flex: 1 1 auto; min-width: 8pt; border-bottom: 1pt solid var(--rule); height: 11pt; }
+h1.exam-title { text-align: center; font-size: 12pt; font-weight: bold; border: none; margin: 8pt 0 5pt; }
+.exam-instructions { text-align: left; font-size: 10pt; margin: 0 0 7pt; }
+.exam-columns { column-count: 2; column-gap: 16pt; column-rule: none; font-size: 10pt; line-height: 1.26; }
+.q-item { break-inside: avoid; margin-bottom: 6pt; overflow-wrap: anywhere; }
+.stem { margin: 0 0 3pt; }
+.choices-4col, .choices-2col, .choices-1col { display: grid; gap: 2pt 5pt; padding: 0; margin: 0; list-style: none; }
+.choices-4col { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.choices-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choices-1col { grid-template-columns: minmax(0, 1fr); }
+.choice { display: flex; gap: 3pt; min-width: 0; }
+.choice span:first-child { flex: 0 0 auto; }
+.instructor-sheet { break-before: page; }
+@media screen { body { max-width: 186mm; margin: 11mm auto; padding: 0 4mm; } }
+@media print { body { margin: 0; } }
+</style>
+</head>
+<body>
+<header>
+<div class="meta-row"><div class="meta-field">C#:<span class="write-in"></span></div><div class="meta-field wide">Name:<span class="write-in"></span></div><div class="meta-field">Date:<span class="write-in"></span></div></div>
+<div class="meta-row"><div class="meta-field">Schedule:<span class="write-in"></span></div><div class="meta-field wide">Course:<span class="write-in"></span></div><div class="meta-field">Course Number:<span class="write-in"></span></div></div>
+<h1 class="exam-title">Exam Title</h1>
+<p class="exam-instructions"><strong>Instructions:</strong> Choose the single best answer for each item.</p>
+</header>
+<main class="exam-columns">
+<!-- Replace illustrative items with escaped, audited exam content. No answer data in student copies. -->
+<article class="q-item"><p class="stem">1. Short-token question stem.</p><ol class="choices-4col"><li class="choice"><span>A.</span><span>10</span></li><li class="choice"><span>B.</span><span>20</span></li><li class="choice"><span>C.</span><span>30</span></li><li class="choice"><span>D.</span><span>40</span></li></ol></article>
+<article class="q-item"><p class="stem">2. Medium-phrase question stem.</p><ol class="choices-2col"><li class="choice"><span>A.</span><span>First phrase</span></li><li class="choice"><span>B.</span><span>Second phrase</span></li><li class="choice"><span>C.</span><span>Third phrase</span></li><li class="choice"><span>D.</span><span>Fourth phrase</span></li></ol></article>
+<article class="q-item"><p class="stem">3. Longer-choice question stem.</p><ol class="choices-1col"><li class="choice"><span>A.</span><span>First longer illustrative option.</span></li><li class="choice"><span>B.</span><span>Second longer illustrative option.</span></li><li class="choice"><span>C.</span><span>Third longer illustrative option.</span></li><li class="choice"><span>D.</span><span>Fourth longer illustrative option.</span></li></ol></article>
+</main>
+</body>
+</html>

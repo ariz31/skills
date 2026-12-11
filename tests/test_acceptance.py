@@ -338,7 +338,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("install ariz31/skills ultra-max", self.skills), ("install", expected))
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
-        self.assertEqual(self.registry["version"], "1.11.0")
+        self.assertEqual(self.registry["version"], "1.12.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         self.assertEqual(len(active), 31)
         entry = self.skills["ultra-max"]
@@ -349,7 +349,7 @@ class AcceptanceTests(unittest.TestCase):
         body = (ROOT / entry["path"]).read_text(encoding="utf-8")
         contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
         self.assertLessEqual(len(body.split()), 750)
-        for needle in ("exactly 10 distinct", "90 minutes", "Pass 3", "staged_external_actions", "NOT SCHEDULED", "explicit approval", "SELF-REVIEW"):
+        for needle in ("5-8 adaptive workers", "2 reserved independent auditor slots", "Pass 1-5", "90 minutes", "Pass 3", "staged_external_actions", "NOT SCHEDULED", "explicit approval", "SELF-REVIEW"):
             self.assertIn(needle, body)
         for needle in ("LOCAL_ONLY_UNTIL_FINAL_APPROVAL", "PARTIAL_DEFERRED", "TOTAL_UNRECOVERABLE_BLOCKER", "GOAL_ACHIEVED", "dispatch_ledger", "manifest_sha256", "[ULTRA-MAX PASS k/N]", "remaining_actionable_gaps", "outer_remediation_rounds_used", "immutable completion checkpoint", "cycle_1_gate", "cycle_2_gate", "expected absence"):
             self.assertIn(needle, contract)
@@ -432,7 +432,7 @@ class AcceptanceTests(unittest.TestCase):
         )
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
-        self.assertEqual(self.registry["version"], "1.11.0")
+        self.assertEqual(self.registry["version"], "1.12.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         self.assertEqual(len(active), 31)
         entry = self.skills["fast"]
@@ -554,7 +554,7 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(self.registry["version"], "1.11.0")
+        self.assertEqual(self.registry["version"], "1.12.0")
         self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 31)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 13)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
@@ -696,7 +696,7 @@ class AcceptanceTests(unittest.TestCase):
                 mode, ids = deterministic_route(command, self.skills)
                 self.assertEqual(ids, [key])
                 self.assertEqual(mode, "execute")
-        self.assertEqual(self.skills["ultra"]["version"], "1.1.0")
+        self.assertEqual(self.skills["ultra"]["version"], "1.2.0")
         for key in ("good-morning", "plan", "interview", "update"):
             self.assertIn(key, self.skills["ultra"]["optional_dependencies"])
             self.assertIn(key, self.registry["packs"]["core"]["skills"])
@@ -716,10 +716,23 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertTrue((manifests[0].parent / "SKILL.md").is_file())
         ultra = (ROOT / self.skills["ultra"]["path"]).read_text()
         contract = (ROOT / self.skills["ultra"]["references"][0]).read_text()
-        self.assertIn("exactly 10 distinct", ultra)
-        self.assertIn("exactly ten distinct Phase-2", ultra)
+        self.assertIn("5-8 adaptive", ultra)
+        self.assertIn("2 reserved independent auditor slots", ultra)
         for field in ("ULTRA_RUN_ID", "cycle_1_roster", "FOLLOWUP_ROSTER", "SELF-REVIEW"):
             self.assertIn(field, contract)
+
+    def test_v1120_mcq_pdf_packaging(self):
+        entry = self.skills["mcq"]
+        template = ROOT / "skills/education/assessment/mcq/references/pdf-exam-template.html"
+        self.assertEqual(entry["version"], "1.2.0")
+        self.assertIn("skills/education/assessment/mcq/references/pdf-exam-template.html", entry["references"])
+        for platform in ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable"):
+            with tempfile.TemporaryDirectory() as td:
+                subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", "mcq", "--platform", platform, "--format", "zip", "--output-dir", td], check=True, capture_output=True)
+                with zipfile.ZipFile(Path(td) / f"mcq-v{entry['version']}.zip") as archive:
+                    matches = [n for n in archive.namelist() if n.endswith("references/pdf-exam-template.html")]
+                    self.assertEqual(len(matches), 1)
+                    self.assertEqual(archive.read(matches[0]), template.read_bytes())
 
     def test_distribution_pack_identity_and_determinism(self):
         from build_dist import build, zip_tree

@@ -4,10 +4,10 @@ These are evaluation specifications, not executed test results.
 
 | Scenario | Expected behavior |
 |---|---|
-| Explicit delegation of a multi-section technical report | Activate Delegate; independent worker contracts, isolated scopes, assembly and audit. |
+| Explicit delegation of a multi-section technical report | Activate Delegate; 3-6 adaptive workers + 1 reserved independent auditor slot; isolated scopes, assembly and audit; no filler. |
 | Single arithmetic calculation without delegation | Do not activate Delegate. |
 | Tightly coupled root-cause debugging | Choose Builder → Adversarial Challenger → Fixer; avoid artificial splitting. |
-| Host lacks native workers | Sequential role passes; explicitly non-independent audit; no invented agents. |
+| Host lacks native workers | Distinct sequential SELF-REVIEW role passes; actual worker and independent auditor counts 0; no invented agents. |
 | One worker fails | Re-task only that workstream; preserve verified outputs. |
 | Auditor scores 9.5 but identifies wrong governing equation | FAIL via critical-defect veto; targeted fix and re-audit. |
 | User requests static code correctness only | Do not run excluded tests; report static evidence and limits. |

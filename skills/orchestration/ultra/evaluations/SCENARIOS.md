@@ -16,7 +16,7 @@ Additional adversarial cases: --no-schedule yields SINGLE-PASS; missing pin bloc
 
 | ID | Input / setup | Required evidence and expected result |
 |---|---|---|
-| S8 | Native workers, primary Ultra delivery | Ten unique Cycle-1 worker roles (8 specialists, assembler, fresh auditor); Cycle 2 and independent Goal Auditor additional; zero filler |
-| S9 | Valid follow-up, clean candidate | Ten distinct roles, evidence-based no-op for fixers, zero file writes, VERIFIED — NO CHANGES REQUIRED |
-| S10 | No native workers | Ten sequential SELF-REVIEW passes per applicable phase, actual worker count zero, no fabricated independence |
-| S11 | No ten meaningful scopes | Compliance gap; do not invent filler or report false pass |
+| S8 | Native workers, primary Ultra delivery | 5-8 adaptive workers + 2 reserved independent auditor slots; separate Cycle 2 and Goal Audit, shared Max cap; zero filler |
+| S9 | Valid follow-up, clean candidate | 5-8 adaptive workers + 2 reserved independent auditor slots; evidence-based no-op for fixers, zero file writes, VERIFIED — NO CHANGES REQUIRED |
+| S10 | No native workers | Distinct sequential SELF-REVIEW passes per phase, actual worker and independent auditor counts zero, no fabricated independence |
+| S11 | Fewer than five meaningful worker scopes | Compliance gap; do not invent filler or report false pass |

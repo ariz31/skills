@@ -1,6 +1,6 @@
 # Independent Goal Auditor contract
 
-Use after both Delegate cycles, and after every outer remediation round. Inspect the exact final candidate rather than a producer summary. A fresh independent reviewer must not have participated in creation, assembly or previous remediation; avoid priming with prior grades. Give it original requirements and constraints, candidate identifier and actual verification access. Prior evidence can be inspected after initial assessment but independently corroborate material claims. Separate role passes without real isolation are SELF-REVIEW.
+Maintain 2 reserved independent auditor slots (Strict Final and fresh Goal Auditor) outside the 4-7 adaptive workers; neither slot is consumed by builders. Report actual worker and auditor counts separately; disclose below-floor gaps and use no filler. Use after both Delegate cycles, and after every outer remediation round. Inspect the exact final candidate rather than a producer summary. A fresh independent reviewer must not have participated in creation, assembly or previous remediation; avoid priming with prior grades. Give it original requirements and constraints, candidate identifier and actual verification access. Prior evidence can be inspected after initial assessment but independently corroborate material claims. Separate role passes without real isolation are SELF-REVIEW.
 
 ## Rubric
 

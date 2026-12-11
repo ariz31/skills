@@ -21,13 +21,13 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Interview](skills/core/discovery/interview/SKILL.md): exhaustive multi-round offline HTML questionnaires, locked decisions, conflict resolution and copyable prompts. Commands: `@interview`, `/interview`, `$interview`. Use Ask for concise clarification, Interview for deep requirements discovery.
 - [Good Morning](skills/orchestration/good-morning/SKILL.md): authorized timestamp-based five-hour anchor recommendation and recalibration. Commands: `@good-morning`, `/good-morning`.
 - [Plan](skills/orchestration/plan/SKILL.md): read-only ten-section implementation blueprints. Commands: `@plan`, `/plan`.
-- [Delegate](skills/orchestration/delegate/SKILL.md): multi-agent coordination and strict auditing. Commands: `@delegate`, `/delegate`.
+- [Delegate](skills/orchestration/delegate/SKILL.md): 3-6 adaptive workers, 1 reserved independent auditor, strict 9/10 gate. Commands: `@delegate`, `/delegate`.
 - [3D](skills/visualization/3d-modeling/3d/SKILL.md): source-grounded interactive 3D models with a 95/100 technical quality gate. Commands: `@3d`, `/3d`, `@threejs-modeling`, `/threejs-modeling`.
 - [Animate](skills/visualization/animation/animate/SKILL.md): phase-based animations and simulations with deterministic playback, minimal fullscreen UI and a 95/100 audit; conditionally composes with Delegate and 3D. Commands: `@animate`, `/animate`.
 
-- [Ultra](skills/orchestration/ultra/SKILL.md): top-level multi-skill execution, ten Cycle-1 roles and ten cold-start verification roles and drift-safe handoff. Commands: `@ultra`, `/ultra`.
-- [Ultra-Max](skills/orchestration/ultra-max/SKILL.md): explicit local-first multi-pass campaign, five passes every 90 minutes by default, ten roles per pass, Pass-3 early stop and final external-write approval. Commands: `@ultra-max`, `/ultra-max`, `$ultra-max`.
-- [Max](skills/orchestration/max/SKILL.md): two coordinated Delegate cycles, holistic 10/10 goal audit and bounded remediation. Commands: `@max`, `/max`.
+- [Ultra](skills/orchestration/ultra/SKILL.md): top-level multi-skill execution, 5-8 adaptive workers and 2 reserved independent auditors per phase, cap separation and drift-safe cold-start verification. Commands: `@ultra`, `/ultra`.
+- [Ultra-Max](skills/orchestration/ultra-max/SKILL.md): explicit local-first multi-pass campaign, uninterrupted five passes every 90 minutes by default, 5-8 adaptive workers and 2 reserved independent auditors per pass, Pass-3-only independent 10/10 early stop and final external-write approval. Commands: `@ultra-max`, `/ultra-max`, `$ultra-max`.
+- [Max](skills/orchestration/max/SKILL.md): two coordinated Delegate cycles, 4-7 adaptive workers, 2 reserved independent auditors, holistic 10/10 goal audit and bounded remediation. Commands: `@max`, `/max`.
 - [MSDeck](skills/artifact-production/presentations/msdeck/SKILL.md): minimalist interactive 16:9 HTML learning presentations with step navigation, simulations and zoomable media. Commands: `@msdeck`, `/msdeck`.
 - [Review](skills/quality-assurance/review/SKILL.md): read-only adversarial review and evidence-based scoring with interactive HTML dashboard or requested report format. Commands: `@review`, `/review`, `@reviewer`, `/reviewer`.
 
@@ -50,7 +50,7 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Debug](skills/software-engineering/debugging/debug/SKILL.md): Diagnose software defects through reproduction-first hypothesis logs, root-cause isolation, minimal patches, async/PWA race checks and regression verification. Commands: `@debug`, `/debug`.
 
 - [CAD](skills/visualization/cad/cad/SKILL.md): verified DXF/DWG drafting, plotted sheets and CAD scripts. Commands: `@cad`, `/cad`, `$cad`.
-- [MCQ](skills/education/assessment/mcq/SKILL.md): bias-audited multiple-choice assessments, Instructor Notes and exports. Commands: `@mcq`, `/mcq`, `$mcq`.
+- [MCQ](skills/education/assessment/mcq/SKILL.md): bias-audited HTML, compact two-column A4 PDF, and Text Mode assessments, Instructor Notes and exports. Commands: `@mcq`, `/mcq`, `$mcq`.
 
 - [Update](skills/orchestration/update/SKILL.md): four-mode installed user skill reconciliation with explicit diff confirmation. Commands: `@update`, `/update`, `$update`.
 
@@ -77,6 +77,8 @@ See [installation guidance](docs/INSTALLATION.md). Overwrites require explicit c
 Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform codex --output-dir /tmp/teaching`, or `--pack ce --exclude sim`. Available packs: core, ce, dev, research, teaching. Required dependencies cannot be excluded. Release publishing includes pack ZIPs and `PACKS-SHA256SUMS.txt`; local builds enable them with `build_dist.py --packs`.
 
 ## Status
+
+v1.12.0 introduces adaptive orchestration and the bundled compact MCQ PDF template.
 
 The registry contains 31 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 

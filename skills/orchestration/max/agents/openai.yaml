@@ -1,6 +1,6 @@
 interface:
   display_name: "Max"
-  short_description: "Two Delegate cycles and a fresh 10/10 holistic audit"
-  default_prompt: "Use $max for two delegate cycles and a fresh 10/10 holistic audit."
+  short_description: "Two cycles, 4-7 adaptive workers, 2 reserved auditors"
+  default_prompt: "Use $max for two Delegate cycles with 4-7 adaptive workers, 2 reserved independent auditors, and a fresh 10/10 Goal Audit."
 policy:
   allow_implicit_invocation: false
