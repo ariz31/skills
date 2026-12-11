@@ -78,7 +78,7 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
-v1.12.0 introduces adaptive orchestration and the bundled compact MCQ PDF template.
+v1.12.0 introduces adaptive orchestration, upfront auditor reservations, separate turn/session caps, static-first two-stage audits, and the bundled compact MCQ PDF template. Ultra-Max requires at least five planned passes, with early success only after three full passes and an independent 10/10 Pass-3 audit.
 
 The registry contains 31 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 

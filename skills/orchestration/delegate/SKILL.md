@@ -10,6 +10,8 @@ Use for explicit delegation, parallel agents, swarms, divide-and-conquer or comp
 Detect dispatch/status/messaging/workspace/delivery tools; use [Gemini Task adapter](adapters/gemini-task.md) if applicable. Without native workers use separate sequential role passes and label non-independent SELF-REVIEW; disclose if independence is mandatory.
 
 ## Workflow
+Reserve auditor capacity before dispatch; separate per-turn concurrency from cumulative session/pass caps; static pre-audit precedes authorized targeted runtime checks.
+
 1. Triage: Parallel Fan-Out (3-6 adaptive workers + 1 reserved independent auditor slot) for separable work; higher-order coordinators override the range, or Iterative Challenge Loop (Builder → Adversarial Challenger → Fixer) for tightly coupled tasks. Respect prerequisites and preserve completed verified work.
 2. Freeze objective, constraints and output format. Record requirement IDs and evidence in shared board.md with conventions, interfaces and work/<worker-slug>/ scratch paths (or equivalent structured context). Give each worker **Owns / Must Not Touch / Done Criteria + Evidence** contracts. Avoid collisions and inconsistent terminology.
 3. Dispatch independent workers concurrently if supported, with self-contained briefs and 2–5 word roles. On every wakeup check all workers and read completed outputs; re-task only stalled or failing workstreams. Choose meaningful scopes, never filler; report actual worker and auditor counts separately. The reserved auditor slot is never consumed by builders. Below the floor disclose the compliance gap.

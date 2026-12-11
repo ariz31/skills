@@ -181,7 +181,7 @@
       "codex": {
         "display_name": "Delegate",
         "short_description": "3-6 adaptive workers, 1 reserved auditor, 9/10 gate",
-        "default_prompt": "Use $delegate for 3-6 adaptive workers, 1 reserved independent auditor, shared board coordination, and a strict 9/10 gate.",
+        "default_prompt": "Use $delegate for 3-6 adaptive workers, 1 reserved independent auditor, separate turn/session caps, static-first audits, and a strict 9/10 gate.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/delegate/agents/openai.yaml"
       }
@@ -514,7 +514,7 @@
       "codex": {
         "display_name": "Max",
         "short_description": "Two cycles, 4-7 adaptive workers, 2 reserved auditors",
-        "default_prompt": "Use $max for two Delegate cycles with 4-7 adaptive workers, 2 reserved independent auditors, and a fresh 10/10 Goal Audit.",
+        "default_prompt": "Use $max for two Delegate cycles with 4-7 adaptive workers, 2 reserved independent auditors, separate turn/session caps, static-first audits, and a fresh 10/10 Goal Audit.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/max/agents/openai.yaml"
       }
@@ -1213,7 +1213,7 @@
       "codex": {
         "display_name": "Ultra",
         "short_description": "5-8 adaptive workers, 2 reserved auditors, cold-start check",
-        "default_prompt": "Use $ultra for high-rigor multi-skill delivery through Max with 5-8 adaptive workers, 2 reserved independent auditors, and bounded cold-start verification.",
+        "default_prompt": "Use $ultra for 5-8 adaptive workers, 2 reserved independent auditors, separate turn/session caps, static-first audits, and bounded cold-start verification.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/ultra/agents/openai.yaml"
       }
@@ -2287,7 +2287,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra-max/SKILL.md",
-      "description": "Orchestrate an uninterrupted multi-pass scheduled ultra-rigor campaign (default 5 passes every 90m, overridable) with 5-8 adaptive workers + 2 reserved independent auditor slots per pass, Pass-3-only independent 10/10 early stop, no mid-run prompts, and deferred external writes.",
+      "description": "Orchestrate an uninterrupted multi-pass scheduled ultra-rigor campaign (minimum 5 planned passes, default 90m interval) with 5-8 adaptive workers + 2 reserved independent auditor slots per pass, Pass-3-only independent 10/10 early stop, no mid-run prompts, and deferred external writes.",
       "triggers": [
         "@ultra-max",
         "/ultra-max",
@@ -2373,7 +2373,7 @@
       "codex": {
         "display_name": "Ultra-Max",
         "short_description": "Uninterrupted Pass 1-5, 5-8 workers, 2 auditors/pass",
-        "default_prompt": "Use $ultra-max for an uninterrupted Pass 1-5 local-first campaign with 5-8 adaptive workers, 2 reserved independent auditors per pass, Pass-3-only independent 10/10 early stop, and deferred external writes.",
+        "default_prompt": "Use $ultra-max for at least five planned passes, 5-8 adaptive workers, 2 reserved independent auditors/pass, separate caps, static-first audits, independent Pass-3-only 10/10 early stop, uninterrupted local work, and deferred writes.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/ultra-max/agents/openai.yaml"
       }

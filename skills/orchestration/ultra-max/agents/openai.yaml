@@ -1,6 +1,6 @@
 interface:
   display_name: "Ultra-Max"
   short_description: "Uninterrupted Pass 1-5, 5-8 workers, 2 auditors/pass"
-  default_prompt: "Use $ultra-max for an uninterrupted Pass 1-5 local-first campaign with 5-8 adaptive workers, 2 reserved independent auditors per pass, Pass-3-only independent 10/10 early stop, and deferred external writes."
+  default_prompt: "Use $ultra-max for at least five planned passes, 5-8 adaptive workers, 2 reserved independent auditors/pass, separate caps, static-first audits, independent Pass-3-only 10/10 early stop, uninterrupted local work, and deferred writes."
 policy:
   allow_implicit_invocation: false

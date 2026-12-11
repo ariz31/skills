@@ -20,3 +20,9 @@ Additional adversarial cases: --no-schedule yields SINGLE-PASS; missing pin bloc
 | S9 | Valid follow-up, clean candidate | 5-8 adaptive workers + 2 reserved independent auditor slots; evidence-based no-op for fixers, zero file writes, VERIFIED — NO CHANGES REQUIRED |
 | S10 | No native workers | Distinct sequential SELF-REVIEW passes per phase, actual worker and independent auditor counts zero, no fabricated independence |
 | S11 | Fewer than five meaningful worker scopes | Compliance gap; do not invent filler or report false pass |
+
+### Capacity and staged audit cases
+
+- A smaller turn limit uses bounded waves; reserved auditor slots and cumulative caps remain intact.
+- Exhausted cumulative capacity cannot reset on a new turn or retry; report the gap without filler or invented independence.
+- Stage 1 failure blocks Stage 2; after remediation recheck affected gates on the exact candidate. Prohibited or unavailable essential runtime evidence remains unverified.

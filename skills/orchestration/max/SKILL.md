@@ -5,7 +5,7 @@ description: Run demanding tasks through two Delegate cycles (4-7 adaptive worke
 
 # Max
 
-Max coordinates execution, not another worker; deliver the actual outcome.
+Max coordinates execution; deliver the outcome.
 
 
 With Sim, preserve its separate 95/100 gate on the integrated candidate and shared remediation cap.
@@ -17,6 +17,8 @@ Use for explicit commands (case-insensitive whole tokens), or clearly requested 
 Load required canonical skill `delegate`, its audit contract, and [goal audit contract](references/goal-audit-contract.md). Resolve relevant domain/artifact skills at the same registry revision. If Interview is selected, complete its discovery and acceptance gate before implementation or dispatch; otherwise, if Ask is selected, complete its intent confirmation. Missing required instructions are a compliance blocker; retrieve them or disclose inability. Detect actual worker, workspace, execution and verification capabilities; use [Gemini Task adapter](adapters/gemini-task.md) only on that host when supported.
 
 ## Execution
+
+Reserve auditor capacity before dispatch; separate per-turn concurrency from cumulative session/pass caps; static pre-audit precedes authorized targeted runtime checks.
 
 1. Freeze the original goal, requirement IDs, exclusions, artifact format, authorized actions, domain constraints, evidence and acceptance tests. Define a shared board and execution budget. Pin source revisions. One coordinator owns dispatch, integration and all retries; never nest subagents.
 2. **Delegate cycle 1 — build:** Use 4-7 adaptive workers + 2 reserved independent auditor slots (Strict Final and Goal; never builders); Ultra overrides the worker range. Apply Delegate contracts, assembly and exact-candidate 9/10 gate. Preserve accepted workstreams and evidence. Keep the candidate internal; no premature delivery or publication. If the cycle cannot pass, stop on a hard blocker; otherwise use the bounded rework policy below.

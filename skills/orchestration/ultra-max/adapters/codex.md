@@ -1,5 +1,9 @@
 # Codex adapter
 
+Before dispatch, reserve the canonical auditor slots and deduct them from available host capacity; launch auditors only on an exact candidate. Separate per-turn concurrency from cumulative session/pass limits; record both and actual launches/identities. Use bounded waves without resetting caps. No filler or fabricated independence. Stage 1 static/contract/focused unit checks precede authorized Stage 2 targeted runtime/visual/WebGL checks. Respect repository/user prohibitions; missing essential evidence blocks PASS.
+
+Freeze N >= 5 and a positive interval. Complete Passes 1, 2 and 3 in order; only independent fully evidenced Pass-3 10/10 permits early success. Otherwise complete Pass 4 then Pass 5 and remaining frozen passes without mid-run prompts. Claim only the next contiguous pass; honor safety, cancellation, total blockers, scheduler authority and staged writes.
+
 Invoke explicitly with $ultra-max; implicit activation is disabled. Use the exposed local workspace, terminal and worker tools under actual sandbox permissions. If native workers are unavailable, run distinct sequential SELF-REVIEW roles and report the independence limitation. Do not request escalated external write access during campaign passes; remote pushes, uploads and deployment remain staged until final manifest approval. If native one-off scheduling, durable checkpoint sharing or authorization is unavailable, produce a redacted DEFERRED-HANDOFF marked NOT SCHEDULED with the verified checkpoint and continuation marker. Never claim scheduled work or a task ID without host confirmation.
 
 Execute uninterrupted Pass 1-5 (or frozen N) with 5-8 adaptive workers + 2 reserved independent auditor slots per pass; no mid-run prompts, no filler, actual counts separated. Pass-3-only independent 10/10 early stop per contract.
