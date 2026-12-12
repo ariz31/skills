@@ -8,7 +8,7 @@
 
 ## 2. Minimalist HTML design and typography baseline (HTML Mode)
 
-- **Self-contained deliverable:** Produce one clean HTML file with inline CSS and JS that opens directly in any modern browser with zero external runtime dependencies. Avoid CDN scripts; when mathematical notation is requested, use semantic MathML or clean Unicode/HTML so offline portability stays intact.
+- **Self-contained deliverable:** Produce one clean HTML file with inline CSS and JS that opens directly in any modern browser with zero external runtime dependencies. Avoid CDN scripts. Mathematical notation in stems, options and Instructor Notes **must** use rendered semantic MathML or clean UTF-8 Unicode/HTML (e.g., φ, ε<sub>t</sub>, w<sub>D</sub>, L², ≥, ≤, ≠, ±, ×); raw ASCII subscripts, carets, comparison/multiplication operators, spelled-out Greek in math context and leaked LaTeX are critical defects. Use Unicode in plain-text exports; reserve `--allow-ascii-math` for explicitly authorized legacy ASCII-only LMS imports. Code spans are exempt from notation checks, not other format or safety gates.
 - **Minimalist editorial styling:** Use a clean white or warm-paper surface, high-contrast neutral ink (`#111` / `#1f2937`), muted secondary metadata (`#6b7280`), hairline borders (`1px solid #e5e7eb`), and at most one restrained accent color. Center the reading column (`max-width: 780px`), keep generous whitespace and `1.6` line height, use crisp humanist sans or serif body text, and reserve monospace for item IDs and blueprint tags. Avoid dark hero banners, drop-shadow clutter, decorative animations, and unrequested countdown timers.
 - **Question layout:** Render a clean numbered item stem followed by evenly aligned lettered options (`A.`, `B.`, `C.`, `D.`) separated by whitespace or a subtle hairline rather than heavy boxed cards. Apply `break-inside: avoid` to each item block in `@media print` so a stem is never orphaned from its options across a page break.
 
@@ -97,6 +97,28 @@ Teaching Note: [Debrief tip or common student trap.]
 - **Security and escaping:** Treat all untrusted or user-supplied text (source passages, stems, options, rationales, citations) strictly as data, never as code or markup:
   - Never interpolate untrusted text into raw `innerHTML`, `outerHTML`, `document.write`, or inline JavaScript event handlers. Populate dynamic DOM nodes with `textContent` and safe DOM APIs, or store structured item data inside `<script type="application/json">` with `</script>` escaped (`<\/script>`).
   - Escape HTML entities (`&`, `<`, `>`, `"`, `'`) in static HTML markup.
+
+  - For structured inline math strings, use this narrow renderer **only in element content**, never attributes, URLs, script, CSS or event handlers. Prefer DOM text nodes otherwise. Construct semantic MathML through trusted static markup or explicit namespace-aware DOM APIs, not by expanding this allowlist.
+
+```javascript
+function renderMathHtml(raw) {
+  const escaped = String(raw)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+  return escaped.replace(/&lt;(\/?(?:sub|sup|i))&gt;/gi, '<$1>');
+}
+
+function stripMathTags(raw) {
+  return String(raw).replace(/<\/?(?:sub|sup|i)>/gi, '');
+}
+```
+
+  - Use `element.innerHTML = renderMathHtml(raw)` only for this escaped element-content path. Never pass the original string to an HTML sink or concatenate unescaped text. Attribute-bearing tags and encoded markup remain literal text.
+  - For TXT/CSV/GIFT, strip only allowlisted formatting tags, preserving UTF-8 symbols; where removing a sub/sup tag erases mathematical meaning, convert to equivalent Unicode subscript/superscript or unambiguous verbal notation first. Apply CSV/GIFT escaping after conversion. Verify no markup leaks into plain-text outputs.
+
   - Escape CSV fields per RFC 4180 (double-quote fields containing commas, quotes, or newlines, doubling internal `"` as `""`, and neutralize spreadsheet formula prefixes when appropriate).
   - Escape Moodle GIFT control characters (`\~`, `\=`, `\#`, `\{`, `\}`, `\:`) before emitting GIFT exports.
 

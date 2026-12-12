@@ -757,7 +757,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_v1120_mcq_pdf_packaging(self):
         entry = self.skills["mcq"]
         template = ROOT / "skills/education/assessment/mcq/references/pdf-exam-template.html"
-        self.assertEqual(entry["version"], "1.2.0")
+        self.assertEqual(entry["version"], "1.2.1")
         self.assertIn("skills/education/assessment/mcq/references/pdf-exam-template.html", entry["references"])
         for platform in ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable"):
             with tempfile.TemporaryDirectory() as td:

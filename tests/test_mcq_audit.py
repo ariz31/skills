@@ -498,3 +498,108 @@ def test_pdf_exam_template_layout_and_hygiene() -> None:
     assert html.count('class="meta-row"') == 2
     assert "<script" not in html.lower() and "@import" not in html.lower()
     assert "Answer Key" not in html and "Instructor Notes" not in html
+
+
+@pytest.mark.parametrize("notation,category", [
+    ("epsilon_t", "spelled_greek"), ("phi = 0.90", "spelled_greek"),
+    ("sigma stress", "spelled_greek"), ("w_D", "ascii_sub_sup"),
+    ("M_u", "ascii_sub_sup"), ("L^2", "ascii_sub_sup"),
+    ("10^-3", "ascii_sub_sup"), ("(x+1)^2", "ascii_sub_sup"),
+    (">=", "ascii_operator"), ("&lt;=", "ascii_operator"),
+    ("!=", "ascii_operator"), ("+/-", "ascii_operator"),
+    ("phi * S_n", "ascii_operator"), ("w_u * L", "ascii_operator"),
+    ("3 * 4", "ascii_operator"), (r"\phi", "raw_latex"),
+    (r"\epsilon_t", "raw_latex"), (r"\frac{a}{b}", "raw_latex"),
+    ("$x$", "raw_latex"), ("$x+1$", "raw_latex"), ("$$x^2$$", "raw_latex"),
+])
+def test_math_notation_critical_standard_and_strict(tmp_path: Path, notation: str, category: str) -> None:
+    items = make_balanced_items()
+    items[0]["stem"] += " " + notation
+    p = tmp_path / "bank.json"
+    p.write_text(json.dumps({"items": items}), encoding="utf-8")
+    audit = tmp_path / "audit.json"
+    for flags in ((), ("--strict",)):
+        result = run_cli(str(p), "--json-out", str(audit), *flags)
+        assert result.returncode == 1, result.stdout
+        report = json.loads(audit.read_text(encoding="utf-8"))
+        assert report["status"] == "FAIL"
+        assert any(d["code"] == "raw_ascii_math_notation" for d in report["critical_defects"])
+        assert any(v["category"] == category and v["field"] == "stem" and v["item_id"] == "1"
+                   for v in report["metrics"]["math_notation_violations"])
+        assert report["metrics"]["math_notation_check_bypassed"] is False
+        assert "MathViolations=" in result.stdout
+
+
+@pytest.mark.parametrize("format_name", ["json", "html", "txt"])
+def test_math_notes_and_options_scan_all_formats(tmp_path: Path, format_name: str) -> None:
+    items = make_balanced_items()
+    items[0]["options"]["B"] = "Unfactored load w_D on beam"
+    items[1]["instructor_notes"]["solution"] += " Apply L^2."
+    items[2]["instructor_notes"]["distractor_diagnostics"]["A"] = "Incorrect substitution: phi = 0.90."
+    items[3]["instructor_notes"]["explanation"] += " Check M_u."
+    p = tmp_path / f"bank.{format_name}"
+    text = json.dumps({"items": items}) if format_name == "json" else (
+        render_clean_html(items) if format_name == "html" else render_clean_txt(items)
+    )
+    p.write_text(text, encoding="utf-8")
+    audit = tmp_path / "audit.json"
+    result = run_cli(str(p), "--strict", "--json-out", str(audit))
+    assert result.returncode == 1
+    hits = json.loads(audit.read_text(encoding="utf-8"))["metrics"]["math_notation_violations"]
+    assert any(v["field"] == "options.B" and v["match"] == "w_D" for v in hits)
+    for item_id, token in (("2", "L^2"), ("3", "phi"), ("4", "M_u")):
+        assert any(v["item_id"] == item_id and v["field"].startswith("instructor_notes")
+                   and v["match"] == token for v in hits), hits
+    assert p.read_text(encoding="utf-8") == text
+
+
+@pytest.mark.parametrize("format_name", ["json", "html", "txt"])
+def test_math_clean_and_exempt_prose_strict(tmp_path: Path, format_name: str) -> None:
+    items = make_balanced_items()
+    rendered = "φS<sub>n</sub> ≥ U and ε<sub>t</sub> ≤ 0.003; L²; w<sub>D</sub>" if format_name != "txt" else "φSₙ ≥ U and εₜ ≤ 0.003; L²; dead load"
+    items[0]["stem"] += " " + rendered
+    items[1]["stem"] += " beta version, alpha release, delta airline, pi day, gamma ray, omega-3."
+    items[2]["stem"] += " Costs $19.99 to $49.99; see https://example.test/x_y?q=a!=b."
+    items[3]["stem"] += " Code: " + ("<code>x >= 0; max_val</code>" if format_name != "txt" else "\x60x >= 0; max_val\x60")
+    items[4]["stem"] += " instructor_notes and student_only are identifiers."
+    if format_name != "txt":
+        items[5]["stem"] += " <math><msup><mi>L</mi><mn>2</mn></msup></math>"
+    p = tmp_path / f"bank.{format_name}"
+    p.write_text(json.dumps({"items": items}) if format_name == "json" else (
+        render_clean_html(items) if format_name == "html" else render_clean_txt(items)
+    ), encoding="utf-8")
+    audit = tmp_path / "audit.json"
+    result = run_cli(str(p), "--strict", "--json-out", str(audit))
+    assert result.returncode == 0, result.stdout
+    assert json.loads(audit.read_text(encoding="utf-8"))["metrics"]["math_notation_violations"] == []
+    assert "MathViolations=0" in result.stdout
+
+
+def test_math_bypass_only_disables_math_gate(tmp_path: Path) -> None:
+    items = make_balanced_items()
+    items[0]["stem"] += r" epsilon_t >= 0.003; L^2; \phi"
+    p = tmp_path / "bank.json"
+    audit = tmp_path / "audit.json"
+    p.write_text(json.dumps({"items": items}), encoding="utf-8")
+    result = run_cli(str(p), "--strict", "--allow-ascii-math", "--json-out", str(audit))
+    assert result.returncode == 0, result.stdout
+    report = json.loads(audit.read_text(encoding="utf-8"))
+    assert report["metrics"]["math_notation_check_bypassed"] is True
+    assert report["metrics"]["math_notation_violations"] == []
+    assert "MathCheckBypassed=true" in result.stdout
+    items[0]["options"]["B"] = "All of the above"
+    p.write_text(json.dumps({"items": items}), encoding="utf-8")
+    result = run_cli(str(p), "--strict", "--allow-ascii-math", "--json-out", str(audit))
+    assert result.returncode == 1
+    report = json.loads(audit.read_text(encoding="utf-8"))
+    assert any(d["code"] == "banned_option_phrase" for d in report["critical_defects"])
+
+
+def test_math_gate_student_only_without_keys(tmp_path: Path) -> None:
+    items = make_balanced_items(include_notes=False, include_keys=False)
+    items[0]["stem"] += " Compute M_u."
+    p = tmp_path / "student.json"
+    p.write_text(json.dumps({"items": items}), encoding="utf-8")
+    result = run_cli(str(p), "--student-only", "--strict")
+    assert result.returncode == 1
+    assert "raw_ascii_math_notation" in result.stdout
