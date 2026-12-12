@@ -2287,7 +2287,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra-max/SKILL.md",
-      "description": "Orchestrate an uninterrupted multi-pass scheduled ultra-rigor campaign (minimum 5 planned passes, default 90m interval) with 5-8 adaptive workers + 2 reserved independent auditor slots per pass, Pass-3-only independent 10/10 early stop, no mid-run prompts, and deferred external writes.",
+      "description": "Orchestrate an uninterrupted multi-pass scheduled ultra-rigor campaign (minimum 5 planned passes, default 10m interval) with 5-8 adaptive workers + 2 reserved independent auditor slots per pass, Pass-3-only independent 10/10 early stop, no mid-run prompts, and deferred external writes.",
       "triggers": [
         "@ultra-max",
         "/ultra-max",
