@@ -23,7 +23,7 @@ For each phase use 5-8 adaptive workers + 2 reserved independent auditor slots, 
 
 ## Follow-up dispatch (Phase 1 only)
 
-Choose SINGLE-PASS for explicit --no-schedule; no scheduler call. Otherwise use SCHEDULED only when a real one-off scheduler, explicit scheduling authorization, durable evidence, reliable run deduplication and async/freshness value exist. Default delay 30 minutes from dispatch; honor user override. Atomically reserve one follow-up per ULTRA_RUN_ID; record actual task ID and confirmed scheduling result. Do not retry uncertain creation blindly. Otherwise use DEFERRED-HANDOFF; explain why and provide the copy-paste packet. SINGLE-PASS also provides an optional manual packet, clearly not scheduled. Never fabricate scheduling or persistence.
+Choose SINGLE-PASS for explicit --no-schedule; no scheduler call. Otherwise use SCHEDULED only when a real one-off scheduler, explicit scheduling authorization, durable evidence, reliable run deduplication and async/freshness value exist. Default delay 10 minutes after Phase 1 completion; honor user override. Atomically reserve one follow-up per ULTRA_RUN_ID; record actual task ID and confirmed scheduling result. Do not retry uncertain creation blindly. Otherwise use DEFERRED-HANDOFF; explain why and provide the copy-paste packet. SINGLE-PASS also provides an optional manual packet, clearly not scheduled. Never fabricate scheduling or persistence.
 
 ## Phase 2 — cold-start verification
 

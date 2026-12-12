@@ -26,7 +26,7 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Animate](skills/visualization/animation/animate/SKILL.md): phase-based animations and simulations with deterministic playback, minimal fullscreen UI and a 95/100 audit; conditionally composes with Delegate and 3D. Commands: `@animate`, `/animate`.
 
 - [Ultra](skills/orchestration/ultra/SKILL.md): top-level multi-skill execution, 5-8 adaptive workers and 2 reserved independent auditors per phase, cap separation and drift-safe cold-start verification. Commands: `@ultra`, `/ultra`.
-- [Ultra-Max](skills/orchestration/ultra-max/SKILL.md): explicit local-first multi-pass campaign, uninterrupted five passes every 90 minutes by default, 5-8 adaptive workers and 2 reserved independent auditors per pass, Pass-3-only independent 10/10 early stop and final external-write approval. Commands: `@ultra-max`, `/ultra-max`, `$ultra-max`.
+- [Ultra-Max](skills/orchestration/ultra-max/SKILL.md): explicit local-first multi-pass campaign, uninterrupted five passes with each continuation 10 minutes after the preceding pass completes by default, 5-8 adaptive workers and 2 reserved independent auditors per pass, Pass-3-only independent 10/10 early stop and final external-write approval. Commands: `@ultra-max`, `/ultra-max`, `$ultra-max`.
 - [Max](skills/orchestration/max/SKILL.md): two coordinated Delegate cycles, 4-7 adaptive workers, 2 reserved independent auditors, holistic 10/10 goal audit and bounded remediation. Commands: `@max`, `/max`.
 - [MSDeck](skills/artifact-production/presentations/msdeck/SKILL.md): minimalist interactive 16:9 HTML learning presentations with step navigation, simulations and zoomable media. Commands: `@msdeck`, `/msdeck`.
 - [Review](skills/quality-assurance/review/SKILL.md): read-only adversarial review and evidence-based scoring with interactive HTML dashboard or requested report format. Commands: `@review`, `/review`, `@reviewer`, `/reviewer`.
@@ -91,7 +91,7 @@ Ultra → Max → Delegate (two cycles + Goal Audit)
       → one bounded cold-start verification
 
 Ultra-Max → Max / Delegate / Compact / selected domain skills
-          → up to five local passes (90-minute one-off interval, configurable)
+          → up to five local passes (10-minute post-completion one-off interval, configurable)
           → independent Pass-3 early stop or final pass
           → explicit approval before external promotion
 

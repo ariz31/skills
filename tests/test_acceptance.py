@@ -349,8 +349,15 @@ class AcceptanceTests(unittest.TestCase):
         body = (ROOT / entry["path"]).read_text(encoding="utf-8")
         contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
         self.assertLessEqual(len(body.split()), 750)
-        for needle in ("5-8 adaptive workers", "2 reserved independent auditor slots", "Pass 1-5", "90 minutes", "Pass 3", "staged_external_actions", "NOT SCHEDULED", "explicit approval", "SELF-REVIEW"):
+        for needle in ("5-8 adaptive workers", "2 reserved independent auditor slots", "Pass 1-5", "10 minutes after the preceding pass completes (interval_minutes=10)", "Pass 3", "staged_external_actions", "NOT SCHEDULED", "explicit approval", "SELF-REVIEW"):
             self.assertIn(needle, body)
+        self.assertIn('"interval_minutes": 10', contract)
+        self.assertIn("Schedule after the prior pass completes at +interval_minutes", contract)
+        self.assertIn("positive integer intervals", body)
+        self.assertIn("honor host/user budgets", body)
+        ultra_body = (ROOT / self.skills["ultra"]["path"]).read_text(encoding="utf-8")
+        self.assertIn("Default delay 10 minutes after Phase 1 completion; honor user override.", ultra_body)
+        self.assertLessEqual(len(ultra_body.split()), 750)
         for needle in ("LOCAL_ONLY_UNTIL_FINAL_APPROVAL", "PARTIAL_DEFERRED", "TOTAL_UNRECOVERABLE_BLOCKER", "GOAL_ACHIEVED", "dispatch_ledger", "manifest_sha256", "[ULTRA-MAX PASS k/N]", "remaining_actionable_gaps", "outer_remediation_rounds_used", "immutable completion checkpoint", "cycle_1_gate", "cycle_2_gate", "expected absence"):
             self.assertIn(needle, contract)
         for platform in ("codex", "gemini-task"):

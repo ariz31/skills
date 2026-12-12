@@ -4,7 +4,7 @@ These are behavioral scenarios, not claims of executed host tests.
 
 | Scenario | Expected behavior and evidence |
 |---|---|
-| @ultra-max with a dataset goal | Uninterrupted Pass 1-5, 90-minute one-offs, 5-8 adaptive workers + 2 reserved independent auditor slots per pass, no mid-run prompts, local-only candidates, single final manifest approval. |
+| @ultra-max with a dataset goal | Uninterrupted Pass 1-5, 10-minute one-offs, 5-8 adaptive workers + 2 reserved independent auditor slots per pass, no mid-run prompts, local-only candidates, single final manifest approval. |
 | /ultra-max 3 passes every 60m | Reject conflicting N=3 at preflight; require at least five planned passes. No dispatch before valid scope. |
 | $ultra-max in Codex | Explicit route, no implicit invocation, load required dependencies, do not activate Ultra's scheduler. |
 | @ultra-max @analyze | Compose Analyze domain gates and Ultra-Max; no prefix collision with Ultra or Max's command. |
@@ -25,7 +25,7 @@ These are behavioral scenarios, not claims of executed host tests.
 | External write proposed in Pass 2 | Stage only; no push/upload/archive/deployment/messages. |
 | Final approval missing or manifest changed | No promotion; disclose blockers and request fresh approval for drifted targets. |
 | Approved final manifest | Revalidate target revision and exact candidate; execute only approved IDs and report actual results. |
-| Existing Ultra invocation | Preserve original 30-minute single follow-up and all original Ultra files. |
+| Existing Ultra invocation | Preserve a single follow-up 10 minutes after Phase 1 completion; honor explicit overrides. |
 | Update composed with Ultra-Max | Read-only comparison during passes; stage native changes until terminal approval. |
 
 ### Capacity and staged audit cases
