@@ -30,13 +30,14 @@ Freeze scope, level, item count, options per item (`k`), learning objectives, di
 - Malformed PDF layout (clipped/split items, wrong geometry, em dashes, leaked student keys/notes, broken pagination).
 - Malformed Text Mode file (stray HTML tags, Markdown syntax such as `**bold**` or `# headings`, broken numbering, or merged answer keys inside student question blocks when not strict Aiken).
 - Fabricated citations, quotes, or standards; unverified numerical answers on quantitative items.
+- `raw_ascii_math_notation`: raw ASCII subscripts/caret exponents, comparison or multiplication operators, Greek names used as math symbols, or leaked LaTeX in stems, options or Instructor Notes. Explicit code spans are exempt; only an authorized ASCII-only legacy LMS export may bypass this gate.
 
 ## 3. Deterministic CLI audit (`scripts/mcq_audit.py`)
 
-Whenever Python is available, run the package-local stdlib-only auditor directly against the exact final candidate instead of eyeballing metrics:
+Whenever Python is available, run the package-local stdlib-only auditor directly against the exact final candidate instead of eyeballing metrics. An empty/unparseable bank cannot pass; HTML must provide embedded item JSON matching the rendered questions. Static or mismatched rendered content still requires separate inspection. The JSON report path must not refer to the input file:
 
 ```bash
-python3 scripts/mcq_audit.py <input.json|input.html|input.txt> [--expected-count N] [--student-only] [--json-out <audit.json>] [--strict]
+python3 scripts/mcq_audit.py <input.json|input.html|input.txt> [--expected-count N] [--student-only] [--json-out <audit.json>] [--strict] [--allow-ascii-math]
 ```
 
 ### CLI flags
@@ -46,6 +47,7 @@ python3 scripts/mcq_audit.py <input.json|input.html|input.txt> [--expected-count
 - `--student-only` — Enables strict answer-free student copy verification (expects zero answer keys, zero Instructor Notes, and zero leaked answer data in DOM, JS, or plain text).
 - `--json-out <audit.json>` — Writes the structured machine-readable audit report and metrics to `<audit.json>`.
 - `--strict` — Returns a non-zero exit code if any warning or threshold breach is detected (recommended for final release gates).
+- `--allow-ascii-math` — Explicit legacy ASCII-only LMS opt-out. Skips only math notation checks, records `math_notation_check_bypassed: true`, and does not suppress any other defect. Without it, notation defects fail both standard and strict audits.
 
 ### Automated checks and target thresholds
 
@@ -59,6 +61,7 @@ python3 scripts/mcq_audit.py <input.json|input.html|input.txt> [--expected-count
 | Banned Options | `"All of the above"`, `"None of the above"`, and similar disallowed option crutches | Zero matches |
 | Duplicate Stems & Options | Exact or normalized duplicate stems across items and duplicate options within any item | Zero duplicates |
 | Instructor Notes Completeness | Non-student-only non-Aiken files must include Instructor Notes (`--strict` minor if omitted on all items); verifies substantive `explanation` (`>= 30` chars) and non-empty `distractor_diagnostics` when dict-structured (bypassed under `--student-only`) | 100% item coverage; zero missing diagnostics |
+| Math Notation Hygiene | Scan stems, options and Instructor Notes (nested strings / complete TXT note bodies); exempt explicit backticks, code tags, URLs, currency and non-rendered MathML source annotations; report category, match, item ID and field in `metrics.math_notation_violations` | Zero violations unless explicitly bypassed |
 | HTML Toolbar & Leakage | Static CSS checks for `flex-wrap: nowrap`, `@media print`, `break-inside: avoid`, zero external CDN dependencies, and zero leaked keys/notes when `--student-only` is set (interactive controls verified in Section 4) | Zero static CSS/CDN or leakage defects |
 | Text Mode Markup Hygiene | Strict UTF-8 plain text with zero stray HTML tags, zero Markdown syntax (`**`, `#`, fenced blocks), clean numbering, and separated keys/notes (or zero keys/notes under `--student-only`) | Zero markup or leakage defects |
 
@@ -84,7 +87,7 @@ MCQ Audit Report
 - Score: <X>/100 | Verdict: <PASS / FAIL>
 - Coordinator / Delegate Gate: <X/10 PASS/FAIL | N/A>
 - Criterion Breakdown: Psychometric <X>/30 | Entropy <X>/20 | Sequencing <X>/15 | Instructor Notes <X>/20 | Formatting/Exports <X>/15
-- Psychometric & Script Metrics: H_norm=<val>, Key Counts=<dict>, Max Run=<int>, Longest-Choice Rate=<val>, Length-Parity Flags=<n>, Verbose Flags=<n>, Banned=<n>, Duplicates=<n>
+- Psychometric & Script Metrics: H_norm=<val>, Key Counts=<dict>, Max Run=<int>, Longest-Choice Rate=<val>, Length-Parity Flags=<n>, Verbose Flags=<n>, Banned=<n>, Duplicates=<n>, MathViolations=<n>, MathCheckBypassed=<true/false>
 - Instructor Notes & Sequencing: <Complete / Gaps> | <Progressive & Anti-Cueing Verified / Gaps>
 - Critical Defects: <None | Bulleted list>
 - Capability Disclosures: <None | STATIC-CHECKED (RUNTIME UNVERIFIED) | MANUAL-AUDIT (PYTHON UNAVAILABLE) | SELF-REVIEW>

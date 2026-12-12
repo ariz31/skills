@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from html import unescape
 import json
 import math
 from pathlib import Path
@@ -71,6 +72,97 @@ STUDENT_HTML_LEAK_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         re.compile(r"\b(?:ANSWER\s+KEY\s+SUMMARY|INSTRUCTOR\s+NOTES)\b", re.IGNORECASE),
     ),
 )
+
+
+_GREEK_NAMES = r"(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|omicron|pi|rho|sigma|tau|upsilon|phi|varphi|chi|psi|omega)"
+_MATH_OPERAND = r"(?:[A-Za-zα-ωΑ-Ω](?:_[A-Za-z0-9]{1,4})?|(?:phi|eps|sig|sigma|tau)(?:_[A-Za-z0-9]{1,4})?|\d+(?:\.\d+)?)"
+MATH_NOTATION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("spelled_greek", re.compile(
+        rf"\b{_GREEK_NAMES}(?:_[A-Za-z0-9]+\b|\b(?=\s*(?:[=<>≤≥±×·/*^]|\b(?:equals|factor|strain|stress|ratio|limit|value|angle|coefficient)\b)))",
+        re.IGNORECASE,
+    )),
+    ("ascii_sub_sup", re.compile(r"(?<!\w)(?:[A-Za-zα-ωΑ-Ω]|eps|phi|sig|tau)_[A-Za-z0-9]{1,4}(?!\w)", re.IGNORECASE)),
+    ("ascii_sub_sup", re.compile(r"(?:\b[A-Za-z0-9]+|[)\]])\^[+-]?\d+\b")),
+    ("ascii_operator", re.compile(r">=|<=|!=|\+/-")),
+    ("ascii_operator", re.compile(rf"(?<!\w){_MATH_OPERAND}\s*\*\s*{_MATH_OPERAND}(?!\w)")),
+    ("raw_latex", re.compile(r"\\(?:\(|\)|\[|\])")),
+    ("raw_latex", re.compile(
+        rf"\\(?:{_GREEK_NAMES}|frac|dfrac|tfrac|sqrt|times|cdot|ge|geq|le|leq|ne|neq|pm|mathrm|text|left|right|begin|end)(?![A-Za-z])",
+        re.IGNORECASE,
+    )),
+)
+# A MathML annotation is non-rendered source metadata, not an exposed formula.
+_MATHML_BLOCK = re.compile(r"<math\b[^>]*>[\s\S]*?</math\s*>", re.IGNORECASE)
+_MATHML_ANNOTATION = re.compile(
+    r"<annotation\b[^>]*>[\s\S]*?</annotation\s*>", re.IGNORECASE
+)
+_CODE_SPANS = re.compile(r"<code\b[^>]*>[\s\S]*?</code\s*>", re.IGNORECASE)
+_BACKTICK_SPANS = re.compile(r"(?<!\x60)(\x60+)(?!\x60)[\s\S]*?(?<!\x60)\1(?!\x60)")
+_URL_SPANS = re.compile(r"\b(?:https?://|ftp://|www\.)[^\s<>\"']+", re.IGNORECASE)
+# Strip only recognized formatting tags, not arbitrary angle-bracket expressions.
+_FORMATTING_TAGS = re.compile(
+    r"</?(?:sub|sup|i|em|b|strong|math|mrow|mi|mn|mo|msub|msup|msubsup|mfrac|msqrt|mroot|mtext|mtable|mtr|mtd|munder|mover|munderover|semantics|annotation|span|p|div|br)\b(?:\s+[^<>]*?)?\s*/?>",
+    re.IGNORECASE,
+)
+_CURRENCY = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?(?![\w$^_*/=<>+\-]|[.,]\d)")
+_DOLLAR_MATH = re.compile(r"(?<!\\)\$\$([^$\n]+)\$\$|(?<![\\$])\$([^$\n]+)\$(?!\$)")
+
+
+def _strip_exempt_spans(text: str) -> str:
+    """Mask explicit code, URL and currency spans; retain mathematical text."""
+    text = _MATHML_BLOCK.sub(
+        lambda match: _MATHML_ANNOTATION.sub("", match.group()), text
+    )
+    text = _CODE_SPANS.sub(" ", text)
+    text = _BACKTICK_SPANS.sub(" ", text)
+    text = _FORMATTING_TAGS.sub("", text)
+    text = unescape(text)
+    text = _URL_SPANS.sub(" ", text)
+    return _CURRENCY.sub(" ", text)
+
+
+def check_math_notation(text: str) -> list[dict[str, str]]:
+    """Return deterministic category/match evidence; overlapping categories may occur."""
+    candidate = _strip_exempt_spans(text)
+    hits = [
+        (match.start(), category, match.group())
+        for category, pattern in MATH_NOTATION_PATTERNS
+        for match in pattern.finditer(candidate)
+    ]
+    for match in _DOLLAR_MATH.finditer(candidate):
+        inner = (match.group(1) or match.group(2)).strip()
+        # Pure numbers/currency are not evidence of leaked TeX.
+        if re.search(r"[\\^_=<>+*/−±×÷≤≥]|(?<=\w)\s*-\s*(?=\w)", inner) or re.fullmatch(
+            rf"(?:[A-Za-zα-ωΑ-Ω]|{_GREEK_NAMES})", inner, re.IGNORECASE
+        ):
+            hits.append((match.start(), "raw_latex", match.group()))
+    return [
+        {"category": category, "match": value}
+        for _, category, value in sorted(set(hits))
+    ]
+
+
+def _note_text_fields(notes: Any, field: str = "instructor_notes"):
+    """Yield strings from nested note values, never from metadata keys."""
+    if isinstance(notes, str):
+        yield field, notes
+    elif isinstance(notes, dict):
+        for key, value in notes.items():
+            yield from _note_text_fields(value, f"{field}.{key}")
+    elif isinstance(notes, list):
+        for index, value in enumerate(notes):
+            yield from _note_text_fields(value, f"{field}[{index}]")
+
+
+def _item_math_fields(item: dict[str, Any]):
+    yield "stem", item["stem"]
+    for letter, value in sorted(item["options"].items()):
+        yield f"options.{letter}", value
+    # TXT preserves the whole note body; avoid counting parsed excerpts twice.
+    if "text_notes_body" in item:
+        yield "instructor_notes.raw", item["text_notes_body"]
+    else:
+        yield from _note_text_fields(item.get("instructor_notes"))
 
 
 def _norm_ws(text: str) -> str:
@@ -352,6 +444,7 @@ def parse_text_mode(text: str, *, student_only: bool = False) -> tuple[list[dict
                     "distractor_diagnostics": diag_text,
                     "raw": body,
                 }
+                item_by_id[num]["text_notes_body"] = body
 
         # Mark all items as expecting notes when INSTRUCTOR NOTES section exists
         for it in items:
@@ -521,6 +614,7 @@ def run_psychometric_checks(
     expected_count: int | None = None,
     student_only: bool = False,
     is_pure_aiken: bool = False,
+    allow_ascii_math: bool = False,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
     """Run all deterministic psychometric and content-quality checks on parsed items."""
     critical: list[dict[str, Any]] = []
@@ -540,6 +634,8 @@ def run_psychometric_checks(
         "duplicate_stems": [],
         "duplicate_options": [],
         "incomplete_instructor_notes": [],
+        "math_notation_violations": [],
+        "math_notation_check_bypassed": allow_ascii_math,
     }
 
     if expected_count is not None and n != expected_count:
@@ -550,7 +646,26 @@ def run_psychometric_checks(
             }
         )
 
+    if not allow_ascii_math:
+        for it in items:
+            for field, value in _item_math_fields(it):
+                metrics["math_notation_violations"].extend(
+                    {"item_id": it["id"], "field": field, **hit}
+                    for hit in check_math_notation(value)
+                )
+        violations = metrics["math_notation_violations"]
+        if violations:
+            critical.append({
+                "code": "raw_ascii_math_notation",
+                "message": f"Found {len(violations)} raw ASCII math or spelled-out Greek notation violation(s); use UTF-8 Unicode, HTML sub/sup, or MathML.",
+                "items": violations,
+            })
+
     if n == 0:
+        critical.append({
+            "code": "no_auditable_items",
+            "message": "No MCQ items were parsed; provide a nonempty item bank (HTML requires embedded item JSON).",
+        })
         return metrics, critical, minor
 
     # Track stems, options, banned phrases, verbosity, and instructor notes
@@ -847,6 +962,7 @@ def audit_file(
     expected_count: int | None = None,
     student_only: bool = False,
     strict: bool = False,
+    allow_ascii_math: bool = False,
 ) -> dict[str, Any]:
     """Audit an MCQ file (.json, .txt, .html, or .htm) and return a structured report."""
     ext = input_path.suffix.lower()
@@ -908,7 +1024,8 @@ def audit_file(
         and not format_checks.get("has_instructor_notes", False)
     )
     metrics, psych_crit, psych_minor = run_psychometric_checks(
-        items, expected_count=expected_count, student_only=student_only, is_pure_aiken=is_pure_aiken
+        items, expected_count=expected_count, student_only=student_only, is_pure_aiken=is_pure_aiken,
+        allow_ascii_math=allow_ascii_math
     )
     critical.extend(psych_crit)
     minor.extend(psych_minor)
@@ -943,6 +1060,10 @@ def format_console_summary(report: dict[str, Any]) -> str:
             f"Psychometrics: H_norm={m['h_norm']} | MaxRun={m['max_run']} | "
             f"LongestRate={m['longest_choice_rate']} | Keys={m['key_counts']}"
         )
+    lines.append(
+        f"MathViolations={len(m['math_notation_violations'])} | "
+        f"MathCheckBypassed={str(m['math_notation_check_bypassed']).lower()}"
+    )
     lines.append(
         f"Defects: {len(report['critical_defects'])} critical, {len(report['minor_defects'])} minor"
     )
@@ -980,6 +1101,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Fail (exit 1) on minor defects as well as critical defects",
     )
+    parser.add_argument(
+        "--allow-ascii-math", action="store_true",
+        help="Bypass math notation checks for explicitly authorized legacy ASCII-only LMS exports",
+    )
     return parser
 
 
@@ -991,12 +1116,22 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: Input file not found: {args.input_file}", file=sys.stderr)
         return 1
 
+    # Reports may be written, but the audited input must never be overwritten,
+    # including through a symlink or an existing hard link.
+    if args.json_out is not None and (
+        args.json_out.resolve() == args.input_file.resolve()
+        or (args.json_out.exists() and args.json_out.samefile(args.input_file))
+    ):
+        print("ERROR: --json-out must not refer to the audited input file", file=sys.stderr)
+        return 1
+
     try:
         report = audit_file(
             args.input_file,
             expected_count=args.expected_count,
             student_only=args.student_only,
             strict=args.strict,
+            allow_ascii_math=args.allow_ascii_math,
         )
     except OSError as exc:
         print(f"ERROR: Failed to read {args.input_file}: {exc}", file=sys.stderr)
