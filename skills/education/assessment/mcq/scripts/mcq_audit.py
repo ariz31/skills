@@ -85,10 +85,16 @@ MATH_NOTATION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("ascii_sub_sup", re.compile(r"(?:\b[A-Za-z0-9]+|[)\]])\^[+-]?\d+\b")),
     ("ascii_operator", re.compile(r">=|<=|!=|\+/-")),
     ("ascii_operator", re.compile(rf"(?<!\w){_MATH_OPERAND}\s*\*\s*{_MATH_OPERAND}(?!\w)")),
+    ("raw_latex", re.compile(r"\\(?:\(|\)|\[|\])")),
     ("raw_latex", re.compile(
         rf"\\(?:{_GREEK_NAMES}|frac|dfrac|tfrac|sqrt|times|cdot|ge|geq|le|leq|ne|neq|pm|mathrm|text|left|right|begin|end)(?![A-Za-z])",
         re.IGNORECASE,
     )),
+)
+# A MathML annotation is non-rendered source metadata, not an exposed formula.
+_MATHML_BLOCK = re.compile(r"<math\b[^>]*>[\s\S]*?</math\s*>", re.IGNORECASE)
+_MATHML_ANNOTATION = re.compile(
+    r"<annotation\b[^>]*>[\s\S]*?</annotation\s*>", re.IGNORECASE
 )
 _CODE_SPANS = re.compile(r"<code\b[^>]*>[\s\S]*?</code\s*>", re.IGNORECASE)
 _BACKTICK_SPANS = re.compile(r"(?<!\x60)(\x60+)(?!\x60)[\s\S]*?(?<!\x60)\1(?!\x60)")
@@ -104,6 +110,9 @@ _DOLLAR_MATH = re.compile(r"(?<!\\)\$\$([^$\n]+)\$\$|(?<![\\$])\$([^$\n]+)\$(?!\
 
 def _strip_exempt_spans(text: str) -> str:
     """Mask explicit code, URL and currency spans; retain mathematical text."""
+    text = _MATHML_BLOCK.sub(
+        lambda match: _MATHML_ANNOTATION.sub("", match.group()), text
+    )
     text = _CODE_SPANS.sub(" ", text)
     text = _BACKTICK_SPANS.sub(" ", text)
     text = _FORMATTING_TAGS.sub("", text)
@@ -123,7 +132,7 @@ def check_math_notation(text: str) -> list[dict[str, str]]:
     for match in _DOLLAR_MATH.finditer(candidate):
         inner = (match.group(1) or match.group(2)).strip()
         # Pure numbers/currency are not evidence of leaked TeX.
-        if re.search(r"[\\^_=<>+*/−±×÷≤≥]|(?<=\w)-(?=\w)", inner) or re.fullmatch(
+        if re.search(r"[\\^_=<>+*/−±×÷≤≥]|(?<=\w)\s*-\s*(?=\w)", inner) or re.fullmatch(
             rf"(?:[A-Za-zα-ωΑ-Ω]|{_GREEK_NAMES})", inner, re.IGNORECASE
         ):
             hits.append((match.start(), "raw_latex", match.group()))
@@ -653,6 +662,10 @@ def run_psychometric_checks(
             })
 
     if n == 0:
+        critical.append({
+            "code": "no_auditable_items",
+            "message": "No MCQ items were parsed; provide a nonempty item bank (HTML requires embedded item JSON).",
+        })
         return metrics, critical, minor
 
     # Track stems, options, banned phrases, verbosity, and instructor notes
@@ -1101,6 +1114,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.input_file.is_file():
         print(f"ERROR: Input file not found: {args.input_file}", file=sys.stderr)
+        return 1
+
+    # Reports may be written, but the audited input must never be overwritten,
+    # including through a symlink or an existing hard link.
+    if args.json_out is not None and (
+        args.json_out.resolve() == args.input_file.resolve()
+        or (args.json_out.exists() and args.json_out.samefile(args.input_file))
+    ):
+        print("ERROR: --json-out must not refer to the audited input file", file=sys.stderr)
         return 1
 
     try:

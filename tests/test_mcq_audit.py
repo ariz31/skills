@@ -511,6 +511,7 @@ def test_pdf_exam_template_layout_and_hygiene() -> None:
     ("3 * 4", "ascii_operator"), (r"\phi", "raw_latex"),
     (r"\epsilon_t", "raw_latex"), (r"\frac{a}{b}", "raw_latex"),
     ("$x$", "raw_latex"), ("$x+1$", "raw_latex"), ("$$x^2$$", "raw_latex"),
+    ("$x - y$", "raw_latex"), (r"\(x+y\)", "raw_latex"), (r"\[x+y\]", "raw_latex"),
 ])
 def test_math_notation_critical_standard_and_strict(tmp_path: Path, notation: str, category: str) -> None:
     items = make_balanced_items()
@@ -564,6 +565,8 @@ def test_math_clean_and_exempt_prose_strict(tmp_path: Path, format_name: str) ->
     items[4]["stem"] += " instructor_notes and student_only are identifiers."
     if format_name != "txt":
         items[5]["stem"] += " <math><msup><mi>L</mi><mn>2</mn></msup></math>"
+        items[6]["stem"] += (r' <math><semantics><msup><mi>L</mi><mn>2</mn></msup>'
+                             r'<annotation encoding="application/x-tex">L^2</annotation></semantics></math>')
     p = tmp_path / f"bank.{format_name}"
     p.write_text(json.dumps({"items": items}) if format_name == "json" else (
         render_clean_html(items) if format_name == "html" else render_clean_txt(items)
@@ -603,3 +606,37 @@ def test_math_gate_student_only_without_keys(tmp_path: Path) -> None:
     result = run_cli(str(p), "--student-only", "--strict")
     assert result.returncode == 1
     assert "raw_ascii_math_notation" in result.stdout
+
+
+@pytest.mark.parametrize("format_name", ["json", "html", "txt"])
+def test_empty_or_unparseable_bank_cannot_pass(tmp_path: Path, format_name: str) -> None:
+    p = tmp_path / f"empty.{format_name}"
+    content = {"json": '{"items":[]}', "html": render_clean_html(None, extra_body="<p>Compute M_u.</p>"), "txt": "No numbered questions."}[format_name]
+    p.write_text(content, encoding="utf-8")
+    for flags in ((), ("--strict", "--allow-ascii-math")):
+        result = run_cli(str(p), *flags)
+        assert result.returncode == 1, result.stdout
+        assert "no_auditable_items" in result.stdout
+
+
+def test_mathml_visible_notation_is_still_checked(tmp_path: Path) -> None:
+    items = make_balanced_items()
+    items[0]["stem"] += '<math><semantics><mi>w_D</mi><annotation encoding="application/x-tex">w_D</annotation></semantics></math>'
+    p = tmp_path / "bank.json"
+    p.write_text(json.dumps({"items": items}), encoding="utf-8")
+    result = run_cli(str(p), "--strict")
+    assert result.returncode == 1
+    assert "raw_ascii_math_notation" in result.stdout
+
+
+def test_audit_report_cannot_overwrite_input(tmp_path: Path) -> None:
+    p = tmp_path / "bank.json"
+    content = json.dumps({"items": make_balanced_items()})
+    p.write_text(content, encoding="utf-8")
+    alias = tmp_path / "alias.json"
+    alias.hardlink_to(p)
+    for output in (p, alias):
+        result = run_cli(str(p), "--json-out", str(output))
+        assert result.returncode == 1
+        assert "must not refer to the audited input file" in result.stderr
+        assert p.read_text(encoding="utf-8") == content
