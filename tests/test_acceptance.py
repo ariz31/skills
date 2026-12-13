@@ -338,9 +338,9 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("install ariz31/skills ultra-max", self.skills), ("install", expected))
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
-        self.assertEqual(self.registry["version"], "1.12.0")
+        self.assertEqual(self.registry["version"], "1.13.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 32)
+        self.assertEqual(len(active), 33)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -439,9 +439,9 @@ class AcceptanceTests(unittest.TestCase):
         )
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
-        self.assertEqual(self.registry["version"], "1.12.0")
+        self.assertEqual(self.registry["version"], "1.13.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 32)
+        self.assertEqual(len(active), 33)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -561,8 +561,8 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(self.registry["version"], "1.12.0")
-        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 32)
+        self.assertEqual(self.registry["version"], "1.13.0")
+        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 33)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 14)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
@@ -797,6 +797,43 @@ class AcceptanceTests(unittest.TestCase):
                 subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", key, "--platform", platform, "--format", "zip", "--output-dir", td], check=True, capture_output=True)
                 with zipfile.ZipFile(Path(td) / (key + "-v" + entry["version"] + ".zip")) as archive:
                     self.assertTrue(any(n.endswith("references/loop-contract.md") for n in archive.namelist()))
+
+    def test_android_skill_contract(self):
+        key = "android"
+        entry = self.skills[key]
+        for prefix in ("@", "/", "$"):
+            self.assertEqual(deterministic_route(prefix + key + " build an app", self.skills), ("execute", [key]))
+        self.assertEqual(deterministic_route("install ariz31/skills android", self.skills), ("install", [key]))
+        self.assertEqual(deterministic_route("What is @android?", self.skills), ("ordinary_assistance", []))
+        self.assertEqual(deterministic_route("What is the difference between onPause and onStop in Android?", self.skills), ("execute", []))
+        self.assertEqual(deterministic_route("@fast @android compile APK", self.skills), ("execute", ["fast", key]))
+        self.assertEqual(deterministic_route("@ask @android build app", self.skills), ("clarify_first", ["ask", key]))
+        self.assertIn(key, self.registry["packs"]["dev"]["skills"])
+        self.assertNotIn(key, self.registry["policies"]["explicit_only"])
+        self.assertTrue(entry["codex"]["allow_implicit_invocation"])
+        self.assertEqual(entry["required_dependencies"], [])
+        active = {k for k, s in self.skills.items() if s["status"] == "active"}
+        for coord in ("ultra", "ultra-max", "super-ultra-mega-max"):
+            self.assertEqual(set(self.skills[coord]["required_dependencies"] + self.skills[coord]["optional_dependencies"]), active - {coord})
+            self.assertIn(key, self.registry["policies"]["contextual_composition"][coord])
+        body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+        reference = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+        self.assertLess(len(body.split()), 750)
+        for token in ("Intent Check", "95/100", "apksigner", "aapt2", "ZIP_STORED", "SOURCE-ONLY (APK BUILD UNEXECUTED)", "Gradle 8.9", "JDK 17"):
+            self.assertIn(token, body + reference)
+        for token in ("distributionSha256Sum", "gradle-wrapper.jar", "zero unverified essential requirements", "Never write /etc", "source manifest", "read-only permissions"):
+            self.assertIn(token, reference)
+        for platform in ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable"):
+            with tempfile.TemporaryDirectory() as td:
+                archives = []
+                for label in ("first", "second"):
+                    out = Path(td) / label
+                    subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", key, "--platform", platform, "--format", "zip", "--output-dir", str(out)], check=True, capture_output=True)
+                    archive = out / (key + "-v" + entry["version"] + ".zip")
+                    with zipfile.ZipFile(archive) as z:
+                        self.assertTrue(any(n.endswith("references/toolchain-and-audit-contract.md") for n in z.namelist()))
+                    archives.append(archive.read_bytes())
+                self.assertEqual(archives[0], archives[1])
 
     def test_distribution_pack_identity_and_determinism(self):
         from build_dist import build, zip_tree

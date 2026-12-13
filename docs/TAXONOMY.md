@@ -13,7 +13,7 @@ Categories and subcategories organize the library; they are not executable instr
 | `education` | `instructional-materials` (`handout`), `assessment` (`mcq`, `zip-present`) | `curriculum`, `pedagogy` |
 | `research` | `literature-review` (`lit-review`), `methodology` (`manuscript`) | `source-verification` |
 | `data-analysis` | `statistics` (`analyze`) | `data-cleaning`, `data-visualization` |
-| `software-engineering` | `debugging` (`debug`) | `implementation`, `architecture`, `performance` |
+| `software-engineering` | `debugging` (`debug`), `implementation` (`android`) | `architecture`, `performance` |
 
 ## Storage and composition
 
@@ -30,4 +30,4 @@ Ultra → Max → Delegate: use Delegate for scoped worker execution, Max for a 
 Add new subcategories to registry.json as needed. Prefer separate skills when the execution contract, prerequisites or deliverable materially differs; use references for variants that share the same workflow. Avoid category-level catch-all skills containing unrelated procedures.
 
 
-10 categories, 43 subcategories: 24 active and 19 planned/reserved.
+10 categories, 43 subcategories: 25 active and 18 planned/reserved.

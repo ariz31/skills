@@ -182,6 +182,10 @@ def deterministic_route(prompt, skills):
             commands["$"+key]=key
             for t in s["triggers"]:
                 if t.startswith(("@","/")): commands["$"+t.lower().lstrip("@/")]=key
+    # A standalone command-definition question is not a request to execute it.
+    inquiry = re.fullmatch(r"\s*(?:what\s+is|what\s+does)\s+[\x60\"']?([@/$][a-z0-9]+(?:-[a-z0-9]+)*)[\x60\"']?(?:\s+(?:mean|do))?\s*\?\s*", prompt, re.I)
+    if inquiry and inquiry.group(1).lower() in commands:
+        return "ordinary_assistance", []
     # A compact continuation target is a seed, not an invocation.
     if re.search(r"(?<![\w@/$])[@/$](?:compact|handoff-compact)(?![\w-])",prompt.lower()):
         prompt=re.sub(r"->\s*[@/$]?[a-z0-9]+(?:-[a-z0-9]+)*","",prompt,flags=re.I)
