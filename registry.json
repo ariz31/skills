@@ -1182,7 +1182,8 @@
         "update",
         "ultra-max",
         "fast",
-        "concise"
+        "concise",
+        "super-ultra-mega-max"
       ],
       "capabilities": {
         "preferred": [
@@ -2342,7 +2343,8 @@
         "update",
         "ultra",
         "fast",
-        "concise"
+        "concise",
+        "super-ultra-mega-max"
       ],
       "capabilities": {
         "preferred": [
@@ -2503,6 +2505,106 @@
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/concise/agents/openai.yaml"
       }
+    },
+    {
+      "id": "super-ultra-mega-max",
+      "name": "Super-Ultra-Mega-Max",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/super-ultra-mega-max/SKILL.md",
+      "description": "Run an explicitly authorized continuous improvement campaign with adaptive Delegate/Max/Ultra passes, 10-minute post-completion scheduling, verified milestones and scoped external writes.",
+      "triggers": [
+        "@super-ultra-mega-max",
+        "/super-ultra-mega-max",
+        "explicitly authorized continuous improvement campaign with adaptive passes"
+      ],
+      "tags": [
+        "orchestration",
+        "execution",
+        "continuous-improvement",
+        "scheduling",
+        "verification",
+        "audit"
+      ],
+      "outputs": [
+        "markdown",
+        "html",
+        "pdf",
+        "docx",
+        "xlsx",
+        "source-code",
+        "structured-chat"
+      ],
+      "required_dependencies": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra"
+      ],
+      "optional_dependencies": [
+        "3d",
+        "ask",
+        "animate",
+        "msdeck",
+        "review",
+        "estimate",
+        "count",
+        "live-browser-qa",
+        "sim",
+        "structural",
+        "analyze",
+        "handout",
+        "process",
+        "zip-present",
+        "pr-audit",
+        "lit-review",
+        "manuscript",
+        "debug",
+        "interview",
+        "good-morning",
+        "plan",
+        "cad",
+        "mcq",
+        "update",
+        "ultra-max",
+        "fast",
+        "concise"
+      ],
+      "capabilities": {
+        "preferred": [
+          "native-subagents",
+          "shared-workspace",
+          "artifact-verification",
+          "durable-state",
+          "one-off-scheduling"
+        ],
+        "fallback": "Sequential SELF-REVIEW role passes and redacted DEFERRED-HANDOFF when native workers, scheduler or durable replay are unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/super-ultra-mega-max/references/loop-contract.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/super-ultra-mega-max/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/super-ultra-mega-max/adapters/antigravity.md",
+        "codex": "skills/orchestration/super-ultra-mega-max/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Super-Ultra-Mega-Max",
+        "short_description": "Continuous 10m goal loop with adaptive Delegate/Max/Ultra",
+        "default_prompt": "Use $super-ultra-mega-max for adaptive Delegate/Max/Ultra passes, 10-minute post-completion scheduling, verified milestones, scoped authorized writes and continuous improvement within host budgets.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/super-ultra-mega-max/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -2521,7 +2623,8 @@
         "update",
         "ultra-max",
         "fast",
-        "concise"
+        "concise",
+        "super-ultra-mega-max"
       ]
     },
     "ce": {
@@ -2594,7 +2697,8 @@
       "update",
       "ultra-max",
       "fast",
-      "concise"
+      "concise",
+      "super-ultra-mega-max"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -2691,7 +2795,8 @@
         "update",
         "ultra-max",
         "fast",
-        "concise"
+        "concise",
+        "super-ultra-mega-max"
       ],
       "interview": [
         "delegate",
@@ -2757,11 +2862,41 @@
         "update",
         "ultra",
         "fast",
-        "concise"
+        "concise",
+        "super-ultra-mega-max"
       ],
       "fast": [
         "delegate",
         "max"
+      ],
+      "super-ultra-mega-max": [
+        "3d",
+        "ask",
+        "animate",
+        "msdeck",
+        "review",
+        "estimate",
+        "count",
+        "live-browser-qa",
+        "sim",
+        "structural",
+        "analyze",
+        "handout",
+        "process",
+        "zip-present",
+        "pr-audit",
+        "lit-review",
+        "manuscript",
+        "debug",
+        "interview",
+        "good-morning",
+        "plan",
+        "cad",
+        "mcq",
+        "update",
+        "ultra-max",
+        "fast",
+        "concise"
       ]
     },
     "pack_exempt": []

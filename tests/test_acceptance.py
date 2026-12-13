@@ -237,7 +237,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_compact_collision_safe(self):
         with tempfile.TemporaryDirectory() as td:
             args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--platform","antigravity","--output-dir",td,"--layout","plugin"]
-            subprocess.run(args+["--all","--exclude","compact","--exclude","ultra","--exclude","ultra-max"],check=True,capture_output=True)
+            subprocess.run(args+["--all","--exclude","compact","--exclude","ultra","--exclude","ultra-max","--exclude","super-ultra-mega-max"],check=True,capture_output=True)
             subprocess.run(args+["--skill","compact","--rename","handoff-compact","--emit-openai-yaml"],check=True,capture_output=True)
             p=Path(td)/"skills"/"handoff-compact"
             self.assertFalse((p.parent/"compact").exists())
@@ -290,7 +290,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_pack_packaging_and_dependencies(self):
         args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
         report=subprocess.run(args,check=True,capture_output=True,text=True)
-        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast","concise"})
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast","concise","super-ultra-mega-max"})
         bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
         self.assertNotEqual(bad.returncode,0)
         self.assertIn("excluded required dependencies",bad.stderr)
@@ -340,7 +340,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
         self.assertEqual(self.registry["version"], "1.12.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 31)
+        self.assertEqual(len(active), 32)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -441,7 +441,7 @@ class AcceptanceTests(unittest.TestCase):
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
         self.assertEqual(self.registry["version"], "1.12.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 31)
+        self.assertEqual(len(active), 32)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -562,8 +562,8 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
         self.assertEqual(self.registry["version"], "1.12.0")
-        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 31)
-        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 13)
+        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 32)
+        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 14)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
         self.assertFalse(entry["codex"]["allow_implicit_invocation"])
@@ -766,6 +766,37 @@ class AcceptanceTests(unittest.TestCase):
                     matches = [n for n in archive.namelist() if n.endswith("references/pdf-exam-template.html")]
                     self.assertEqual(len(matches), 1)
                     self.assertEqual(archive.read(matches[0]), template.read_bytes())
+
+    def test_super_ultra_mega_max_routes_and_contract(self):
+        key = "super-ultra-mega-max"
+        expected = ["delegate", "max", "compact", "ultra", key]
+        for prefix in ("@", "/", "$"):
+            self.assertEqual(deterministic_route(prefix + key, self.skills), ("execute", expected))
+        self.assertEqual(deterministic_route("install ariz31/skills " + key, self.skills), ("install", expected))
+        self.assertEqual(deterministic_route("What is super-ultra-mega-max?", self.skills), ("execute", []))
+        entry = self.skills[key]
+        active = {k for k, s in self.skills.items() if s["status"] == "active"}
+        self.assertEqual(set(entry["required_dependencies"] + entry["optional_dependencies"]), active - {key})
+        self.assertIn(key, self.registry["packs"]["core"]["skills"])
+        self.assertIn(key, self.registry["policies"]["explicit_only"])
+        self.assertFalse(entry["codex"]["allow_implicit_invocation"])
+        body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+        contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+        self.assertLessEqual(len(body.split()), 750)
+        for token in ("max_passes", "interval_minutes", "SELF-REVIEW", "STOPPED_BY_USER", "PAUSED", "NOT SCHEDULED", "external_write_ledger"):
+            self.assertIn(token, body)
+        router = (ROOT / "ROUTER.md").read_text(encoding="utf-8")
+        self.assertIn("10 minutes after prior completion by default", router)
+        self.assertNotIn("90 minutes after prior completion", router)
+        self.assertNotIn("30-minute follow-up inside the campaign", router)
+        self.assertIn("never run a gate-waived pass as verified", router)
+        for token in ('"max_passes": null', '"interval_minutes": 10', "canonical packet digest", "STOPPED_BY_USER", "PAUSED", "PARTIAL_DEFERRED", "TEMP_ALL_BLOCKED", "external_write_ledger", "compare-and-set", "no external writes or scheduler calls", "approve them separately"):
+            self.assertIn(token, contract)
+        for platform in ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable"):
+            with tempfile.TemporaryDirectory() as td:
+                subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", key, "--platform", platform, "--format", "zip", "--output-dir", td], check=True, capture_output=True)
+                with zipfile.ZipFile(Path(td) / (key + "-v1.0.0.zip")) as archive:
+                    self.assertTrue(any(n.endswith("references/loop-contract.md") for n in archive.namelist()))
 
     def test_distribution_pack_identity_and_determinism(self):
         from build_dist import build, zip_tree

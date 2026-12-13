@@ -1,0 +1,6 @@
+interface:
+  display_name: "Super-Ultra-Mega-Max"
+  short_description: "Continuous 10m goal loop with adaptive Delegate/Max/Ultra"
+  default_prompt: "Use $super-ultra-mega-max for adaptive Delegate/Max/Ultra passes, 10-minute post-completion scheduling, verified milestones, scoped authorized writes and continuous improvement within host budgets."
+policy:
+  allow_implicit_invocation: false

@@ -2360,6 +2360,96 @@
       "forbidden_skills": [
         "concise"
       ]
+    },
+    {
+      "id": "TRG-201",
+      "category": "explicit_command",
+      "prompt": "@super-ultra-mega-max",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra",
+        "super-ultra-mega-max"
+      ],
+      "forbidden_skills": [
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-202",
+      "category": "explicit_command",
+      "prompt": "/super-ultra-mega-max",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra",
+        "super-ultra-mega-max"
+      ],
+      "forbidden_skills": [
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-203",
+      "category": "explicit_command",
+      "prompt": "$super-ultra-mega-max",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra",
+        "super-ultra-mega-max"
+      ],
+      "forbidden_skills": [
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-204",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills super-ultra-mega-max",
+      "expected_mode": "install",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra",
+        "super-ultra-mega-max"
+      ],
+      "forbidden_skills": [
+        "ultra-max"
+      ]
+    },
+    {
+      "id": "TRG-205",
+      "category": "negative_non_trigger",
+      "prompt": "What is super-ultra-mega-max?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "super-ultra-mega-max"
+      ]
+    },
+    {
+      "id": "TRG-206",
+      "category": "semantic_positive",
+      "prompt": "Run an explicitly authorized continuous improvement campaign with adaptive passes every 10 minutes",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra",
+        "super-ultra-mega-max"
+      ],
+      "forbidden_skills": [
+        "ultra-max"
+      ]
     }
   ]
 }
