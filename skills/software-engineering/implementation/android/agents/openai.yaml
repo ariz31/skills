@@ -1,0 +1,6 @@
+interface:
+  display_name: "Android"
+  short_description: "Build, compile, sign, and verify native Kotlin Android APKs"
+  default_prompt: "Use $android to design, build, compile, sign, and verify a native Kotlin Android app or game with downloadable APK and source ZIP deliverables."
+policy:
+  allow_implicit_invocation: true

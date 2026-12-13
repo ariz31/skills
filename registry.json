@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1183,7 +1183,8 @@
         "ultra-max",
         "fast",
         "concise",
-        "super-ultra-mega-max"
+        "super-ultra-mega-max",
+        "android"
       ],
       "capabilities": {
         "preferred": [
@@ -2344,7 +2345,8 @@
         "ultra",
         "fast",
         "concise",
-        "super-ultra-mega-max"
+        "super-ultra-mega-max",
+        "android"
       ],
       "capabilities": {
         "preferred": [
@@ -2570,7 +2572,8 @@
         "update",
         "ultra-max",
         "fast",
-        "concise"
+        "concise",
+        "android"
       ],
       "capabilities": {
         "preferred": [
@@ -2604,6 +2607,83 @@
         "default_prompt": "Use $super-ultra-mega-max for adaptive Delegate/Max/Ultra passes, 10-minute post-completion scheduling, verified milestones, scoped authorized writes and continuous improvement within host budgets.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/super-ultra-mega-max/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "software-engineering",
+      "subcategory": "implementation",
+      "path": "skills/software-engineering/implementation/android/SKILL.md",
+      "description": "Build, compile, sign and verify native Kotlin Android apps and games as APK and Android Studio source ZIP deliverables after confirmed intake. Use @android, /android, $android or native app/APK requests.",
+      "triggers": [
+        "@android",
+        "/android",
+        "$android",
+        "create an Android app",
+        "build a native Android APK",
+        "compile Kotlin Android app",
+        "build an Android game APK"
+      ],
+      "tags": [
+        "android",
+        "kotlin",
+        "apk",
+        "mobile",
+        "software-engineering",
+        "implementation"
+      ],
+      "outputs": [
+        "source-code",
+        "apk",
+        "zip",
+        "markdown"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "interview",
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max",
+        "super-ultra-mega-max",
+        "fast",
+        "review",
+        "debug"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "shell-execution",
+          "artifact-verification"
+        ],
+        "fallback": "Static-audited Android Studio Kotlin source ZIP with GitHub Actions APK workflow labeled SOURCE-ONLY (APK BUILD UNEXECUTED)."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/software-engineering/implementation/android/references/toolchain-and-audit-contract.md"
+      ],
+      "adapters": {
+        "antigravity": "skills/software-engineering/implementation/android/adapters/antigravity.md",
+        "codex": "skills/software-engineering/implementation/android/adapters/codex.md",
+        "gemini-task": "skills/software-engineering/implementation/android/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Android",
+        "short_description": "Build, compile, sign, and verify native Kotlin Android APKs",
+        "default_prompt": "Use $android to design, build, compile, sign, and verify a native Kotlin Android app or game with downloadable APK and source ZIP deliverables.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/software-engineering/implementation/android/agents/openai.yaml"
       }
     }
   ],
@@ -2653,7 +2733,8 @@
         "process",
         "compact",
         "interview",
-        "plan"
+        "plan",
+        "android"
       ]
     },
     "research": {
@@ -2796,7 +2877,8 @@
         "ultra-max",
         "fast",
         "concise",
-        "super-ultra-mega-max"
+        "super-ultra-mega-max",
+        "android"
       ],
       "interview": [
         "delegate",
@@ -2863,7 +2945,8 @@
         "ultra",
         "fast",
         "concise",
-        "super-ultra-mega-max"
+        "super-ultra-mega-max",
+        "android"
       ],
       "fast": [
         "delegate",
@@ -2896,7 +2979,20 @@
         "update",
         "ultra-max",
         "fast",
-        "concise"
+        "concise",
+        "android"
+      ],
+      "android": [
+        "ask",
+        "interview",
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max",
+        "super-ultra-mega-max",
+        "fast",
+        "review",
+        "debug"
       ]
     },
     "pack_exempt": []

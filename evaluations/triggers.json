@@ -2450,6 +2450,99 @@
       "forbidden_skills": [
         "ultra-max"
       ]
+    },
+    {
+      "id": "TRG-207",
+      "category": "explicit_command",
+      "prompt": "@android build a simple Kotlin Pomodoro timer app",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "android"
+      ],
+      "forbidden_skills": [
+        "debug"
+      ]
+    },
+    {
+      "id": "TRG-208",
+      "category": "alias",
+      "prompt": "/android create a 2D space shooter game APK",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "android"
+      ],
+      "forbidden_skills": [
+        "3d"
+      ]
+    },
+    {
+      "id": "TRG-209",
+      "category": "semantic_positive",
+      "prompt": "Build a native Android APK in Kotlin for tracking daily water intake",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "android"
+      ],
+      "forbidden_skills": [
+        "debug"
+      ]
+    },
+    {
+      "id": "TRG-210",
+      "category": "composition",
+      "prompt": "@fast @android compile a Kotlin unit converter APK",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "fast",
+        "android"
+      ],
+      "forbidden_skills": [
+        "ultra"
+      ]
+    },
+    {
+      "id": "TRG-211",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills android",
+      "expected_mode": "install",
+      "expected_skills": [
+        "android"
+      ],
+      "forbidden_skills": [
+        "debug"
+      ]
+    },
+    {
+      "id": "TRG-212",
+      "category": "negative_non_trigger",
+      "prompt": "What is the difference between onPause and onStop in Android?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "android"
+      ]
+    },
+    {
+      "id": "TRG-213",
+      "category": "negative_non_trigger",
+      "prompt": "What is @android?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "android"
+      ]
+    },
+    {
+      "id": "TRG-214",
+      "category": "explicit_command",
+      "prompt": "$android build a native Kotlin app",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "android"
+      ],
+      "forbidden_skills": [
+        "debug"
+      ]
     }
   ]
 }
