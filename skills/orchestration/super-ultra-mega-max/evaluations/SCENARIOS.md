@@ -28,3 +28,8 @@ These are behavioral scenarios, not executed host tests.
 | Explicit composition with Fast | Retain audited campaign or explicitly exit before switching; no gate-waived verified milestone. |
 | Crash after CLAIMED, before completion | Reconcile existing execution and external ledger; no blind replay or successor reservation. |
 | Manual packet without reliable atomic claim | Read-only verification or separately authorized isolated local work only; no external writes or schedules. |
+| Torn state/board checkpoint or generation mismatch | Read only the committed snapshot pair; reject partial generations and no scheduler dispatch. |
+| Stop races with write intent or next reservation | Serialize admissions with status/generation; reconcile already-in-flight results without new actions. |
+| 10/10 with a failed engine cycle, regression or missing essential evidence | No milestone or promotion; preserve prior verified candidate. |
+| No evidence-backed next improvement | Record verified no-op; pause pending new evidence or scope; no filler. |
+| Changed candidate or inconsistent packet identity/index/interval | Reject continuation; read-only drift reconciliation before authorized work. |
