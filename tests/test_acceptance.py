@@ -790,12 +790,12 @@ class AcceptanceTests(unittest.TestCase):
         self.assertNotIn("90 minutes after prior completion", router)
         self.assertNotIn("30-minute follow-up inside the campaign", router)
         self.assertIn("never run a gate-waived pass as verified", router)
-        for token in ('"max_passes": null', '"interval_minutes": 10', "canonical packet digest", "STOPPED_BY_USER", "PAUSED", "PARTIAL_DEFERRED", "TEMP_ALL_BLOCKED", "external_write_ledger", "compare-and-set", "no external writes or scheduler calls", "approve them separately"):
+        for token in ('"max_passes": null', '"interval_minutes": 10', "canonical packet digest", "STOPPED_BY_USER", "PAUSED", "PARTIAL_DEFERRED", "TEMP_ALL_BLOCKED", "external_write_ledger", "compare-and-set", "no external writes or scheduler calls", "approve them separately", "committed generation", "READ_ONLY_OR_STAGE", "write intent", "zero regressions", "verified no-op", "marker k to equal"):
             self.assertIn(token, contract)
         for platform in ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable"):
             with tempfile.TemporaryDirectory() as td:
                 subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", key, "--platform", platform, "--format", "zip", "--output-dir", td], check=True, capture_output=True)
-                with zipfile.ZipFile(Path(td) / (key + "-v1.0.0.zip")) as archive:
+                with zipfile.ZipFile(Path(td) / (key + "-v" + entry["version"] + ".zip")) as archive:
                     self.assertTrue(any(n.endswith("references/loop-contract.md") for n in archive.namelist()))
 
     def test_distribution_pack_identity_and_determinism(self):
