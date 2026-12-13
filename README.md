@@ -86,6 +86,8 @@ The registry contains 33 active skills in 25 active subcategories. Other categor
 
 ## Execution coordinators
 
+**Window steering:** During Ultra-family post-completion intervals (10 minutes by default), genuine user directions can reprioritize existing authorized scope when the host supports durable delivery. The next claim captures the accepted revision without duplicating or delaying the schedule. Protected gates, budgets, write restrictions and cancellation semantics remain in force; unsupported hosts use manual handoff. Android refinements reuse confirmed intake and invalidate affected build evidence.
+
 ```text
 Ultra → Max → Delegate (two cycles + Goal Audit)
       → Compact (redacted handoff)

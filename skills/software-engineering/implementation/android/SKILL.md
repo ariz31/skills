@@ -19,7 +19,7 @@ Before writing source, downloading SDK tools or dispatching workers, resolve mat
 3. Data/device: local SharedPreferences/Room, audio/haptics/sensors or network/API.
 4. Deliverable: APK + source ZIP (default), APK only or source only.
 
-Disclose overrideable assumptions: Kotlin 2.0.21, AGP 8.7.3, Gradle 8.9, JDK 17, minSdk 26, targetSdk/compileSdk 35, debug signing APK Scheme v2+, adaptive vector icon and no missing assets. Lock confirmed Intent Check (Goal, Key Choices, Assumptions, Deliverable); respect host question limits. Source-only selection does not require building but cannot receive verified APK status.
+Disclose overrideable assumptions: Kotlin 2.0.21, AGP 8.7.3, Gradle 8.9, JDK 17, minSdk 26, targetSdk/compileSdk 35, debug signing APK Scheme v2+, adaptive vector icon and no missing assets. Lock confirmed Intent Check (Goal, Key Choices, Assumptions, Deliverable); respect host question limits. Accept explicit user refinements at safe boundaries, update affected choices, and invalidate/reverify affected build evidence; do not repeat unaffected intake. Source-only selection does not require building but cannot receive verified APK status.
 
 ## Step 2: Toolchain
 

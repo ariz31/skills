@@ -23,7 +23,7 @@ Reserve auditor capacity before dispatch; separate per-turn concurrency from cum
 
 ## Continuation, Pass-3 early-stop, and partial blockers
 
-- Execute uninterrupted Pass 1-5 (or frozen N); defer gaps and approvals without mid-run prompts. Respect cancellation, safety and hard blockers. Atomically checkpoint state.json after each pass, including candidate fingerprint, roster/evidence, scores, remaining actionable gaps, blockers, deferred slices and staged actions. Reload pinned contracts and retry recoverable slices in later passes without discarding completed work.
+- Execute uninterrupted Pass 1-5 (or frozen N); accept unsolicited window steering per contract; defer gaps and approvals without mid-run prompts. Respect cancellation, safety and hard blockers. Atomically checkpoint state.json after each pass, including candidate fingerprint, roster/evidence, scores, remaining actionable gaps, blockers, deferred slices and staged actions. Reload pinned contracts and retry recoverable slices in later passes without discarding completed work.
 - Complete at least three full passes unless cancelled, unsafe or totally blocked. At Pass 3 only, stop early if a genuinely independent Goal Auditor confirms 10/10, GOAL_ACHIEVED: true, every selected gate passes, and zero actionable enrichment or hardening gaps remain. Missing evidence, unresolved blockers or SELF-REVIEW cannot satisfy that gate. Otherwise run Pass 4, then Pass 5, then through N. When 100% of remaining scope is demonstrably unrecoverably blocked, halt with verified partial results and a Gap Report.
 
 ## Scheduling and final permission gate

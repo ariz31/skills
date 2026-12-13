@@ -703,7 +703,7 @@ class AcceptanceTests(unittest.TestCase):
                 mode, ids = deterministic_route(command, self.skills)
                 self.assertEqual(ids, [key])
                 self.assertEqual(mode, "execute")
-        self.assertEqual(self.skills["ultra"]["version"], "1.2.0")
+        self.assertEqual(self.skills["ultra"]["version"], "1.2.1")
         for key in ("good-morning", "plan", "interview", "update"):
             self.assertIn(key, self.skills["ultra"]["optional_dependencies"])
             self.assertIn(key, self.registry["packs"]["core"]["skills"])
@@ -797,6 +797,23 @@ class AcceptanceTests(unittest.TestCase):
                 subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", key, "--platform", platform, "--format", "zip", "--output-dir", td], check=True, capture_output=True)
                 with zipfile.ZipFile(Path(td) / (key + "-v" + entry["version"] + ".zip")) as archive:
                     self.assertTrue(any(n.endswith("references/loop-contract.md") for n in archive.namelist()))
+
+    def test_window_steering_contracts(self):
+        for key, version in (("ultra", "1.2.1"), ("ultra-max", "1.1.1"), ("super-ultra-mega-max", "1.0.2")):
+            with self.subTest(skill=key):
+                entry = self.skills[key]
+                self.assertEqual(entry["version"], version)
+                body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+                contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+                self.assertLessEqual(len(body.split()), 750)
+                self.assertIn("window steering", body)
+                for token in ("monotonic steering_revision", "immutable completed checkpoint", "atomically captures", "after claim", "original due time and task ID", "manual handoff", "cancellation/revocation", "invalidate only affected evidence"):
+                    self.assertIn(token, contract)
+        android = self.skills["android"]
+        self.assertEqual(android["version"], "1.0.1")
+        contract = (ROOT / android["references"][0]).read_text(encoding="utf-8")
+        for token in ("Reuse confirmed Intent Check", "rebuild/reverify", "stale APK", "manual handoff"):
+            self.assertIn(token, contract)
 
     def test_android_skill_contract(self):
         key = "android"

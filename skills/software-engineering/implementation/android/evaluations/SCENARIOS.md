@@ -15,3 +15,5 @@ Behavioral expectations, not evidence of executed Android builds.
 | Missing interaction evidence | Binary valid, core behavior untested | Report runtime limitation; no full PASS when essential. |
 | Toolchain restriction | Missing truststore or unapproved licenses | Private verified CA setup if possible; no system mutation or unauthorized license acceptance. |
 | Packaging | Raw APK attachment unsupported | ZIP_STORED wrapper and verified digest, no secrets/caches in source ZIP. |
+| User refines orientation or UI during supported continuation window | Preserve unaffected source; revise confirmed choices, invalidate affected binary evidence and rebuild/reverify; no duplicate questions or new schedule. |
+| User requests unrelated new app or release signing | Defer incompatible scope and request separate authorization when necessary; no stale APK or implicit credential use. |
