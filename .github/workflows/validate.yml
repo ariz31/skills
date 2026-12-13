@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: validate-${{ github.ref }}
@@ -132,6 +133,7 @@ jobs:
           PY
 
       - name: Upload verified distribution for artifact round-trip
+        id: upload-verified-dist
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: verified-dist-ci-${{ github.run_attempt }}
@@ -140,10 +142,37 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+      - name: Verify uploaded artifact is visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload-verified-dist.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.upload-verified-dist.outputs.artifact-digest }}
+          ARTIFACT_NAME: verified-dist-ci-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$ARTIFACT_DIGEST" =~ ^[a-fA-F0-9]{64}$ ]]
+          # The artifact service can finalize an upload before its run listing
+          # becomes consistent. Bound the retry to visibility, not integrity.
+          for delay in 0 2 4 8 16 32; do
+            if (( delay > 0 )); then sleep "$delay"; fi
+            if listing=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -f name="$ARTIFACT_NAME"); then
+              if metadata=$(jq -cer --arg id "$ARTIFACT_ID" '.artifacts[] | select((.id | tostring) == $id)' <<< "$listing"); then
+                jq -e --arg name "$ARTIFACT_NAME" --arg digest "sha256:$ARTIFACT_DIGEST" --arg run "$GITHUB_RUN_ID" \
+                  '.name == $name and .expired == false and .digest == $digest and (.workflow_run.id | tostring) == $run' <<< "$metadata" > /dev/null
+                echo "Verified artifact identity and upload digest: $ARTIFACT_ID"
+                exit 0
+              fi
+            fi
+          done
+          echo "::error::Uploaded artifact did not become visible within the bounded retry window"
+          exit 1
+
       - name: Download verified distribution for artifact round-trip
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: verified-dist-ci-${{ github.run_attempt }}
+          artifact-ids: ${{ steps.upload-verified-dist.outputs.artifact-id }}
+          github-token: ${{ github.token }}
           path: ${{ runner.temp }}/verified-bundle-roundtrip
           digest-mismatch: error
 
