@@ -1123,7 +1123,7 @@
     {
       "id": "ultra",
       "name": "Ultra",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -2284,7 +2284,7 @@
     {
       "id": "ultra-max",
       "name": "Ultra-Max",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -2511,7 +2511,7 @@
     {
       "id": "super-ultra-mega-max",
       "name": "Super-Ultra-Mega-Max",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -2612,7 +2612,7 @@
     {
       "id": "android",
       "name": "Android",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "software-engineering",
       "subcategory": "implementation",

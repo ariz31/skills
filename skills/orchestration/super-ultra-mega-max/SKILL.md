@@ -35,7 +35,7 @@ Reserve auditor capacity and actual fresh re-audit launches first; separate per-
 
 ## Scheduling and stop
 
-Commit a generation-bound state.json and board.md snapshot atomically after each pass. Reserve at most one authorized one-off next pass ([SUPER-ULTRA-MEGA-MAX PASS k+1]) exactly 10 minutes (or frozen interval) after completion. Bind reservation to immutable checkpoint and packet digest, verify actual task ID, reconcile ambiguous creation before retry; no recurring clock or overlap. Without real scheduler, durable atomic replay support or authorization, emit redacted DEFERRED-HANDOFF marked NOT SCHEDULED; never claim background execution.
+Commit a generation-bound state.json and board.md snapshot atomically after each pass; accept user-initiated window steering through the trusted ledger per contract. Reserve at most one authorized one-off next pass ([SUPER-ULTRA-MEGA-MAX PASS k+1]) exactly 10 minutes (or frozen interval) after completion. Bind reservation to immutable checkpoint and packet digest, verify actual task ID, reconcile ambiguous creation before retry; no recurring clock or overlap. Without real scheduler, durable atomic replay support or authorization, emit redacted DEFERRED-HANDOFF marked NOT SCHEDULED; never claim background execution.
 
 On explicit stop/cancellation or schedule removal, atomically set STOPPED_BY_USER, prevent new dispatch/writes/reservations, cancel authorized campaign-owned pending task (or report it for cancellation), reconcile in-flight operations and return scorecard, milestones, latest digest, blockers and external write ledger. Host caps and safety may require PAUSED; resume only when prerequisites and authority are verified. Do not automatically restart a stopped campaign.
 

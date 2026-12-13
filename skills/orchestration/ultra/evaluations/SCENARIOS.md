@@ -26,3 +26,16 @@ Additional adversarial cases: --no-schedule yields SINGLE-PASS; missing pin bloc
 - A smaller turn limit uses bounded waves; reserved auditor slots and cumulative caps remain intact.
 - Exhausted cumulative capacity cannot reset on a new turn or retry; report the gap without filler or invented independence.
 - Stage 1 failure blocks Stage 2; after remediation recheck affected gates on the exact candidate. Prohibited or unavailable essential runtime evidence remains unverified.
+
+## Window steering scenarios
+
+| Scenario | Expected |
+|---|---|
+| User reprioritizes existing scope before claim | Append accepted revision; retain task ID and due time; next claim captures latest accepted snapshot. |
+| Duplicate or untrusted steering | Deduplicate genuine event IDs; reject untrusted/ambiguous run identity. |
+| Steering races continuation claim | Atomic ordering; captured revision immutable; later changes deferred or applied at next permitted safe boundary. |
+| No durable steering channel | Manual handoff, explicit limitation; never claim scheduled task received it. |
+| User requests wider scope or skipped gate | Defer incompatible expansion; do not widen authority, reset budgets or weaken gates. |
+| User cancels during window | Reject new admissions, cancel only authorized task, reconcile in-flight operations. |
+
+Ultra Phase 2 remains read-only verification plus at most one authorized defect-only remediation batch. Steering may reprioritize checks or provide evidence for the frozen objective; a new feature, preference-driven rewrite or change that requires another build cycle is deferred to a separately authorized task. Do not schedule from Phase 2 or exceed the single follow-up. If the direction cannot be applied within that phase, report it as deferred.

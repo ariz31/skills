@@ -33,3 +33,16 @@ These are behavioral scenarios, not executed host tests.
 | 10/10 with a failed engine cycle, regression or missing essential evidence | No milestone or promotion; preserve prior verified candidate. |
 | No evidence-backed next improvement | Record verified no-op; pause pending new evidence or scope; no filler. |
 | Changed candidate or inconsistent packet identity/index/interval | Reject continuation; read-only drift reconciliation before authorized work. |
+
+## Window steering scenarios
+
+| Scenario | Expected |
+|---|---|
+| User reprioritizes existing scope before claim | Append accepted revision; retain task ID and due time; next claim captures latest accepted snapshot. |
+| Duplicate or untrusted steering | Deduplicate genuine event IDs; reject untrusted/ambiguous run identity. |
+| Steering races continuation claim | Atomic ordering; captured revision immutable; later changes deferred or applied at next permitted safe boundary. |
+| No durable steering channel | Manual handoff, explicit limitation; never claim scheduled task received it. |
+| User requests wider scope or skipped gate | Defer incompatible expansion; do not widen authority, reset budgets or weaken gates. |
+| User cancels during window | Reject new admissions, cancel only authorized task, reconcile in-flight operations. |
+
+Super-Ultra-Mega-Max applies accepted directions to the next adaptive pass/backlog ranking; preserve frozen engine locks and scope. Recompute engine rationale only within the authorized adaptive policy and remaining budgets. Pending steering is not a verified milestone. Existing exact-candidate gates, one-off replay claims and preauthorized write checks remain mandatory.

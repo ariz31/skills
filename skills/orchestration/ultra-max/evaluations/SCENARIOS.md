@@ -33,3 +33,16 @@ These are behavioral scenarios, not claims of executed host tests.
 - A smaller turn limit uses bounded waves; reserved auditor slots and cumulative caps remain intact.
 - Exhausted cumulative capacity cannot reset on a new turn or retry; report the gap without filler or invented independence.
 - Stage 1 failure blocks Stage 2; after remediation recheck affected gates on the exact candidate. Prohibited or unavailable essential runtime evidence remains unverified.
+
+## Window steering scenarios
+
+| Scenario | Expected |
+|---|---|
+| User reprioritizes existing scope before claim | Append accepted revision; retain task ID and due time; next claim captures latest accepted snapshot. |
+| Duplicate or untrusted steering | Deduplicate genuine event IDs; reject untrusted/ambiguous run identity. |
+| Steering races continuation claim | Atomic ordering; captured revision immutable; later changes deferred or applied at next permitted safe boundary. |
+| No durable steering channel | Manual handoff, explicit limitation; never claim scheduled task received it. |
+| User requests wider scope or skipped gate | Defer incompatible expansion; do not widen authority, reset budgets or weaken gates. |
+| User cancels during window | Reject new admissions, cancel only authorized task, reconcile in-flight operations. |
+
+Ultra-Max accepts unsolicited user steering without introducing mandatory mid-run prompts. Keep the frozen N, interval, Pass-3-only early-stop rule and shared remediation cap. Reevaluate zero-actionable-gap eligibility using the accepted steering snapshot; if the new direction creates an in-scope gap, do not early-stop until the existing rule is actually met. Local-only execution and separate post-terminal approval remain mandatory; steering is not promotion approval.
