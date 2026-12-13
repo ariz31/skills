@@ -790,7 +790,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertNotIn("90 minutes after prior completion", router)
         self.assertNotIn("30-minute follow-up inside the campaign", router)
         self.assertIn("never run a gate-waived pass as verified", router)
-        for token in ('"max_passes": null', '"interval_minutes": 10', "canonical packet digest", "STOPPED_BY_USER", "PAUSED", "PARTIAL_DEFERRED", "TEMP_ALL_BLOCKED", "external_write_ledger", "compare-and-set", "no external writes or scheduler calls", "approve them separately", "committed generation", "READ_ONLY_OR_STAGE", "write intent", "zero regressions", "verified no-op", "marker k to equal"):
+        for token in ('"max_passes": 15', '"extension_increment": 10', '"interval_minutes": 10', "canonical packet digest", "STOPPED_BY_USER", "PAUSED", "PARTIAL_DEFERRED", "TEMP_ALL_BLOCKED", "external_write_ledger", "compare-and-set", "no external writes or scheduler calls", "approve them separately", "committed generation", "READ_ONLY_OR_STAGE", "write intent", "zero regressions", "verified no-op", "marker k to equal"):
             self.assertIn(token, contract)
         for platform in ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable"):
             with tempfile.TemporaryDirectory() as td:
@@ -798,8 +798,22 @@ class AcceptanceTests(unittest.TestCase):
                 with zipfile.ZipFile(Path(td) / (key + "-v" + entry["version"] + ".zip")) as archive:
                     self.assertTrue(any(n.endswith("references/loop-contract.md") for n in archive.namelist()))
 
+    def test_summ_pass_cap_contract(self):
+        entry = self.skills["super-ultra-mega-max"]
+        body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+        contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+        self.assertEqual(entry["version"], "1.0.4")
+        for token in ("max_passes: 15", "extension_increment: 10", "PAUSED_AT_PASS_CAP", "+10", "No score-based early stop"):
+            self.assertIn(token, body)
+        for token in ('"max_passes": 15', '"extension_increment": 10', "cap_extension_ledger", "cap_revision", "15 -> 25 -> 35", "No Pass 16", "strictly above the completed count", "extension acceptance + authorized interval", "never reserve or schedule beyond", "no automatic extension", "legacy campaign", "no active or ambiguous claim/reservation", "never as authorization for an extension"):
+            self.assertIn(token, contract)
+        for platform in ("gemini-task", "antigravity", "codex"):
+            adapter = (ROOT / entry["adapters"][platform]).read_text(encoding="utf-8")
+            for token in ("max_passes 15", "extension_increment 10", "PAUSED_AT_PASS_CAP", "below the cap"):
+                self.assertIn(token, adapter)
+
     def test_window_steering_contracts(self):
-        for key, version in (("ultra", "1.2.1"), ("ultra-max", "1.1.1"), ("super-ultra-mega-max", "1.0.3")):
+        for key, version in (("ultra", "1.2.1"), ("ultra-max", "1.1.1"), ("super-ultra-mega-max", "1.0.4")):
             with self.subTest(skill=key):
                 entry = self.skills[key]
                 self.assertEqual(entry["version"], version)
