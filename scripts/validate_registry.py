@@ -484,7 +484,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
             issue("V12", "Python script outside registered skill scripts", path=py)
     # Enforce active-catalog, host matrix, composition and local-link parity.
     active = {k for k, entry in skills.items() if entry.get("status") == "active"}
-    for coord in ("ultra", "ultra-max"):
+    for coord in ("ultra", "ultra-max", "super-ultra-mega-max"):
         if coord in active:
             entry = skills[coord]
             uncovered = active - {coord} - set(entry["required_dependencies"] + entry["optional_dependencies"])
@@ -501,7 +501,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 if len(rows) != 1 or "(../" + adapter + ")" not in rows[0]:
                     issue("V19", "missing, duplicate or incorrect Gemini Task matrix row", k, matrix)
             coordinator = next((line for line in matrix_text.splitlines() if "never nest sub-agents" in line.lower()), "")
-            for k in sorted(active & {"delegate", "max", "ultra", "ultra-max", "fast"}):
+            for k in sorted(active & {"delegate", "max", "ultra", "ultra-max", "super-ultra-mega-max", "fast"}):
                 if not re.search(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", coordinator):
                     issue("V19", "missing top-level coordinator: " + k, path=matrix)
         except (OSError, UnicodeError) as exc:
@@ -514,7 +514,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
             body = prose((directory / "SKILL.md").read_text(encoding="utf-8"))
         except (OSError, UnicodeError):
             continue
-        if k not in {"ultra", "ultra-max"}:
+        if k not in {"ultra", "ultra-max", "super-ultra-mega-max"}:
             for dep in entry["optional_dependencies"]:
                 if not re.search(r"(?<![a-z0-9-])" + re.escape(dep) + r"(?![a-z0-9-])", body, re.I):
                     issue("V20", "optional dependency not mentioned in canonical skill: " + dep, k)

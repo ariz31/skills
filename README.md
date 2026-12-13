@@ -26,6 +26,7 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Animate](skills/visualization/animation/animate/SKILL.md): phase-based animations and simulations with deterministic playback, minimal fullscreen UI and a 95/100 audit; conditionally composes with Delegate and 3D. Commands: `@animate`, `/animate`.
 
 - [Ultra](skills/orchestration/ultra/SKILL.md): top-level multi-skill execution, 5-8 adaptive workers and 2 reserved independent auditors per phase, cap separation and drift-safe cold-start verification. Commands: `@ultra`, `/ultra`.
+- [Super-Ultra-Mega-Max](skills/orchestration/super-ultra-mega-max/SKILL.md): explicitly authorized continuous improvement, adaptive Delegate/Max/Ultra passes, 10-minute post-completion one-offs, verified milestones and scoped writes within host limits. Commands: `@super-ultra-mega-max`, `/super-ultra-mega-max`, `$super-ultra-mega-max`.
 - [Ultra-Max](skills/orchestration/ultra-max/SKILL.md): explicit local-first multi-pass campaign, uninterrupted five passes with each continuation 10 minutes after the preceding pass completes by default, 5-8 adaptive workers and 2 reserved independent auditors per pass, Pass-3-only independent 10/10 early stop and final external-write approval. Commands: `@ultra-max`, `/ultra-max`, `$ultra-max`.
 - [Max](skills/orchestration/max/SKILL.md): two coordinated Delegate cycles, 4-7 adaptive workers, 2 reserved independent auditors, holistic 10/10 goal audit and bounded remediation. Commands: `@max`, `/max`.
 - [MSDeck](skills/artifact-production/presentations/msdeck/SKILL.md): minimalist interactive 16:9 HTML learning presentations with step navigation, simulations and zoomable media. Commands: `@msdeck`, `/msdeck`.
@@ -58,7 +59,7 @@ The repository is not an automatically installed plugin. The assistant must have
 
 - [Concise](skills/orchestration/concise/SKILL.md): sticky ultra-terse chat replies with one-turn detail expansion; preserves full deliverable depth. Commands: `@concise`, `/concise`, `$concise`.
 
-Codex invokes all 31 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+Codex invokes all 32 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -80,7 +81,7 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 v1.12.0 introduces adaptive orchestration, upfront auditor reservations, separate turn/session caps, static-first two-stage audits, and the bundled compact MCQ PDF template. Ultra-Max requires at least five planned passes, with early success only after three full passes and an independent 10/10 Pass-3 audit.
 
-The registry contains 31 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 32 active skills in 24 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 
@@ -94,6 +95,10 @@ Ultra-Max → Max / Delegate / Compact / selected domain skills
           → up to five local passes (10-minute post-completion one-off interval, configurable)
           → independent Pass-3 early stop or final pass
           → explicit approval before external promotion
+
+Super-Ultra-Mega-Max → adaptive Delegate / Max / Ultra
+                    → 10-minute post-completion one-off loop, no score-based early stop
+                    → verified milestones, scoped authorized writes, pause/stop controls
 
 Fast → Bypass Gate (single-shot for self-contained single files <= ~1,000 lines)
      → OR single-wave 4-10 token-balanced workers (disk-first programmatic stitch)
