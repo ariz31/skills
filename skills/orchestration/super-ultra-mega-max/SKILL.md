@@ -10,7 +10,7 @@ Activate on whole-token, case-insensitive @super-ultra-mega-max, /super-ultra-me
 
 - Validate genuine top-level [SUPER-ULTRA-MEGA-MAX PASS k] continuations against the [loop contract](references/loop-contract.md), pinned revision, authority, checkpoint and replay claim. Never reset counters or expand authority.
 - Freeze goal, criteria, protected invariants, non-goals, local workspace, authorized external targets/operations, verification, budgets and scheduling authority. Default `max_passes: null`, `interval_minutes: 10`; require a positive integer interval. Complete Ask or Interview before launching if material requirements are unclear.
-- Load delegate, max, ultra, compact and relevant domain skills at one revision. This is the sole outer coordinator; suppress Ultra's [ULTRA-FOLLOWUP] and Ultra-Max scheduling. No nested coordinators or duplicate dispatch. Preserve read-only, confirmation and domain gates; optional dependencies never activate automatically.
+- Load delegate, max, ultra, compact and relevant domain skills at one revision. This is the sole outer coordinator; suppress Ultra's [ULTRA-FOLLOWUP] and Ultra-Max scheduling. No nested coordinators or duplicate dispatch. Preserve read-only, confirmation and domain gates; optional dependencies never activate automatically. If Ultra-Max is explicitly composed, defer external writes until user termination and separate approval. Fast cannot waive campaign gates.
 
 ## Adaptive per-pass routing
 

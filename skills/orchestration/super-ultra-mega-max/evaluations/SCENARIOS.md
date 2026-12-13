@@ -24,3 +24,7 @@ These are behavioral scenarios, not executed host tests.
 | Stage 1 failure or regression | Block Stage 2/promotion; remediate or revert before advancing. |
 | Revoked authorization, pending confirmation or stricter read-only skill | No unauthorized write/schedule; pause or defer safely. |
 | Altered checkpoint/packet or changed candidate | Reject invalid binding, audit drift and reconcile before continuing. |
+| Explicit composition with Ultra-Max | One continuous coordinator, no nested scheduling; retain Ultra-Max local-only and final separate external-write approval. |
+| Explicit composition with Fast | Retain audited campaign or explicitly exit before switching; no gate-waived verified milestone. |
+| Crash after CLAIMED, before completion | Reconcile existing execution and external ledger; no blind replay or successor reservation. |
+| Manual packet without reliable atomic claim | Read-only verification or separately authorized isolated local work only; no external writes or schedules. |

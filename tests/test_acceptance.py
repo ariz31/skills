@@ -785,7 +785,12 @@ class AcceptanceTests(unittest.TestCase):
         self.assertLessEqual(len(body.split()), 750)
         for token in ("max_passes", "interval_minutes", "SELF-REVIEW", "STOPPED_BY_USER", "PAUSED", "NOT SCHEDULED", "external_write_ledger"):
             self.assertIn(token, body)
-        for token in ('"max_passes": null', '"interval_minutes": 10', "canonical packet digest", "STOPPED_BY_USER", "PAUSED", "PARTIAL_DEFERRED", "TEMP_ALL_BLOCKED", "external_write_ledger"):
+        router = (ROOT / "ROUTER.md").read_text(encoding="utf-8")
+        self.assertIn("10 minutes after prior completion by default", router)
+        self.assertNotIn("90 minutes after prior completion", router)
+        self.assertNotIn("30-minute follow-up inside the campaign", router)
+        self.assertIn("never run a gate-waived pass as verified", router)
+        for token in ('"max_passes": null', '"interval_minutes": 10', "canonical packet digest", "STOPPED_BY_USER", "PAUSED", "PARTIAL_DEFERRED", "TEMP_ALL_BLOCKED", "external_write_ledger", "compare-and-set", "no external writes or scheduler calls", "approve them separately"):
             self.assertIn(token, contract)
         for platform in ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable"):
             with tempfile.TemporaryDirectory() as td:
