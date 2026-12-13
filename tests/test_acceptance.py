@@ -799,7 +799,7 @@ class AcceptanceTests(unittest.TestCase):
                     self.assertTrue(any(n.endswith("references/loop-contract.md") for n in archive.namelist()))
 
     def test_window_steering_contracts(self):
-        for key, version in (("ultra", "1.2.1"), ("ultra-max", "1.1.1"), ("super-ultra-mega-max", "1.0.2")):
+        for key, version in (("ultra", "1.2.1"), ("ultra-max", "1.1.1"), ("super-ultra-mega-max", "1.0.3")):
             with self.subTest(skill=key):
                 entry = self.skills[key]
                 self.assertEqual(entry["version"], version)
@@ -809,6 +809,17 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertIn("window steering", body)
                 for token in ("monotonic steering_revision", "immutable completed checkpoint", "atomically captures", "after claim", "original due time and task ID", "manual handoff", "cancellation/revocation", "invalidate only affected evidence"):
                     self.assertIn(token, contract)
+        summ = self.skills["super-ultra-mega-max"]
+        summ_contract = (ROOT / summ["references"][0]).read_text(encoding="utf-8")
+        for token in ("GOAL_DRIFT", "strictly preempt", "Pre-Pass Steering Sweep", "DEFERRED_OVERFLOW", "USER_PREEMPT", "effective requirements digest", "original external-write purpose", "immutable canonical packet", "after claim", "prior deferral", "PASS k+2", "original due time and task ID", "conditional updates", "historical evidence", "stricter frozen-goal"):
+            self.assertIn(token, summ_contract)
+        summ_gemini = (ROOT / summ["adapters"]["gemini-task"]).read_text(encoding="utf-8")
+        for token in ("schedules:update_one_off", "Pre-Pass Steering Sweep", "outside the immutable canonical packet", "conditional update", "Ephemeral disk"):
+            self.assertIn(token, summ_gemini)
+        for key in ("ultra", "ultra-max"):
+            other = (ROOT / self.skills[key]["references"][0]).read_text(encoding="utf-8")
+            self.assertNotIn("GOAL_DRIFT", other)
+            self.assertNotIn("DEFERRED_OVERFLOW", other)
         android = self.skills["android"]
         self.assertEqual(android["version"], "1.0.1")
         contract = (ROOT / android["references"][0]).read_text(encoding="utf-8")

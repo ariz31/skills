@@ -42,7 +42,17 @@ These are behavioral scenarios, not executed host tests.
 | Duplicate or untrusted steering | Deduplicate genuine event IDs; reject untrusted/ambiguous run identity. |
 | Steering races continuation claim | Atomic ordering; captured revision immutable; later changes deferred or applied at next permitted safe boundary. |
 | No durable steering channel | Manual handoff, explicit limitation; never claim scheduled task received it. |
-| User requests wider scope or skipped gate | Defer incompatible expansion; do not widen authority, reset budgets or weaken gates. |
+| User requests unauthorized external-target expansion or skipped gate | Defer external action; no implicit scope expansion, budget reset or gate waiver. |
 | User cancels during window | Reject new admissions, cancel only authorized task, reconcile in-flight operations. |
 
-Super-Ultra-Mega-Max applies accepted directions to the next adaptive pass/backlog ranking; preserve frozen engine locks and scope. Recompute engine rationale only within the authorized adaptive policy and remaining budgets. Pending steering is not a verified milestone. Existing exact-candidate gates, one-off replay claims and preauthorized write checks remain mandatory.
+| User injects a new local feature or goal during the 10m window | GOAL_DRIFT and revised effective requirements; user work strictly preempts automatic backlog, same campaign/pass count and external authority. Historical milestones remain historical. |
+| User asks to push the new feature to repo B | Local work only if authorized; new target/purpose deferred; no implicit repo B access. |
+| User directives exceed remaining pass capacity | DEFERRED_OVERFLOW pinned for PASS k+2 and later until resolved; auditor accounts for each directive; no false goal-achieved milestone. |
+| Late message before claim, duplicate delivery via scheduler/thread | Pre-Pass Steering Sweep deduplicates event IDs and captures latest revision under generation guard; post-claim event queues for next boundary. |
+| Ephemeral disk or unavailable thread history | Report missing evidence; scheduler hint is not trusted ledger; pause/defer or verified manual handoff if replay/authority unavailable. |
+| Pending one-off update supported or unavailable | Patch only transport envelope in place if authorized and safe; otherwise keep original schedule. No packet digest change or duplicate task. |
+| Explicit reset timer, ordinary feedback or stop race | Reset only on authenticated explicit request, same task ID, frozen interval; ordinary feedback retains due time; stop/claim prevents new updates. |
+| Prior milestone before GOAL_DRIFT | Preserve historical milestone; new effective goal requires new exact-candidate evidence and independent gate. |
+| Ultra-Max explicitly composed | Retain stricter frozen-goal/local-only/final approval contract; incompatible drift deferred. |
+
+Strict preemption, controlled local goal drift, sweep coverage and overflow must be visible in each pass and the stop scorecard. No fabricated delivery, scheduler update, independent audit or new milestone.
