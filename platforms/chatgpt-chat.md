@@ -9,4 +9,6 @@ Use the connected repository or supplied pinned skill files and the actual avail
 
 ## Chat-only workflow
 
+All canonical `chatgpt-*` skill IDs are reserved for this host. They are automatically excluded from native installation, portable packages, pack coverage and cross-host coordinator coverage. The registry must declare exactly `chatgpt-chat`; other-host execution is forbidden.
+
 `chatgpt-diff` (alias `pr-diffs`) retrieves exact GitHub pull-request diffs through the connected GitHub app, then creates and verifies a single downloadable ZIP in the ephemeral file runtime. Default scope is all open PRs including drafts. Use lossless transfer of full structured results, never snippets or model-reconstructed diffs. Only the user manually hands off the ZIP to Gemini; do not upload it automatically. If direct file transfer is unavailable, use a user-authorized private temporary staging route or report the blocker. This skill cannot run in ChatGPT Work or any other host.
