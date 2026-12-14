@@ -2731,31 +2731,31 @@
     },
     {
       "id": "TRG-232",
-      "category": "alias",
+      "category": "explicit_command",
       "prompt": "@persist",
       "expected_mode": "execute",
       "expected_skills": [
-        "chatgpt-persist"
+        "persist"
       ],
       "forbidden_skills": []
     },
     {
       "id": "TRG-233",
-      "category": "alias",
+      "category": "explicit_command",
       "prompt": "/persist",
       "expected_mode": "execute",
       "expected_skills": [
-        "chatgpt-persist"
+        "persist"
       ],
       "forbidden_skills": []
     },
     {
       "id": "TRG-234",
-      "category": "alias",
+      "category": "explicit_command",
       "prompt": "$persist",
       "expected_mode": "execute",
       "expected_skills": [
-        "chatgpt-persist"
+        "persist"
       ],
       "forbidden_skills": []
     },
@@ -2766,7 +2766,7 @@
       "expected_mode": "clarify_first",
       "expected_skills": [
         "ask",
-        "chatgpt-persist"
+        "persist"
       ],
       "forbidden_skills": []
     },
@@ -2784,6 +2784,128 @@
       "id": "TRG-237",
       "category": "negative_non_trigger",
       "prompt": "What is @persist?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "chatgpt-persist",
+        "persist"
+      ]
+    },
+    {
+      "id": "TRG-238",
+      "category": "explicit_command",
+      "prompt": "@improve",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "improve"
+      ],
+      "forbidden_skills": [
+        "persist"
+      ]
+    },
+    {
+      "id": "TRG-239",
+      "category": "explicit_command",
+      "prompt": "/improve",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "improve"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-240",
+      "category": "explicit_command",
+      "prompt": "$improve",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "improve"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-241",
+      "category": "explicit_command",
+      "prompt": "@investigate",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "investigate"
+      ],
+      "forbidden_skills": [
+        "debug",
+        "review"
+      ]
+    },
+    {
+      "id": "TRG-242",
+      "category": "explicit_command",
+      "prompt": "/investigate",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "investigate"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-243",
+      "category": "explicit_command",
+      "prompt": "$investigate",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "investigate"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-244",
+      "category": "semantic_positive",
+      "prompt": "Investigate why this happened and what can be improved",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "investigate"
+      ],
+      "forbidden_skills": [
+        "debug",
+        "review"
+      ]
+    },
+    {
+      "id": "TRG-245",
+      "category": "negative_non_trigger",
+      "prompt": "Please improve this sentence",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "improve",
+        "persist"
+      ]
+    },
+    {
+      "id": "TRG-246",
+      "category": "negative_non_trigger",
+      "prompt": "Data should persist between sessions",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "persist"
+      ]
+    },
+    {
+      "id": "TRG-247",
+      "category": "explicit_command",
+      "prompt": "@debug reproduce and patch the bug",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "debug"
+      ],
+      "forbidden_skills": [
+        "investigate"
+      ]
+    },
+    {
+      "id": "TRG-248",
+      "category": "negative_non_trigger",
+      "prompt": "What is @chatgpt-persist?",
       "expected_mode": "ordinary_assistance",
       "expected_skills": [],
       "forbidden_skills": [
