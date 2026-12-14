@@ -36,6 +36,17 @@ class AcceptanceTests(unittest.TestCase):
                 registry_mutation(data)
             return validate(copyroot, data, trigger_file=copyroot / "evaluations/triggers.json")
 
+    def test_release_version_and_catalog(self):
+        # Release-wide metadata belongs here, not in historical skill regressions.
+        self.assertEqual(self.registry["version"], "1.17.0")
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertIn("## " + self.registry["version"] + "\n", changelog)
+        active = [s for s in self.registry["skills"] if s["status"] == "active"]
+        self.assertEqual(len(active), 40)
+        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 38)
+        self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
+                         {"chatgpt-diff", "chatgpt-persist"})
+
     def test_positive(self):
         result = self.validate_copy()
         self.assertEqual(result["status"], "pass", result)
@@ -406,7 +417,6 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("install ariz31/skills ultra-max", self.skills), ("install", expected))
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
-        self.assertEqual(self.registry["version"], "1.16.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 38)
         entry = self.skills["ultra-max"]
@@ -507,7 +517,6 @@ class AcceptanceTests(unittest.TestCase):
         )
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
-        self.assertEqual(self.registry["version"], "1.16.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 38)
         entry = self.skills["fast"]
@@ -629,7 +638,6 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(self.registry["version"], "1.16.0")
         self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 38)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 16)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
