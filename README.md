@@ -12,6 +12,7 @@ In any supported chat or work environment, say:
 
 The repository is not an automatically installed plugin. The assistant must have repository access (GitHub connector or web retrieval), or the user must provide the files. Invocation is a conversational convention, not a guarantee of execution or persistent installation.
 
+- [ChatGPT Persist](skills/orchestration/chatgpt-persist/SKILL.md): sticky conversation-scoped completion guard; recovers requirements, verifies actual results, continues authorized work, optionally schedules a bounded continuation, and reports truthfully. Commands: `@chatgpt-persist`, `/chatgpt-persist`, `@persist`, `/persist`. ChatGPT Chat only.
 - [ChatGPT Diff](skills/software-engineering/implementation/chatgpt-diff/SKILL.md): ChatGPT Chat-only raw PR diff ZIP export for manual Gemini analysis. Commands: `@chatgpt-diff`, `/chatgpt-diff`, `@pr-diffs`, `/pr-diffs`. Live invocation only; excluded from native distribution packs and unavailable on other hosts.
 - [Router](ROUTER.md): selection, composition, execution and fallback.
 - [Invariants](docs/INVARIANTS.md): shared execution, honesty, fallback and security rules.
