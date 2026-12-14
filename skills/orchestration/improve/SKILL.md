@@ -1,30 +1,29 @@
 ---
 name: improve
-description: 9.6/10 independent improvement and skill compliance. Use @improve.
+description: Unanimous >=9.6/10 fresh independent audits, capacity-safe remediation and continuation. Use @improve.
 ---
 
 # Improve
 
 ## Activation and scope
 
-Explicit @improve, /improve, or $improve only. Ordinary prose is not activation. Recover the user's current objective, accepted constraints, exact candidate and permitted actions; use ask for material unresolved intent. Apply the [auditor loop contract](references/auditor-loop-contract.md) in full. Build or locate the candidate within existing authority; do not modify read-only targets or make external writes without approval.
+Explicit @improve, /improve, or $improve only. Ordinary prose is not activation. Recover the user's current objective, accepted constraints, exact candidate and permitted actions; use ask for material unresolved intent. Apply the [auditor loop contract](references/auditor-loop-contract.md) in full. Build or locate the candidate within existing authority; never modify read-only targets or make external writes without approval.
 
 ## Audit and remediation
 
-- Freeze the exact candidate and fingerprint it. Record active skills and their mandatory gates. Reserve three fresh independent auditors before dispatch; give each only the candidate, goal, constraints, active skill contracts and its lens. No prior scores, findings, worker history, or orchestrator ledger.
-- Auditor A checks correctness, bugs, and completeness. Auditor B checks realism, craft, and usability. Auditor C checks acceptability, user intent, and every active skill requirement. Each returns a score out of 10, evidence, reproducible defects, and blockers.
-- Require every auditor to score at least 9.6/10, zero blockers, and verified compliance with all applicable gates. No averages, rounding upward, rubber stamps, or missing evidence. Any active-skill compliance violation fails regardless of scores.
-- Retire all three auditors after their reports. Deduplicate defects, repair authorized gaps, verify changed artifacts, then launch three different zero-context auditors for the new fingerprint. Never send follow-up requests to retired auditors.
-- Repeat until unanimous acceptance, cancellation, terminal blocker, or execution limits. Without independent workers, run three distinct sequential SELF-REVIEW lenses, report zero independent auditors, and never certify unanimous independent acceptance. Stop repeated unchanged failures; do not invent further execution.
+- Before every wave, including after fixes, run a fast local pre-check against the exact candidate: applicable syntax/build, offline CDN/network, viewport overlap, console/runtime errors and prior defect regressions. Target 60-90 seconds; fix failures locally within authority and recheck before dispatch. For non-runtime artifacts use applicable schema, links and requirements checks. Record PASS, FAIL, or unavailable checks and evidence; never certify unexecuted mandatory gates. Bound repeated pre-check failures.
+- Freeze and fingerprint the candidate; record active skill contracts and mandatory gates. Check actual free worker headroom once before dispatch (Gemini Task nominal cap 10, respect actual lower limits). With >=3 slots spawn three; with two use 2 + 1 stagger; with one use 1 + 1 + 1, waiting for confirmed completion and capacity before each next batch. With zero slots, unknown headroom without safe admission, or any rejected spawn, checkpoint immediately, invalidate the partial wave and enter continuation. Do not poll or emit orphaned WAITING_FOR_SUBAGENTS; only await confirmed active current-wave workers on the normal successful dispatch path.
+- Reserve three fresh independent auditors per complete wave. Give each only the immutable candidate, goal, constraints, active skill contracts and its lens. No prior scores, findings, worker history or private ledger. A checks correctness, bugs and completeness; B realism, craft and usability; C acceptability, user intent and active-skill compliance. Require each score >=9.6/10, zero blockers, and verified mandatory gates; no averaging, rounding up or missing evidence.
+- Retire all auditors after reports; never re-message or reuse them. Deduplicate defects, repair authorized gaps and repeat pre-check. Changed fingerprints require three fresh auditors. Without independent workers use three distinct sequential SELF-REVIEW lenses, independent count 0; no independent PASS.
 
 ## Continuation and composition
 
-Keep private state and steering per the contract. When the current session cannot continue, use one authorized one-off continuation five minutes after the pass if actual scheduler, durable state, replay protection and authority exist. Otherwise provide a manual handoff. Never claim background work or an invented task ID. Honor user cancellation, scope revisions and explicit caps. A default cap of three waves per invocation bounds local work; continuation retains the cumulative count and requires a finite authorized budget.
+After two failed complete waves in the current session, zero capacity or any spawn rejection, immediately checkpoint and trigger continuation five minutes after checkpoint/pass completion if actual scheduler, authorization, durable state, finite budget and replay protection exist. Do not start a third failed-wave cycle in that session. Deduplicate by task and continuation identity before creating one one-off; otherwise report NOT SCHEDULED and manual handoff. Preserve cumulative counts, steering and scope; reset only session-local counters on validated new session. Honor cancellation, hard blockers and total caps; stop repeated unchanged failures.
 
-If both persist and improve are selected, apply the stricter 10/10 threshold with skill compliance; one loop only. Existing ultra, ultra-max or super-ultra-mega-max coordinator owns scheduling and its caps, and retains its stricter gates and external-write boundaries. Do not create a second timer. Fast cannot silently waive rigorous gates; disclose conflict and retain this loop unless the user explicitly exits it. Ask precedes execution; compact may produce a handoff, not independent certification.
+Delegate may run authorized builder/fix workers only in this loop; its single auditor is non-terminal and never replaces any of the three. Retain applicable Delegate gates separately. If persist and improve compose, one loop uses the stricter >=9.8/10 gate with skill compliance. Ultra, Ultra-Max or Super-Ultra-Mega-Max retains outer scheduling, caps, stricter gates and external-write boundaries; hand off continuation to that owner without a second timer. Fast cannot silently waive rigor. Ask precedes execution; Compact may checkpoint.
 
 ## Delivery
 
-Report actual independent auditor count, exact candidate fingerprint, three scores, evidence, remaining defects, compliance and continuation status. Deliver the verified artifact or clearly labeled incomplete result.
+Report actual auditor count, fingerprint, each score, pre-check evidence, compliance, remaining defects and actual continuation status. Deliver verified artifact or clearly incomplete result.
 
 See [Gemini Task adapter](adapters/gemini-task.md), [Codex adapter](adapters/codex.md), [Antigravity adapter](adapters/antigravity.md), and [scenarios](evaluations/SCENARIOS.md).

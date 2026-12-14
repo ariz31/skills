@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -2886,18 +2886,18 @@
     {
       "id": "persist",
       "name": "Persist",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/persist/SKILL.md",
-      "description": "10/10 independent audit persistence loop. Use @persist.",
+      "description": "Unanimous >=9.8/10 fresh independent audits, capacity-safe remediation and continuation. Use @persist.",
       "triggers": [
         "@persist",
         "/persist",
         "$persist",
-        "iterate with fresh auditors until 10/10",
-        "unanimous 10/10 persistence loop"
+        "iterate with fresh auditors until 9.8/10",
+        "unanimous 9.8/10 persistence loop"
       ],
       "tags": [
         "orchestration",
@@ -2913,7 +2913,8 @@
       "required_dependencies": [],
       "optional_dependencies": [
         "ask",
-        "compact"
+        "compact",
+        "delegate"
       ],
       "capabilities": {
         "preferred": [
@@ -2923,7 +2924,7 @@
           "durable-state",
           "one-off-scheduling"
         ],
-        "fallback": "Three sequential SELF-REVIEW lenses, independent count 0; manual handoff when scheduling is unavailable."
+        "fallback": "Three sequential SELF-REVIEW lenses, independent count 0; capacity-aware dispatch and manual handoff when scheduling unavailable."
       },
       "platforms": [
         "gemini-chat",
@@ -2943,8 +2944,8 @@
       },
       "codex": {
         "display_name": "Persist",
-        "short_description": "Three fresh auditors; unanimous 10/10 gate",
-        "default_prompt": "Use $persist for fresh independent auditors and unanimous 10/10 acceptance.",
+        "short_description": "Three fresh auditors; unanimous >=9.8/10 gate",
+        "default_prompt": "Use $persist for three fresh independent auditors, unanimous >=9.8/10, local pre-checks and bounded continuation.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/persist/agents/openai.yaml"
       }
@@ -2952,12 +2953,12 @@
     {
       "id": "improve",
       "name": "Improve",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/improve/SKILL.md",
-      "description": "9.6/10 independent improvement and skill compliance. Use @improve.",
+      "description": "Unanimous >=9.6/10 fresh independent audits, capacity-safe remediation and continuation. Use @improve.",
       "triggers": [
         "@improve",
         "/improve",
@@ -2979,7 +2980,8 @@
       "required_dependencies": [],
       "optional_dependencies": [
         "ask",
-        "compact"
+        "compact",
+        "delegate"
       ],
       "capabilities": {
         "preferred": [
@@ -2989,7 +2991,7 @@
           "durable-state",
           "one-off-scheduling"
         ],
-        "fallback": "Three sequential SELF-REVIEW lenses, independent count 0; manual handoff when scheduling is unavailable."
+        "fallback": "Three sequential SELF-REVIEW lenses, independent count 0; capacity-aware dispatch and manual handoff when scheduling unavailable."
       },
       "platforms": [
         "gemini-chat",
@@ -3009,8 +3011,8 @@
       },
       "codex": {
         "display_name": "Improve",
-        "short_description": "Three fresh auditors; unanimous 9.6/10 gate",
-        "default_prompt": "Use $improve for fresh independent auditors and unanimous 9.6/10 acceptance.",
+        "short_description": "Three fresh auditors; unanimous >=9.6/10 gate",
+        "default_prompt": "Use $improve for three fresh independent auditors, unanimous >=9.6/10, local pre-checks and bounded continuation.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/improve/agents/openai.yaml"
       }
@@ -3418,11 +3420,13 @@
       ],
       "persist": [
         "ask",
-        "compact"
+        "compact",
+        "delegate"
       ],
       "improve": [
         "ask",
-        "compact"
+        "compact",
+        "delegate"
       ],
       "investigate": [
         "ask"

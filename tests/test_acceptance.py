@@ -875,7 +875,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertIn("investigate", self.registry["packs"]["dev"]["skills"])
         for coordinator in ("ultra", "ultra-max", "super-ultra-mega-max"):
             self.assertTrue({"persist", "improve", "investigate"} <= set(self.skills[coordinator]["optional_dependencies"]))
-        for key, threshold in (("persist", "10/10"), ("improve", "9.6/10")):
+        for key, threshold in (("persist", "9.8/10"), ("improve", "9.6/10")):
             body = (ROOT / self.skills[key]["path"]).read_text(encoding="utf-8")
             contract = (ROOT / self.skills[key]["references"][0]).read_text(encoding="utf-8")
             for phrase in (threshold, "SELF-REVIEW", "fresh", "five minutes"):
@@ -886,6 +886,39 @@ class AcceptanceTests(unittest.TestCase):
         body = (ROOT / self.skills["investigate"]["path"]).read_text(encoding="utf-8")
         for lens in ("What happened", "Why it happened", "Issues found", "What can be improved", "What-ifs"):
             self.assertIn(lens, body)
+
+    def test_persist_improve_hardening_contract(self):
+        router = (ROOT / "ROUTER.md").read_text(encoding="utf-8")
+        self.assertIn("its single auditor is non-terminal", router)
+        self.assertIn("two failed waves", router)
+        for key, threshold in (("persist", "9.8"), ("improve", "9.6")):
+            entry = self.skills[key]
+            body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+            contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+            self.assertEqual(entry["version"], "1.1.0")
+            self.assertIn("delegate", entry["optional_dependencies"])
+            self.assertIn("delegate", self.registry["policies"]["contextual_composition"][key])
+            self.assertLessEqual(len(body.split()), 650)
+            self.assertLessEqual(len(entry["codex"]["short_description"]), 64)
+            self.assertLessEqual(len(entry["description"]), 220)
+            self.assertIn(">=" + threshold + "/10", body)
+            self.assertIn("min(A, B, C) >= " + threshold, contract)
+            for phrase in ("fast local pre-check", "2 + 1", "1 + 1 + 1", "any rejected spawn", "WAITING_FOR_SUBAGENTS", "two failed complete waves", "five minutes", "Delegate", "non-terminal"):
+                self.assertIn(phrase, body)
+            for phrase in ("max_waves_per_session=2", "wave_count_total", "latest_precheck", "composition_mode", "confirmed_worker_ids", "retired_worker_ids", "continuation_id", "steering_ledger", "No nested timers", "invalidate", "replay", "non-terminal", "previously fixed defects"):
+                self.assertIn(phrase.lower(), contract.lower())
+            self.assertEqual(set(deterministic_route("@" + key + " @delegate", self.skills)[1]), {key, "delegate"})
+            for host, path in entry["adapters"].items():
+                adapter = (ROOT / path).read_text(encoding="utf-8")
+                for phrase in ("2 + 1", "WAITING_FOR_SUBAGENTS", "NOT SCHEDULED", "Delegate", "SELF-REVIEW"):
+                    self.assertIn(phrase, adapter)
+                if host == "gemini-task":
+                    for phrase in ("conversations:list", "only_return_subagents=true", "schedules:list", "schedules:create_one_off"):
+                        self.assertIn(phrase, adapter)
+            scenarios = (ROOT / entry["path"]).parent / "evaluations/SCENARIOS.md"
+            for phrase in ("Mid-wave rejection", "Inject offline CDN", "Second failed wave", "Existing matching pending continuation", "Delegate workers fix only"):
+                self.assertIn(phrase, scenarios.read_text(encoding="utf-8"))
+        self.assertEqual(set(deterministic_route("@persist @improve", self.skills)[1]), {"persist", "improve"})
 
     def test_chatgpt_persist_routing_and_namespace(self):
         key = "chatgpt-persist"

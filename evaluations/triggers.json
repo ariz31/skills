@@ -2921,6 +2921,45 @@
       "forbidden_skills": [
         "investigate"
       ]
+    },
+    {
+      "id": "TRG-250",
+      "category": "explicit_command",
+      "prompt": "@persist @delegate",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "persist",
+        "delegate"
+      ],
+      "forbidden_skills": [
+        "chatgpt-persist"
+      ]
+    },
+    {
+      "id": "TRG-251",
+      "category": "explicit_command",
+      "prompt": "@improve @delegate",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "improve",
+        "delegate"
+      ],
+      "forbidden_skills": [
+        "chatgpt-persist"
+      ]
+    },
+    {
+      "id": "TRG-252",
+      "category": "explicit_command",
+      "prompt": "@persist @improve",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "persist",
+        "improve"
+      ],
+      "forbidden_skills": [
+        "chatgpt-persist"
+      ]
     }
   ]
 }
