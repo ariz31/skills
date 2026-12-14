@@ -1,0 +1,6 @@
+interface:
+  display_name: "Architecture Walkthrough"
+  short_description: "Interactive architectural and landscape walkthroughs"
+  default_prompt: "Use $architecture-walkthrough to build an interactive architectural walkthrough."
+policy:
+  allow_implicit_invocation: true

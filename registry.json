@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1187,7 +1187,8 @@
         "fast",
         "concise",
         "super-ultra-mega-max",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "capabilities": {
         "preferred": [
@@ -2349,7 +2350,8 @@
         "fast",
         "concise",
         "super-ultra-mega-max",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "capabilities": {
         "preferred": [
@@ -2576,7 +2578,8 @@
         "ultra-max",
         "fast",
         "concise",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "capabilities": {
         "preferred": [
@@ -2688,6 +2691,87 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/software-engineering/implementation/android/agents/openai.yaml"
       }
+    },
+    {
+      "id": "architecture-walkthrough",
+      "name": "Architecture Walkthrough",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "3d-modeling",
+      "path": "skills/visualization/3d-modeling/architecture-walkthrough/SKILL.md",
+      "description": "Build interactive architectural and landscape Three.js walkthroughs with unified touch/keyboard controls, Pegman placement and a 95/100 audit. CAD/DXF only on explicit request.",
+      "triggers": [
+        "@architecture-walkthrough",
+        "/architecture-walkthrough",
+        "$architecture-walkthrough",
+        "architecture-walkthrough",
+        "interactive architectural walkthrough",
+        "3d architectural walkthrough",
+        "first-person house walkthrough",
+        "interactive landscape walkthrough",
+        "walkable architectural model"
+      ],
+      "tags": [
+        "architecture",
+        "landscape",
+        "threejs",
+        "webgl",
+        "walkthrough",
+        "first-person",
+        "touch",
+        "pegman"
+      ],
+      "outputs": [
+        "html",
+        "source-code"
+      ],
+      "required_dependencies": [
+        "3d"
+      ],
+      "optional_dependencies": [
+        "ask",
+        "cad",
+        "delegate",
+        "max"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "javascript-execution",
+          "browser-rendering",
+          "source-retrieval"
+        ],
+        "fallback": "Static review and verified Node behavior where possible; disclose unavailable visual/runtime evidence and do not certify essential unverified requirements."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/visualization/3d-modeling/architecture-walkthrough/references/scene-and-ui-protocol.md",
+        "skills/visualization/3d-modeling/architecture-walkthrough/references/walkthrough-input-contract.md",
+        "skills/visualization/3d-modeling/architecture-walkthrough/references/audit-protocol.md"
+      ],
+      "scripts": [
+        "skills/visualization/3d-modeling/architecture-walkthrough/scripts/verify_walkthrough_template.mjs"
+      ],
+      "adapters": {
+        "gemini-task": "skills/visualization/3d-modeling/architecture-walkthrough/adapters/gemini-task.md",
+        "antigravity": "skills/visualization/3d-modeling/architecture-walkthrough/adapters/antigravity.md",
+        "codex": "skills/visualization/3d-modeling/architecture-walkthrough/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Architecture Walkthrough",
+        "short_description": "Interactive architectural and landscape walkthroughs",
+        "default_prompt": "Use $architecture-walkthrough to build an interactive architectural walkthrough.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/3d-modeling/architecture-walkthrough/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -2721,7 +2805,8 @@
         "3d",
         "handout",
         "msdeck",
-        "cad"
+        "cad",
+        "architecture-walkthrough"
       ]
     },
     "dev": {
@@ -2766,7 +2851,8 @@
         "sim",
         "process",
         "count",
-        "mcq"
+        "mcq",
+        "architecture-walkthrough"
       ]
     }
   },
@@ -2881,7 +2967,8 @@
         "fast",
         "concise",
         "super-ultra-mega-max",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "interview": [
         "delegate",
@@ -2949,7 +3036,8 @@
         "fast",
         "concise",
         "super-ultra-mega-max",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "fast": [
         "delegate",
@@ -2983,7 +3071,8 @@
         "ultra-max",
         "fast",
         "concise",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "android": [
         "ask",
@@ -2996,6 +3085,12 @@
         "fast",
         "review",
         "debug"
+      ],
+      "architecture-walkthrough": [
+        "ask",
+        "cad",
+        "delegate",
+        "max"
       ]
     },
     "pack_exempt": []

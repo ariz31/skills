@@ -23,6 +23,7 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Plan](skills/orchestration/plan/SKILL.md): read-only ten-section implementation blueprints. Commands: `@plan`, `/plan`.
 - [Delegate](skills/orchestration/delegate/SKILL.md): 3-6 adaptive workers, 1 reserved independent auditor, strict 9/10 gate. Commands: `@delegate`, `/delegate`.
 - [3D](skills/visualization/3d-modeling/3d/SKILL.md): source-grounded interactive 3D models with a 95/100 technical quality gate. Commands: `@3d`, `/3d`, `@threejs-modeling`, `/threejs-modeling`.
+- [Architecture Walkthrough](skills/visualization/3d-modeling/architecture-walkthrough/SKILL.md): interactive walkable architecture and landscapes, CAD-free by default, 95/100 gate. Commands: `@architecture-walkthrough`, `/architecture-walkthrough`.
 - [Animate](skills/visualization/animation/animate/SKILL.md): phase-based animations and simulations with deterministic playback, minimal fullscreen UI and a 95/100 audit; conditionally composes with Delegate and 3D. Commands: `@animate`, `/animate`.
 
 - [Ultra](skills/orchestration/ultra/SKILL.md): top-level multi-skill execution, 5-8 adaptive workers and 2 reserved independent auditors per phase, cap separation and drift-safe cold-start verification. Commands: `@ultra`, `/ultra`.
@@ -60,7 +61,7 @@ The repository is not an automatically installed plugin. The assistant must have
 
 - [Concise](skills/orchestration/concise/SKILL.md): sticky ultra-terse chat replies with one-turn detail expansion; preserves full deliverable depth. Commands: `@concise`, `/concise`, `$concise`.
 
-Codex invokes all 33 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+Codex invokes all 34 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -80,9 +81,9 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
-v1.13.0 adds Android app/APK delivery and activates the software implementation subcategory. v1.12.0 introduced adaptive orchestration, upfront auditor reservations, separate turn/session caps, static-first two-stage audits, and the bundled compact MCQ PDF template. Ultra-Max requires at least five planned passes, with early success only after three full passes and an independent 10/10 Pass-3 audit.
+v1.14.0 adds Architecture Walkthrough and universal 3D Z-fighting prevention. v1.13.0 adds Android app/APK delivery and activates the software implementation subcategory. v1.12.0 introduced adaptive orchestration, upfront auditor reservations, separate turn/session caps, static-first two-stage audits, and the bundled compact MCQ PDF template. Ultra-Max requires at least five planned passes, with early success only after three full passes and an independent 10/10 Pass-3 audit.
 
-The registry contains 33 active skills in 25 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 34 active skills in 25 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 

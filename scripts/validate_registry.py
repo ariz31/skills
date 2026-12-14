@@ -320,8 +320,8 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 issue("V6","supporting file escapes skill directory",k,value)
         for value in s.get("scripts", []):
             target = check_path("V6", value, k)
-            if file and target and (not target.is_relative_to(file.parent / "scripts") or target.suffix != ".py"):
-                issue("V6","scripts must be Python files inside the skill scripts directory",k,value)
+            if file and target and (not target.is_relative_to(file.parent / "scripts") or target.suffix not in {".py", ".mjs"}):
+                issue("V6","scripts must be Python or ES module files inside the skill scripts directory",k,value)
         for platform in set(s["platforms"]) | set(s["adapters"]):
             if not isinstance(platform,str) or not ID.fullmatch(platform):
                 issue("V13","invalid platform key",k)
@@ -483,9 +483,10 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 registered_scripts.add(resolve_path(root, path))
             except (ValueError, OSError):
                 pass  # The registered-path validation has already reported this defect.
-    for py in (root / "skills").rglob("*.py"):
-        if py.resolve() not in registered_scripts:
-            issue("V12", "Python script outside registered skill scripts", path=py)
+    for suffix in ("*.py", "*.mjs"):
+        for script in (root / "skills").rglob(suffix):
+            if script.resolve() not in registered_scripts:
+                issue("V12", "Unregistered skill script", path=script)
     # Enforce active-catalog, host matrix, composition and local-link parity.
     active = {k for k, entry in skills.items() if entry.get("status") == "active"}
     for coord in ("ultra", "ultra-max", "super-ultra-mega-max"):

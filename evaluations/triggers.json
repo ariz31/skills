@@ -2543,6 +2543,77 @@
       "forbidden_skills": [
         "debug"
       ]
+    },
+    {
+      "id": "TRG-215",
+      "category": "explicit_command",
+      "prompt": "@architecture-walkthrough create a walkable courtyard",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "3d",
+        "architecture-walkthrough"
+      ],
+      "forbidden_skills": [
+        "cad"
+      ]
+    },
+    {
+      "id": "TRG-216",
+      "category": "explicit_command",
+      "prompt": "/architecture-walkthrough create a walkable interior",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "3d",
+        "architecture-walkthrough"
+      ],
+      "forbidden_skills": [
+        "cad"
+      ]
+    },
+    {
+      "id": "TRG-217",
+      "category": "semantic_positive",
+      "prompt": "Create an interactive first-person architectural walkthrough of my house",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "3d",
+        "architecture-walkthrough"
+      ],
+      "forbidden_skills": [
+        "cad"
+      ]
+    },
+    {
+      "id": "TRG-218",
+      "category": "composition",
+      "prompt": "@architecture-walkthrough @cad create a house walkthrough and DXF drawing",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "3d",
+        "architecture-walkthrough",
+        "cad"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-219",
+      "category": "negative_non_trigger",
+      "prompt": "Explain what an architectural walkthrough is",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "architecture-walkthrough"
+      ]
+    },
+    {
+      "id": "TRG-220",
+      "category": "negative_non_trigger",
+      "prompt": "Draw a static elevation of a house",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "architecture-walkthrough"
+      ]
     }
   ]
 }
