@@ -1197,7 +1197,8 @@
         "investigate",
         "minimalist-ui",
         "audio",
-        "intent"
+        "intent",
+        "promote"
       ],
       "capabilities": {
         "preferred": [
@@ -1973,7 +1974,7 @@
       "category": "orchestration",
       "subcategory": "planning",
       "path": "skills/orchestration/plan/SKILL.md",
-      "description": "Create a comprehensive read-only implementation blueprint with file-level changes, verification, risks, rollout and an execution handoff. Use @plan or /plan.",
+      "description": "Read-only technical implementation blueprints with verification, rollout and handoff.",
       "triggers": [
         "@plan",
         "/plan",
@@ -2366,7 +2367,8 @@
         "investigate",
         "minimalist-ui",
         "audio",
-        "intent"
+        "intent",
+        "promote"
       ],
       "capabilities": {
         "preferred": [
@@ -2600,7 +2602,8 @@
         "investigate",
         "minimalist-ui",
         "audio",
-        "intent"
+        "intent",
+        "promote"
       ],
       "capabilities": {
         "preferred": [
@@ -3289,6 +3292,69 @@
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/intent/agents/openai.yaml"
       }
+    },
+    {
+      "id": "promote",
+      "name": "Promote",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "planning",
+      "path": "skills/orchestration/promote/SKILL.md",
+      "description": "Plan read-only promotion of skills and workflows to ariz31/skills.",
+      "triggers": [
+        "@promote",
+        "/promote",
+        "$promote",
+        "promote this skill to ariz31/skills",
+        "promote a reusable workflow to ariz31/skills"
+      ],
+      "tags": [
+        "orchestration",
+        "planning",
+        "repository",
+        "promotion",
+        "read-only"
+      ],
+      "outputs": [
+        "markdown",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "plan",
+        "update",
+        "concise"
+      ],
+      "capabilities": {
+        "preferred": [
+          "repository-read",
+          "conversation-history",
+          "file-creation"
+        ],
+        "fallback": "Use supplied snapshots, mark live verification unavailable and deliver a provisional read-only plan."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {
+        "gemini-task": "skills/orchestration/promote/adapters/gemini-task.md",
+        "codex": "skills/orchestration/promote/adapters/codex.md",
+        "antigravity": "skills/orchestration/promote/adapters/antigravity.md"
+      },
+      "codex": {
+        "display_name": "Promote",
+        "short_description": "Plan read-only skill/workflow promotion to ariz31/skills",
+        "default_prompt": "Use $promote to identify reusable skills, inspect the live repository and open PRs, and deliver a read-only promotion blueprint.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/orchestration/promote/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -3311,7 +3377,8 @@
         "super-ultra-mega-max",
         "persist",
         "improve",
-        "intent"
+        "intent",
+        "promote"
       ]
     },
     "ce": {
@@ -3507,7 +3574,8 @@
         "investigate",
         "minimalist-ui",
         "audio",
-        "intent"
+        "intent",
+        "promote"
       ],
       "interview": [
         "delegate",
@@ -3582,7 +3650,8 @@
         "investigate",
         "minimalist-ui",
         "audio",
-        "intent"
+        "intent",
+        "promote"
       ],
       "fast": [
         "delegate",
@@ -3623,7 +3692,8 @@
         "investigate",
         "minimalist-ui",
         "audio",
-        "intent"
+        "intent",
+        "promote"
       ],
       "android": [
         "ask",
@@ -3682,6 +3752,11 @@
       "intent": [
         "ask",
         "interview"
+      ],
+      "promote": [
+        "plan",
+        "update",
+        "concise"
       ]
     },
     "pack_exempt": []

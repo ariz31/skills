@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Create a comprehensive read-only implementation blueprint with file-level changes, verification, risks, rollout and an execution handoff. Use @plan or /plan.
+description: Read-only technical implementation blueprints with verification, rollout and handoff.
 ---
 
 # Plan

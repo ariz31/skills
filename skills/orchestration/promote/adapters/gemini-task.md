@@ -1,0 +1,3 @@
+# Gemini Task adapter: Promote
+
+Use available read-only GitHub connector or authorized GET requests, for example `curl -fsS https://api.github.com/repos/ariz31/skills`, followed by the actual default branch's commit and pinned registry. Enumerate open PRs with state=open and pagination (follow Link headers or verified API continuation); inspect relevant heads and diffs. Never print credentials or use POST/PATCH/DELETE. If available, create only the requested Markdown plan in an authorized artifact directory and present via google:show_file/Canvas; otherwise return Markdown. Mark missing live evidence [UNVERIFIED - confirm locally]. No GitHub or local skill mutations.

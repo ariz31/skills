@@ -42,8 +42,8 @@ class AcceptanceTests(unittest.TestCase):
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## " + self.registry["version"] + "\n", changelog)
         active = [s for s in self.registry["skills"] if s["status"] == "active"]
-        self.assertEqual(len(active), 42)
-        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 40)
+        self.assertEqual(len(active), 43)
+        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 41)
         self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
                          {"chatgpt-diff", "chatgpt-persist"})
 
@@ -301,7 +301,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_pack_packaging_and_dependencies(self):
         args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
         report=subprocess.run(args,check=True,capture_output=True,text=True)
-        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast","concise","super-ultra-mega-max","persist","improve","intent"})
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast","concise","super-ultra-mega-max","persist","improve","intent","promote"})
         bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
         self.assertNotEqual(bad.returncode,0)
         self.assertIn("excluded required dependencies",bad.stderr)
@@ -418,7 +418,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 40)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 41)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"} - {k for k in active if is_chatgpt_only(self.skills[k])})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -518,7 +518,7 @@ class AcceptanceTests(unittest.TestCase):
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 40)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 41)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -638,8 +638,8 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 40)
-        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 17)
+        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 41)
+        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 18)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
         self.assertFalse(entry["codex"]["allow_implicit_invocation"])
@@ -965,6 +965,45 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertIn("zero chrome intersection", contract.lower())
         result = validate(ROOT, copy.deepcopy(self.registry))
         self.assertLessEqual(result["codex_catalog_chars"], 6400)
+
+    def test_promote_routing_contract_and_package(self):
+        entry = self.skills["promote"]
+        self.assertEqual(entry["version"], "1.0.0")
+        self.assertEqual(entry["subcategory"], "planning")
+        self.assertEqual(entry["required_dependencies"], [])
+        self.assertEqual(set(entry["optional_dependencies"]), {"plan", "update", "concise"})
+        self.assertIn("promote", self.registry["packs"]["core"]["skills"])
+        self.assertTrue(entry["codex"]["allow_implicit_invocation"])
+        self.assertLessEqual(len(entry["description"]), 220)
+        self.assertLessEqual(len(entry["codex"]["short_description"]), 64)
+        body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+        self.assertLessEqual(len(body.split()), 750)
+        self.assertNotIn("\u2013", body)
+        self.assertNotIn("\u2014", body)
+        for needle in ("read-only planning", "never mutate GitHub", "No commits, pushes, PR creation", "one or two targeted clarifying questions", "all open PRs including drafts with pagination", "rather than propose a duplicate", "[UNVERIFIED - confirm locally]", "ten-section structure", "copyable execution handoff", "separate authorized task", "No co-active builder"):
+            self.assertIn(needle, body)
+        for prefix in ("@", "/", "$"):
+            for host in entry["platforms"]:
+                self.assertEqual(deterministic_route(prefix + "promote", self.skills, platform=host), ("execute", ["promote"]))
+        self.assertEqual(deterministic_route("What is @promote?", self.skills), ("ordinary_assistance", []))
+        for prompt in ("promote my blog post on LinkedIn", "How do I get promoted at work?"):
+            self.assertEqual(deterministic_route(prompt, self.skills)[1], [])
+        self.assertEqual(set(deterministic_route("@promote @plan @update @concise", self.skills)[1]), {"promote", "plan", "update", "concise"})
+        for coordinator in ("ultra", "ultra-max", "super-ultra-mega-max"):
+            self.assertIn("promote", self.skills[coordinator]["optional_dependencies"])
+        for platform in ("gemini-task", "antigravity", "codex", "chatgpt-work", "portable"):
+            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as td:
+                subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"),
+                                "--skill", "promote", "--platform", platform, "--format", "dir",
+                                "--output-dir", td], cwd=ROOT, check=True, capture_output=True, text=True)
+                package = Path(td) / "promote"
+                manifest = json.loads((package / "PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["id"], "promote")
+                self.assertEqual(manifest["version"], "1.0.0")
+                self.assertEqual((package / "agents/openai.yaml").is_file(), platform in ("codex", "portable"))
+                self.assertNotIn("evaluations/SCENARIOS.md", manifest["files"])
+                for relative, digest in manifest["files"].items():
+                    self.assertEqual(digest, "sha256:" + hashlib.sha256((package / relative).read_bytes()).hexdigest())
 
     def test_audio_intent_routing_and_contracts(self):
         for key in ("audio", "intent"):

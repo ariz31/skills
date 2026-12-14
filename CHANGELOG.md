@@ -4,7 +4,8 @@
 
 - Audio v1.0.0: explicit opt-in natural 1.00x neural narration, phase-aligned offline MP3, procedural Web Audio SFX/ducking and real-time VP9/Opus or VP8/Opus export with Include Audio; retain Animate/3D/Sim gates.
 - Intent v1.0.0: explicit zero-question 3-5 line summary and approval pause, optional conversation-scoped sticky mode; defer to Ask/Interview, preserve authorization and coordinator contracts.
-- Integrate 42 active skills (40 portable, two ChatGPT Chat-only), registry, router, platform adapters, packs, trigger and acceptance coverage. No local skill sync or release tag implied.
+- Promote v1.0.0: read-only promotion of skills/workflows, live main and all-open-PR collision detection, canonical path/version and ten-section Markdown implementation blueprint. Never writes to the target repository or syncs local skills.
+- Integrate 43 active skills (41 portable, two ChatGPT Chat-only), registry, router, platform adapters, packs, trigger and acceptance coverage. No local skill sync or release tag implied.
 
 ## 1.17.0
 

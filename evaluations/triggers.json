@@ -3192,6 +3192,79 @@
       "forbidden_skills": [
         "intent"
       ]
+    },
+    {
+      "id": "TRG-275",
+      "category": "explicit_command",
+      "prompt": "@promote",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "promote"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-276",
+      "category": "explicit_command",
+      "prompt": "/promote",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "promote"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-277",
+      "category": "explicit_command",
+      "prompt": "$promote",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "promote"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-278",
+      "category": "semantic_positive",
+      "prompt": "promote this skill to ariz31/skills",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "promote"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-279",
+      "category": "negative_non_trigger",
+      "prompt": "promote my blog post on LinkedIn",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "promote"
+      ]
+    },
+    {
+      "id": "TRG-280",
+      "category": "negative_non_trigger",
+      "prompt": "How do I get promoted at work?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "promote"
+      ]
+    },
+    {
+      "id": "TRG-281",
+      "category": "explicit_command",
+      "prompt": "@promote @plan @update @concise",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "promote",
+        "plan",
+        "update",
+        "concise"
+      ],
+      "forbidden_skills": []
     }
   ]
 }
