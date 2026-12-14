@@ -2618,7 +2618,7 @@
     {
       "id": "android",
       "name": "Android",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "status": "active",
       "category": "software-engineering",
       "subcategory": "implementation",
@@ -2677,7 +2677,8 @@
         "codex"
       ],
       "references": [
-        "skills/software-engineering/implementation/android/references/toolchain-and-audit-contract.md"
+        "skills/software-engineering/implementation/android/references/toolchain-and-audit-contract.md",
+        "skills/software-engineering/implementation/android/references/architecture-and-ui-patterns.md"
       ],
       "adapters": {
         "antigravity": "skills/software-engineering/implementation/android/adapters/antigravity.md",
