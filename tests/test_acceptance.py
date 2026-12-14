@@ -402,11 +402,11 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("install ariz31/skills ultra-max", self.skills), ("install", expected))
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
-        self.assertEqual(self.registry["version"], "1.14.1")
+        self.assertEqual(self.registry["version"], "1.15.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 34)
+        self.assertEqual(len(active), 35)
         entry = self.skills["ultra-max"]
-        self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"})
+        self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max", "chatgpt-chat"})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
         self.assertFalse(entry["codex"]["allow_implicit_invocation"])
         self.assertIn("ultra-max", self.skills["ultra"]["optional_dependencies"])
@@ -503,9 +503,9 @@ class AcceptanceTests(unittest.TestCase):
         )
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
-        self.assertEqual(self.registry["version"], "1.14.1")
+        self.assertEqual(self.registry["version"], "1.15.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 34)
+        self.assertEqual(len(active), 35)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -625,8 +625,8 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(self.registry["version"], "1.14.1")
-        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 34)
+        self.assertEqual(self.registry["version"], "1.15.0")
+        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 35)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 14)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
@@ -831,6 +831,22 @@ class AcceptanceTests(unittest.TestCase):
                     self.assertEqual(len(matches), 1)
                     self.assertEqual(archive.read(matches[0]), template.read_bytes())
 
+    def test_chatgpt_chat_only_pr_diff_handoff(self):
+        key = "chatgpt-chat"
+        entry = self.skills[key]
+        self.assertEqual(entry["platforms"], ["chatgpt-chat"])
+        self.assertNotIn("codex", entry)
+        for token in ("@chatgpt-chat", "/pr-diffs", "$pr-diffs"):
+            self.assertEqual(deterministic_route(token, self.skills, platform="chatgpt-chat"), ("execute", [key]))
+            for host in ("gemini-chat", "gemini-task", "chatgpt-work", "antigravity", "codex", "unknown"):
+                with self.assertRaises(ValueError):
+                    deterministic_route(token, self.skills, platform=host)
+        with self.assertRaises(ValueError):
+            deterministic_route("install ariz31/skills chatgpt-chat", self.skills, platform="chatgpt-chat")
+        for host in ("portable", "codex", "gemini-task", "chatgpt-work", "antigravity"):
+            result = subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", key, "--platform", host, "--dry-run"], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+
     def test_super_ultra_mega_max_routes_and_contract(self):
         key = "super-ultra-mega-max"
         expected = ["delegate", "max", "compact", "ultra", key]
@@ -840,7 +856,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("What is super-ultra-mega-max?", self.skills), ("execute", []))
         entry = self.skills[key]
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(set(entry["required_dependencies"] + entry["optional_dependencies"]), active - {key})
+        self.assertEqual(set(entry["required_dependencies"] + entry["optional_dependencies"]), active - {key, "chatgpt-chat"})
         self.assertIn(key, self.registry["packs"]["core"]["skills"])
         self.assertIn(key, self.registry["policies"]["explicit_only"])
         self.assertFalse(entry["codex"]["allow_implicit_invocation"])
@@ -920,7 +936,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(entry["required_dependencies"], [])
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         for coord in ("ultra", "ultra-max", "super-ultra-mega-max"):
-            self.assertEqual(set(self.skills[coord]["required_dependencies"] + self.skills[coord]["optional_dependencies"]), active - {coord})
+            self.assertEqual(set(self.skills[coord]["required_dependencies"] + self.skills[coord]["optional_dependencies"]), active - {coord, "chatgpt-chat"})
             self.assertIn(key, self.registry["policies"]["contextual_composition"][coord])
         body = (ROOT / entry["path"]).read_text(encoding="utf-8")
         reference = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
