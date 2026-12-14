@@ -34,3 +34,9 @@ These are test specifications, not executed platform test results.
 | Minimalist viewport and movable sidebar | Four-element startup; sole hamburger; 332px floating sidebar, four-column tools, drag/capture cleanup, viewport clamp, double-click/tap and keyboard reset, no scene gesture leakage. |
 | Pill-free masthead and live/export caption | No fill/border/box-shadow or Canvas2D pill; correct typography anatomy and adaptive halo on daylight/dark/mixed scenes; readable 16:9 and 9:16. |
 | Typography presets and slider | S/M/L/XL exact 0.85/1/1.18/1.35, slider 0.75–1.50 step 0.05; shared live state and export clamp formula, no clipping, restores state after export. |
+| Three.js texture bundle producer passes wrapper or invalid nested value | Freeze nested interface; reject malformed material slots, allow declared optional nulls, render actual scene without shader/runtime errors. |
+| Continuous torque ramp, fracture reveal and hollow-core morph | Reuse material/geometry identities, typed buffers and draw ranges; profile every active phase with at least 10 consecutive steps where possible; no repeated scene reconstruction. |
+| Hidden textured overlay becomes visible in later phase | Pre-warm relevant shader variants; restore visibility on success/error and initial canonical state; measure first-entry latency. |
+| Paused scene with controls damping and hidden Mohr's circle panel | Dirty-flag rendering only when required, damping/seek invalidation works; hidden panel skips draws and redraws immediately on opening. |
+| Greek math labels and portrait 390×844 | Preserve symbol case and subscripts, no legend/telemetry overlap, touch-scrollable transient tools; retain minimalist shell and export parity. |
+| Syntax passes but browser phase profiling unavailable or over budget | Disclose limitation or fail performance requirement; no certified PASS without essential runtime evidence. |
