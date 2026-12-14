@@ -29,7 +29,7 @@ def checksum(root, files):
 
 def build(root, platform, version, revision, pack=None, *, registry):
     skills = {s["id"]: s for s in registry["skills"]}
-    selected = registry["packs"][pack]["skills"] if pack else [k for k,s in skills.items() if s["status"]=="active"]
+    selected = registry["packs"][pack]["skills"] if pack else [k for k,s in skills.items() if s["status"]=="active" and s["platforms"] != ["chatgpt-chat"]]
     stage_skills(ROOT, registry, dependency_order(skills, selected), platform=platform,
                  output_dir=root, layout="plugin", bundle_invariants=True, revision=revision)
     plugin_id = "ariz31-skills" + ("-" + pack if pack else "")
