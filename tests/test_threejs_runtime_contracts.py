@@ -61,7 +61,7 @@ assert.equal(resolveTexture({}, 'bumpMap'), null);
 assert.equal(resolveTexture(null, 'bumpMap'), null);
 assert.equal(resolveTexture({bumpMap: null}, 'bumpMap'), null);
 assert.equal(resolveTexture(tex, 'bumpMap', {allowDirect: true}), tex);
-assert.equal(resolveTexture(tex, 'bumpMap'), null);
+assert.throws(() => resolveTexture(tex, 'bumpMap'), TypeError);
 assert.throws(() => resolveTexture({}, 'bumpMap', {required: true}), TypeError);
 assert.throws(() => resolveTexture({bumpMap: {}}, 'bumpMap'), TypeError);
 assert.throws(() => resolveTexture({bumpMap: {isTexture: false}}, 'bumpMap'), TypeError);
