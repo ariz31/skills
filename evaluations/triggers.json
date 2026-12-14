@@ -3026,6 +3026,172 @@
       "forbidden_skills": [
         "chatgpt-persist"
       ]
+    },
+    {
+      "id": "TRG-259",
+      "category": "explicit_command",
+      "prompt": "@audio",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "audio"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-260",
+      "category": "explicit_command",
+      "prompt": "/audio",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "audio"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-261",
+      "category": "explicit_command",
+      "prompt": "$audio",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "audio"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-262",
+      "category": "explicit_command",
+      "prompt": "@intent",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "intent"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-263",
+      "category": "explicit_command",
+      "prompt": "/intent",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "intent"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-264",
+      "category": "explicit_command",
+      "prompt": "$intent",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "intent"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-265",
+      "category": "explicit_command",
+      "prompt": "@animate @audio",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "animate",
+        "audio"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-266",
+      "category": "explicit_command",
+      "prompt": "@3d @audio",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "3d",
+        "audio"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-267",
+      "category": "explicit_command",
+      "prompt": "@sim @audio",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "sim",
+        "audio"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-268",
+      "category": "explicit_command",
+      "prompt": "@intent @animate",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "intent",
+        "animate"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-269",
+      "category": "explicit_command",
+      "prompt": "@intent @ask",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "intent",
+        "ask"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-270",
+      "category": "explicit_command",
+      "prompt": "@intent @interview",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "intent",
+        "interview"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-271",
+      "category": "explicit_command",
+      "prompt": "@intent sticky",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "intent"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-272",
+      "category": "explicit_command",
+      "prompt": "@intent off",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "intent"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-273",
+      "category": "negative_non_trigger",
+      "prompt": "Explain audio compression",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "audio"
+      ]
+    },
+    {
+      "id": "TRG-274",
+      "category": "negative_non_trigger",
+      "prompt": "What is the intent of this design",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "intent"
+      ]
     }
   ]
 }

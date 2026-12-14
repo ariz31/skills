@@ -1,0 +1,6 @@
+interface:
+  display_name: "Intent"
+  short_description: "Zero-question intent summary and approval pause"
+  default_prompt: "Use $intent to summarize the intended goal, deliverable and assumptions, then pause for approval."
+policy:
+  allow_implicit_invocation: false

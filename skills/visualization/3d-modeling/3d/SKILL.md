@@ -37,4 +37,6 @@ Fix and recheck actual candidate. When composed under `max`, share its unified 3
 
 With Sim, consume verified numerical state; 3D owns geometry/camera, never a duplicate solver. With Structural, preserve member IDs and design dimensions.
 
+When explicitly selected, `audio` adds natural narration, procedural SFX and synchronized export without changing this skill's domain or verification gates.
+
 See [evaluation scenarios](evaluations/SCENARIOS.md).

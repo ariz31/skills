@@ -38,12 +38,12 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.17.0")
+        self.assertEqual(self.registry["version"], "1.18.0")
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## " + self.registry["version"] + "\n", changelog)
         active = [s for s in self.registry["skills"] if s["status"] == "active"]
-        self.assertEqual(len(active), 40)
-        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 38)
+        self.assertEqual(len(active), 42)
+        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 40)
         self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
                          {"chatgpt-diff", "chatgpt-persist"})
 
@@ -301,7 +301,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_pack_packaging_and_dependencies(self):
         args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
         report=subprocess.run(args,check=True,capture_output=True,text=True)
-        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast","concise","super-ultra-mega-max","persist","improve"})
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast","concise","super-ultra-mega-max","persist","improve","intent"})
         bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
         self.assertNotEqual(bad.returncode,0)
         self.assertIn("excluded required dependencies",bad.stderr)
@@ -418,7 +418,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 38)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 40)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"} - {k for k in active if is_chatgpt_only(self.skills[k])})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -518,7 +518,7 @@ class AcceptanceTests(unittest.TestCase):
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 38)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 40)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -638,8 +638,8 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 38)
-        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 16)
+        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 40)
+        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 17)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
         self.assertFalse(entry["codex"]["allow_implicit_invocation"])
@@ -965,6 +965,78 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertIn("zero chrome intersection", contract.lower())
         result = validate(ROOT, copy.deepcopy(self.registry))
         self.assertLessEqual(result["codex_catalog_chars"], 6400)
+
+    def test_audio_intent_routing_and_contracts(self):
+        for key in ("audio", "intent"):
+            entry = self.skills[key]
+            self.assertEqual(entry["version"], "1.0.0")
+            self.assertIn(key, self.registry["policies"]["explicit_only"])
+            self.assertFalse(entry["codex"]["allow_implicit_invocation"])
+            self.assertEqual(entry["required_dependencies"], [])
+            self.assertEqual(set(entry["adapters"]), {"gemini-task", "antigravity", "codex"})
+            body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+            self.assertLessEqual(len(body.split()), 650)
+            self.assertNotIn("\u2013", body)
+            self.assertNotIn("\u2014", body)
+            self.assertFalse(list((ROOT / entry["path"]).parent.rglob("*.mjs")))
+            for prefix in ("@", "/", "$"):
+                self.assertEqual(deterministic_route(prefix + key, self.skills), ("execute", [key]))
+                for host in entry["platforms"]:
+                    self.assertEqual(deterministic_route(prefix + key, self.skills, platform=host), ("execute", [key]))
+            self.assertEqual(deterministic_route("What is @" + key + "?", self.skills), ("ordinary_assistance", []))
+        for prompt in ("Explain audio compression", "What is the intent of this design"):
+            self.assertEqual(deterministic_route(prompt, self.skills)[1], [])
+        for domain in ("animate", "3d", "sim"):
+            self.assertIn("audio", self.skills[domain]["optional_dependencies"])
+            self.assertIn("audio", self.registry["policies"]["contextual_composition"][domain])
+            self.assertEqual(set(deterministic_route("@" + domain + " @audio", self.skills)[1]), {domain, "audio"})
+        self.assertEqual(set(self.skills["audio"]["optional_dependencies"]), {"animate", "3d", "sim", "fast", "delegate"})
+        self.assertEqual(set(self.skills["intent"]["optional_dependencies"]), {"ask", "interview"})
+        self.assertIn("intent", self.registry["packs"]["core"]["skills"])
+        for pack in ("teaching", "ce"):
+            self.assertIn("audio", self.registry["packs"][pack]["skills"])
+        for coordinator in ("ultra", "ultra-max", "super-ultra-mega-max"):
+            self.assertTrue({"audio", "intent"} <= set(self.skills[coordinator]["optional_dependencies"]))
+        self.assertEqual(deterministic_route("@intent @animate", self.skills), ("execute", ["intent", "animate"]))
+        for discovery in ("ask", "interview"):
+            mode, keys = deterministic_route("@intent @" + discovery, self.skills)
+            self.assertEqual(mode, "clarify_first")
+            self.assertEqual(set(keys), {"intent", discovery})
+        for command in ("@intent sticky", "@intent off"):
+            self.assertEqual(deterministic_route(command, self.skills), ("execute", ["intent"]))
+        audio = (ROOT / self.skills["audio"]["path"]).read_text(encoding="utf-8")
+        reference = (ROOT / self.skills["audio"]["references"][0]).read_text(encoding="utf-8")
+        for needle in ("1.00x", "no atempo", "base64", "ducking", "2.5x", "Include Audio", "vp9,opus", "vp8,opus", "wall-clock", "omit the audio track"):
+            self.assertIn(needle, audio)
+        for needle in ("ffmpeg", "ffprobe", "volumedetect", "createMediaStreamDestination", "captureStream", "MediaRecorder.isTypeSupported", "cold offline", "generation token"):
+            self.assertIn(needle, reference)
+        intent = (ROOT / self.skills["intent"]["path"]).read_text(encoding="utf-8")
+        for needle in ("3-5 concise lines", "Goal:", "Deliverable:", "Assumptions:", "Scope Guard:", "@intent sticky", "@intent off", "no question marks", "End the turn", "latest pending revision", "defer the entire preflight", "not separate external-write"):
+            self.assertIn(needle, intent)
+        router = (ROOT / "ROUTER.md").read_text(encoding="utf-8")
+        self.assertIn("Fast and other builders cannot bypass the explicit pause", router)
+        self.assertIn("no duplicate checkpoint", router)
+
+    def test_audio_intent_package_parity(self):
+        for platform in ("gemini-task", "antigravity", "codex", "chatgpt-work", "portable"):
+            for key in ("audio", "intent"):
+                with self.subTest(platform=platform, key=key), tempfile.TemporaryDirectory() as td:
+                    subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"),
+                                    "--skill", key, "--platform", platform, "--format", "dir",
+                                    "--output-dir", td], cwd=ROOT, check=True, capture_output=True, text=True)
+                    package = Path(td) / key
+                    manifest = json.loads((package / "PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
+                    self.assertEqual(manifest["id"], key)
+                    self.assertEqual(manifest["version"], "1.0.0")
+                    self.assertFalse(list(package.rglob("*.mjs")))
+                    self.assertEqual((package / "agents/openai.yaml").is_file(), platform in ("codex", "portable"))
+                    if platform in ("codex", "portable"):
+                        self.assertFalse(manifest["allow_implicit_invocation"])
+                    if key == "audio":
+                        self.assertTrue((package / "references/audio-pipeline-and-export.md").is_file())
+                    self.assertNotIn("evaluations/SCENARIOS.md", manifest["files"])
+                    for relative, digest in manifest["files"].items():
+                        self.assertEqual(digest, "sha256:" + hashlib.sha256((package / relative).read_bytes()).hexdigest())
 
     def test_chatgpt_persist_routing_and_namespace(self):
         key = "chatgpt-persist"

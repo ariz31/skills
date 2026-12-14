@@ -5,9 +5,9 @@ Categories and subcategories organize the library; they are not executable instr
 | Category | Active Subcategories (Implemented Skills) | Planned / Reserved Subcategories (Not Implemented) |
 |---|---|---|
 | `core` | `discovery` (`interview`) | — |
-| `orchestration` | `delegation` (`delegate`), `planning` (`ask`, `plan`), `execution` (`max`, `ultra`, `ultra-max`, `super-ultra-mega-max`, `update`, `fast`, `concise`), `session-handoff` (`compact`), `scheduling` (`good-morning`) | — |
+| `orchestration` | `delegation` (`delegate`), `planning` (`ask`, `plan`, `intent`), `execution` (`max`, `ultra`, `ultra-max`, `super-ultra-mega-max`, `update`, `fast`, `concise`), `session-handoff` (`compact`), `scheduling` (`good-morning`) | — |
 | `civil-engineering` | `construction-management` (`estimate`), `structural` (`structural`) | `geotechnical`, `hydraulics`, `surveying`, `transportation`, `materials-testing`, `environmental` |
-| `visualization` | `3d-modeling` (`3d`, `architecture-walkthrough`), `animation` (`animate`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`), `cad` (`cad`) | — |
+| `visualization` | `3d-modeling` (`3d`, `architecture-walkthrough`), `animation` (`animate`, `audio`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`), `cad` (`cad`) | — |
 | `artifact-production` | `presentations` (`msdeck`) | `html`, `documents`, `spreadsheets`, `pdf` |
 | `quality-assurance` | `artifact-audit` (`review`), `technical-audit` (`live-browser-qa`) , `code-audit` (`pr-audit`) | `remediation` |
 | `education` | `instructional-materials` (`handout`), `assessment` (`mcq`, `zip-present`) | `curriculum`, `pedagogy` |

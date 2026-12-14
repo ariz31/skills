@@ -38,4 +38,6 @@ Shell owns stage/navigation/global fullscreen/focus; Animate owns local timeline
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
+When explicitly selected, `audio` adds natural narration, procedural SFX and synchronized export without changing this skill's domain or verification gates.
+
 See [evaluation scenarios](evaluations/SCENARIOS.md).
