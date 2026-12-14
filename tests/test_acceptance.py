@@ -406,7 +406,7 @@ class AcceptanceTests(unittest.TestCase):
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         self.assertEqual(len(active), 35)
         entry = self.skills["ultra-max"]
-        self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max", "chatgpt-chat"})
+        self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max", "chatgpt-diff"})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
         self.assertFalse(entry["codex"]["allow_implicit_invocation"])
         self.assertIn("ultra-max", self.skills["ultra"]["optional_dependencies"])
@@ -831,25 +831,25 @@ class AcceptanceTests(unittest.TestCase):
                     self.assertEqual(len(matches), 1)
                     self.assertEqual(archive.read(matches[0]), template.read_bytes())
 
-    def test_chatgpt_chat_only_pr_diff_handoff(self):
-        key = "chatgpt-chat"
+    def test_chatgpt_diff_only_pr_diff_handoff(self):
+        key = "chatgpt-diff"
         entry = self.skills[key]
         self.assertEqual(entry["platforms"], ["chatgpt-chat"])
         self.assertNotIn("codex", entry)
-        for token in ("@chatgpt-chat", "/pr-diffs", "$pr-diffs"):
+        for token in ("@chatgpt-diff", "/pr-diffs", "$pr-diffs"):
             self.assertEqual(deterministic_route(token, self.skills, platform="chatgpt-chat"), ("execute", [key]))
             for host in ("gemini-chat", "gemini-task", "chatgpt-work", "antigravity", "codex", "unknown"):
                 with self.assertRaises(ValueError):
                     deterministic_route(token, self.skills, platform=host)
         with self.assertRaises(ValueError):
-            deterministic_route("install ariz31/skills chatgpt-chat", self.skills, platform="chatgpt-chat")
+            deterministic_route("install ariz31/skills chatgpt-diff", self.skills, platform="chatgpt-chat")
         for host in ("portable", "codex", "gemini-task", "chatgpt-work", "antigravity"):
             result = subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", key, "--platform", host, "--dry-run"], capture_output=True)
             self.assertNotEqual(result.returncode, 0)
 
-    def test_chatgpt_chat_diff_zip_byte_integrity(self):
+    def test_chatgpt_diff_diff_zip_byte_integrity(self):
         import hashlib
-        helper = ROOT / self.skills["chatgpt-chat"]["scripts"][0]
+        helper = ROOT / self.skills["chatgpt-diff"]["scripts"][0]
         diff = "diff --git a/x b/x\n--- a/x\n+++ b/x\n@@ -1 +1 @@\n-old\n+Unicode: café  "
         record = {"number": 17, "diff": diff, "sha256": hashlib.sha256(diff.encode("utf-8")).hexdigest()}
         with tempfile.TemporaryDirectory() as td:
@@ -889,7 +889,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("What is super-ultra-mega-max?", self.skills), ("execute", []))
         entry = self.skills[key]
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(set(entry["required_dependencies"] + entry["optional_dependencies"]), active - {key, "chatgpt-chat"})
+        self.assertEqual(set(entry["required_dependencies"] + entry["optional_dependencies"]), active - {key, "chatgpt-diff"})
         self.assertIn(key, self.registry["packs"]["core"]["skills"])
         self.assertIn(key, self.registry["policies"]["explicit_only"])
         self.assertFalse(entry["codex"]["allow_implicit_invocation"])
@@ -969,7 +969,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(entry["required_dependencies"], [])
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         for coord in ("ultra", "ultra-max", "super-ultra-mega-max"):
-            self.assertEqual(set(self.skills[coord]["required_dependencies"] + self.skills[coord]["optional_dependencies"]), active - {coord, "chatgpt-chat"})
+            self.assertEqual(set(self.skills[coord]["required_dependencies"] + self.skills[coord]["optional_dependencies"]), active - {coord, "chatgpt-diff"})
             self.assertIn(key, self.registry["policies"]["contextual_composition"][coord])
         body = (ROOT / entry["path"]).read_text(encoding="utf-8")
         reference = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
