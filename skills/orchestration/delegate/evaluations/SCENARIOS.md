@@ -19,3 +19,4 @@ These are evaluation specifications, not executed test results.
 - A smaller turn limit uses bounded waves; reserved auditor slots and cumulative caps remain intact.
 - Exhausted cumulative capacity cannot reset on a new turn or retry; report the gap without filler or invented independence.
 - Stage 1 failure blocks Stage 2; after remediation recheck affected gates on the exact candidate. Prohibited or unavailable essential runtime evidence remains unverified.
+| Parallel texture producer and geometry consumer | Freeze exact versioned nested interface, types, nullability, ownership, fixtures and integration owner before dispatch; reject wrapper/slot mismatch and execute authorized integration verification. |
