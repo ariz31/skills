@@ -1,6 +1,6 @@
 interface:
   display_name: "Improve"
-  short_description: "Three fresh auditors; unanimous >=9.6/10 gate"
-  default_prompt: "Use $improve for three fresh independent auditors, unanimous >=9.6/10, local pre-checks and bounded continuation."
+  short_description: "Three fresh auditors; unanimous >=9.4/10 gate"
+  default_prompt: "Use $improve for three fresh independent auditors, unanimous >=9.4/10, local pre-checks and bounded continuation."
 policy:
   allow_implicit_invocation: false

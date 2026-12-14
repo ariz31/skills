@@ -2,8 +2,6 @@
 
 ## 1.17.0
 
-- Harden portable Persist and Improve to v1.1.0. Persist defaults to unanimous >=9.8/10; Improve remains >=9.6/10. Existing stricter authorized gates remain in force.
-- Add fast local pre-checks and capacity-aware fresh auditor dispatch, including 2 + 1 and 1 + 1 + 1 staggering and rejected-spawn recovery.
-- Trigger an authorized, idempotent five-minute continuation after two failed waves or admission failure, with manual handoff when unsupported.
-- Preserve Delegate's separate applicable gates while preventing its single auditor from substituting for the final three; retain outer coordinator intervals and ChatGPT-only namespace isolation.
-- Add trigger and contract regression coverage. Live host smoke verification is separate from repository CI.
+- Persist and Improve v1.1.0: unanimous >=9.7/10 and >=9.4/10, capacity-aware dispatch, pre-checks, bounded two-failure continuation, schema v2 three-hop cap, plateau/oscillation/external blocker escalation, seven phase composition rules and single scheduler.
+- Minimalist UI v1.0.0: opt-in interactive web overlay, five guardrails, four viewport DOM verification, >=95/100 and zero hard vetoes, Stage 1 hook when explicitly composed.
+- Preserve required builder/domain gates, existing stricter authorized thresholds, namespace isolation and campaign intervals. No local install or live host certification implied.

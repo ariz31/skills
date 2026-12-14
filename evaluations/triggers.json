@@ -2960,6 +2960,72 @@
       "forbidden_skills": [
         "chatgpt-persist"
       ]
+    },
+    {
+      "id": "TRG-253",
+      "category": "explicit_command",
+      "prompt": "@minimalist-ui",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "minimalist-ui"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-254",
+      "category": "explicit_command",
+      "prompt": "/minimalist-ui",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "minimalist-ui"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-255",
+      "category": "explicit_command",
+      "prompt": "$minimalist-ui",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "minimalist-ui"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-256",
+      "category": "negative_non_trigger",
+      "prompt": "Make it minimal",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "minimalist-ui"
+      ]
+    },
+    {
+      "id": "TRG-257",
+      "category": "explicit_command",
+      "prompt": "@persist @minimalist-ui",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "persist",
+        "minimalist-ui"
+      ],
+      "forbidden_skills": [
+        "chatgpt-persist"
+      ]
+    },
+    {
+      "id": "TRG-258",
+      "category": "explicit_command",
+      "prompt": "@improve @minimalist-ui",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "improve",
+        "minimalist-ui"
+      ],
+      "forbidden_skills": [
+        "chatgpt-persist"
+      ]
     }
   ]
 }

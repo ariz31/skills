@@ -65,7 +65,7 @@ The repository is not an automatically installed plugin. The assistant must have
 
 - [Concise](skills/orchestration/concise/SKILL.md): sticky ultra-terse chat replies with one-turn detail expansion; preserves full deliverable depth. Commands: `@concise`, `/concise`, `$concise`.
 
-Codex invokes all 37 portable active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+Codex invokes all 38 portable active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -85,16 +85,17 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
-v1.17.0 hardens Persist and Improve (both v1.1.0): capacity-aware fresh auditors, mandatory local pre-check, continuation after two failed waves or admission failure, and Delegate worker-only precedence. The portable Persist default is now >=9.8/10; Improve remains >=9.6/10. Existing stricter user gates and outer coordinator intervals are preserved.
+v1.17.0 hardens Persist and Improve (both v1.1.0): unanimous >=9.7/10 and >=9.4/10, capacity-safe fresh auditors, two-failure continuation, three-hop and plateau/oscillation/external-blocker circuit breakers, and seven composition cases. Minimalist UI v1.0.0 adds an explicit-only accessible responsive overlay with a >=95/100 DOM gate. Existing stricter authorized gates and campaign intervals are preserved.
 
 v1.14.1 also upgrades Android to v1.1.0 with reusable minimalist UI, centralized Okabe-Ito high-contrast accessibility, pure Kotlin JVM tests, pooled rendering/audio, verified packaging and rolling release retention. v1.14.1 hardens Three.js runtime animation and multi-agent interface contracts (Animate v1.4.1, 3D v2.3.2, Delegate v1.2.1): validated texture slots, reusable hot-loop resources, shader pre-warming, idle draw gating, scientific label/mobile hygiene, phase-by-phase runtime evidence, coupled kinematics/contact, spatial mass conservation and deterministic load response. v1.14.0 adds Architecture Walkthrough and universal 3D Z-fighting prevention; Animate v1.4.0 standardizes a minimalist movable sidebar, pill-free editorial captions, adjustable typography and Video Export Studio, while 3D v2.3.1 adds anti-spike wheel zoom and complete enclosed interiors with auto-cutaway. v1.13.0 adds Android app/APK delivery and activates the software implementation subcategory. v1.12.0 introduced adaptive orchestration, upfront auditor reservations, separate turn/session caps, static-first two-stage audits, and the bundled compact MCQ PDF template. Ultra-Max requires at least five planned passes, with early success only after three full passes and an independent 10/10 Pass-3 audit.
 
-The registry contains 39 active skills (37 portable and two ChatGPT Chat-only) in 25 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 40 active skills (38 portable and two ChatGPT Chat-only) in 26 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 
-- [Persist](skills/orchestration/persist/SKILL.md): explicit unanimous >=9.8/10 fresh three-auditor loop, local pre-check, capacity-aware dispatch and bounded authorized five-minute continuation after two failures or spawn rejection.
-- [Improve](skills/orchestration/improve/SKILL.md): explicit unanimous >=9.6/10 fresh three-auditor loop with mandatory skill compliance, local pre-check, capacity-aware dispatch and bounded authorized continuation.
+- [Persist](skills/orchestration/persist/SKILL.md): explicit unanimous >=9.7/10 fresh three-auditor loop, local pre-check, capacity-aware dispatch and bounded authorized five-minute continuation after two failures or spawn rejection.
+- [Improve](skills/orchestration/improve/SKILL.md): explicit unanimous >=9.4/10 fresh three-auditor loop with mandatory skill compliance, local pre-check, capacity-aware dispatch and bounded authorized continuation.
+- [Minimalist UI](skills/artifact-production/html/minimalist-ui/SKILL.md): opt-in movable sidebar, editorial type scale, removable legend, dual themes, mobile drawer and >=95/100 zero-overlap DOM gate; use @minimalist-ui.
 - [Investigate](skills/quality-assurance/investigate/SKILL.md): read-only five-lens causal investigation, concise first and evidence expansion on request.
 
 Use `@persist` for the portable audit loop and `@chatgpt-persist` for the separate sticky ChatGPT Chat completion guard. The two are not aliases.

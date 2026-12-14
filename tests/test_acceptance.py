@@ -408,7 +408,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
         self.assertEqual(self.registry["version"], "1.16.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 37)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 38)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"} - {k for k in active if is_chatgpt_only(self.skills[k])})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -509,7 +509,7 @@ class AcceptanceTests(unittest.TestCase):
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
         self.assertEqual(self.registry["version"], "1.16.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 37)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 38)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -630,7 +630,7 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
         self.assertEqual(self.registry["version"], "1.16.0")
-        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 37)
+        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 38)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 16)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
@@ -875,7 +875,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertIn("investigate", self.registry["packs"]["dev"]["skills"])
         for coordinator in ("ultra", "ultra-max", "super-ultra-mega-max"):
             self.assertTrue({"persist", "improve", "investigate"} <= set(self.skills[coordinator]["optional_dependencies"]))
-        for key, threshold in (("persist", "9.8/10"), ("improve", "9.6/10")):
+        for key, threshold in (("persist", "9.7/10"), ("improve", "9.4/10")):
             body = (ROOT / self.skills[key]["path"]).read_text(encoding="utf-8")
             contract = (ROOT / self.skills[key]["references"][0]).read_text(encoding="utf-8")
             for phrase in (threshold, "SELF-REVIEW", "fresh", "five minutes"):
@@ -889,9 +889,9 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_persist_improve_hardening_contract(self):
         router = (ROOT / "ROUTER.md").read_text(encoding="utf-8")
-        self.assertIn("its single auditor is non-terminal", router)
+        self.assertIn("single auditor is non-terminal", router)
         self.assertIn("two failed waves", router)
-        for key, threshold in (("persist", "9.8"), ("improve", "9.6")):
+        for key, threshold in (("persist", "9.7"), ("improve", "9.4")):
             entry = self.skills[key]
             body = (ROOT / entry["path"]).read_text(encoding="utf-8")
             contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
@@ -919,6 +919,27 @@ class AcceptanceTests(unittest.TestCase):
             for phrase in ("Mid-wave rejection", "Inject offline CDN", "Second failed wave", "Existing matching pending continuation", "Delegate workers fix only"):
                 self.assertIn(phrase, scenarios.read_text(encoding="utf-8"))
         self.assertEqual(set(deterministic_route("@persist @improve", self.skills)[1]), {"persist", "improve"})
+
+    def test_minimalist_ui_and_bounded_composition(self):
+        entry = self.skills["minimalist-ui"]
+        self.assertIn("minimalist-ui", self.registry["policies"]["explicit_only"])
+        self.assertIn("minimalist-ui", self.registry["packs"]["dev"]["skills"])
+        self.assertFalse(entry["codex"]["allow_implicit_invocation"])
+        for prefix in ("@", "/", "$"):
+            self.assertEqual(deterministic_route(prefix + "minimalist-ui", self.skills), ("execute", ["minimalist-ui"]))
+        self.assertEqual(deterministic_route("Make it minimal", self.skills)[1], [])
+        body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+        self.assertLessEqual(len(body.split()), 740)
+        for phrase in ("95/100", "375x812", "768x1024", "1280x720", "1440x900", "--type-scale", "aria-pressed", "getBoundingClientRect()", "prefers-reduced-motion", "STATIC ONLY", "Stage 1"):
+            self.assertIn(phrase, body)
+        for key in ("persist", "improve"):
+            self.assertEqual(set(deterministic_route("@" + key + " @minimalist-ui", self.skills)[1]), {key, "minimalist-ui"})
+            skill = self.skills[key]
+            contract = (ROOT / skill["references"][0]).read_text(encoding="utf-8")
+            for phrase in ("schema_version=2", "max_continuation_hops=3", "no_improvement_waves", "best_artifact_path", "defect_history", "extension_ledger", "external/spec blocker", "Phase 1", "Phase 2", "Ultra-Max", "Super-Ultra-Mega-Max", "Fast", "at most two Delegate workers", "95/100"):
+                self.assertIn(phrase, contract)
+        for key in ("ultra", "ultra-max", "super-ultra-mega-max"):
+            self.assertIn("minimalist-ui", self.skills[key]["optional_dependencies"])
 
     def test_chatgpt_persist_routing_and_namespace(self):
         key = "chatgpt-persist"
