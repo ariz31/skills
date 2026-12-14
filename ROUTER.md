@@ -13,6 +13,8 @@ When the user invokes ariz31/skills, use this procedure for their current task. 
 
 ## ChatGPT Chat-only selection
 
+The canonical ID prefix `chatgpt-` is reserved for ChatGPT Chat-only skills. Every matching ID, current or future, must declare exactly `platforms: [chatgpt-chat]`; reject invalid metadata and refuse activation on any other or unknown host, including explicit commands and dependencies. These skills are automatically excluded from native installation, portable and host-specific distributions, pack coverage and cross-host coordinator coverage; no per-skill exemption entry is needed. They retain normal registry, dependency, safety and quality checks. Cross-platform skills must not depend on them.
+
 On ChatGPT Chat, route `@chatgpt-diff`, `/chatgpt-diff`, `$chatgpt-diff`, `@pr-diffs`, `/pr-diffs`, `$pr-diffs`, or a substantive request to export GitHub PR diffs for manual handoff to Gemini. This read-only workflow defaults to all currently open PRs, including drafts, and returns one verified ZIP of raw per-PR diffs only. It is not PR Audit or Review, does not dispatch workers or perform repository mutations, and does not upload to Gemini. Do not automatically select it for a request to review or merge PRs. Chat-only workflows are outside the cross-host coordinator catalog; a separately requested coordinator cannot bypass host, read-only or byte-integrity gates.
 
 ## Discovery selection
