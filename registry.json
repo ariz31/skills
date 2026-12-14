@@ -2775,18 +2775,18 @@
       }
     },
     {
-      "id": "chatgpt-chat",
-      "name": "ChatGPT Chat",
+      "id": "chatgpt-diff",
+      "name": "ChatGPT Diff",
       "version": "1.0.0",
       "status": "active",
       "category": "software-engineering",
       "subcategory": "implementation",
-      "path": "skills/software-engineering/implementation/chatgpt-chat/SKILL.md",
-      "description": "ChatGPT Chat only: retrieve complete raw GitHub PR diffs and verify one diff-only ZIP for manual Gemini handoff. Use @chatgpt-chat or @pr-diffs.",
+      "path": "skills/software-engineering/implementation/chatgpt-diff/SKILL.md",
+      "description": "ChatGPT Chat only: retrieve complete raw GitHub PR diffs and verify one diff-only ZIP for manual Gemini handoff. Use @chatgpt-diff or @pr-diffs.",
       "triggers": [
-        "@chatgpt-chat",
-        "/chatgpt-chat",
-        "$chatgpt-chat",
+        "@chatgpt-diff",
+        "/chatgpt-diff",
+        "$chatgpt-diff",
         "@pr-diffs",
         "/pr-diffs",
         "$pr-diffs",
@@ -2818,11 +2818,11 @@
         "chatgpt-chat"
       ],
       "references": [
-        "skills/software-engineering/implementation/chatgpt-chat/references/pr-diff-handoff.md"
+        "skills/software-engineering/implementation/chatgpt-diff/references/pr-diff-handoff.md"
       ],
       "adapters": {},
       "scripts": [
-        "skills/software-engineering/implementation/chatgpt-chat/scripts/package_pr_diffs.py"
+        "skills/software-engineering/implementation/chatgpt-diff/scripts/package_pr_diffs.py"
       ]
     }
   ],
@@ -2907,10 +2907,10 @@
         "architecture-walkthrough"
       ]
     },
-    "chatgpt-chat": {
+    "chatgpt-diff": {
       "description": "ChatGPT Chat-only export workflows",
       "skills": [
-        "chatgpt-chat"
+        "chatgpt-diff"
       ]
     }
   },
