@@ -335,8 +335,8 @@ class AcceptanceTests(unittest.TestCase):
     def test_v114_animate_and_3d_contracts(self):
         animate = self.skills["animate"]
         three_d = self.skills["3d"]
-        self.assertEqual(animate["version"], "1.4.0")
-        self.assertEqual(three_d["version"], "2.3.1")
+        self.assertEqual(animate["version"], "1.4.1")
+        self.assertEqual(three_d["version"], "2.3.2")
         animate_dir = (ROOT / animate["path"]).parent
         three_d_dir = (ROOT / three_d["path"]).parent
 
@@ -402,7 +402,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("install ariz31/skills ultra-max", self.skills), ("install", expected))
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
-        self.assertEqual(self.registry["version"], "1.14.0")
+        self.assertEqual(self.registry["version"], "1.14.1")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         self.assertEqual(len(active), 34)
         entry = self.skills["ultra-max"]
@@ -503,7 +503,7 @@ class AcceptanceTests(unittest.TestCase):
         )
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
-        self.assertEqual(self.registry["version"], "1.14.0")
+        self.assertEqual(self.registry["version"], "1.14.1")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         self.assertEqual(len(active), 34)
         entry = self.skills["fast"]
@@ -625,7 +625,7 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(self.registry["version"], "1.14.0")
+        self.assertEqual(self.registry["version"], "1.14.1")
         self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 34)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 14)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])

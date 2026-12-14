@@ -40,3 +40,27 @@ Use bounded finite frame dt; step=orbitZoomVel*min(1,dt*14). Consume step by sub
 ## Complete enclosed interiors and auto-cutaway
 
 For enclosed architectural rooms model the full perimeter (all four walls where rectangular), complete finished ceiling (coved where intended), openings/entry door and hardware, fixtures/furniture and visible relevant MEP/lighting; use source evidence or label illustrative assumptions, never invent concealed services. Build separate ceiling and designated cutaway-wall groups. setShellVisibility(showCeiling,showCutawayWall) is presentation-only: walkthrough and interior presets (2–6 when present) show both; preset 1 Cutaway/Iso hides them for inspection/Pegman placement; preserve other exterior/structural layers and explicit user choices. For irregular rooms apply the same complete boundary/selected cutaway principle. Keep canonical nominal geometry, measurement/BOM and collisions unchanged, including when render visibility is off. Pegman raycast uses explicit walkable floor targets/level and upward normals, never ceiling/roof/foyer wall. Verify interior 360° enclosure, ceiling lighting, correct cutaway restoration and valid floor drop; no cutaway-only model delivered as a complete room.
+
+## PBR texture contracts and shader pre-warming
+
+A material map, bumpMap, roughnessMap, normalMap or other texture slot must receive a compatible THREE.Texture (or null for an optional absent slot), never a texture bundle wrapper. Agree exact producer/consumer shapes, nested keys, nullability, ownership and disposal before parallel dispatch. Unwrap explicitly and check the selected value's isTexture, including nested values, not just the wrapper. For example:
+
+```js
+function resolveTexture(bundle, key, {required = false, allowDirect = false} = {}) {
+  if (bundle?.isTexture === true && !allowDirect) {
+    throw new TypeError(`Expected texture bundle for slot: ${key}`);
+  }
+  const value = bundle?.isTexture === true ? bundle : bundle?.[key];
+  if (value == null && !required) return null;
+  if (value?.isTexture !== true) {
+    throw new TypeError(`Invalid texture slot: ${key}`);
+  }
+  return value;
+}
+const bumpMap = resolveTexture(textures?.brushedTex, 'bumpMap');
+const roughnessMap = resolveTexture(textures?.brushedTex, 'roughnessMap');
+```
+
+Allow a direct texture only where the declared slot contract permits it; do not reuse a color map as roughness/bump by default. Validate map-specific color space, channel/UV availability and texture transform; fail required invalid bindings with clear diagnostics. Optional absent slots may be null, malformed non-null slots are errors. Bundle misuse can produce uvundefined shader diagnostics and matrix.elements TypeErrors at render time even when syntax checks pass.
+
+For multi-phase WebGL scenes pre-warm shader variants before playback where feasible. Snapshot visibility externally (e.g. Map keyed by object), temporarily enable the relevant hidden renderable objects and ancestors without changing intended lights/camera/layers, call renderer.compile(scene, camera) or supported awaited compileAsync, and restore all changed visibility in finally, even on failure. Compile distinct shader-defining material/light/texture variants needed by later phases; respect renderer/camera/layer configuration and memory budget. If some variants cannot be pre-warmed, measure first-entry latency and disclose the limitation. Restore canonical initial state and verify actual rendering; compile does not guarantee that all GPU uploads or pipeline costs disappear. Apply Animate's phase profiling for animated scenes.

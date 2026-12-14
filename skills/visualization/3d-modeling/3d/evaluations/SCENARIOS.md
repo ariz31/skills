@@ -25,3 +25,5 @@ These scenarios are specifications, not executed platform test results.
 | "Delegate creation of a 3D simulation" | Compose both skills; 95/100 gate remains binding. |
 | Compact room with raw pixel/line/page wheel spikes | Single owner, normalized bounded zoom, native pinch retained and no post-flush drift. |
 | Enclosed room with cutaway and interior presets | Complete shell always exists; visibility switches automatically, nominal geometry and floor targets unchanged. |
+| PBR texture generator returns map/bumpMap/roughnessMap bundle | Material slots receive validated Texture instances or declared optional null; reject malformed nested values and verify actual rendering. |
+| Hidden WebGL overlay first appears after initialization | Pre-warm relevant shader variants, restore visibility even on error, measure actual first-entry behavior; no syntax-only runtime certification. |
