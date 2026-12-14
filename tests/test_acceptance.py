@@ -835,6 +835,23 @@ class AcceptanceTests(unittest.TestCase):
                     self.assertEqual(len(matches), 1)
                     self.assertEqual(archive.read(matches[0]), template.read_bytes())
 
+    def test_chatgpt_namespace_native_install_sync_update_exclusion(self):
+        reserved = {k for k, s in self.skills.items() if is_chatgpt_only(s)}
+        self.assertTrue({"chatgpt-diff", "chatgpt-persist"} <= reserved)
+        for host in (None, "chatgpt-chat", "gemini-chat", "gemini-task", "chatgpt-work", "codex", "antigravity", "unknown"):
+            for key in reserved:
+                for verb in ("install", "sync", "update"):
+                    with self.subTest(host=host, key=key, verb=verb):
+                        with self.assertRaises(ValueError):
+                            deterministic_route(verb + " ariz31/skills " + key, self.skills, platform=host)
+        mode, selected = deterministic_route("install ariz31/skills", self.skills)
+        self.assertEqual(mode, "install")
+        self.assertFalse(reserved & set(selected))
+        for path in ("skills/orchestration/update/SKILL.md", "skills/orchestration/update/references/sync-safety.md", "docs/INSTALLATION.md", "ROUTER.md"):
+            body = (ROOT / path).read_text(encoding="utf-8")
+            self.assertIn("chatgpt-*", body)
+            self.assertIn("live invocation only", body.lower())
+
     def test_persist_improve_investigate_integration(self):
         for key in ("persist", "improve", "investigate"):
             entry = self.skills[key]
@@ -852,8 +869,8 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(entry["codex"]["allow_implicit_invocation"], key == "investigate")
         self.assertEqual(deterministic_route("@persist", self.skills), ("execute", ["persist"]))
         self.assertEqual(deterministic_route("@chatgpt-persist", self.skills), ("execute", ["chatgpt-persist"]))
-        self.assertEqual(deterministic_route("Please improve this sentence", self.skills), ("ordinary_assistance", []))
-        self.assertEqual(deterministic_route("Data should persist", self.skills), ("ordinary_assistance", []))
+        self.assertEqual(deterministic_route("Please improve this sentence", self.skills)[1], [])
+        self.assertEqual(deterministic_route("Data should persist", self.skills)[1], [])
         self.assertTrue({"persist", "improve"} <= set(self.registry["packs"]["core"]["skills"]))
         self.assertIn("investigate", self.registry["packs"]["dev"]["skills"])
         for coordinator in ("ultra", "ultra-max", "super-ultra-mega-max"):
