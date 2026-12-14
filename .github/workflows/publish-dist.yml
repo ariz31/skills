@@ -46,6 +46,7 @@ jobs:
             git merge-base --is-ancestor HEAD origin/main
           fi
           python3 scripts/validate_registry.py --strict --check-triggers
+          node --version
           python3 -m unittest discover -s tests -v
           python3 -m pytest -q tests/test_cad_audit.py tests/test_mcq_audit.py
           python3 examples/beam_benchmark.py > "$RUNNER_TEMP/beam-model.json"

@@ -1,6 +1,6 @@
 ---
 name: ultra-max
-description: Orchestrate an uninterrupted multi-pass scheduled ultra-rigor campaign (minimum 5 planned passes, default 10m interval) with 5-8 adaptive workers + 2 reserved independent auditor slots per pass, Pass-3-only independent 10/10 early stop, no mid-run prompts, and deferred external writes.
+description: Run an uninterrupted scheduled campaign: at least 5 planned passes, 10m default interval, 5-8 workers + 2 independent auditors/pass, Pass-3-only independent 10/10 early stop, no mid-run prompts, deferred external writes.
 ---
 
 # Ultra-Max

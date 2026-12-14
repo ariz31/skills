@@ -332,6 +332,53 @@ class AcceptanceTests(unittest.TestCase):
                         self.assertEqual(result.returncode, 0, f"{name}: {result.stdout}{result.stderr}")
                         self.assertIn("usage", result.stdout.lower(), f"{name}: missing CLI usage")
 
+    def test_v114_animate_and_3d_contracts(self):
+        animate = self.skills["animate"]
+        three_d = self.skills["3d"]
+        self.assertEqual(animate["version"], "1.4.0")
+        self.assertEqual(three_d["version"], "2.3.1")
+        animate_dir = (ROOT / animate["path"]).parent
+        three_d_dir = (ROOT / three_d["path"]).parent
+
+        def assert_tokens(path, tokens):
+            source = path.read_text(encoding="utf-8")
+            for token in tokens:
+                with self.subTest(path=path.relative_to(ROOT).as_posix(), token=token):
+                    self.assertIn(token, source)
+
+        assert_tokens(animate_dir / "SKILL.md", (
+            "full-bleed shell", "pill-free", "movable sidebar", "--type-scale", "Video Export Studio"))
+        assert_tokens(animate_dir / "references/presentation-ui.md", (
+            "#floating-title", "#btn-sidebar", "#playback-bar", "#step-caption-popup",
+            "#sidebar", "332", "0.85", "1.18", "1.35", "resetSidebarPosition()",
+            "stepsHidden=true", "legendVisible=false", "captionsEnabled=true",
+            "--type-scale", "pointer capture", "stopPropagation"))
+        assert_tokens(animate_dir / "references/rendering-performance.md", (
+            "sc = clamp((Math.min(w, h) / 1080) * typeScale, 0.52, 2.8)",
+            "preserveDrawingBuffer", "try/finally", "zero pill/background rectangle"))
+        assert_tokens(animate_dir / "references/audit-protocol.md", (
+            ">=95", "pill-free", "gesture isolation", "type-scale"))
+        auditor = three_d_dir / "scripts/zfighting_audit.py"
+        self.assertIn(auditor.relative_to(ROOT).as_posix(), three_d["scripts"])
+        self.assertTrue(auditor.is_file())
+        assert_tokens(three_d_dir / "SKILL.md", ("Z-fighting", "wheel zoom", "cutaway"))
+        assert_tokens(three_d_dir / "references/rendering-delivery.md", (
+            "orbitZoomVel", "setShellVisibility", "logarithmicDepthBuffer"))
+        assert_tokens(three_d_dir / "references/geometry-protocol.md", ("polygonOffset",))
+        for coordinator in ("ultra", "ultra-max", "super-ultra-mega-max"):
+            self.assertIn("architecture-walkthrough", self.skills[coordinator]["optional_dependencies"])
+            self.assertIn("architecture-walkthrough", self.registry["policies"]["contextual_composition"][coordinator])
+
+    def test_v114_registry_description_budgets(self):
+        for skill in self.skills.values():
+            if skill["status"] != "active":
+                continue
+            with self.subTest(skill=skill["id"]):
+                self.assertLessEqual(len(skill["description"]), 220)
+                codex = skill.get("codex", {})
+                if "short_description" in codex:
+                    self.assertLessEqual(len(codex["short_description"]), 64)
+
     def test_v140_new_skill_routes_and_packaging(self):
         ids=["process","zip-present","pr-audit","lit-review","manuscript","debug"]
         for key in ids:
