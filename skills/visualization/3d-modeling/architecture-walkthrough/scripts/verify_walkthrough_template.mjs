@@ -5,12 +5,26 @@ import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
-const path = process.argv[2];
-if (!path || process.argv.length !== 3) {
-  console.error('Usage: node verify_walkthrough_template.mjs <trusted-viewer.html>');
+const usage = 'Usage: node verify_walkthrough_template.mjs <trusted-viewer.html>';
+const args = process.argv.slice(2);
+if (args.length === 1 && ['--help', '-h'].includes(args[0])) {
+  console.log(usage + '\nRun 21 deterministic controller cases against a trusted local HTML file.\n' +
+    'Exit 0: all controller checks passed; 1: missing/invalid evidence or failed checks; 2: invalid invocation.\n' +
+    'Mock checks do not certify real browser rendering, event wiring, or hardware input.');
+  process.exit(0);
+}
+if (args.length !== 1 || args[0].startsWith('-')) {
+  console.error(usage);
   process.exit(2);
 }
-const bytes = readFileSync(path);
+const path = args[0];
+let bytes;
+try {
+  bytes = readFileSync(path);
+} catch (error) {
+  console.error('Cannot read trusted viewer: ' + (error.code || error.message));
+  process.exit(1);
+}
 const html = bytes.toString('utf8');
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
   .filter(m => /\bid\s*=\s*["']walkthrough-controller["']/i.test(m[1]));
@@ -21,7 +35,13 @@ if (scripts.length !== 1 || /\bsrc\s*=|\btype\s*=\s*["']module/i.test(scripts[0]
   console.error('Missing/ambiguous inline controller or required DOM IDs');
   process.exit(1);
 }
-const code = new vm.Script(scripts[0][2], {filename:'walkthrough-controller.js'});
+let code;
+try {
+  code = new vm.Script(scripts[0][2], {filename:'walkthrough-controller.js'});
+} catch (error) {
+  console.error('Invalid controller syntax: ' + error.message);
+  process.exit(1);
+}
 const vector = (x=0,y=0,z=0) => ({x,y,z,set(a,b,c){this.x=a;this.y=b;this.z=c;return this;},
   copy(v){return this.set(v.x,v.y,v.z);},clone(){return vector(this.x,this.y,this.z);}});
 const tests = [];

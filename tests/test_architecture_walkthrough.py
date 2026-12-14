@@ -14,13 +14,34 @@ class WalkthroughVerifierTests(unittest.TestCase):
         registry = json.loads((ROOT / "registry.json").read_text())
         skill = next(s for s in registry["skills"] if s["id"] == "architecture-walkthrough")
         script = ROOT / skill["scripts"][0]
-        subprocess.run(["node", "--check", str(script)], check=True, capture_output=True)
+        subprocess.run(["node", "--check", str(script)], check=True, capture_output=True, timeout=20)
+        for flag in ("--help", "-h"):
+            help_result = subprocess.run(["node", str(script), flag], capture_output=True, text=True, timeout=20)
+            self.assertEqual(help_result.returncode, 0, help_result.stderr)
+            self.assertIn("Usage:", help_result.stdout)
+            self.assertIn("21 deterministic", help_result.stdout)
+        for args in ([], ["--unknown"], ["--help", "extra"]):
+            invalid = subprocess.run(["node", str(script), *args], capture_output=True, text=True, timeout=20)
+            self.assertEqual(invalid.returncode, 2, invalid.stderr)
         with tempfile.TemporaryDirectory() as temp:
+            missing = subprocess.run(["node", str(script), str(Path(temp) / "absent.html")],
+                                     capture_output=True, text=True, timeout=20)
+            self.assertEqual(missing.returncode, 1)
+            self.assertIn("Cannot read trusted viewer", missing.stderr)
             html = Path(temp) / "missing.html"
             html.write_text("<html><body>No controller</body></html>")
             result = subprocess.run(["node", str(script), str(html)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 1)
             self.assertIn("Missing/ambiguous", result.stderr)
+            fixture = (ROOT / "tests/fixtures/walkthrough_controller.js").read_text()
+            ids = ("floating-overlay", "floating-title", "btn-walkthrough", "btn-sidebar",
+                   "pane-3d", "canvas-3d-wrap", "walk-joystick", "walk-joy-knob",
+                   "cam-presets-bar", "sidebar")
+            html.write_text("".join(f'<div id="{i}"></div>' for i in ids)
+                            + '<script id="walkthrough-controller">' + fixture + "\nconst = ;</script>")
+            malformed = subprocess.run(["node", str(script), str(html)], capture_output=True, text=True, timeout=20)
+            self.assertEqual(malformed.returncode, 1)
+            self.assertIn("Invalid controller syntax", malformed.stderr)
 
     def test_registered_m14_contract(self):
         registry = json.loads((ROOT / "registry.json").read_text())

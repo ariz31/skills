@@ -311,9 +311,26 @@ class AcceptanceTests(unittest.TestCase):
                         relative=Path(script).relative_to(Path(skill["path"]).parent).as_posix()
                         name=skill["id"]+"/"+relative
                         self.assertEqual(z.getinfo(name).external_attr>>16 & 0o777,0o755)
-                        self.assertEqual(manifest["files"][relative],"sha256:"+hashlib.sha256(z.read(name)).hexdigest())
-                        self.assertEqual((out/name).read_bytes(),(ROOT/script).read_bytes())
-                        subprocess.run([sys.executable,str(out/name),"--help"],check=True,capture_output=True)
+                        packaged = out / name
+                        raw = z.read(name)
+                        self.assertEqual(manifest["files"][relative],"sha256:"+hashlib.sha256(raw).hexdigest())
+                        self.assertEqual(packaged.read_bytes(), raw)
+                        self.assertEqual(raw, (ROOT / script).read_bytes())
+                        self.assertEqual(packaged.stat().st_mode & 0o777, 0o755)
+                        directory_manifest = json.loads((out / skill["id"] / "PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
+                        self.assertEqual(directory_manifest["files"][relative], manifest["files"][relative])
+                        if packaged.suffix == ".py":
+                            interpreter = sys.executable
+                        elif packaged.suffix == ".mjs":
+                            interpreter = shutil.which("node")
+                            self.assertIsNotNone(interpreter, "Node.js required for registered .mjs script verification")
+                            subprocess.run([interpreter, "--check", str(packaged)], check=True, capture_output=True, timeout=20)
+                        else:
+                            self.fail(f"Unsupported registered script extension: {packaged.suffix}")
+                        result = subprocess.run([interpreter, str(packaged), "--help"],
+                                                capture_output=True, text=True, timeout=20)
+                        self.assertEqual(result.returncode, 0, f"{name}: {result.stdout}{result.stderr}")
+                        self.assertIn("usage", result.stdout.lower(), f"{name}: missing CLI usage")
 
     def test_v140_new_skill_routes_and_packaging(self):
         ids=["process","zip-present","pr-audit","lit-review","manuscript","debug"]
