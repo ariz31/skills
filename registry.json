@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -2824,6 +2824,58 @@
       "scripts": [
         "skills/software-engineering/implementation/chatgpt-diff/scripts/package_pr_diffs.py"
       ]
+    },
+    {
+      "id": "chatgpt-persist",
+      "name": "ChatGPT Persist",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/chatgpt-persist/SKILL.md",
+      "description": "ChatGPT Chat only: sticky completion verification, context recovery and bounded authorized remediation, with optional scheduled continuation. Use @chatgpt-persist or @persist.",
+      "triggers": [
+        "@chatgpt-persist",
+        "/chatgpt-persist",
+        "$chatgpt-persist",
+        "@persist",
+        "/persist",
+        "$persist"
+      ],
+      "tags": [
+        "chatgpt-chat",
+        "completion",
+        "context-recovery",
+        "verification",
+        "remediation",
+        "continuation"
+      ],
+      "outputs": [
+        "markdown"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "compact"
+      ],
+      "capabilities": {
+        "preferred": [
+          "source-retrieval",
+          "artifact-verification",
+          "context-recovery"
+        ],
+        "fallback": "Continue verified in-scope work within the current turn; report missing context, blocked evidence or unavailable scheduling explicitly."
+      },
+      "platforms": [
+        "chatgpt-chat"
+      ],
+      "references": [
+        "skills/orchestration/chatgpt-persist/references/completion-contract.md"
+      ],
+      "adapters": {},
+      "scripts": [
+        "skills/orchestration/chatgpt-persist/scripts/check_completion.py"
+      ]
     }
   ],
   "packs": {
@@ -2920,7 +2972,8 @@
       "ultra-max",
       "fast",
       "concise",
-      "super-ultra-mega-max"
+      "super-ultra-mega-max",
+      "chatgpt-persist"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -3143,6 +3196,10 @@
         "cad",
         "delegate",
         "max"
+      ],
+      "chatgpt-persist": [
+        "ask",
+        "compact"
       ]
     },
     "pack_exempt": []
