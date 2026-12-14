@@ -2906,12 +2906,6 @@
         "mcq",
         "architecture-walkthrough"
       ]
-    },
-    "chatgpt-diff": {
-      "description": "ChatGPT Chat-only export workflows",
-      "skills": [
-        "chatgpt-diff"
-      ]
     }
   },
   "policies": {
@@ -3151,6 +3145,8 @@
         "max"
       ]
     },
-    "pack_exempt": []
+    "pack_exempt": [
+      "chatgpt-diff"
+    ]
   }
 }
