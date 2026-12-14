@@ -2614,6 +2614,90 @@
       "forbidden_skills": [
         "architecture-walkthrough"
       ]
+    },
+    {
+      "id": "TRG-221",
+      "category": "explicit_command",
+      "prompt": "@chatgpt-diff ariz31/FlowMap",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-diff"
+      ],
+      "forbidden_skills": [
+        "pr-audit"
+      ]
+    },
+    {
+      "id": "TRG-222",
+      "category": "explicit_command",
+      "prompt": "/chatgpt-diff ariz31/FlowMap",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-diff"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-223",
+      "category": "explicit_command",
+      "prompt": "$chatgpt-diff ariz31/FlowMap",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-diff"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-224",
+      "category": "alias",
+      "prompt": "@pr-diffs ariz31/FlowMap",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-diff"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-225",
+      "category": "alias",
+      "prompt": "/pr-diffs ariz31/FlowMap",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-diff"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-226",
+      "category": "alias",
+      "prompt": "$pr-diffs ariz31/FlowMap",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-diff"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-227",
+      "category": "negative_non_trigger",
+      "prompt": "Explain what a git diff is",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "chatgpt-diff"
+      ]
+    },
+    {
+      "id": "TRG-228",
+      "category": "semantic_positive",
+      "prompt": "Export all open PR diffs for manual Gemini handoff",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-diff"
+      ],
+      "forbidden_skills": [
+        "pr-audit"
+      ]
     }
   ]
 }
