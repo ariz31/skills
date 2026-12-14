@@ -6,3 +6,7 @@ Use the connected repository or supplied pinned skill files and the actual avail
 - Run packaged helpers in an available ephemeral interpreter using authorized inputs. Deliver exact generated files or source; disclose missing optional dependencies.
 - Without independent workers, use bounded sequential passes labeled SELF-REVIEW. Without browser rendering, use STATIC-CHECKED (RUNTIME UNVERIFIED).
 - Use manual Ultra handoff unless a separately authorized durable scheduling capability is actually exposed.
+
+## Chat-only workflow
+
+`chatgpt-chat` (alias `pr-diffs`) retrieves exact GitHub pull-request diffs through the connected GitHub app, then creates and verifies a single downloadable ZIP in the ephemeral file runtime. Default scope is all open PRs including drafts. Use lossless transfer of full structured results, never snippets or model-reconstructed diffs. Only the user manually hands off the ZIP to Gemini; do not upload it automatically. If direct file transfer is unavailable, use a user-authorized private temporary staging route or report the blocker. This skill cannot run in ChatGPT Work or any other host.
