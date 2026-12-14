@@ -301,6 +301,10 @@ class AcceptanceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             for skill in self.skills.values():
                 if not skill.get("scripts"): continue
+                if skill["platforms"] == ["chatgpt-chat"]:
+                    for script in skill["scripts"]:
+                        self.assertTrue((ROOT / script).is_file())
+                    continue  # Live-only scripts are tested directly, never distributed.
                 out=Path(td)/skill["id"]
                 args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--skill",skill["id"],"--output-dir",str(out)]
                 subprocess.run(args,check=True,capture_output=True)
@@ -836,6 +840,8 @@ class AcceptanceTests(unittest.TestCase):
         entry = self.skills[key]
         self.assertEqual(entry["platforms"], ["chatgpt-chat"])
         self.assertNotIn("codex", entry)
+        self.assertIn(key, self.registry["policies"]["pack_exempt"])
+        self.assertFalse(any(key in p["skills"] for p in self.registry["packs"].values()))
         for token in ("@chatgpt-diff", "/pr-diffs", "$pr-diffs"):
             self.assertEqual(deterministic_route(token, self.skills, platform="chatgpt-chat"), ("execute", [key]))
             for host in ("gemini-chat", "gemini-task", "chatgpt-work", "antigravity", "codex", "unknown"):
