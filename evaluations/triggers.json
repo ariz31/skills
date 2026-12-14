@@ -2698,6 +2698,97 @@
       "forbidden_skills": [
         "pr-audit"
       ]
+    },
+    {
+      "id": "TRG-229",
+      "category": "explicit_command",
+      "prompt": "@chatgpt-persist",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-persist"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-230",
+      "category": "explicit_command",
+      "prompt": "/chatgpt-persist continue the current task",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-persist"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-231",
+      "category": "explicit_command",
+      "prompt": "$chatgpt-persist",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-persist"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-232",
+      "category": "alias",
+      "prompt": "@persist",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-persist"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-233",
+      "category": "alias",
+      "prompt": "/persist",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-persist"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-234",
+      "category": "alias",
+      "prompt": "$persist",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-persist"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-235",
+      "category": "explicit_command",
+      "prompt": "@ask @persist clarify the remaining requirements",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask",
+        "chatgpt-persist"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-236",
+      "category": "negative_non_trigger",
+      "prompt": "What does persist mean in a database?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "chatgpt-persist"
+      ]
+    },
+    {
+      "id": "TRG-237",
+      "category": "negative_non_trigger",
+      "prompt": "What is @persist?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "chatgpt-persist"
+      ]
     }
   ]
 }
