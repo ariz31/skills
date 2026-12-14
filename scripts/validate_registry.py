@@ -157,11 +157,16 @@ def alias_map(skills):
     return aliases
 
 
+def is_chatgpt_only(skill):
+    """Reserved chatgpt-* IDs are live ChatGPT Chat skills, even if misconfigured."""
+    return skill.get("id", "").startswith("chatgpt-") or skill.get("platforms") == ["chatgpt-chat"]
+
+
 def deterministic_route(prompt, skills, platform=None):
     # The default is a host-neutral syntax test; actual runtime must identify its host.
     def enforce_host(targets):
         if platform is not None:
-            unsupported = [k for k in targets if platform not in skills[k]['platforms']]
+            unsupported = [k for k in targets if platform not in skills[k]['platforms'] or (is_chatgpt_only(skills[k]) and platform != 'chatgpt-chat')]
             if unsupported:
                 raise ValueError('unsupported skill platform: ' + ', '.join(unsupported))
         return targets
@@ -176,12 +181,12 @@ def deterministic_route(prompt, skills, platform=None):
                     raise ValueError("unknown skill or alias: " + token)
             targets = [aliases[token] for token in tokens]
         elif mode == "install":
-            targets = [k for k,s in skills.items() if s["status"] == "active" and s["platforms"] != ["chatgpt-chat"]]
+            targets = [k for k,s in skills.items() if s["status"] == "active" and not is_chatgpt_only(s)]
         else:
             # Sync/update without IDs require a runtime inventory, not a guessed selection.
             targets = []
         resolved = enforce_host(dependency_order(skills, targets))
-        if any(skills[k]['platforms'] == ['chatgpt-chat'] for k in resolved):
+        if any(is_chatgpt_only(skills[k]) for k in resolved):
             raise ValueError('ChatGPT Chat-only skills use live invocation, not native installation')
         return mode, resolved
     explicit = []
@@ -286,6 +291,10 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
             if not string_list(s.get(f)):
                 issue("V2","invalid string list: " + f,k)
                 s[f] = []
+        if k.startswith("chatgpt-") and s["platforms"] != ["chatgpt-chat"]:
+            issue("V13", "chatgpt-* namespace requires exactly the chatgpt-chat platform", k)
+        if is_chatgpt_only(s) and ("codex" in s or set(s["adapters"] if isinstance(s.get("adapters"), dict) else {}) - {"chatgpt-chat"}):
+            issue("V13", "ChatGPT Chat-only skills cannot declare other-host adapters or Codex metadata", k)
         if not string_list(s.get("scripts", [])):
             issue("V2","invalid string list: scripts",k)
             s["scripts"] = []
@@ -402,15 +411,17 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                     continue
                 if len(set(selected)) != len(selected) or set(selected) - active:
                     issue("V17", "duplicate or inactive pack members: " + name)
-                if any(skills[k]["platforms"] == ["chatgpt-chat"] for k in selected if k in skills):
+                if any(is_chatgpt_only(skills[k]) for k in selected if k in skills):
                     issue("V17", "ChatGPT Chat-only skills must be excluded from distribution packs: " + name)
                 covered.update(selected)
         exempt = policies.get("pack_exempt", [])
         if not string_list(exempt) or set(exempt) - active:
             issue("V17", "invalid pack_exempt policy")
             exempt = []
-        if active - covered - set(exempt):
-            issue("V17", "active skills absent from packs: " + ", ".join(sorted(active - covered - set(exempt))))
+        automatic_exempt = {k for k in active if is_chatgpt_only(skills[k])}
+        missing = active - covered - set(exempt) - automatic_exempt
+        if missing:
+            issue("V17", "active skills absent from packs: " + ", ".join(sorted(missing)))
         if set(explicit_only) - active:
             issue("V17", "unknown or inactive explicit-only skills")
         for contract, consumers in shared_contracts.items():
@@ -426,6 +437,8 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
     for k,s in skills.items():
         for dep in s["required_dependencies"] + s["optional_dependencies"]:
             if dep == k or dep not in skills: issue("V9","invalid dependency "+dep,k)
+            if dep in skills and not is_chatgpt_only(s) and is_chatgpt_only(skills[dep]):
+                issue("V9", "cross-platform skill cannot depend on ChatGPT Chat-only skill: " + dep, k)
         for dep in s["required_dependencies"]:
             if s.get("status") == "active" and dep in skills and skills[dep].get("status") != "active":
                 issue("V10","required dependency not active: "+dep,k)
@@ -504,7 +517,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
     for coord in ("ultra", "ultra-max", "super-ultra-mega-max"):
         if coord in active:
             entry = skills[coord]
-            cross_host = {k for k in active if skills[k]['platforms'] != ['chatgpt-chat']}
+            cross_host = {k for k in active if not is_chatgpt_only(skills[k])}
             uncovered = cross_host - {coord} - set(entry["required_dependencies"] + entry["optional_dependencies"])
             if uncovered:
                 issue("V18", f"{coord} missing active skills: " + ", ".join(sorted(uncovered)), coord)
