@@ -13,7 +13,7 @@ import tempfile
 import zipfile
 
 from urllib.parse import unquote
-from validate_registry import ID, frontmatter, resolve_path, validate, prose, parse_openai_yaml, dependency_order
+from validate_registry import ID, frontmatter, resolve_path, validate, prose, parse_openai_yaml, dependency_order, is_chatgpt_only
 
 
 SUPPORTED_PLATFORMS = ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable")
@@ -200,6 +200,8 @@ def stage_skills(root, registry, targets, *, platform="portable", output_dir,
             token = token.lower().lstrip("@/$")
             if ID.fullmatch(token): aliases.setdefault(token, set()).add(k)
     for k in targets:
+        if is_chatgpt_only(skills[k]):
+            raise ValueError("ChatGPT Chat-only skill uses live invocation, not native packaging: " + k)
         if a.platform!="portable" and a.platform not in skills[k]["platforms"]:
             raise ValueError("unsupported skill platform: "+k+" / "+a.platform)
         if skills[k]["status"]!="active" and not (a.allow_draft and skills[k]["status"]=="draft"):
@@ -343,7 +345,7 @@ def main():
                 excluded.update(options)
             packs = registry.get("packs", {})
             if a.pack and a.pack not in packs: raise ValueError("unknown pack: " + a.pack)
-            selected = list(packs[a.pack]["skills"]) if a.pack else [k for k,s in skills.items() if s["status"]=="active"]
+            selected = list(packs[a.pack]["skills"]) if a.pack else [k for k,s in skills.items() if s["status"]=="active" and not is_chatgpt_only(s)]
             targets = [k for k in dependency_order(skills, selected) if k not in excluded]
             if not targets: raise ValueError("no active skills remain")
             missing=set(dependency_order(skills,targets))-set(targets)

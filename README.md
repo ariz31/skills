@@ -4,12 +4,15 @@ A portable, composable skill library for civil engineering analysis, university 
 
 ## Invoke the library
 
+Skills with canonical IDs beginning `chatgpt-` are exclusively for live ChatGPT Chat invocation and are automatically exempt from cross-platform distribution and coordinator coverage. They are never included in native install packs.
+
 In any supported chat or work environment, say:
 
 > Use ariz31/skills to complete my request. Read ROUTER.md and registry.json from the current default branch, discover the relevant skills automatically, and follow their instructions using the capabilities actually available.
 
 The repository is not an automatically installed plugin. The assistant must have repository access (GitHub connector or web retrieval), or the user must provide the files. Invocation is a conversational convention, not a guarantee of execution or persistent installation.
 
+- [ChatGPT Diff](skills/software-engineering/implementation/chatgpt-diff/SKILL.md): ChatGPT Chat-only raw PR diff ZIP export for manual Gemini analysis. Commands: `@chatgpt-diff`, `/chatgpt-diff`, `@pr-diffs`, `/pr-diffs`. Live invocation only; excluded from native distribution packs and unavailable on other hosts.
 - [Router](ROUTER.md): selection, composition, execution and fallback.
 - [Invariants](docs/INVARIANTS.md): shared execution, honesty, fallback and security rules.
 - [Registry](registry.json): machine-readable catalog of available skills.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.14.1",
+  "version": "1.15.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -2773,6 +2773,57 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/visualization/3d-modeling/architecture-walkthrough/agents/openai.yaml"
       }
+    },
+    {
+      "id": "chatgpt-diff",
+      "name": "ChatGPT Diff",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "software-engineering",
+      "subcategory": "implementation",
+      "path": "skills/software-engineering/implementation/chatgpt-diff/SKILL.md",
+      "description": "ChatGPT Chat only: retrieve complete raw GitHub PR diffs and verify one diff-only ZIP for manual Gemini handoff. Use @chatgpt-diff or @pr-diffs.",
+      "triggers": [
+        "@chatgpt-diff",
+        "/chatgpt-diff",
+        "$chatgpt-diff",
+        "@pr-diffs",
+        "/pr-diffs",
+        "$pr-diffs",
+        "export all open PR diffs as a zip",
+        "get all PR diffs for Gemini handoff"
+      ],
+      "tags": [
+        "chatgpt-chat",
+        "github",
+        "pull-requests",
+        "diff",
+        "zip",
+        "handoff"
+      ],
+      "outputs": [
+        "zip"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "source-retrieval",
+          "file-creation",
+          "artifact-verification"
+        ],
+        "fallback": "Return explicit missing PR IDs and a qualified partial archive only when the actual retrieved diffs can be saved; otherwise report the blocker."
+      },
+      "platforms": [
+        "chatgpt-chat"
+      ],
+      "references": [
+        "skills/software-engineering/implementation/chatgpt-diff/references/pr-diff-handoff.md"
+      ],
+      "adapters": {},
+      "scripts": [
+        "skills/software-engineering/implementation/chatgpt-diff/scripts/package_pr_diffs.py"
+      ]
     }
   ],
   "packs": {

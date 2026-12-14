@@ -19,6 +19,10 @@ For engineering skills, require units, governing equations, applicability, assum
 
 Each skill entry includes id, name, version, status, category, subcategory, path, description, triggers, tags, outputs, required_dependencies, optional_dependencies, capabilities, platforms, references, adapters, and optional scripts (registered Python (.py) or Node.js ES module (.mjs) helper paths). Paths are repository-relative. Versions use semantic versioning. Status is active, draft, or deprecated. Only active skills are selectable; required dependencies of active skills must also be active. Category and subcategory must exist in categories. Dependency IDs must exist; required dependency graph must be acyclic. Platform keys must correspond to documented profiles. No duplicated IDs or broken paths. Registry-owned packs declare descriptions and active skills; policies define explicit-only invocation, shared contracts, contextual composition and optional pack exemptions.
 
+## ChatGPT Chat-only namespace
+
+Canonical IDs beginning with `chatgpt-` are reserved for live ChatGPT Chat use. Declare exactly `platforms: [chatgpt-chat]`, no Codex metadata or other-host adapters. All current and future matching IDs automatically bypass distribution pack coverage and cross-host coordinator coverage, without an entry in `pack_exempt`; they must not be included in any native or portable distribution or in cross-platform dependencies. Standard frontmatter, references, scripts, triggers, acceptance tests and integrity requirements still apply.
+
 ## Maintenance checklist
 
 1. Read the current registry and related skills; avoid duplication.

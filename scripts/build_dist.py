@@ -8,7 +8,7 @@ import tempfile
 import zipfile
 
 from package_skill import source_revision, stage_skills
-from validate_registry import validate, dependency_order
+from validate_registry import validate, dependency_order, is_chatgpt_only
 
 ROOT=Path(__file__).resolve().parents[1]
 PLATFORMS=("gemini-task","antigravity","codex","portable")
@@ -29,7 +29,7 @@ def checksum(root, files):
 
 def build(root, platform, version, revision, pack=None, *, registry):
     skills = {s["id"]: s for s in registry["skills"]}
-    selected = registry["packs"][pack]["skills"] if pack else [k for k,s in skills.items() if s["status"]=="active"]
+    selected = registry["packs"][pack]["skills"] if pack else [k for k,s in skills.items() if s["status"]=="active" and not is_chatgpt_only(s)]
     stage_skills(ROOT, registry, dependency_order(skills, selected), platform=platform,
                  output_dir=root, layout="plugin", bundle_invariants=True, revision=revision)
     plugin_id = "ariz31-skills" + ("-" + pack if pack else "")
