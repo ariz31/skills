@@ -1,0 +1,3 @@
+# gemini-task adapter: Persist
+
+Inspect actual exposed capabilities and signatures. Use invoke_subagent for three isolated fresh auditors, read-only candidate files and execute_bash for authorized verification; use schedules:create_one_off only if exposed and authorized; never assume availability. Follow the package-local auditor contract, retire every auditor after each wave, never send_message to retired workers. Keep private state separate. Without isolation report SELF-REVIEW, independent count 0. Without durable state/replay protection or supported five-minute one-off scheduling report NOT SCHEDULED and manual handoff. Respect external-write and outer coordinator gates.
