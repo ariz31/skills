@@ -33,3 +33,25 @@ Use domain-specific skills when registered and relevant. Do not infer structural
 
 ## Construction
 Build a semantic assembly tree and stable component inventory. Derive placements from a single canonical dimension source and constraints. Use extrusions, sweeps, curves, indexed meshes, terrain triangulation and validated imports as appropriate; generic primitives only for genuine shapes or labeled abstractions. Separate reversible exploded/cutaway/presentation transforms from original measured geometry. Allocate detail by technical significance and viewing distance. Prioritize supplied approved drawings, authoritative data and identified secondary sources; disclose discrepancies.
+
+## Universal Z-fighting prevention (all domains)
+
+No distinct opaque depth-writing surfaces may overlap in the same plane over positive area. At building scale flag near-coplanar faces within 1 mm with overlap above 0.0001 m²; use 0.1 mm as a minimum separation target only when justified by scale and depth precision, not a waiver of the 1 mm audit band. For micro/macro scenes derive and record scale-appropriate plane and area tolerances (starting at 0.0001 times characteristic length and its squared area scale). Exact coplanar positive-area overlap remains a defect even below the numerical screening threshold; inspect small features and grazing views. World AABB overlap alone is not proof: compare transformed normals, plane distances and projected polygon overlap, including rotated and instanced meshes.
+
+Resolve in order:
+1. Model actual physical reveals (e.g. sourced pilasters 10–25 mm proud of walls, overhanging coping, projecting frames). Do not invent physical dimensions.
+2. Split solids at interfaces; remove redundant hidden/internal faces where possible while preserving topology, IDs and nominal dimensions.
+3. For truly flush interfaces use a documented render-only 2–6 mm recess/stagger at building scale or 0.1–0.5% of feature thickness, adjusted to the precision budget. Check both sides, edges and grazing views.
+
+Check walls/pilasters, slab/beam/column joints, decks/terrain, caps, window frames, cladding, baseboards, mechanical mating surfaces, layered utilities, decals, road markings and animated/simulated motion extremes. Keep nominal geometry, BOM, DXF, structural interchange and measurements exact: store SI nominal dimensions in mesh.userData.nominalDimensions and use canonical geometry/transforms for export and measurement, never offset render bounds.
+
+For intentional visual layers only, use this fallback tier convention (factor, units), with geometry separation preferred:
+| Tier | Surface | polygonOffset factor, units |
+|---|---|---|
+| 0 | Ground/terrain | 0, 0 |
+| 1 | Primary slabs/decks/walls | -0.5, -0.5 (or 0, 0 if split) |
+| 2 | Frames/beams/columns/pilasters | -1, -1 |
+| 3 | Trim/caps/frames/cladding | -2, -2 |
+| 4 | Markings/decals/overlays | -3, -3 plus 2–5 mm normal separation at building scale |
+
+Do not use distinct tiers to excuse duplicate primary solids or guarantee correctness across GPUs. An intentional non-primary overlay exemption requires an explicit reason, distinct effective material offset tiers, and visual verification; use userData.allowCoplanar and userData.coplanarReason only on that overlay. Transparent/non-depth-writing layers require separate visual depth/sorting checks. Preserve metadata and rerun after geometry, camera or animation changes.

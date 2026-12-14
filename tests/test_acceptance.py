@@ -311,9 +311,73 @@ class AcceptanceTests(unittest.TestCase):
                         relative=Path(script).relative_to(Path(skill["path"]).parent).as_posix()
                         name=skill["id"]+"/"+relative
                         self.assertEqual(z.getinfo(name).external_attr>>16 & 0o777,0o755)
-                        self.assertEqual(manifest["files"][relative],"sha256:"+hashlib.sha256(z.read(name)).hexdigest())
-                        self.assertEqual((out/name).read_bytes(),(ROOT/script).read_bytes())
-                        subprocess.run([sys.executable,str(out/name),"--help"],check=True,capture_output=True)
+                        packaged = out / name
+                        raw = z.read(name)
+                        self.assertEqual(manifest["files"][relative],"sha256:"+hashlib.sha256(raw).hexdigest())
+                        self.assertEqual(packaged.read_bytes(), raw)
+                        self.assertEqual(raw, (ROOT / script).read_bytes())
+                        self.assertEqual(packaged.stat().st_mode & 0o777, 0o755)
+                        directory_manifest = json.loads((out / skill["id"] / "PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
+                        self.assertEqual(directory_manifest["files"][relative], manifest["files"][relative])
+                        if packaged.suffix == ".py":
+                            interpreter = sys.executable
+                        elif packaged.suffix == ".mjs":
+                            interpreter = shutil.which("node")
+                            self.assertIsNotNone(interpreter, "Node.js required for registered .mjs script verification")
+                            subprocess.run([interpreter, "--check", str(packaged)], check=True, capture_output=True, timeout=20)
+                        else:
+                            self.fail(f"Unsupported registered script extension: {packaged.suffix}")
+                        result = subprocess.run([interpreter, str(packaged), "--help"],
+                                                capture_output=True, text=True, timeout=20)
+                        self.assertEqual(result.returncode, 0, f"{name}: {result.stdout}{result.stderr}")
+                        self.assertIn("usage", result.stdout.lower(), f"{name}: missing CLI usage")
+
+    def test_v114_animate_and_3d_contracts(self):
+        animate = self.skills["animate"]
+        three_d = self.skills["3d"]
+        self.assertEqual(animate["version"], "1.4.0")
+        self.assertEqual(three_d["version"], "2.3.1")
+        animate_dir = (ROOT / animate["path"]).parent
+        three_d_dir = (ROOT / three_d["path"]).parent
+
+        def assert_tokens(path, tokens):
+            source = path.read_text(encoding="utf-8")
+            for token in tokens:
+                with self.subTest(path=path.relative_to(ROOT).as_posix(), token=token):
+                    self.assertIn(token, source)
+
+        assert_tokens(animate_dir / "SKILL.md", (
+            "full-bleed shell", "pill-free", "movable sidebar", "--type-scale", "Video Export Studio"))
+        assert_tokens(animate_dir / "references/presentation-ui.md", (
+            "#floating-title", "#btn-sidebar", "#playback-bar", "#step-caption-popup",
+            "#sidebar", "332", "0.85", "1.18", "1.35", "resetSidebarPosition()",
+            "stepsHidden=true", "legendVisible=false", "captionsEnabled=true",
+            "--type-scale", "pointer capture", "stopPropagation"))
+        assert_tokens(animate_dir / "references/rendering-performance.md", (
+            "sc = clamp((Math.min(w, h) / 1080) * typeScale, 0.52, 2.8)",
+            "preserveDrawingBuffer", "try/finally", "zero pill/background rectangle"))
+        assert_tokens(animate_dir / "references/audit-protocol.md", (
+            ">=95", "pill-free", "gesture isolation", "type-scale"))
+        auditor = three_d_dir / "scripts/zfighting_audit.py"
+        self.assertIn(auditor.relative_to(ROOT).as_posix(), three_d["scripts"])
+        self.assertTrue(auditor.is_file())
+        assert_tokens(three_d_dir / "SKILL.md", ("Z-fighting", "wheel zoom", "cutaway"))
+        assert_tokens(three_d_dir / "references/rendering-delivery.md", (
+            "orbitZoomVel", "setShellVisibility", "logarithmicDepthBuffer"))
+        assert_tokens(three_d_dir / "references/geometry-protocol.md", ("polygonOffset",))
+        for coordinator in ("ultra", "ultra-max", "super-ultra-mega-max"):
+            self.assertIn("architecture-walkthrough", self.skills[coordinator]["optional_dependencies"])
+            self.assertIn("architecture-walkthrough", self.registry["policies"]["contextual_composition"][coordinator])
+
+    def test_v114_registry_description_budgets(self):
+        for skill in self.skills.values():
+            if skill["status"] != "active":
+                continue
+            with self.subTest(skill=skill["id"]):
+                self.assertLessEqual(len(skill["description"]), 220)
+                codex = skill.get("codex", {})
+                if "short_description" in codex:
+                    self.assertLessEqual(len(codex["short_description"]), 64)
 
     def test_v140_new_skill_routes_and_packaging(self):
         ids=["process","zip-present","pr-audit","lit-review","manuscript","debug"]
@@ -338,9 +402,9 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("install ariz31/skills ultra-max", self.skills), ("install", expected))
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
-        self.assertEqual(self.registry["version"], "1.13.0")
+        self.assertEqual(self.registry["version"], "1.14.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 33)
+        self.assertEqual(len(active), 34)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -439,9 +503,9 @@ class AcceptanceTests(unittest.TestCase):
         )
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
-        self.assertEqual(self.registry["version"], "1.13.0")
+        self.assertEqual(self.registry["version"], "1.14.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 33)
+        self.assertEqual(len(active), 34)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -561,8 +625,8 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(self.registry["version"], "1.13.0")
-        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 33)
+        self.assertEqual(self.registry["version"], "1.14.0")
+        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 34)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 14)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -189,7 +189,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.2.2",
+      "version": "2.3.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -277,6 +277,9 @@
         "skills/visualization/3d-modeling/3d/references/rendering-delivery.md",
         "skills/visualization/3d-modeling/3d/references/audit-protocol.md"
       ],
+      "scripts": [
+        "skills/visualization/3d-modeling/3d/scripts/zfighting_audit.py"
+      ],
       "adapters": {
         "gemini-task": "skills/visualization/3d-modeling/3d/adapters/gemini-task.md",
         "antigravity": "skills/visualization/3d-modeling/3d/adapters/antigravity.md",
@@ -353,12 +356,12 @@
     {
       "id": "animate",
       "name": "Animate",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "animation",
       "path": "skills/visualization/animation/animate/SKILL.md",
-      "description": "Create technically accurate phase-based animations and interactive simulations with deterministic timelines, adaptive renderers, minimal playback UI, conditional Delegate and a strict 95/100 gate.",
+      "description": "Create deterministic technical animations with movable-sidebar UI, pill-free editorial captions, adjustable typography, removable legends and high-quality video export; conditional Delegate and a 95/100 gate.",
       "triggers": [
         "@animate",
         "/animate",
@@ -437,8 +440,8 @@
       },
       "codex": {
         "display_name": "Animate",
-        "short_description": "Phase-based technical animations and motion timelines",
-        "default_prompt": "Use $animate for phase-based technical animations and motion timelines.",
+        "short_description": "Minimalist technical animations, pill-free captions and export",
+        "default_prompt": "Use $animate for phase-based technical animations with a minimalist movable-sidebar UI, pill-free editorial captions, adjustable typography size, and built-in video export.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/visualization/animation/animate/agents/openai.yaml"
       }
@@ -823,7 +826,7 @@
     {
       "id": "live-browser-qa",
       "name": "Live Browser QA",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "active",
       "category": "quality-assurance",
       "subcategory": "technical-audit",
@@ -962,7 +965,7 @@
     {
       "id": "sim",
       "name": "Sim",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "active",
       "category": "visualization",
       "subcategory": "interactive-simulations",
@@ -1043,7 +1046,7 @@
     {
       "id": "structural",
       "name": "Structural",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "status": "active",
       "category": "civil-engineering",
       "subcategory": "structural",
@@ -1128,7 +1131,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra/SKILL.md",
-      "description": "Coordinate high-rigor multi-skill delivery through Max with 5-8 adaptive specialist workers, 2 reserved independent auditor slots, cap separation, and bounded cold-start verification. Invoke with @ultra, /ultra or explicit two-phase verification intent.",
+      "description": "Coordinate rigorous multi-skill delivery via Max: 5-8 adaptive workers, 2 independent auditor slots, separated caps and bounded cold-start verification. Use @ultra, /ultra or explicit two-phase verification.",
       "triggers": [
         "@ultra",
         "/ultra",
@@ -1184,7 +1187,8 @@
         "fast",
         "concise",
         "super-ultra-mega-max",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "capabilities": {
         "preferred": [
@@ -2024,7 +2028,7 @@
     {
       "id": "cad",
       "name": "CAD",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "cad",
@@ -2289,7 +2293,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra-max/SKILL.md",
-      "description": "Orchestrate an uninterrupted multi-pass scheduled ultra-rigor campaign (minimum 5 planned passes, default 10m interval) with 5-8 adaptive workers + 2 reserved independent auditor slots per pass, Pass-3-only independent 10/10 early stop, no mid-run prompts, and deferred external writes.",
+      "description": "Run an uninterrupted scheduled campaign: at least 5 planned passes, 10m default interval, 5-8 workers + 2 independent auditors/pass, Pass-3-only independent 10/10 early stop, no mid-run prompts, deferred external writes.",
       "triggers": [
         "@ultra-max",
         "/ultra-max",
@@ -2346,7 +2350,8 @@
         "fast",
         "concise",
         "super-ultra-mega-max",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "capabilities": {
         "preferred": [
@@ -2573,7 +2578,8 @@
         "ultra-max",
         "fast",
         "concise",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "capabilities": {
         "preferred": [
@@ -2685,6 +2691,87 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/software-engineering/implementation/android/agents/openai.yaml"
       }
+    },
+    {
+      "id": "architecture-walkthrough",
+      "name": "Architecture Walkthrough",
+      "version": "1.1.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "3d-modeling",
+      "path": "skills/visualization/3d-modeling/architecture-walkthrough/SKILL.md",
+      "description": "Build interactive architectural and landscape Three.js walkthroughs with unified touch/keyboard controls, Pegman placement and a 95/100 audit. CAD/DXF only on explicit request.",
+      "triggers": [
+        "@architecture-walkthrough",
+        "/architecture-walkthrough",
+        "$architecture-walkthrough",
+        "architecture-walkthrough",
+        "interactive architectural walkthrough",
+        "3d architectural walkthrough",
+        "first-person house walkthrough",
+        "interactive landscape walkthrough",
+        "walkable architectural model"
+      ],
+      "tags": [
+        "architecture",
+        "landscape",
+        "threejs",
+        "webgl",
+        "walkthrough",
+        "first-person",
+        "touch",
+        "pegman"
+      ],
+      "outputs": [
+        "html",
+        "source-code"
+      ],
+      "required_dependencies": [
+        "3d"
+      ],
+      "optional_dependencies": [
+        "ask",
+        "cad",
+        "delegate",
+        "max"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "javascript-execution",
+          "browser-rendering",
+          "source-retrieval"
+        ],
+        "fallback": "Static review and verified Node behavior where possible; disclose unavailable visual/runtime evidence and do not certify essential unverified requirements."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/visualization/3d-modeling/architecture-walkthrough/references/scene-and-ui-protocol.md",
+        "skills/visualization/3d-modeling/architecture-walkthrough/references/walkthrough-input-contract.md",
+        "skills/visualization/3d-modeling/architecture-walkthrough/references/audit-protocol.md"
+      ],
+      "scripts": [
+        "skills/visualization/3d-modeling/architecture-walkthrough/scripts/verify_walkthrough_template.mjs"
+      ],
+      "adapters": {
+        "gemini-task": "skills/visualization/3d-modeling/architecture-walkthrough/adapters/gemini-task.md",
+        "antigravity": "skills/visualization/3d-modeling/architecture-walkthrough/adapters/antigravity.md",
+        "codex": "skills/visualization/3d-modeling/architecture-walkthrough/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Architecture Walkthrough",
+        "short_description": "Interactive architectural and landscape walkthroughs",
+        "default_prompt": "Use $architecture-walkthrough to build an interactive architectural walkthrough.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/3d-modeling/architecture-walkthrough/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -2718,7 +2805,8 @@
         "3d",
         "handout",
         "msdeck",
-        "cad"
+        "cad",
+        "architecture-walkthrough"
       ]
     },
     "dev": {
@@ -2763,7 +2851,8 @@
         "sim",
         "process",
         "count",
-        "mcq"
+        "mcq",
+        "architecture-walkthrough"
       ]
     }
   },
@@ -2878,7 +2967,8 @@
         "fast",
         "concise",
         "super-ultra-mega-max",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "interview": [
         "delegate",
@@ -2946,7 +3036,8 @@
         "fast",
         "concise",
         "super-ultra-mega-max",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "fast": [
         "delegate",
@@ -2980,7 +3071,8 @@
         "ultra-max",
         "fast",
         "concise",
-        "android"
+        "android",
+        "architecture-walkthrough"
       ],
       "android": [
         "ask",
@@ -2993,6 +3085,12 @@
         "fast",
         "review",
         "debug"
+      ],
+      "architecture-walkthrough": [
+        "ask",
+        "cad",
+        "delegate",
+        "max"
       ]
     },
     "pack_exempt": []

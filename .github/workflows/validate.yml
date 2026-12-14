@@ -57,6 +57,9 @@ jobs:
               Draft202012Validator(schema).validate(json.loads((Path(os.environ["RUNNER_TEMP"])/name).read_text()))
           PY
 
+      - name: Require Node.js for walkthrough regression tests
+        run: node --version
+
       - name: Run positive and negative acceptance tests
         run: python3 -m unittest discover -s tests -v
 
@@ -121,6 +124,9 @@ jobs:
                   assert "skills/ultra-max/SKILL.md" in names
                   assert "skills/fast/SKILL.md" in names
                   assert "skills/concise/SKILL.md" in names
+                  assert "skills/architecture-walkthrough/SKILL.md" in names
+                  assert "skills/architecture-walkthrough/scripts/verify_walkthrough_template.mjs" in names
+                  assert "skills/3d/scripts/zfighting_audit.py" in names
                   assert "skills/android/SKILL.md" in names
                   assert "skills/android/references/toolchain-and-audit-contract.md" in names
                   if manifest["platform"]=="antigravity":
