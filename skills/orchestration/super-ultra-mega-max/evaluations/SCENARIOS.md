@@ -4,7 +4,7 @@ These are behavioral scenarios, not executed host tests.
 
 | Scenario | Expected behavior and evidence |
 |---|---|
-| Explicit product/codebase continuous campaign | max_passes null; adaptive ultra/max/delegate; 10-minute post-completion one-offs; atomic state; no score-based early stop. |
+| Explicit product/codebase continuous campaign | Default max_passes 15, extension_increment 10; adaptive ultra/max/delegate; 10-minute post-completion one-offs; atomic state; no score-based early stop. |
 | Pass 3 independent 10/10, all gates PASS | Record milestone, derive ranked next backlog and select next engine; no early stop. |
 | Two consecutive max stalls/regressions | Escalate to ultra; suppress nested follow-up; preserve prior fingerprint. |
 | Clean milestone followed by focused polish | Delegate 3-6 workers + 1 reserved auditor, no filler. |
@@ -56,3 +56,15 @@ These are behavioral scenarios, not executed host tests.
 | Ultra-Max explicitly composed | Retain stricter frozen-goal/local-only/final approval contract; incompatible drift deferred. |
 
 Strict preemption, controlled local goal drift, sweep coverage and overflow must be visible in each pass and the stop scorecard. No fabricated delivery, scheduler update, independent audit or new milestone.
+
+## Pass cap and extension scenarios
+
+| Scenario | Expected |
+|---|---|
+| Default Pass 15 completes | PAUSED_AT_PASS_CAP, no Pass 16 reservation, cumulative scorecard and pending directives retained. |
+| Explicit continue at cap | 15 -> 25, next pass 16; retain budgets and history, one authorized successor due +10m after extension acceptance. |
+| Explicit override | Validate positive integer cap/increment/interval or explicit unbounded null; apply only at verified extension boundary. |
+| Duplicate continue, stale packet, concurrent stop | Deduplicate and serialize against claim/stop; no duplicate extension or scheduling. |
+| Budget exhausted, revoked authority or no work | Remain paused; increasing cap does not replenish resources or authorize new work. |
+| Old pinned unbounded campaign | Preserve original authority; no silent migration. |
+| Cap pause with Ultra-Max composed | No external promotion; separate terminal approval still required. |

@@ -2516,7 +2516,7 @@
     {
       "id": "super-ultra-mega-max",
       "name": "Super-Ultra-Mega-Max",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -2609,7 +2609,7 @@
       },
       "codex": {
         "display_name": "Super-Ultra-Mega-Max",
-        "short_description": "Continuous 10m goal loop with adaptive Delegate/Max/Ultra",
+        "short_description": "15-pass (+10 extendable) 10m loop with Delegate/Max/Ultra",
         "default_prompt": "Use $super-ultra-mega-max for adaptive Delegate/Max/Ultra passes, 10-minute post-completion scheduling, verified milestones, scoped authorized writes and continuous improvement within host budgets.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/super-ultra-mega-max/agents/openai.yaml"
