@@ -36,6 +36,17 @@ class AcceptanceTests(unittest.TestCase):
                 registry_mutation(data)
             return validate(copyroot, data, trigger_file=copyroot / "evaluations/triggers.json")
 
+    def test_release_version_and_catalog(self):
+        # Release-wide metadata belongs here, not in historical skill regressions.
+        self.assertEqual(self.registry["version"], "1.17.0")
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertIn("## " + self.registry["version"] + "\n", changelog)
+        active = [s for s in self.registry["skills"] if s["status"] == "active"]
+        self.assertEqual(len(active), 40)
+        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 38)
+        self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
+                         {"chatgpt-diff", "chatgpt-persist"})
+
     def test_positive(self):
         result = self.validate_copy()
         self.assertEqual(result["status"], "pass", result)
@@ -406,9 +417,8 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("install ariz31/skills ultra-max", self.skills), ("install", expected))
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
-        self.assertEqual(self.registry["version"], "1.16.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 37)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 38)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"} - {k for k in active if is_chatgpt_only(self.skills[k])})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -507,9 +517,8 @@ class AcceptanceTests(unittest.TestCase):
         )
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
-        self.assertEqual(self.registry["version"], "1.16.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 37)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 38)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -629,8 +638,7 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(self.registry["version"], "1.16.0")
-        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 37)
+        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 38)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 16)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
@@ -875,7 +883,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertIn("investigate", self.registry["packs"]["dev"]["skills"])
         for coordinator in ("ultra", "ultra-max", "super-ultra-mega-max"):
             self.assertTrue({"persist", "improve", "investigate"} <= set(self.skills[coordinator]["optional_dependencies"]))
-        for key, threshold in (("persist", "10/10"), ("improve", "9.6/10")):
+        for key, threshold in (("persist", "9.7/10"), ("improve", "9.4/10")):
             body = (ROOT / self.skills[key]["path"]).read_text(encoding="utf-8")
             contract = (ROOT / self.skills[key]["references"][0]).read_text(encoding="utf-8")
             for phrase in (threshold, "SELF-REVIEW", "fresh", "five minutes"):
@@ -886,6 +894,77 @@ class AcceptanceTests(unittest.TestCase):
         body = (ROOT / self.skills["investigate"]["path"]).read_text(encoding="utf-8")
         for lens in ("What happened", "Why it happened", "Issues found", "What can be improved", "What-ifs"):
             self.assertIn(lens, body)
+
+    def test_persist_improve_hardening_contract(self):
+        router = (ROOT / "ROUTER.md").read_text(encoding="utf-8")
+        self.assertIn("single auditor is non-terminal", router)
+        self.assertIn("two failed waves", router)
+        for key, threshold in (("persist", "9.7"), ("improve", "9.4")):
+            entry = self.skills[key]
+            body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+            contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+            self.assertEqual(entry["version"], "1.1.0")
+            self.assertIn("delegate", entry["optional_dependencies"])
+            self.assertIn("delegate", self.registry["policies"]["contextual_composition"][key])
+            self.assertLessEqual(len(body.split()), 650)
+            self.assertLessEqual(len(entry["codex"]["short_description"]), 64)
+            self.assertLessEqual(len(entry["description"]), 220)
+            self.assertIn(">=" + threshold + "/10", body)
+            self.assertIn("min(A, B, C) >= " + threshold, contract)
+            for phrase in ("fast local pre-check", "2 + 1", "1 + 1 + 1", "any rejected spawn", "WAITING_FOR_SUBAGENTS", "two failed complete waves", "five minutes", "Delegate", "non-terminal"):
+                self.assertIn(phrase, body)
+            for phrase in ("max_waves_per_session=2", "wave_count_total", "latest_precheck", "composition_mode", "confirmed_worker_ids", "retired_worker_ids", "continuation_id", "steering_ledger", "No nested timers", "invalidate", "replay", "non-terminal", "previously fixed defects"):
+                self.assertIn(phrase.lower(), contract.lower())
+            self.assertEqual(set(deterministic_route("@" + key + " @delegate", self.skills)[1]), {key, "delegate"})
+            for host, path in entry["adapters"].items():
+                adapter = (ROOT / path).read_text(encoding="utf-8")
+                for phrase in ("2 + 1", "WAITING_FOR_SUBAGENTS", "NOT SCHEDULED", "Delegate", "SELF-REVIEW"):
+                    self.assertIn(phrase, adapter)
+                if host == "gemini-task":
+                    for phrase in ("conversations:list", "only_return_subagents=true", "schedules:list", "schedules:create_one_off"):
+                        self.assertIn(phrase, adapter)
+            scenarios = (ROOT / entry["path"]).parent / "evaluations/SCENARIOS.md"
+            for phrase in ("Mid-wave rejection", "Inject offline CDN", "Second failed wave", "Existing matching pending continuation", "Delegate workers fix only"):
+                self.assertIn(phrase, scenarios.read_text(encoding="utf-8"))
+        self.assertEqual(set(deterministic_route("@persist @improve", self.skills)[1]), {"persist", "improve"})
+
+    def test_minimalist_ui_and_bounded_composition(self):
+        entry = self.skills["minimalist-ui"]
+        self.assertIn("minimalist-ui", self.registry["policies"]["explicit_only"])
+        self.assertIn("minimalist-ui", self.registry["packs"]["dev"]["skills"])
+        self.assertFalse(entry["codex"]["allow_implicit_invocation"])
+        for prefix in ("@", "/", "$"):
+            self.assertEqual(deterministic_route(prefix + "minimalist-ui", self.skills), ("execute", ["minimalist-ui"]))
+        self.assertEqual(deterministic_route("Make it minimal", self.skills)[1], [])
+        body = (ROOT / entry["path"]).read_text(encoding="utf-8")
+        self.assertLessEqual(len(body.split()), 740)
+        for phrase in ("95/100", "375x812", "768x1024", "1280x720", "1440x900", "--type-scale", "aria-pressed", "getBoundingClientRect()", "prefers-reduced-motion", "STATIC ONLY", "Stage 1"):
+            self.assertIn(phrase, body)
+        for key in ("persist", "improve"):
+            self.assertEqual(set(deterministic_route("@" + key + " @minimalist-ui", self.skills)[1]), {key, "minimalist-ui"})
+            skill = self.skills[key]
+            contract = (ROOT / skill["references"][0]).read_text(encoding="utf-8")
+            for phrase in ("schema_version=2", "max_continuation_hops=3", "no_improvement_waves", "best_artifact_path", "defect_history", "extension_ledger", "external/spec blocker", "Phase 1", "Phase 2", "Ultra-Max", "Super-Ultra-Mega-Max", "Fast", "at most two Delegate workers", "95/100"):
+                self.assertIn(phrase, contract)
+        for key in ("ultra", "ultra-max", "super-ultra-mega-max"):
+            self.assertIn("minimalist-ui", self.skills[key]["optional_dependencies"])
+
+    def test_hardened_adapter_links_and_precheck_vetoes(self):
+        for key in ("persist", "improve", "minimalist-ui"):
+            entry = self.skills[key]
+            for path in entry["adapters"].values():
+                adapter = (ROOT / path).read_text(encoding="utf-8")
+                self.assertNotIn("](../", adapter)
+                self.assertIn("contract linked in SKILL.md", adapter)
+            contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+            if key in ("persist", "improve"):
+                for phrase in ("zero hard vetoes before spawning", "unavailable mandatory check blocks dispatch", "NOT ACCEPTED", "outstanding reservation occupies capacity", "stricter frozen authorized threshold"):
+                    self.assertIn(phrase, contract)
+            else:
+                self.assertIn("fixed four five-point checks", contract)
+                self.assertIn("zero chrome intersection", contract.lower())
+        result = validate(ROOT, copy.deepcopy(self.registry))
+        self.assertLessEqual(result["codex_catalog_chars"], 6400)
 
     def test_chatgpt_persist_routing_and_namespace(self):
         key = "chatgpt-persist"

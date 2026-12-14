@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1191,7 +1191,8 @@
         "architecture-walkthrough",
         "persist",
         "improve",
-        "investigate"
+        "investigate",
+        "minimalist-ui"
       ],
       "capabilities": {
         "preferred": [
@@ -2296,7 +2297,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra-max/SKILL.md",
-      "description": "Run an uninterrupted scheduled campaign: at least 5 planned passes, 10m default interval, 5-8 workers + 2 independent auditors/pass, Pass-3-only independent 10/10 early stop, no mid-run prompts, deferred external writes.",
+      "description": "Scheduled rigorous campaign: >=5 passes, 10m interval, 5-8 workers + 2 auditors, Pass-3-only 10/10 early stop, deferred writes.",
       "triggers": [
         "@ultra-max",
         "/ultra-max",
@@ -2357,7 +2358,8 @@
         "architecture-walkthrough",
         "persist",
         "improve",
-        "investigate"
+        "investigate",
+        "minimalist-ui"
       ],
       "capabilities": {
         "preferred": [
@@ -2401,7 +2403,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/fast/SKILL.md",
-      "description": "Execute tasks at maximum wall-clock speed via a bypass gate for single-file builds or a single-wave 4-10 worker parallel fan-out with disk-first stitching and no audit loops. Use @fast, /fast, or $fast.",
+      "description": "Speed-first execution: single-file bypass or 4-10 parallel workers, disk-first stitching, no audit loops. Use @fast.",
       "triggers": [
         "@fast",
         "/fast",
@@ -2588,7 +2590,8 @@
         "architecture-walkthrough",
         "persist",
         "improve",
-        "investigate"
+        "investigate",
+        "minimalist-ui"
       ],
       "capabilities": {
         "preferred": [
@@ -2886,18 +2889,18 @@
     {
       "id": "persist",
       "name": "Persist",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/persist/SKILL.md",
-      "description": "10/10 independent audit persistence loop. Use @persist.",
+      "description": "Three fresh auditors, unanimous >=9.7/10, bounded retries.",
       "triggers": [
         "@persist",
         "/persist",
         "$persist",
-        "iterate with fresh auditors until 10/10",
-        "unanimous 10/10 persistence loop"
+        "iterate with fresh auditors until 9.7/10",
+        "unanimous 9.7/10 persistence loop"
       ],
       "tags": [
         "orchestration",
@@ -2913,7 +2916,14 @@
       "required_dependencies": [],
       "optional_dependencies": [
         "ask",
-        "compact"
+        "compact",
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max",
+        "super-ultra-mega-max",
+        "fast",
+        "minimalist-ui"
       ],
       "capabilities": {
         "preferred": [
@@ -2923,7 +2933,7 @@
           "durable-state",
           "one-off-scheduling"
         ],
-        "fallback": "Three sequential SELF-REVIEW lenses, independent count 0; manual handoff when scheduling is unavailable."
+        "fallback": "Three sequential SELF-REVIEW lenses, independent count 0; capacity-aware dispatch and manual handoff when scheduling unavailable."
       },
       "platforms": [
         "gemini-chat",
@@ -2943,8 +2953,8 @@
       },
       "codex": {
         "display_name": "Persist",
-        "short_description": "Three fresh auditors; unanimous 10/10 gate",
-        "default_prompt": "Use $persist for fresh independent auditors and unanimous 10/10 acceptance.",
+        "short_description": "Three fresh auditors; unanimous >=9.7/10 gate",
+        "default_prompt": "Use $persist for three fresh independent auditors, unanimous >=9.7/10, local pre-checks and bounded continuation.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/persist/agents/openai.yaml"
       }
@@ -2952,17 +2962,17 @@
     {
       "id": "improve",
       "name": "Improve",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/improve/SKILL.md",
-      "description": "9.6/10 independent improvement and skill compliance. Use @improve.",
+      "description": "Three fresh auditors, unanimous >=9.4/10, bounded retries.",
       "triggers": [
         "@improve",
         "/improve",
         "$improve",
-        "iterate with fresh auditors until 9.6/10",
+        "iterate with fresh auditors until 9.4/10",
         "skill compliance improvement loop"
       ],
       "tags": [
@@ -2979,7 +2989,14 @@
       "required_dependencies": [],
       "optional_dependencies": [
         "ask",
-        "compact"
+        "compact",
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max",
+        "super-ultra-mega-max",
+        "fast",
+        "minimalist-ui"
       ],
       "capabilities": {
         "preferred": [
@@ -2989,7 +3006,7 @@
           "durable-state",
           "one-off-scheduling"
         ],
-        "fallback": "Three sequential SELF-REVIEW lenses, independent count 0; manual handoff when scheduling is unavailable."
+        "fallback": "Three sequential SELF-REVIEW lenses, independent count 0; capacity-aware dispatch and manual handoff when scheduling unavailable."
       },
       "platforms": [
         "gemini-chat",
@@ -3009,8 +3026,8 @@
       },
       "codex": {
         "display_name": "Improve",
-        "short_description": "Three fresh auditors; unanimous 9.6/10 gate",
-        "default_prompt": "Use $improve for fresh independent auditors and unanimous 9.6/10 acceptance.",
+        "short_description": "Three fresh auditors; unanimous >=9.4/10 gate",
+        "default_prompt": "Use $improve for three fresh independent auditors, unanimous >=9.4/10, local pre-checks and bounded continuation.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/improve/agents/openai.yaml"
       }
@@ -3077,6 +3094,67 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/quality-assurance/investigate/agents/openai.yaml"
       }
+    },
+    {
+      "id": "minimalist-ui",
+      "name": "Minimalist UI",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "artifact-production",
+      "subcategory": "html",
+      "path": "skills/artifact-production/html/minimalist-ui/SKILL.md",
+      "description": "Opt-in accessible minimalist web UI, 95/100 DOM gate.",
+      "triggers": [
+        "@minimalist-ui",
+        "/minimalist-ui",
+        "$minimalist-ui"
+      ],
+      "tags": [
+        "web-ui",
+        "dashboard",
+        "accessibility",
+        "responsive",
+        "minimalist",
+        "overlay"
+      ],
+      "outputs": [
+        "html",
+        "source-code",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "browser-rendering",
+          "artifact-verification"
+        ],
+        "fallback": "Static inspection only; disclose missing runtime evidence and do not certify the 95/100 gate."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/artifact-production/html/minimalist-ui/references/ui-and-audit-contract.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/artifact-production/html/minimalist-ui/adapters/gemini-task.md",
+        "codex": "skills/artifact-production/html/minimalist-ui/adapters/codex.md",
+        "antigravity": "skills/artifact-production/html/minimalist-ui/adapters/antigravity.md"
+      },
+      "codex": {
+        "display_name": "Minimalist UI",
+        "short_description": "Opt-in minimalist web UI with 95/100 viewport audit",
+        "default_prompt": "Use $minimalist-ui as an opt-in overlay for an interactive web app with accessible controls and a verified 95/100 DOM gate.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/artifact-production/html/minimalist-ui/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -3130,7 +3208,8 @@
         "interview",
         "plan",
         "android",
-        "investigate"
+        "investigate",
+        "minimalist-ui"
       ]
     },
     "research": {
@@ -3179,7 +3258,8 @@
       "super-ultra-mega-max",
       "chatgpt-persist",
       "persist",
-      "improve"
+      "improve",
+      "minimalist-ui"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -3282,7 +3362,8 @@
         "architecture-walkthrough",
         "persist",
         "improve",
-        "investigate"
+        "investigate",
+        "minimalist-ui"
       ],
       "interview": [
         "delegate",
@@ -3354,7 +3435,8 @@
         "architecture-walkthrough",
         "persist",
         "improve",
-        "investigate"
+        "investigate",
+        "minimalist-ui"
       ],
       "fast": [
         "delegate",
@@ -3392,7 +3474,8 @@
         "architecture-walkthrough",
         "persist",
         "improve",
-        "investigate"
+        "investigate",
+        "minimalist-ui"
       ],
       "android": [
         "ask",
@@ -3418,11 +3501,25 @@
       ],
       "persist": [
         "ask",
-        "compact"
+        "compact",
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max",
+        "super-ultra-mega-max",
+        "fast",
+        "minimalist-ui"
       ],
       "improve": [
         "ask",
-        "compact"
+        "compact",
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max",
+        "super-ultra-mega-max",
+        "fast",
+        "minimalist-ui"
       ],
       "investigate": [
         "ask"
