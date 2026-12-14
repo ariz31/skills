@@ -27,4 +27,6 @@ Apply [audit protocol](references/audit-protocol.md) on exact candidate: >=95/10
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
+When explicitly selected, `audio` adds natural narration, procedural SFX and synchronized export without changing this skill's domain or verification gates.
+
 See [evaluation scenarios](evaluations/SCENARIOS.md).

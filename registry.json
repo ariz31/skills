@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -253,7 +253,8 @@
       "optional_dependencies": [
         "delegate",
         "sim",
-        "structural"
+        "structural",
+        "audio"
       ],
       "capabilities": {
         "preferred": [
@@ -405,7 +406,8 @@
       "optional_dependencies": [
         "delegate",
         "3d",
-        "sim"
+        "sim",
+        "audio"
       ],
       "capabilities": {
         "preferred": [
@@ -1005,7 +1007,8 @@
         "msdeck",
         "ask",
         "review",
-        "structural"
+        "structural",
+        "audio"
       ],
       "capabilities": {
         "preferred": [
@@ -1192,7 +1195,10 @@
         "persist",
         "improve",
         "investigate",
-        "minimalist-ui"
+        "minimalist-ui",
+        "audio",
+        "intent",
+        "promote"
       ],
       "capabilities": {
         "preferred": [
@@ -1968,7 +1974,7 @@
       "category": "orchestration",
       "subcategory": "planning",
       "path": "skills/orchestration/plan/SKILL.md",
-      "description": "Create a comprehensive read-only implementation blueprint with file-level changes, verification, risks, rollout and an execution handoff. Use @plan or /plan.",
+      "description": "Read-only technical implementation blueprints with verification, rollout and handoff.",
       "triggers": [
         "@plan",
         "/plan",
@@ -2359,7 +2365,10 @@
         "persist",
         "improve",
         "investigate",
-        "minimalist-ui"
+        "minimalist-ui",
+        "audio",
+        "intent",
+        "promote"
       ],
       "capabilities": {
         "preferred": [
@@ -2591,7 +2600,10 @@
         "persist",
         "improve",
         "investigate",
-        "minimalist-ui"
+        "minimalist-ui",
+        "audio",
+        "intent",
+        "promote"
       ],
       "capabilities": {
         "preferred": [
@@ -3155,6 +3167,194 @@
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/artifact-production/html/minimalist-ui/agents/openai.yaml"
       }
+    },
+    {
+      "id": "audio",
+      "name": "Audio",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "animation",
+      "path": "skills/visualization/animation/audio/SKILL.md",
+      "description": "Opt-in natural-speed narration, offline Web Audio SFX and synchronized WebM export.",
+      "triggers": [
+        "@audio",
+        "/audio",
+        "$audio"
+      ],
+      "tags": [
+        "audio",
+        "narration",
+        "tts",
+        "sound-effects",
+        "webm",
+        "offline"
+      ],
+      "outputs": [
+        "html",
+        "source-code",
+        "video"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "animate",
+        "3d",
+        "sim",
+        "fast",
+        "delegate"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "shell-execution",
+          "browser-rendering",
+          "artifact-verification"
+        ],
+        "fallback": "Disclose unavailable neural TTS, browser or media verification; do not certify unverified audio features."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/visualization/animation/audio/references/audio-pipeline-and-export.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/visualization/animation/audio/adapters/gemini-task.md",
+        "antigravity": "skills/visualization/animation/audio/adapters/antigravity.md",
+        "codex": "skills/visualization/animation/audio/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Audio",
+        "short_description": "Natural narration, offline SFX and synchronized export",
+        "default_prompt": "Use $audio to add natural narration, procedural sound effects and verified synchronized offline WebM export.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/visualization/animation/audio/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "intent",
+      "name": "Intent",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "planning",
+      "path": "skills/orchestration/intent/SKILL.md",
+      "description": "Opt-in zero-question intent summary and approval pause, optionally sticky.",
+      "triggers": [
+        "@intent",
+        "/intent",
+        "$intent"
+      ],
+      "tags": [
+        "orchestration",
+        "intent",
+        "approval",
+        "preflight",
+        "sticky"
+      ],
+      "outputs": [
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "interview"
+      ],
+      "capabilities": {
+        "preferred": [
+          "conversation-history"
+        ],
+        "fallback": "Use accessible conversation context; re-invoke if sticky state is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {
+        "gemini-task": "skills/orchestration/intent/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/intent/adapters/antigravity.md",
+        "codex": "skills/orchestration/intent/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Intent",
+        "short_description": "Zero-question intent summary and approval pause",
+        "default_prompt": "Use $intent to summarize the intended goal, deliverable and assumptions, then pause for approval.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/intent/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "promote",
+      "name": "Promote",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "planning",
+      "path": "skills/orchestration/promote/SKILL.md",
+      "description": "Plan read-only promotion of skills and workflows to ariz31/skills.",
+      "triggers": [
+        "@promote",
+        "/promote",
+        "$promote",
+        "promote this skill to ariz31/skills",
+        "promote a reusable workflow to ariz31/skills"
+      ],
+      "tags": [
+        "orchestration",
+        "planning",
+        "repository",
+        "promotion",
+        "read-only"
+      ],
+      "outputs": [
+        "markdown",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "plan",
+        "update",
+        "concise"
+      ],
+      "capabilities": {
+        "preferred": [
+          "repository-read",
+          "conversation-history",
+          "file-creation"
+        ],
+        "fallback": "Use supplied snapshots, mark live verification unavailable and deliver a provisional read-only plan."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {
+        "gemini-task": "skills/orchestration/promote/adapters/gemini-task.md",
+        "codex": "skills/orchestration/promote/adapters/codex.md",
+        "antigravity": "skills/orchestration/promote/adapters/antigravity.md"
+      },
+      "codex": {
+        "display_name": "Promote",
+        "short_description": "Plan read-only skill/workflow promotion to ariz31/skills",
+        "default_prompt": "Use $promote to identify reusable skills, inspect the live repository and open PRs, and deliver a read-only promotion blueprint.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/orchestration/promote/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -3176,7 +3376,9 @@
         "concise",
         "super-ultra-mega-max",
         "persist",
-        "improve"
+        "improve",
+        "intent",
+        "promote"
       ]
     },
     "ce": {
@@ -3191,7 +3393,8 @@
         "handout",
         "msdeck",
         "cad",
-        "architecture-walkthrough"
+        "architecture-walkthrough",
+        "audio"
       ]
     },
     "dev": {
@@ -3239,7 +3442,8 @@
         "process",
         "count",
         "mcq",
-        "architecture-walkthrough"
+        "architecture-walkthrough",
+        "audio"
       ]
     }
   },
@@ -3259,7 +3463,9 @@
       "chatgpt-persist",
       "persist",
       "improve",
-      "minimalist-ui"
+      "minimalist-ui",
+      "audio",
+      "intent"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -3279,7 +3485,8 @@
         "msdeck",
         "ask",
         "review",
-        "structural"
+        "structural",
+        "audio"
       ],
       "structural": [
         "delegate",
@@ -3291,10 +3498,12 @@
       ],
       "3d": [
         "sim",
-        "structural"
+        "structural",
+        "audio"
       ],
       "animate": [
-        "sim"
+        "sim",
+        "audio"
       ],
       "delegate": [
         "sim"
@@ -3363,7 +3572,10 @@
         "persist",
         "improve",
         "investigate",
-        "minimalist-ui"
+        "minimalist-ui",
+        "audio",
+        "intent",
+        "promote"
       ],
       "interview": [
         "delegate",
@@ -3436,7 +3648,10 @@
         "persist",
         "improve",
         "investigate",
-        "minimalist-ui"
+        "minimalist-ui",
+        "audio",
+        "intent",
+        "promote"
       ],
       "fast": [
         "delegate",
@@ -3475,7 +3690,10 @@
         "persist",
         "improve",
         "investigate",
-        "minimalist-ui"
+        "minimalist-ui",
+        "audio",
+        "intent",
+        "promote"
       ],
       "android": [
         "ask",
@@ -3523,6 +3741,22 @@
       ],
       "investigate": [
         "ask"
+      ],
+      "audio": [
+        "animate",
+        "3d",
+        "sim",
+        "fast",
+        "delegate"
+      ],
+      "intent": [
+        "ask",
+        "interview"
+      ],
+      "promote": [
+        "plan",
+        "update",
+        "concise"
       ]
     },
     "pack_exempt": []

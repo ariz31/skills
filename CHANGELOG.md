@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.18.0
+
+- Audio v1.0.0: explicit opt-in natural 1.00x neural narration, phase-aligned offline MP3, procedural Web Audio SFX/ducking and real-time VP9/Opus or VP8/Opus export with Include Audio; retain Animate/3D/Sim gates.
+- Intent v1.0.0: explicit zero-question 3-5 line summary and approval pause, optional conversation-scoped sticky mode; defer to Ask/Interview, preserve authorization and coordinator contracts.
+- Promote v1.0.0: read-only promotion of skills/workflows, live main and all-open-PR collision detection, canonical path/version and ten-section Markdown implementation blueprint. Never writes to the target repository or syncs local skills.
+- Integrate 43 active skills (41 portable, two ChatGPT Chat-only), registry, router, platform adapters, packs, trigger and acceptance coverage. No local skill sync or release tag implied.
+
 ## 1.17.0
 
 - Persist and Improve v1.1.0: unanimous >=9.7/10 and >=9.4/10, capacity-aware dispatch, pre-checks, bounded two-failure continuation, schema v2 three-hop cap, plateau/oscillation/external blocker escalation, seven phase composition rules and single scheduler.
