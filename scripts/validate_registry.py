@@ -157,7 +157,14 @@ def alias_map(skills):
     return aliases
 
 
-def deterministic_route(prompt, skills):
+def deterministic_route(prompt, skills, platform=None):
+    # The default is a host-neutral syntax test; actual runtime must identify its host.
+    def enforce_host(targets):
+        if platform is not None:
+            unsupported = [k for k in targets if platform not in skills[k]['platforms']]
+            if unsupported:
+                raise ValueError('unsupported skill platform: ' + ', '.join(unsupported))
+        return targets
     aliases = alias_map(skills)
     command = re.match(r"^\s*(install|sync|update)\s+ariz31/skills(?:\s+(.*))?\s*$", prompt, re.I)
     if command:
@@ -169,11 +176,14 @@ def deterministic_route(prompt, skills):
                     raise ValueError("unknown skill or alias: " + token)
             targets = [aliases[token] for token in tokens]
         elif mode == "install":
-            targets = [k for k,s in skills.items() if s["status"] == "active"]
+            targets = [k for k,s in skills.items() if s["status"] == "active" and s["platforms"] != ["chatgpt-chat"]]
         else:
             # Sync/update without IDs require a runtime inventory, not a guessed selection.
             targets = []
-        return mode, dependency_order(skills, targets)
+        resolved = enforce_host(dependency_order(skills, targets))
+        if any(skills[k]['platforms'] == ['chatgpt-chat'] for k in resolved):
+            raise ValueError('ChatGPT Chat-only skills use live invocation, not native installation')
+        return mode, resolved
     explicit = []
     commands = {t.lower(): k for k,s in skills.items() if s["status"] == "active"
                 for t in s["triggers"] if t.startswith(("@", "/"))}
@@ -192,7 +202,7 @@ def deterministic_route(prompt, skills):
     for token in re.findall(r"(?<![\w@/$])[@/$][a-z0-9]+(?:-[a-z0-9]+)*(?![\w-])", prompt.lower()):
         if token in commands and commands[token] not in explicit:
             explicit.append(commands[token])
-    return ("clarify_first" if {"ask", "interview"} & set(explicit) else "execute"), dependency_order(skills, explicit)
+    return ("clarify_first" if {"ask", "interview"} & set(explicit) else "execute"), enforce_host(dependency_order(skills, explicit))
 
 
 def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_catalog_chars=8000):
@@ -492,7 +502,8 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
     for coord in ("ultra", "ultra-max", "super-ultra-mega-max"):
         if coord in active:
             entry = skills[coord]
-            uncovered = active - {coord} - set(entry["required_dependencies"] + entry["optional_dependencies"])
+            cross_host = {k for k in active if skills[k]['platforms'] != ['chatgpt-chat']}
+            uncovered = cross_host - {coord} - set(entry["required_dependencies"] + entry["optional_dependencies"])
             if uncovered:
                 issue("V18", f"{coord} missing active skills: " + ", ".join(sorted(uncovered)), coord)
     matrix = root / "platforms/gemini-task.md"
