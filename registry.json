@@ -1188,7 +1188,10 @@
         "concise",
         "super-ultra-mega-max",
         "android",
-        "architecture-walkthrough"
+        "architecture-walkthrough",
+        "persist",
+        "improve",
+        "investigate"
       ],
       "capabilities": {
         "preferred": [
@@ -2351,7 +2354,10 @@
         "concise",
         "super-ultra-mega-max",
         "android",
-        "architecture-walkthrough"
+        "architecture-walkthrough",
+        "persist",
+        "improve",
+        "investigate"
       ],
       "capabilities": {
         "preferred": [
@@ -2579,7 +2585,10 @@
         "fast",
         "concise",
         "android",
-        "architecture-walkthrough"
+        "architecture-walkthrough",
+        "persist",
+        "improve",
+        "investigate"
       ],
       "capabilities": {
         "preferred": [
@@ -2833,14 +2842,11 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/chatgpt-persist/SKILL.md",
-      "description": "ChatGPT Chat only: sticky completion verification, context recovery and bounded authorized remediation, with optional scheduled continuation. Use @chatgpt-persist or @persist.",
+      "description": "ChatGPT Chat only: sticky completion verification, context recovery and bounded authorized remediation, with optional scheduled continuation. Use @chatgpt-persist.",
       "triggers": [
         "@chatgpt-persist",
         "/chatgpt-persist",
-        "$chatgpt-persist",
-        "@persist",
-        "/persist",
-        "$persist"
+        "$chatgpt-persist"
       ],
       "tags": [
         "chatgpt-chat",
@@ -2876,6 +2882,201 @@
       "scripts": [
         "skills/orchestration/chatgpt-persist/scripts/check_completion.py"
       ]
+    },
+    {
+      "id": "persist",
+      "name": "Persist",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/persist/SKILL.md",
+      "description": "10/10 independent audit persistence loop. Use @persist.",
+      "triggers": [
+        "@persist",
+        "/persist",
+        "$persist",
+        "iterate with fresh auditors until 10/10",
+        "unanimous 10/10 persistence loop"
+      ],
+      "tags": [
+        "orchestration",
+        "audit",
+        "verification",
+        "remediation",
+        "continuation"
+      ],
+      "outputs": [
+        "structured-chat",
+        "markdown"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "compact"
+      ],
+      "capabilities": {
+        "preferred": [
+          "native-subagents",
+          "shared-workspace",
+          "artifact-verification",
+          "durable-state",
+          "one-off-scheduling"
+        ],
+        "fallback": "Three sequential SELF-REVIEW lenses, independent count 0; manual handoff when scheduling is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/persist/references/auditor-loop-contract.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/persist/adapters/gemini-task.md",
+        "codex": "skills/orchestration/persist/adapters/codex.md",
+        "antigravity": "skills/orchestration/persist/adapters/antigravity.md"
+      },
+      "codex": {
+        "display_name": "Persist",
+        "short_description": "Three fresh auditors; unanimous 10/10 gate",
+        "default_prompt": "Use $persist for fresh independent auditors and unanimous 10/10 acceptance.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/persist/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "improve",
+      "name": "Improve",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/improve/SKILL.md",
+      "description": "9.6/10 independent improvement and skill compliance. Use @improve.",
+      "triggers": [
+        "@improve",
+        "/improve",
+        "$improve",
+        "iterate with fresh auditors until 9.6/10",
+        "skill compliance improvement loop"
+      ],
+      "tags": [
+        "orchestration",
+        "audit",
+        "verification",
+        "remediation",
+        "continuation"
+      ],
+      "outputs": [
+        "structured-chat",
+        "markdown"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "compact"
+      ],
+      "capabilities": {
+        "preferred": [
+          "native-subagents",
+          "shared-workspace",
+          "artifact-verification",
+          "durable-state",
+          "one-off-scheduling"
+        ],
+        "fallback": "Three sequential SELF-REVIEW lenses, independent count 0; manual handoff when scheduling is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/improve/references/auditor-loop-contract.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/improve/adapters/gemini-task.md",
+        "codex": "skills/orchestration/improve/adapters/codex.md",
+        "antigravity": "skills/orchestration/improve/adapters/antigravity.md"
+      },
+      "codex": {
+        "display_name": "Improve",
+        "short_description": "Three fresh auditors; unanimous 9.6/10 gate",
+        "default_prompt": "Use $improve for fresh independent auditors and unanimous 9.6/10 acceptance.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/improve/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "investigate",
+      "name": "Investigate",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "quality-assurance",
+      "subcategory": "technical-audit",
+      "path": "skills/quality-assurance/investigate/SKILL.md",
+      "description": "Read-only causal investigation and what-ifs. Use @investigate.",
+      "triggers": [
+        "@investigate",
+        "/investigate",
+        "$investigate",
+        "investigate why this happened",
+        "root cause and what-ifs report",
+        "find out what happened and what can be improved"
+      ],
+      "tags": [
+        "read-only",
+        "root-cause",
+        "investigation",
+        "evidence"
+      ],
+      "outputs": [
+        "structured-chat",
+        "markdown"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-inspection",
+          "shell-execution",
+          "artifact-verification"
+        ],
+        "fallback": "Disclose unavailable evidence and rank hypotheses without certifying root cause."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/quality-assurance/investigate/references/investigation-protocol.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/quality-assurance/investigate/adapters/gemini-task.md",
+        "codex": "skills/quality-assurance/investigate/adapters/codex.md",
+        "antigravity": "skills/quality-assurance/investigate/adapters/antigravity.md"
+      },
+      "codex": {
+        "display_name": "Investigate",
+        "short_description": "Read-only root cause, issues, improvements and what-ifs",
+        "default_prompt": "Use $investigate for read-only five-lens causal investigation.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/quality-assurance/investigate/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -2895,7 +3096,9 @@
         "ultra-max",
         "fast",
         "concise",
-        "super-ultra-mega-max"
+        "super-ultra-mega-max",
+        "persist",
+        "improve"
       ]
     },
     "ce": {
@@ -2926,7 +3129,8 @@
         "compact",
         "interview",
         "plan",
-        "android"
+        "android",
+        "investigate"
       ]
     },
     "research": {
@@ -2973,7 +3177,9 @@
       "fast",
       "concise",
       "super-ultra-mega-max",
-      "chatgpt-persist"
+      "chatgpt-persist",
+      "persist",
+      "improve"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -3073,7 +3279,10 @@
         "concise",
         "super-ultra-mega-max",
         "android",
-        "architecture-walkthrough"
+        "architecture-walkthrough",
+        "persist",
+        "improve",
+        "investigate"
       ],
       "interview": [
         "delegate",
@@ -3142,7 +3351,10 @@
         "concise",
         "super-ultra-mega-max",
         "android",
-        "architecture-walkthrough"
+        "architecture-walkthrough",
+        "persist",
+        "improve",
+        "investigate"
       ],
       "fast": [
         "delegate",
@@ -3177,7 +3389,10 @@
         "fast",
         "concise",
         "android",
-        "architecture-walkthrough"
+        "architecture-walkthrough",
+        "persist",
+        "improve",
+        "investigate"
       ],
       "android": [
         "ask",
@@ -3200,6 +3415,17 @@
       "chatgpt-persist": [
         "ask",
         "compact"
+      ],
+      "persist": [
+        "ask",
+        "compact"
+      ],
+      "improve": [
+        "ask",
+        "compact"
+      ],
+      "investigate": [
+        "ask"
       ]
     },
     "pack_exempt": []
