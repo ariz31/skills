@@ -1,0 +1,6 @@
+interface:
+  display_name: "Investigate"
+  short_description: "Read-only root cause, issues, improvements and what-ifs"
+  default_prompt: "Use $investigate for read-only five-lens causal investigation."
+policy:
+  allow_implicit_invocation: true

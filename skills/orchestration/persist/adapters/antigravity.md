@@ -1,0 +1,3 @@
+# antigravity adapter: Persist
+
+Inspect actual exposed capabilities and signatures. Use native isolated worker dispatch if genuinely exposed, read-only candidate inspection and authorized verification; never assume availability. Follow the package-local auditor contract, retire every auditor after each wave, never send_message to retired workers. Keep private state separate. Without isolation report SELF-REVIEW, independent count 0. Without durable state/replay protection or supported five-minute one-off scheduling report NOT SCHEDULED and manual handoff. Respect external-write and outer coordinator gates.

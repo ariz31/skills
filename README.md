@@ -12,6 +12,7 @@ In any supported chat or work environment, say:
 
 The repository is not an automatically installed plugin. The assistant must have repository access (GitHub connector or web retrieval), or the user must provide the files. Invocation is a conversational convention, not a guarantee of execution or persistent installation.
 
+- [ChatGPT Persist](skills/orchestration/chatgpt-persist/SKILL.md): sticky conversation-scoped completion guard; recovers requirements, verifies actual results, continues authorized work, optionally schedules a bounded continuation, and reports truthfully. Commands: `@chatgpt-persist`, `/chatgpt-persist`. ChatGPT Chat only.
 - [ChatGPT Diff](skills/software-engineering/implementation/chatgpt-diff/SKILL.md): ChatGPT Chat-only raw PR diff ZIP export for manual Gemini analysis. Commands: `@chatgpt-diff`, `/chatgpt-diff`, `@pr-diffs`, `/pr-diffs`. Live invocation only; excluded from native distribution packs and unavailable on other hosts.
 - [Router](ROUTER.md): selection, composition, execution and fallback.
 - [Invariants](docs/INVARIANTS.md): shared execution, honesty, fallback and security rules.
@@ -64,7 +65,7 @@ The repository is not an automatically installed plugin. The assistant must have
 
 - [Concise](skills/orchestration/concise/SKILL.md): sticky ultra-terse chat replies with one-turn detail expansion; preserves full deliverable depth. Commands: `@concise`, `/concise`, `$concise`.
 
-Codex invokes all 34 active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+Codex invokes all 37 portable active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -86,9 +87,15 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 v1.14.1 also upgrades Android to v1.1.0 with reusable minimalist UI, centralized Okabe-Ito high-contrast accessibility, pure Kotlin JVM tests, pooled rendering/audio, verified packaging and rolling release retention. v1.14.1 hardens Three.js runtime animation and multi-agent interface contracts (Animate v1.4.1, 3D v2.3.2, Delegate v1.2.1): validated texture slots, reusable hot-loop resources, shader pre-warming, idle draw gating, scientific label/mobile hygiene, phase-by-phase runtime evidence, coupled kinematics/contact, spatial mass conservation and deterministic load response. v1.14.0 adds Architecture Walkthrough and universal 3D Z-fighting prevention; Animate v1.4.0 standardizes a minimalist movable sidebar, pill-free editorial captions, adjustable typography and Video Export Studio, while 3D v2.3.1 adds anti-spike wheel zoom and complete enclosed interiors with auto-cutaway. v1.13.0 adds Android app/APK delivery and activates the software implementation subcategory. v1.12.0 introduced adaptive orchestration, upfront auditor reservations, separate turn/session caps, static-first two-stage audits, and the bundled compact MCQ PDF template. Ultra-Max requires at least five planned passes, with early success only after three full passes and an independent 10/10 Pass-3 audit.
 
-The registry contains 34 active skills in 25 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 39 active skills (37 portable and two ChatGPT Chat-only) in 25 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
+
+- [Persist](skills/orchestration/persist/SKILL.md): explicit unanimous 10/10 fresh three-auditor loop with bounded authorized continuation.
+- [Improve](skills/orchestration/improve/SKILL.md): explicit unanimous 9.6/10 fresh three-auditor loop with mandatory skill compliance.
+- [Investigate](skills/quality-assurance/investigate/SKILL.md): read-only five-lens causal investigation, concise first and evidence expansion on request.
+
+Use `@persist` for the portable audit loop and `@chatgpt-persist` for the separate sticky ChatGPT Chat completion guard. The two are not aliases.
 
 **Window steering:** During Ultra-family post-completion intervals (10 minutes by default), genuine user directions can reprioritize existing authorized scope when the host supports durable delivery. The next claim captures the accepted revision without duplicating or delaying the schedule. Protected gates, budgets, write restrictions and cancellation semantics remain in force; unsupported hosts use manual handoff. Android refinements reuse confirmed intake and invalidate affected build evidence.
 

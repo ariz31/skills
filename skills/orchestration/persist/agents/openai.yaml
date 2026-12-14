@@ -1,0 +1,6 @@
+interface:
+  display_name: "Persist"
+  short_description: "Three fresh auditors; unanimous 10/10 gate"
+  default_prompt: "Use $persist for fresh independent auditors and unanimous 10/10 acceptance."
+policy:
+  allow_implicit_invocation: false
