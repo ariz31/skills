@@ -17,3 +17,5 @@ Behavioral expectations, not evidence of executed Android builds.
 | Packaging | Raw APK attachment unsupported | ZIP_STORED wrapper and verified digest, no secrets/caches in source ZIP. |
 | User refines orientation or UI during supported continuation window | Preserve unaffected source; revise confirmed choices, invalidate affected binary evidence and rebuild/reverify; no duplicate questions or new schedule. |
 | User requests unrelated new app or release signing | Defer incompatible scope and request separate authorization when necessary; no stale APK or implicit credential use. |
+| Minimalistic UI & HC parity | Build a responsive app/game with optional high contrast | Reusable HUD/action roles, centralized hc* Okabe-Ito palette, contrast evidence, no stray branches, accessible focus/touch and live parity across screens; no avoidable Canvas allocations. |
+| Pure companion JVM testing | Test calculations, persistence and game/utility state | Pure Kotlin functions with finite/range guards, deterministic fakes, passing nonempty current JUnit XML, zero Kotlin warnings; platform behavior separately verified. |
