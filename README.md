@@ -4,6 +4,8 @@ A portable, composable skill library for civil engineering analysis, university 
 
 ## Invoke the library
 
+Skills with canonical IDs beginning `chatgpt-` are exclusively for live ChatGPT Chat invocation and are automatically exempt from cross-platform distribution and coordinator coverage. They are never included in native install packs.
+
 In any supported chat or work environment, say:
 
 > Use ariz31/skills to complete my request. Read ROUTER.md and registry.json from the current default branch, discover the relevant skills automatically, and follow their instructions using the capabilities actually available.
