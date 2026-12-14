@@ -5,7 +5,9 @@ Use the README prompt; pin the default-branch commit and retrieve ROUTER.md, reg
 
 ## Explicit install, sync, and update commands
 Commands are case-insensitive. Only explicit user requests trigger writes:
-- install ariz31/skills: all active skills.
+- install ariz31/skills: all eligible portable active skills.
+
+Before inventory reconciliation, dependency resolution or staging, exclude every canonical ID beginning `chatgpt-` and every skill whose platforms are exactly `chatgpt-chat` from all native installation, sync and update targets, regardless of host or selected mode. These skills are live invocation only. Reject explicit selections (including aliases), never copy raw directories or offer manual import as a bypass, and report pre-existing matching installed entries as excluded without changing or removing them. Recheck the exclusion before each write; unknown host or inconsistent metadata fails closed.
 - install ariz31/skills <id> (space/comma-separated IDs or aliases): selected skills and transitive required dependencies; ask whether relevant optional dependencies should be installed.
 - sync ariz31/skills: inventory missing and drifted active skills; show missing-install and drift-update lists plus the local-versus-remote diff; obtain one explicit confirmation of the reconciliation plan before writes. Leave local-only skills untouched.
 - update ariz31/skills [id]: refresh matching already-installed skills only; show local vs remote version/commit/content and obtain confirmation.
@@ -40,7 +42,7 @@ python3 scripts/package_skill.py --all --platform portable --bundle-invariants -
 
 The collision-safe renamed Compact installation above excludes Ultra and Ultra-Max, which require the canonical Compact ID. To install Ultra or Ultra-Max, use the canonical full package and invoke Compact by explicit natural-language skill mention rather than the colliding built-in command; do not pretend a renamed dependency satisfies canonical resolution.
 
-Use /handoff-compact in the optional collision-safe Antigravity subset, $compact in Codex, and explicit natural-language skill mention for canonical compact in the shared tree. Delegate, Max, Ultra, Ultra-Max, Fast, Estimate, Review, Compact and Update have explicit-only Codex invocation policy. The host's own configuration and tool availability remain controlling. Complete release ZIPs retain all canonical IDs, including Compact and Ultra. Release ZIPs provide local plugin roots with .codex-plugin/plugin.json or .antigravity-plugin/plugin.json; unpack and verify checksums, then use the documented host install UI or CLI. The shared dist branch retains canonical compact and both manifests; avoid native /compact collision. Never overwrite local-only folders or update native user:compact without comparing the diff and explicit confirmation.
+Use /handoff-compact in the optional collision-safe Antigravity subset, $compact in Codex, and explicit natural-language skill mention for canonical compact in the shared tree. Delegate, Max, Ultra, Ultra-Max, Fast, Estimate, Review, Compact and Update have explicit-only Codex invocation policy. The host's own configuration and tool availability remain controlling. Complete release ZIPs retain all eligible portable canonical IDs, including Compact and Ultra, and exclude ChatGPT-only skills. Release ZIPs provide local plugin roots with .codex-plugin/plugin.json or .antigravity-plugin/plugin.json; unpack and verify checksums, then use the documented host install UI or CLI. The shared dist branch retains canonical compact and both manifests; avoid native /compact collision. Never overwrite local-only folders or update native user:compact without comparing the diff and explicit confirmation.
 
 Official references: https://antigravity.google/docs/skills, https://antigravity.google/docs/plugins, https://developers.openai.com/plugins/build/skills, https://developers.openai.com/plugins/build/plugins.
 
