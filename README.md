@@ -10,7 +10,7 @@ In any supported chat or work environment, say:
 
 The repository is not an automatically installed plugin. The assistant must have repository access (GitHub connector or web retrieval), or the user must provide the files. Invocation is a conversational convention, not a guarantee of execution or persistent installation.
 
-- [ChatGPT Chat](skills/software-engineering/implementation/chatgpt-chat/SKILL.md): ChatGPT Chat-only raw PR diff ZIP export for manual Gemini analysis. Commands: `@chatgpt-chat`, `/chatgpt-chat`, `@pr-diffs`, `/pr-diffs`. Not available on other hosts.
+- [ChatGPT Diff](skills/software-engineering/implementation/chatgpt-diff/SKILL.md): ChatGPT Chat-only raw PR diff ZIP export for manual Gemini analysis. Commands: `@chatgpt-diff`, `/chatgpt-diff`, `@pr-diffs`, `/pr-diffs`. Not available on other hosts.
 - [Router](ROUTER.md): selection, composition, execution and fallback.
 - [Invariants](docs/INVARIANTS.md): shared execution, honesty, fallback and security rules.
 - [Registry](registry.json): machine-readable catalog of available skills.
