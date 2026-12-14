@@ -58,6 +58,8 @@ If registry access fails, try the authorized repository connector or public repo
 
 ## Explicit installation and sync protocol
 
+Before inventory reconciliation, dependency resolution or staging, exclude every canonical ID beginning `chatgpt-` and every skill whose platforms are exactly `chatgpt-chat` from all native installation, sync and update targets, regardless of host or selected mode. These skills are live invocation only. Reject explicit selections (including aliases), never copy raw directories or offer manual import as a bypass, and report pre-existing matching installed entries as excluded without changing or removing them. Recheck the exclusion before each write; unknown host or inconsistent metadata fails closed.
+
 Runtime invocation (including “Use ariz31/skills”, @skill, /skill and $skill) never installs anything by itself. Explicit @update, /update, $update or unmistakable requests to reconcile installed user skills against this repository select Update's four-mode planning workflow; no writes until the exact diff is explicitly approved. Existing install ariz31/skills [IDs or aliases], sync ariz31/skills, and update ariz31/skills [IDs] retain their native protocol and mode semantics. Apply Update's safety contract to sync/update; quoted commands and routine repository or application updates do not activate it. Pin revision, inventory local skills, resolve required dependencies in topological order and check duplicates before writing. Never overwrite or re-enable without explicit confirmation of the diff; never delete local-only skills. Follow [installation guidance](docs/INSTALLATION.md) for tools, ZIP/manual fallback and verification.
 
 ## Security
