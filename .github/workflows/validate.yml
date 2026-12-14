@@ -110,15 +110,17 @@ jobs:
           (cd "$RUNNER_TEMP/verified-bundle/assets" && sha256sum -c SHA256SUMS.txt)
           (cd "$RUNNER_TEMP/verified-bundle/assets/packs" && sha256sum -c SHA256SUMS.txt)
           python3 - <<'PY'
-          import json, os, pathlib, zipfile
+          import json, os, pathlib, sys, zipfile
+          sys.path.insert(0, "scripts")
+          from validate_registry import is_chatgpt_only
           root=pathlib.Path(os.environ["RUNNER_TEMP"])/"verified-bundle"
-          active={s["id"] for s in json.loads(pathlib.Path("registry.json").read_text())["skills"] if s["status"]=="active" and s["platforms"] != ["chatgpt-chat"]}
+          active={s["id"] for s in json.loads(pathlib.Path("registry.json").read_text())["skills"] if s["status"]=="active" and not is_chatgpt_only(s)}
           for archive in (root/"assets").glob("*.zip"):
               with zipfile.ZipFile(archive) as z:
                   names=set(z.namelist())
                   manifest=json.loads(z.read("BUNDLE_MANIFEST.json"))
                   assert {n.split("/")[1] for n in names if n.endswith("/SKILL.md")}==active
-                  assert not any(n.startswith("skills/chatgpt-diff/") for n in names)
+                  assert not any(n.startswith("skills/chatgpt-") for n in names)
                   assert "skills/handout/SKILL.md" in names
                   assert "skills/analyze/SKILL.md" in names
                   assert "skills/ultra/SKILL.md" in names
