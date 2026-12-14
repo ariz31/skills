@@ -402,6 +402,8 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                     continue
                 if len(set(selected)) != len(selected) or set(selected) - active:
                     issue("V17", "duplicate or inactive pack members: " + name)
+                if any(skills[k]["platforms"] == ["chatgpt-chat"] for k in selected if k in skills):
+                    issue("V17", "ChatGPT Chat-only skills must be excluded from distribution packs: " + name)
                 covered.update(selected)
         exempt = policies.get("pack_exempt", [])
         if not string_list(exempt) or set(exempt) - active:
