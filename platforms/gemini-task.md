@@ -41,4 +41,8 @@ Optimize for autonomous deliverable execution, isolated worker scopes, shared wo
 | `fast` | [adapter](../skills/orchestration/fast/adapters/gemini-task.md) | Speed-first bypass gate, `invoke_subagent` (4-10 token-balanced workers), `conversations:list` (`only_return_subagents: true`), disk-first `execute_bash` stitch, `google:show_file` | Direct single-shot or sequential slice execution; disclose non-parallel run and skipped formal audit |
 | `concise` | [adapter](../skills/orchestration/concise/adapters/gemini-task.md) | Sticky chat-only formatting, one-turn expansion, full artifact and approval depth | If context is lost, disclose and re-invoke explicitly |
 
-Do not install or overwrite native skills unless explicitly requested. Keep one top-level coordinator for `delegate`/`max`/`ultra`/`ultra-max`/`super-ultra-mega-max`/`fast`; never nest sub-agents.
+| `persist` | [adapter](../skills/orchestration/persist/adapters/gemini-task.md) | Three fresh independent auditors, 10/10 each; authorized 5m one-off only with durable replay protection | SELF-REVIEW, independent count 0; manual handoff |
+| `improve` | [adapter](../skills/orchestration/improve/adapters/gemini-task.md) | Three fresh independent auditors, 9.6/10 each plus skill compliance; authorized 5m one-off | SELF-REVIEW, independent count 0; manual handoff |
+| `investigate` | [adapter](../skills/quality-assurance/investigate/adapters/gemini-task.md) | Read-only pinned evidence, five-lens causal report | Hypotheses and evidence gaps |
+
+Do not install or overwrite native skills unless explicitly requested. Keep one top-level coordinator for `delegate`/`max`/`ultra`/`ultra-max`/`super-ultra-mega-max`/`persist`/`improve`/`fast`; never nest sub-agents.
