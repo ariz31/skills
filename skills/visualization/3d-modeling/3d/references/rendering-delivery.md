@@ -47,7 +47,10 @@ A material map, bumpMap, roughnessMap, normalMap or other texture slot must rece
 
 ```js
 function resolveTexture(bundle, key, {required = false, allowDirect = false} = {}) {
-  const value = bundle?.isTexture === true && allowDirect ? bundle : bundle?.[key];
+  if (bundle?.isTexture === true && !allowDirect) {
+    throw new TypeError(`Expected texture bundle for slot: ${key}`);
+  }
+  const value = bundle?.isTexture === true ? bundle : bundle?.[key];
   if (value == null && !required) return null;
   if (value?.isTexture !== true) {
     throw new TypeError(`Invalid texture slot: ${key}`);
