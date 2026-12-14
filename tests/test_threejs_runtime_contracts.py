@@ -1,0 +1,74 @@
+"""Static contract and executable example regressions; not browser certification."""
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ThreeJSRuntimeContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        registry = json.loads((ROOT / "registry.json").read_text(encoding="utf-8"))
+        cls.skills = {skill["id"]: skill for skill in registry["skills"]}
+
+    def reference(self, skill, name):
+        matches = [p for p in self.skills[skill]["references"] if p.endswith("/" + name)]
+        self.assertEqual(len(matches), 1)
+        return (ROOT / matches[0]).read_text(encoding="utf-8")
+
+    def test_runtime_contracts_remain_registered(self):
+        checks = [
+            ("animate", "rendering-performance.md", (
+                "Float32Array", "geometry.setDrawRange", "needsRender",
+                "1024×1024", "hidden embedded scenes", "not a universal benchmark")),
+            ("animate", "audit-protocol.md", (
+                "10 consecutive distinct seekTo(t)", "console.error", "pageerror",
+                "< 16.6 ms", "first-entry latency", "vetoes PASS", "Z-fighting")),
+            ("animate", "presentation-ui.md", (
+                "text-transform: none", "τₘₐₓ", "390×844", "telemetry")),
+            ("3d", "rendering-delivery.md", (
+                "isTexture", "renderer.compile", "compileAsync", "in finally",
+                "uvundefined", "matrix.elements")),
+            ("3d", "audit-protocol.md", (
+                "universal Z-fighting gate", "Stage 2 WebGL phase profiling")),
+            ("delegate", "audit-contract.md", (
+                "exact return shape and nested keys", "nullability",
+                "integration owner", "Stage 1", "Stage 2")),
+        ]
+        for skill, name, tokens in checks:
+            with self.subTest(skill=skill, reference=name):
+                source = self.reference(skill, name)
+                for token in tokens:
+                    self.assertIn(token, source)
+        self.assertEqual(self.skills["delegate"]["version"], "1.2.1")
+
+    def test_texture_slot_example_rejects_malformed_nested_values(self):
+        node = shutil.which("node")
+        self.assertIsNotNone(node, "Node.js required for texture example test")
+        source = self.reference("3d", "rendering-delivery.md")
+        match = re.search(r"```js\n(function resolveTexture\(.*?\n\})\n", source, re.S)
+        self.assertIsNotNone(match, "texture example must be executable")
+        script = match.group(1) + """
+const assert = require('node:assert/strict');
+const tex = {isTexture: true};
+assert.equal(resolveTexture({bumpMap: tex}, 'bumpMap'), tex);
+assert.equal(resolveTexture({roughnessMap: tex}, 'roughnessMap'), tex);
+assert.equal(resolveTexture({}, 'bumpMap'), null);
+assert.equal(resolveTexture(null, 'bumpMap'), null);
+assert.equal(resolveTexture({bumpMap: null}, 'bumpMap'), null);
+assert.equal(resolveTexture(tex, 'bumpMap', {allowDirect: true}), tex);
+assert.equal(resolveTexture(tex, 'bumpMap'), null);
+assert.throws(() => resolveTexture({}, 'bumpMap', {required: true}), TypeError);
+assert.throws(() => resolveTexture({bumpMap: {}}, 'bumpMap'), TypeError);
+assert.throws(() => resolveTexture({bumpMap: {isTexture: false}}, 'bumpMap'), TypeError);
+assert.throws(() => resolveTexture({roughnessMap: {map: tex}}, 'roughnessMap'), TypeError);
+"""
+        subprocess.run([node, "-e", script], check=True, capture_output=True, timeout=20)
+
+
+if __name__ == "__main__":
+    unittest.main()
