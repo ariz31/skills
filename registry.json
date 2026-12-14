@@ -3145,8 +3145,6 @@
         "max"
       ]
     },
-    "pack_exempt": [
-      "chatgpt-diff"
-    ]
+    "pack_exempt": []
   }
 }
