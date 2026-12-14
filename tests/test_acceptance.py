@@ -899,7 +899,7 @@ class AcceptanceTests(unittest.TestCase):
             self.assertNotIn("GOAL_DRIFT", other)
             self.assertNotIn("DEFERRED_OVERFLOW", other)
         android = self.skills["android"]
-        self.assertEqual(android["version"], "1.0.1")
+        self.assertEqual(android["version"], "1.1.0")
         contract = (ROOT / android["references"][0]).read_text(encoding="utf-8")
         for token in ("Reuse confirmed Intent Check", "rebuild/reverify", "stale APK", "manual handoff"):
             self.assertIn(token, contract)
@@ -925,6 +925,14 @@ class AcceptanceTests(unittest.TestCase):
         body = (ROOT / entry["path"]).read_text(encoding="utf-8")
         reference = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
         self.assertLess(len(body.split()), 750)
+        self.assertEqual(entry["version"], "1.1.0")
+        self.assertEqual(len(entry["references"]), 2)
+        patterns = (ROOT / entry["references"][1]).read_text(encoding="utf-8")
+        self.assertIn("references/architecture-and-ui-patterns.md", body)
+        for token in ("Okabe-Ito", "hc*", "companion object", ".isFinite()", "FakeContext", "InMemorySharedPreferences", "AudioTrack", "Color.parseColor", "String.format", "pointer IDs"):
+            self.assertIn(token, patterns)
+        for token in ("testDebugUnitTest assembleDebug", "junit:junit:4.13.2", "isReturnDefaultValues = true", "zero Kotlin compiler warnings", "TEST-*.xml", "ZIP_DEFLATED", "testzip()", "exit 141", "five most recent verified releases"):
+            self.assertIn(token, reference)
         for token in ("Intent Check", "95/100", "apksigner", "aapt2", "ZIP_STORED", "SOURCE-ONLY (APK BUILD UNEXECUTED)", "Gradle 8.9", "JDK 17"):
             self.assertIn(token, body + reference)
         for token in ("distributionSha256Sum", "gradle-wrapper.jar", "zero unverified essential requirements", "Never write /etc", "source manifest", "read-only permissions"):
@@ -938,6 +946,7 @@ class AcceptanceTests(unittest.TestCase):
                     archive = out / (key + "-v" + entry["version"] + ".zip")
                     with zipfile.ZipFile(archive) as z:
                         self.assertTrue(any(n.endswith("references/toolchain-and-audit-contract.md") for n in z.namelist()))
+                        self.assertTrue(any(n.endswith("references/architecture-and-ui-patterns.md") for n in z.namelist()))
                     archives.append(archive.read_bytes())
                 self.assertEqual(archives[0], archives[1])
 
