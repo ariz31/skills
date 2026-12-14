@@ -46,6 +46,34 @@ class ThreeJSRuntimeContractTests(unittest.TestCase):
                     self.assertIn(token, source)
         self.assertEqual(self.skills["delegate"]["version"], "1.2.1")
 
+    def test_physics_invariants_and_audit_parity(self):
+        physics = self.reference("animate", "motion-physics.md")
+        for token in ("no-slip", "actual receiving surface", "mass conservation",
+                      "remote accumulation", "damped impulse", "solver samples/checkpoints"):
+            self.assertIn(token, physics)
+        self.assertLessEqual(len(physics.splitlines()), 35)
+        performance = self.reference("animate", "rendering-performance.md")
+        for token in ("InstancedMesh", "accumulation pools", "bounded reusable slots"):
+            self.assertIn(token, performance)
+        audit = self.reference("animate", "audit-protocol.md")
+        weights = [int(v) for v in re.findall(r"\|\s*(\d+)\s*\|", audit)]
+        self.assertEqual(weights, [30, 20, 20, 15, 10, 5, 100])
+        self.assertIn("PASS only at >=95", audit)
+        vetoes = next(line for line in audit.splitlines() if line.startswith("Critical vetoes:"))
+        for token in ("wrong-axis kinematics", "remote disconnected accumulation",
+                      "mass-balance error", "nondeterministic load-coupled response"):
+            self.assertIn(token, vetoes)
+        for skill, scenarios in (("animate", ("Rolling, geared, or articulated mechanism",
+                                             "Material transfer (pouring", "Load impact on compliant body")),
+                                 ("delegate", ("Parallel texture producer",))):
+            path = (ROOT / self.skills[skill]["path"]).parent / "evaluations" / "SCENARIOS.md"
+            table = path.read_text(encoding="utf-8").splitlines()
+            rows = [i for i, line in enumerate(table) if line.startswith("|")]
+            self.assertEqual(rows, list(range(rows[0], rows[-1] + 1)))
+            self.assertTrue(all(table[i].count("|") == 3 for i in rows))
+            for scenario in scenarios:
+                self.assertTrue(any(scenario in table[i] for i in rows), scenario)
+
     def test_texture_slot_example_rejects_malformed_nested_values(self):
         node = shutil.which("node")
         self.assertIsNotNone(node, "Node.js required for texture example test")
