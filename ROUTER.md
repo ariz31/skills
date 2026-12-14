@@ -13,7 +13,7 @@ When the user invokes ariz31/skills, use this procedure for their current task. 
 
 ## ChatGPT Chat-only selection
 
-On ChatGPT Chat, route `@chatgpt-chat`, `/chatgpt-chat`, `$chatgpt-chat`, `@pr-diffs`, `/pr-diffs`, `$pr-diffs`, or a substantive request to export GitHub PR diffs for handoff to ChatGPT Chat. This read-only workflow defaults to all currently open PRs, including drafts, and returns one verified ZIP of raw per-PR diffs only. It is not PR Audit or Review, does not dispatch workers or perform repository mutations, and does not upload to Gemini. Do not automatically select it for a request to review or merge PRs. Chat-only workflows are outside the cross-host coordinator catalog; a separately requested coordinator cannot bypass host, read-only or byte-integrity gates.
+On ChatGPT Chat, route `@chatgpt-diff`, `/chatgpt-diff`, `$chatgpt-diff`, `@pr-diffs`, `/pr-diffs`, `$pr-diffs`, or a substantive request to export GitHub PR diffs for manual handoff to Gemini. This read-only workflow defaults to all currently open PRs, including drafts, and returns one verified ZIP of raw per-PR diffs only. It is not PR Audit or Review, does not dispatch workers or perform repository mutations, and does not upload to Gemini. Do not automatically select it for a request to review or merge PRs. Chat-only workflows are outside the cross-host coordinator catalog; a separately requested coordinator cannot bypass host, read-only or byte-integrity gates.
 
 ## Discovery selection
 
