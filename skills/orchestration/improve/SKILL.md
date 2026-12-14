@@ -1,6 +1,6 @@
 ---
 name: improve
-description: Unanimous >=9.4/10 fresh independent audits, capacity-safe remediation and continuation. Use @improve.
+description: Three fresh auditors, unanimous >=9.4/10, bounded retries.
 ---
 
 # Improve
@@ -11,7 +11,7 @@ Explicit @improve, /improve, or $improve only. Ordinary prose is not activation.
 
 ## Audit and remediation
 
-- Before every wave, including after fixes, run a fast local pre-check against the exact candidate: applicable syntax/build, offline CDN/network, viewport overlap, console/runtime errors and prior defect regressions. Target 60-90 seconds; fix failures locally within authority and recheck before dispatch. For non-runtime artifacts use applicable schema, links and requirements checks. Record PASS, FAIL, or unavailable checks and evidence; never certify unexecuted mandatory gates. Bound repeated pre-check failures. When minimalist-ui is explicitly active, execute its >=95/100 DOM, offline, typography and hard-veto checks before dispatch.
+- Before every wave, including after fixes, run a fast local pre-check against the exact candidate: applicable syntax/build, offline CDN/network, viewport overlap, console/runtime errors and prior defect regressions. Target 60-90 seconds; fix failures locally within authority and recheck before dispatch. For non-runtime artifacts use applicable schema, links and requirements checks. Record PASS, FAIL, or unavailable checks and evidence; block dispatch if mandatory checks fail or are unavailable. Bound repeated pre-check failures. When minimalist-ui is explicitly active, execute its >=95/100 DOM, offline, typography and hard-veto checks before dispatch.
 - Freeze and fingerprint the candidate; record active skill contracts and mandatory gates. Check actual free worker headroom once before dispatch (Gemini Task nominal cap 10, respect actual lower limits). With >=3 slots spawn three; with two use 2 + 1 stagger; with one use 1 + 1 + 1, waiting for confirmed completion and capacity before each next batch. With zero slots, unknown headroom without safe admission, or any rejected spawn, checkpoint immediately, invalidate the partial wave and enter continuation. Do not poll or emit orphaned WAITING_FOR_SUBAGENTS; only await confirmed active current-wave workers on the normal successful dispatch path.
 - Reserve three fresh independent auditors per complete wave. Give each only the immutable candidate, goal, constraints, active skill contracts and its lens. No prior scores, findings, worker history or private ledger. A checks correctness, bugs and completeness; B realism, craft and usability; C acceptability, user intent and active-skill compliance. Require each score >=9.4/10, zero blockers, and verified mandatory gates; no averaging, rounding up or missing evidence.
 - Retire all auditors after reports; never re-message or reuse them. Deduplicate defects, repair authorized gaps and repeat pre-check. Changed fingerprints require three fresh auditors. Without independent workers use three distinct sequential SELF-REVIEW lenses, independent count 0; no independent PASS.

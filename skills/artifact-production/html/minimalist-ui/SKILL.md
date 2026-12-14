@@ -1,6 +1,6 @@
 ---
 name: minimalist-ui
-description: Opt-in minimalist web app UI overlay: movable controls, editorial typography, accessible dual themes and strict 95/100 viewport gate.
+description: Opt-in accessible minimalist web UI, 95/100 DOM gate.
 ---
 
 # Minimalist UI

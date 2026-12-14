@@ -941,6 +941,23 @@ class AcceptanceTests(unittest.TestCase):
         for key in ("ultra", "ultra-max", "super-ultra-mega-max"):
             self.assertIn("minimalist-ui", self.skills[key]["optional_dependencies"])
 
+    def test_hardened_adapter_links_and_precheck_vetoes(self):
+        for key in ("persist", "improve", "minimalist-ui"):
+            entry = self.skills[key]
+            for path in entry["adapters"].values():
+                adapter = (ROOT / path).read_text(encoding="utf-8")
+                self.assertNotIn("](../", adapter)
+                self.assertIn("contract linked in SKILL.md", adapter)
+            contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
+            if key in ("persist", "improve"):
+                for phrase in ("zero hard vetoes before spawning", "unavailable mandatory check blocks dispatch", "NOT ACCEPTED", "outstanding reservation occupies capacity", "stricter frozen authorized threshold"):
+                    self.assertIn(phrase, contract)
+            else:
+                self.assertIn("fixed four five-point checks", contract)
+                self.assertIn("zero chrome intersection", contract.lower())
+        result = validate(ROOT, copy.deepcopy(self.registry))
+        self.assertLessEqual(result["codex_catalog_chars"], 6400)
+
     def test_chatgpt_persist_routing_and_namespace(self):
         key = "chatgpt-persist"
         entry = self.skills[key]

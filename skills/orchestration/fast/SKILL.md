@@ -1,6 +1,6 @@
 ---
 name: fast
-description: Execute tasks at maximum wall-clock speed via a bypass gate for single-file builds or a single-wave 4-10 worker parallel fan-out with disk-first stitching and no audit loops. Use @fast, /fast, or $fast.
+description: Speed-first execution: single-file bypass or 4-10 parallel workers, disk-first stitching, no audit loops. Use @fast.
 ---
 
 # Fast

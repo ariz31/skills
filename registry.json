@@ -2297,7 +2297,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra-max/SKILL.md",
-      "description": "Run an uninterrupted scheduled campaign: at least 5 planned passes, 10m default interval, 5-8 workers + 2 independent auditors/pass, Pass-3-only independent 10/10 early stop, no mid-run prompts, deferred external writes.",
+      "description": "Scheduled rigorous campaign: >=5 passes, 10m interval, 5-8 workers + 2 auditors, Pass-3-only 10/10 early stop, deferred writes.",
       "triggers": [
         "@ultra-max",
         "/ultra-max",
@@ -2403,7 +2403,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/fast/SKILL.md",
-      "description": "Execute tasks at maximum wall-clock speed via a bypass gate for single-file builds or a single-wave 4-10 worker parallel fan-out with disk-first stitching and no audit loops. Use @fast, /fast, or $fast.",
+      "description": "Speed-first execution: single-file bypass or 4-10 parallel workers, disk-first stitching, no audit loops. Use @fast.",
       "triggers": [
         "@fast",
         "/fast",
@@ -2894,7 +2894,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/persist/SKILL.md",
-      "description": "Unanimous >=9.7/10 fresh independent audits, capacity-safe remediation and continuation. Use @persist.",
+      "description": "Three fresh auditors, unanimous >=9.7/10, bounded retries.",
       "triggers": [
         "@persist",
         "/persist",
@@ -2967,7 +2967,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/improve/SKILL.md",
-      "description": "Unanimous >=9.4/10 fresh independent audits, capacity-safe remediation and continuation. Use @improve.",
+      "description": "Three fresh auditors, unanimous >=9.4/10, bounded retries.",
       "triggers": [
         "@improve",
         "/improve",
@@ -3103,7 +3103,7 @@
       "category": "artifact-production",
       "subcategory": "html",
       "path": "skills/artifact-production/html/minimalist-ui/SKILL.md",
-      "description": "Opt-in minimalist web app UI overlay: movable controls, editorial typography, accessible dual themes and strict 95/100 viewport gate.",
+      "description": "Opt-in accessible minimalist web UI, 95/100 DOM gate.",
       "triggers": [
         "@minimalist-ui",
         "/minimalist-ui",

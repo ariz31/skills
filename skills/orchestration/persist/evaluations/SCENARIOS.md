@@ -3,7 +3,7 @@
 - Explicit @persist: three distinct fresh auditors against same pinned candidate, all scores >=9.7, zero blockers and mandatory skill compliance. Scores 9.7, 9.7, 9.6 fail; all high scores but C gate violation fail.
 - Headroom 3/2/1: spawn 3 / 2 + 1 / 1 + 1 + 1 respectively; keep identical fingerprint and isolated contexts. No polling. Zero free slots triggers immediate checkpoint and continuation, no orphaned WAITING_FOR_SUBAGENTS.
 - Mid-wave rejection after A/B admitted: invalidate partial wave, record active IDs, do not wait for rejected C or reuse A/B reports; reconcile owned workers and schedule once or hand off. A race after headroom snapshot is handled identically.
-- Inject offline CDN request, syntax error, viewport overlap or runtime error after a fix: local pre-check fails before spawning; repair and recheck. Previously fixed regression reappears: block dispatch. Mandatory unavailable checks block certification; no fabricated PASS.
+- Inject offline CDN request, syntax error, viewport overlap or runtime error after a fix: local pre-check fails before spawning; repair and recheck. Previously fixed regression reappears: block dispatch. Mandatory unavailable checks block dispatch and certification; no fabricated PASS.
 - First failed wave: repair and rerun pre-check. Second failed wave in same session: exactly one authorized five-minute continuation, no third wave. Resume resets session-local count only after claim; cumulative budget preserved.
 - Existing matching pending continuation: reuse with unchanged due time. Uncertain create: reconcile, never duplicate. No scheduler, authorization or durable state: NOT SCHEDULED/manual handoff.
 - @persist @delegate: Delegate workers fix only; its single auditor is non-terminal; require three new Persist auditors and separate applicable Delegate gates. @persist @improve: one loop, >=9.7 and compliance.
@@ -16,3 +16,7 @@
 - Ultra-Max terminal/Pass-3 gate and Super-Ultra-Mega-Max terminal gate require clean-session three auditors without replacing mandatory campaign gates; no 5m schedule.
 - Two consecutive non-improving complete waves, recurring fixed fingerprint, or external/spec blocker halts with best immutable artifact and diagnosis; no schedule. Three confirmed continuation hops allow final session but forbid hop four; explicit extension retains ledger.
 - Co-active @minimalist-ui: injected overlap, offline CDN, missing type scale or score below 95 fails pre-check before dispatch.
+
+- Mandatory pre-check unavailable or UI hard veto triggered: no dispatch and no certification. High scores never override missing required evidence.
+- No accepted candidate at a circuit breaker: return best available immutable partial artifact explicitly NOT ACCEPTED; preserve evidence and gate failures.
+- Duplicate continuation claims do not consume a second hop; an unresolved reservation occupies capacity until reconciled. A stricter frozen threshold survives migration.
