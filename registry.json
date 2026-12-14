@@ -361,7 +361,7 @@
       "category": "visualization",
       "subcategory": "animation",
       "path": "skills/visualization/animation/animate/SKILL.md",
-      "description": "Create phase-based technical animations with deterministic timelines, icon-first controls, editorial captions, removable legends and high-quality video export; conditional Delegate and a 95/100 gate.",
+      "description": "Create deterministic technical animations with movable-sidebar UI, pill-free editorial captions, adjustable typography, removable legends and high-quality video export; conditional Delegate and a 95/100 gate.",
       "triggers": [
         "@animate",
         "/animate",
@@ -440,8 +440,8 @@
       },
       "codex": {
         "display_name": "Animate",
-        "short_description": "Technical animations, editorial captions and video export",
-        "default_prompt": "Use $animate for phase-based technical animations with editorial infographic captions, icon-first controls, and built-in video export.",
+        "short_description": "Minimalist technical animations, pill-free captions and export",
+        "default_prompt": "Use $animate for phase-based technical animations with a minimalist movable-sidebar UI, pill-free editorial captions, adjustable typography size, and built-in video export.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/visualization/animation/animate/agents/openai.yaml"
       }

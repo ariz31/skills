@@ -21,13 +21,16 @@ These are test specifications, not executed platform test results.
 | Fullscreen unsupported or denied | Provide labeled viewport-maximized fallback with reachable controls and exit. |
 | Touch or keyboard after controls auto-hide | Controls reveal; focus remains usable; no hover dependency. |
 | Reduced-motion setting | No forced autoplay or decorative camera movement; necessary motion remains manually controllable. |
-| Default launch | Meaningful first frame, paused, silent; controls visible while paused. |
+| Default launch | Meaningful first frame, paused, silent; pill-free masthead, sole hamburger, transport, enabled caption; sidebar closed, steps/legend hidden. |
 | Request GIF/video export without available codec | No fake export; disclose limit and deliver supported output. |
 | Audit 97/100 but wrong governing equation or broken seeking | FAIL regardless of score; fix and re-audit. |
 | Browser unavailable | Report static evidence and missing runtime proof; no fabricated playback certification. |
 | Animate a simple 2-state CSS/SVG toggle | Select animate without requiring delegate; apply the Animate 95/100 gate. |
-| Default standalone animation chrome | Accessible icon-first inline SVG, independent C/A/I and responsive controls; no text-heavy redundant buttons. |
+| Default standalone animation chrome | Accessible icon-first inline SVG, C/A inside movable sidebar, I toggles sidebar, responsive transport; no persistent multi-icon top-right bar. |
 | Hide Steps via S | Hide phase card and ticks; CC and spatial labels retain prior visibility, transport still usable. |
-| Editorial captions via CC/K and export | Same timeline-derived lower-third index, kicker, title and segmented progress live and exported; H retains enabled CC at safe bottom. |
+| Editorial captions via CC/K and export | Same pill-free timeline-derived lower-third index, kicker, title and segmented progress live and exported; H retains enabled CC at safe bottom. |
 | Legend G and inline × | Dismiss and restore independently; steps, captions and labels unchanged. |
 | Export Studio E at 720p | Accessible no-scroll fit at 1280×720, actual codec probe, bounded deterministic sampling, landscape/portrait decoded checks, success/cancel/error restore; unavailable capability disclosed. |
+| Minimalist viewport and movable sidebar | Four-element startup; sole hamburger; 332px floating sidebar, four-column tools, drag/capture cleanup, viewport clamp, double-click/tap and keyboard reset, no scene gesture leakage. |
+| Pill-free masthead and live/export caption | No fill/border/box-shadow or Canvas2D pill; correct typography anatomy and adaptive halo on daylight/dark/mixed scenes; readable 16:9 and 9:16. |
+| Typography presets and slider | S/M/L/XL exact 0.85/1/1.18/1.35, slider 0.75–1.50 step 0.05; shared live state and export clamp formula, no clipping, restores state after export. |

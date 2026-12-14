@@ -24,7 +24,7 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Delegate](skills/orchestration/delegate/SKILL.md): 3-6 adaptive workers, 1 reserved independent auditor, strict 9/10 gate. Commands: `@delegate`, `/delegate`.
 - [3D](skills/visualization/3d-modeling/3d/SKILL.md): source-grounded interactive 3D models with a 95/100 technical quality gate. Commands: `@3d`, `/3d`, `@threejs-modeling`, `/threejs-modeling`.
 - [Architecture Walkthrough](skills/visualization/3d-modeling/architecture-walkthrough/SKILL.md): interactive walkable architecture and landscapes, CAD-free by default, 95/100 gate. Commands: `@architecture-walkthrough`, `/architecture-walkthrough`.
-- [Animate](skills/visualization/animation/animate/SKILL.md): deterministic phase-based technical animations, icon-first editorial captions, removable legends, video export and a 95/100 gate. Commands: `@animate`, `/animate`.
+- [Animate](skills/visualization/animation/animate/SKILL.md): deterministic technical animations, minimalist movable sidebar, pill-free editorial captions, adjustable typography, removable legends, video export and a 95/100 gate. Commands: `@animate`, `/animate`.
 
 - [Ultra](skills/orchestration/ultra/SKILL.md): top-level multi-skill execution, 5-8 adaptive workers and 2 reserved independent auditors per phase, cap separation and drift-safe cold-start verification. Commands: `@ultra`, `/ultra`.
 - [Super-Ultra-Mega-Max](skills/orchestration/super-ultra-mega-max/SKILL.md): explicitly authorized continuous improvement, adaptive Delegate/Max/Ultra passes, 10-minute post-completion one-offs, verified milestones and scoped writes within host limits. Commands: `@super-ultra-mega-max`, `/super-ultra-mega-max`, `$super-ultra-mega-max`.
