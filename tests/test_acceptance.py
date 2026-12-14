@@ -406,7 +406,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("install ariz31/skills ultra-max", self.skills), ("install", expected))
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
-        self.assertEqual(self.registry["version"], "1.15.0")
+        self.assertEqual(self.registry["version"], "1.16.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 34)
         entry = self.skills["ultra-max"]
@@ -507,7 +507,7 @@ class AcceptanceTests(unittest.TestCase):
         )
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
-        self.assertEqual(self.registry["version"], "1.15.0")
+        self.assertEqual(self.registry["version"], "1.16.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 34)
         entry = self.skills["fast"]
@@ -629,7 +629,7 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(self.registry["version"], "1.15.0")
+        self.assertEqual(self.registry["version"], "1.16.0")
         self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 34)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 14)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
@@ -834,6 +834,61 @@ class AcceptanceTests(unittest.TestCase):
                     matches = [n for n in archive.namelist() if n.endswith("references/pdf-exam-template.html")]
                     self.assertEqual(len(matches), 1)
                     self.assertEqual(archive.read(matches[0]), template.read_bytes())
+
+    def test_chatgpt_persist_routing_and_namespace(self):
+        key = "chatgpt-persist"
+        entry = self.skills[key]
+        self.assertTrue(is_chatgpt_only(entry))
+        self.assertEqual(entry["platforms"], ["chatgpt-chat"])
+        self.assertIn(key, self.registry["policies"]["explicit_only"])
+        self.assertNotIn(key, self.registry["policies"]["pack_exempt"])
+        self.assertFalse(any(key in p["skills"] for p in self.registry["packs"].values()))
+        for token in ("@chatgpt-persist", "/chatgpt-persist", "$chatgpt-persist", "@persist", "/persist", "$persist"):
+            self.assertEqual(deterministic_route(token, self.skills, platform="chatgpt-chat"), ("execute", [key]))
+            for host in ("gemini-chat", "gemini-task", "chatgpt-work", "codex", "antigravity", "unknown"):
+                with self.assertRaises(ValueError):
+                    deterministic_route(token, self.skills, platform=host)
+        self.assertEqual(deterministic_route("What is @persist?", self.skills), ("ordinary_assistance", []))
+        self.assertEqual(deterministic_route("@ask @persist", self.skills), ("clarify_first", ["ask", key]))
+        with self.assertRaises(ValueError):
+            deterministic_route("install ariz31/skills " + key, self.skills)
+        from package_skill import stage_skills
+        with tempfile.TemporaryDirectory() as td:
+            for host in ("portable", "codex", "gemini-task", "chatgpt-work", "antigravity"):
+                with self.assertRaisesRegex(ValueError, "ChatGPT Chat-only"):
+                    stage_skills(ROOT, self.registry, [key], platform=host, output_dir=td)
+
+    def test_chatgpt_persist_completion_gate(self):
+        helper = ROOT / self.skills["chatgpt-persist"]["scripts"][0]
+        def check(items, **kwargs):
+            payload = dict(requirements=items, scope_confirmed=True, gates_verified=True, **kwargs)
+            p = subprocess.run([sys.executable, str(helper)], input=json.dumps(payload),
+                               capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            return json.loads(p.stdout)
+        verified = {"id": "R1", "status": "verified", "evidence": ["CI run 123 for exact SHA"]}
+        self.assertEqual(check([verified])["verdict"], "YES")
+        for row in (dict(verified, evidence=[]), dict(verified, status="pending"),
+                    dict(verified, status="blocked"), dict(verified, status="unverified")):
+            result = check([row])
+            self.assertEqual(result["verdict"], "NO")
+            self.assertEqual(result["verified_percent"], 0)
+        result = check([verified, {"id": "R2", "status": "pending", "evidence": []}])
+        self.assertEqual(result["verified_percent"], 50)
+        self.assertEqual(result["remaining"], ["R2"])
+        self.assertEqual(check([])["verdict"], "NO")
+        for payload in (
+            {"requirements": [verified], "scope_confirmed": False, "gates_verified": True},
+            {"requirements": [verified], "scope_confirmed": True, "gates_verified": False},
+            {"requirements": [verified, verified], "scope_confirmed": True, "gates_verified": True},
+        ):
+            p = subprocess.run([sys.executable, str(helper)], input=json.dumps(payload),
+                               capture_output=True, text=True)
+            if len(payload["requirements"]) == 2:
+                self.assertNotEqual(p.returncode, 0)
+            else:
+                self.assertEqual(p.returncode, 0)
+                self.assertEqual(json.loads(p.stdout)["verdict"], "NO")
 
     def test_chatgpt_diff_only_pr_diff_handoff(self):
         key = "chatgpt-diff"
