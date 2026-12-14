@@ -408,7 +408,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
         self.assertEqual(self.registry["version"], "1.15.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 35)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 34)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"} - {k for k in active if is_chatgpt_only(self.skills[k])})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -509,7 +509,7 @@ class AcceptanceTests(unittest.TestCase):
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
         self.assertEqual(self.registry["version"], "1.15.0")
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len(active), 35)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 34)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -630,7 +630,7 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
         self.assertEqual(self.registry["version"], "1.15.0")
-        self.assertEqual(sum(s["status"] == "active" for s in self.skills.values()), 35)
+        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 34)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 14)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
