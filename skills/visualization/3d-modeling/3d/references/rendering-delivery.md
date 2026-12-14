@@ -24,3 +24,9 @@ If a browser/runtime is unavailable, distinguish static review from runtime test
 
 ## Additional implementation checks
 Use technically credible PBR material properties, normals, transparency and depth ordering. Preserve camera/selection on routine changes, validate parameter changes and maintain geometry relationships. Separate model data, geometry builders, rendering, interaction and verification; distinguish engineering calculations from visualization. Fullscreen and touch/keyboard controls must function when implemented. No placeholders, fabricated dimensions or inaccessible required assets.
+
+## Depth precision and shadow hygiene
+
+For metric building scenes start from bounding sphere radius R: near = max(0.05, R * 0.002), far = max(R * 12, 100). Adjust to the actual closest/farthest required viewpoints; never clip required geometry to meet the budget. Aim for far / near <= 10000. Enable logarithmicDepthBuffer on WebGLRenderer when the ratio exceeds 10000, span exceeds 100 m, or thin layered surfaces are present; retain geometry-first separation and test target devices. Orthographic depth uses its own linear clipping range; verify it separately. Custom shaders must support logarithmic-depth chunks or use a verified alternative, and disclose any performance/compatibility tradeoff. Do not claim logarithmic depth resolves identical surfaces.
+
+At building scale start directional/spot shadow normalBias at 0.02–0.05 m and bias at -0.0002 to -0.0005, then tune against contact shadows, acne and peter-panning; these are starting values, not universal constants. Check grazing orbit angles, zoom limits, mobile GPUs and animation extremes.

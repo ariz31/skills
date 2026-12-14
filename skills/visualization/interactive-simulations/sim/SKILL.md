@@ -17,6 +17,8 @@ Pure keyframe motion without a numerical solver belongs to Animate.
 Separate authoritative parameters, solver, immutable result revision, rendering and presentation clock. Use deterministic analytical solutions or appropriate numerical methods, fixed physical steps with stability checks, event handling and convergence as applicable. Validate dimensions, finite values, ranges, singularities and initial/boundary conditions before execution. Reject unsupported inputs visibly. Recompute on changes; cancel stale work and commit results atomically. Never substitute arbitrary motion for physics. Preserve semantic member IDs, SI units and conventions from structural_model.v1.json; distinguish original design from hypothetical sweeps.
 
 ## 4. Deliver and render
+For every 3D WebGL viewport compose with the canonical 3d geometry, rendering and audit protocols (universal Z-fighting gate); verify parameter extremes without changing physical solver dimensions.
+
 Default single HTML with responsive compact controls, instant feedback, units, numeric readouts, interactive plots, reset, pause/seek where applicable and fullscreen/clean mode. Plot computed samples; show assumptions, invalid states, warnings, scale factors and benchmarks. Support keyboard/touch and useful failure messages. Follow [telemetry UI](references/telemetry-ui.md). Pin dependencies and disclose offline/server requirements. Embedded components support mount, resize, activate, deactivate, reset and dispose; stop inactive work. Honor explicit output format.
 
 ## 5. Verify

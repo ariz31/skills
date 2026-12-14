@@ -11,3 +11,5 @@ Single HTML is the default. Embed authored state, timeline, scene and controls; 
 If export is requested and supported, select real available format/codec, dimensions, frame rate and duration. For deterministic export sample frames at explicit timestamps instead of recording unreliable wall-clock frames when feasible. Synchronize opt-in audio, captions and camera; exclude controls by default unless requested. Validate file existence, decodability, first/last frames, duration and timing. If video/GIF generation is unavailable, disclose and still provide working HTML when appropriate; do not create fake export actions or mislabel formats.
 
 Save and inspect the exact final artifact. Use complete source if a file cannot be created; never invent a path. Follow Delegate's targeted remediation loop when active.
+
+For every Three.js/WebGL animation compose with the canonical 3d geometry, rendering and audit protocols (universal Z-fighting gate); verify representative frames, motion extremes and grazing camera views.

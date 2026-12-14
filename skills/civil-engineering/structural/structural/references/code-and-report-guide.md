@@ -8,6 +8,8 @@ Geometry, materials, combinations, reactions, demand/capacity, story results, re
 ## 4. Interchange
 Emit structural_model.v1.json validated against canonical contracts/structural_model.v1.schema.json (or packaged reference). Verify IDs, references, station arrays, finite data, demand/curve consistency and quantities. Use explicit missing/inapplicable status; never invent zeros.
 ## 5. Five-figure engineering visual suite
+Interactive Three.js framing views must follow the canonical 3d geometry, rendering and audit protocols (universal Z-fighting gate), preserving exact member and interchange dimensions.
+
 1. Framing plan/elevation: X/Y grids, spans, elevations, member marks, supports and units.
 2. Force/deflection: governing V, M, P and displacement from station arrays, peak callouts, signs and units; label elastic/inelastic and deformation exaggeration.
 3. Column P-M: nominal Pn/Mn and factored phiPn/phiMn envelopes, balanced point, governing Mu/Pu, DCR. Uniaxial cannot certify biaxial capacity.

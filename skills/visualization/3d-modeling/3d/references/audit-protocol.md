@@ -27,3 +27,7 @@ Report:
 Re-audit revised artifact after corrections. Stop blind retries when blocked by missing evidence or tools; do not label provisional output as certified. If composing with Delegate, both applicable gates must pass; map its audit requirements to this stricter rubric without averaging away defects.
 
 Use local-axis measurements, reference points, analytical comparisons and section sampling when appropriate; world-axis bounds alone cannot verify rotated geometry. Inspect floating elements, clipping, z-fighting, normals and UI overlap on the actual artifact. Record tolerances and expected versus observed values.
+
+## Mandatory Z-fighting gate
+
+Run [the stdlib auditor](../scripts/zfighting_audit.py) against the exact artifact: python3 scripts/zfighting_audit.py --html viewer.html --strict --json-out audit.json. See the script help for the static evidence format and optional --runtime browser probe. Static checks cannot certify actual rendered geometry or GPU behavior; missing evidence, unsupported geometry and resource limits must remain explicitly unverified, not silently pass. Inspect all relevant cameras, grazing orbits, zoom, mobile and animated/parameter extremes. Unresolved visible Z-fighting or unmitigated coplanar overlap on primary geometry is a Visual Fidelity defect and critical veto regardless of total score. Record exact scene/revision, camera ratio, coplanar pairs, exemptions/reasons, tolerances, coverage and remediation. Re-run after changes.

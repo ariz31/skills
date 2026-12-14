@@ -275,6 +275,8 @@ designs_by_id = {d["member_id"]: d for d in model["member_designs"]}
 ```
 
 ## 5. 3D CAD Workflow
+For 3D meshes remove unintended duplicate coplanar faces. For WebGL handoff compose with the canonical 3d geometry, rendering and audit protocols (universal Z-fighting gate); render offsets must never alter nominal DXF/CAD coordinates, dimensions or BOM.
+
 
 Select the 3D authoring pathway based on user intent and available environment libraries. Use `cad` for engineering 3D DXF, STEP/STL, and AutoLISP solids; route interactive browser Three.js/WebGL cutaway or inspection models to `3d`.
 
