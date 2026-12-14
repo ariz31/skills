@@ -13,11 +13,11 @@ Lock site, dimensions, source drawings, datum, levels, walkable surfaces, landsc
 
 ## 2. Scene and interface
 
-Use [scene and UI protocol](references/scene-and-ui-protocol.md). One metric parametric SPEC drives architecture, landscape, walkable zones, metadata and measurements. Use stable IDs and nominal geometry, physical reveals/split solids before render-only offsets; apply the canonical 3d geometry, rendering and audit protocols. Build accurate source-based geometry, procedural PBR textures, organic vegetation and daylight/night lighting. Full-bleed viewport, single-line title, icon-only walkthrough, movable floating controls, no redundant badges. Pin compatible Three.js and addons. Clearly disclose CDN dependence or bundle verified local dependencies for offline delivery.
+Use [scene and UI protocol](references/scene-and-ui-protocol.md). One metric parametric SPEC drives architecture, landscape, walkable zones, metadata and measurements. Use stable IDs and nominal geometry, physical reveals/split solids before render-only offsets; apply the canonical 3d geometry, rendering and audit protocols. Build accurate source-based geometry, procedural PBR textures, organic vegetation and daylight/night lighting. Full-bleed viewport, single-line title, icon-only walkthrough, movable floating controls, no redundant badges. Model complete enclosed interiors with reversible auto-cutaway; all interior presets and walkthrough restore the shell. Pin compatible Three.js and addons. Clearly disclose CDN dependence or bundle verified local dependencies for offline delivery.
 
 ## 3. Movement and input
 
-Follow [walkthrough input contract](references/walkthrough-input-contract.md) for M1-M6: one authoritative mode/state; clean orbit handoff; no entry-key double trigger; automatic concurrent keyboard, pointer and touch; dynamic bottom-left joystick, independent full-screen look, complete synchronous cleanup; Pegman filters walkable elevations, normals and bounds. Preserve orientation with quaternion-based Euler conversion; reset/presets/orthographic/measure exit walkthrough cleanly. Never teleport to roof/basin or stale landing. Use a deterministic tick and collision/walk-ground policy.
+Follow [walkthrough input contract](references/walkthrough-input-contract.md) for M1-M6: one authoritative mode/state; clean orbit handoff; no entry-key double trigger; automatic concurrent keyboard, pointer and touch; dynamic bottom-left joystick, independent full-screen look, complete synchronous cleanup; Pegman filters walkable elevations, normals and bounds. Preserve orientation with quaternion-based Euler conversion; reset/presets/orthographic/measure exit walkthrough cleanly. Never teleport to roof/basin or stale landing. Use a deterministic tick and collision/walk-ground policy; apply canonical 3d wheel anti-spike normalization, pinch preservation and zero residual zoom.
 
 ## 4. Implement and deliver
 
@@ -25,7 +25,7 @@ Separate SPEC, scene builder, controller and shell. Bind actual viewer events to
 
 ## 5. Verify
 
-Run [behavior verifier](scripts/verify_walkthrough_template.mjs) with Node on the exact HTML, plus canonical 3d coplanarity/geometry checks. Follow [audit protocol](references/audit-protocol.md): scene 25, visuals/UI 20, M1-M6 30, performance/resilience 15, code/evidence 10; PASS >=95/100, no critical veto. Require independent audit where available; disclose SELF-REVIEW otherwise. Real browser orbit, multi-touch, device layout and visual inspection are separate from deterministic mock tests. If runtime/essential evidence missing, report provisional/FAIL, not certified.
+Run [behavior verifier](scripts/verify_walkthrough_template.mjs) with Node on the exact HTML (21/21, including M1.4 wheel isolation), plus canonical 3d coplanarity/geometry checks. Follow [audit protocol](references/audit-protocol.md): scene 25, visuals/UI 20, M1-M6 30, performance/resilience 15, code/evidence 10; PASS >=95/100, no critical veto. Require independent audit where available; disclose SELF-REVIEW otherwise. Real browser orbit, multi-touch, device layout and visual inspection are separate from deterministic mock tests. If runtime/essential evidence missing, report provisional/FAIL, not certified.
 
 ## 6. Composition and remediation
 

@@ -17,3 +17,6 @@ Specifications, not executed results.
 | Missing controller or browser | Fail missing behavior evidence; disclose visual/runtime limitations |
 | Coplanar wall/pilaster | Canonical 3d gate vetoes delivery until resolved |
 | CDN failure | Visible error; no false offline claim |
+| M1.4 pixel/line/page wheel spike and rapid burst | Normalized bounded distance change, zero residual on flush, no walking/disabled zoom and native pinch retained. |
+| Complete enclosed room, Cutaway/Iso and interior preset | Restore all walls and ceiling when walking/inside; hide dedicated groups only for cutaway, floor-only Pegman. |
+| Viewer with exported SPEC.walkableZones | Explicit factory-scoped scene data; no out-of-scope ctx reference; legacy viewer without bridge must be migrated. |

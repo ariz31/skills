@@ -26,15 +26,16 @@ const vector = (x=0,y=0,z=0) => ({x,y,z,set(a,b,c){this.x=a;this.y=b;this.z=c;re
 const tests = [];
 function setup() {
   const captured = new Set(), calls = [];
-  const orbit = {enabled:true,enableDamping:true,maxPolarAngle:Math.PI-0.01,
+  const orbit = {enabled:true,enableDamping:true,maxPolarAngle:Math.PI-0.01,minDistance:0.35,maxDistance:50,zoomSpeed:0.45,enableZoom:true,
     target:vector(0,1.66,-3),update(){calls.push(['orbit',this.enableDamping]);}};
-  const camera = {position:vector(0,1.66,0),quaternion:{x:0,y:0,z:0,w:1},
+  const camera = {position:vector(0,1.66,0),quaternion:{x:0,y:0,z:0,w:1},fov:60,zoom:1,isPerspectiveCamera:true,updateProjectionMatrix(){calls.push(['projection']);},
     rotation:{order:'XYZ',x:0,y:0,z:0,setFromQuaternion(q,order){
       calls.push(['euler',order,q===camera.quaternion]);this.order=order;return this;}}};
   const env = {rect:()=>({left:0,top:0,width:800,height:600}),
     ground:(x,z)=>Math.abs(x)<=20&&Math.abs(z)<=20?0:null,
     hits:()=>[{x:2,y:0,z:3,normalY:1,walkable:true}],
     walkMinY:-0.2,walkMaxY:0.2,walkBounds:{minX:-20,maxX:20,minZ:-20,maxZ:20},
+    SPEC:{walkableZones:[{id:'floor',minX:-20,maxX:20,minZ:-20,maxZ:20,y:0}],walkMinY:-0.2,walkMaxY:0.2,walkBounds:{minX:-20,maxX:20,minZ:-20,maxZ:20}},
     capture:id=>captured.add(id),release:id=>captured.delete(id),camera,orbit};
   const ctx = vm.createContext({env,console});
   code.runInContext(ctx,{timeout:1000});
@@ -72,6 +73,36 @@ test('M5 valid Pegman floor drop',t=>{t.send({type:'pegstart',id:3,x:700,y:20});
 test('M5 rejects roof, steep and basin hits',t=>{t.env.hits=()=>[{x:1,y:4,z:1,normalY:1,walkable:true},{x:1,y:0,z:1,normalY:0.2,walkable:true},{x:1,y:-4,z:1,normalY:1,walkable:true},{x:1,y:0,z:1,normalY:1,walkable:false}];const p=pos(t.snap());t.send({type:'pegstart',id:3,x:700,y:20});t.send({type:'pegmove',id:3,x:400,y:300});assert.equal(t.snap().landing,null);t.send({type:'pegend',id:3,x:400,y:300});same(pos(t.snap()),p);assert.equal(t.snap().walking,false);});
 test('M5 off-canvas release rejects cached hit',t=>{const p=pos(t.snap());t.send({type:'pegstart',id:3,x:700,y:20});t.send({type:'pegmove',id:3,x:400,y:300});assert.ok(t.snap().landing);t.send({type:'pegend',id:3,x:900,y:300});same(pos(t.snap()),p);assert.equal(t.snap().landing,null);assert.equal(t.captured.size,0);});
 test('M6 clean quaternion handoff and mode exits',t=>{for(const type of ['preset','reset','ortho','measure']){if(!t.snap().walking)t.enter();t.joy();t.send({type});assert.equal(t.snap().walking,false);zero(t.snap());assert.equal(t.captured.size,0);}assert.ok(t.calls.some(x=>x[0]==='euler'&&x[1]==='XYZ'&&x[2]===true));assert.ok(t.calls.some(x=>x[0]==='orbit'&&x[1]===false));});
+test('M1.4 wheel anti-spike and walkthrough isolation',t=>{
+  const dist=u=>Math.hypot(u.camera.position.x-u.orbit.target.x,u.camera.position.y-u.orbit.target.y,u.camera.position.z-u.orbit.target.z);
+  const frames=u=>{for(let i=0;i<15;i++)u.tick(1/60);};
+  for(const [deltaY,deltaMode] of [[-400,0],[-6,1],[-1,2],[400,0]]){
+    const u=setup(),start=dist(u);
+    assert.equal(u.env.SPEC.walkableZones.length,1);
+    u.send({type:'wheel',deltaY,deltaMode});
+    frames(u);
+    const end=dist(u),change=(end-start)/start;
+    assert.ok(Number.isFinite(end)&&Math.abs(change)>0.01&&Math.abs(change)<=0.10,
+      'unbounded or absent wheel response: '+change);
+    assert.equal(Math.sign(change),Math.sign(deltaY));
+    assert.ok(end>u.orbit.minDistance&&end<u.orbit.maxDistance);
+    assert.ok(Number.isFinite(u.snap().orbitZoomVel)&&Math.abs(u.snap().orbitZoomVel)<=0.35);
+    u.enter();
+    assert.equal(u.snap().orbitZoomVel,0);
+    const p=pos(u.snap()),fov=u.camera.fov,zoom=u.camera.zoom;
+    u.send({type:'wheel',deltaY:-400,deltaMode:0});frames(u);
+    same(pos(u.snap()),p);assert.equal(u.camera.fov,fov);assert.equal(u.camera.zoom,zoom);
+    assert.equal(u.snap().orbitZoomVel,0);
+  }
+  t.orbit.enabled=false;const start=dist(t);
+  t.send({type:'wheel',deltaY:-400,deltaMode:0});frames(t);
+  assert.ok(Math.abs(dist(t)-start)<1e-6);assert.equal(t.snap().orbitZoomVel,0);
+  const burst=setup();
+  for(let i=0;i<50;i++)burst.send({type:'wheel',deltaY:-400,deltaMode:0});
+  assert.ok(Number.isFinite(burst.snap().orbitZoomVel)&&Math.abs(burst.snap().orbitZoomVel)<=0.35);
+  burst.send({type:'blur'});assert.equal(burst.snap().orbitZoomVel,0);
+  const after=dist(burst);frames(burst);assert.ok(Math.abs(dist(burst)-after)<1e-6);
+});
 const passed=tests.filter(t=>t.pass).length;
 console.log(JSON.stringify({artifact:path,sha256:createHash('sha256').update(html).digest('hex'),
   mode:'NODE_CONTROLLER_MOCK',passed,total:tests.length,verdict:passed===tests.length?'PASS':'FAIL',

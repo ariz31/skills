@@ -189,7 +189,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -356,12 +356,12 @@
     {
       "id": "animate",
       "name": "Animate",
-      "version": "1.3.2",
+      "version": "1.4.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "animation",
       "path": "skills/visualization/animation/animate/SKILL.md",
-      "description": "Create technically accurate phase-based animations and interactive simulations with deterministic timelines, adaptive renderers, minimal playback UI, conditional Delegate and a strict 95/100 gate.",
+      "description": "Create phase-based technical animations with deterministic timelines, icon-first controls, editorial captions, removable legends and high-quality video export; conditional Delegate and a 95/100 gate.",
       "triggers": [
         "@animate",
         "/animate",
@@ -440,8 +440,8 @@
       },
       "codex": {
         "display_name": "Animate",
-        "short_description": "Phase-based technical animations and motion timelines",
-        "default_prompt": "Use $animate for phase-based technical animations and motion timelines.",
+        "short_description": "Technical animations, editorial captions and video export",
+        "default_prompt": "Use $animate for phase-based technical animations with editorial infographic captions, icon-first controls, and built-in video export.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/visualization/animation/animate/agents/openai.yaml"
       }
@@ -2695,7 +2695,7 @@
     {
       "id": "architecture-walkthrough",
       "name": "Architecture Walkthrough",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",

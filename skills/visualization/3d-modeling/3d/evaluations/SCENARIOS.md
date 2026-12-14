@@ -23,3 +23,5 @@ These scenarios are specifications, not executed platform test results.
 | Auditor scores 98 with a material critical dimension error | Fail regardless of total; correct and recheck. |
 | Browser and sub-agent tools unavailable | Static review, honest limits and no invented evidence or independent audit. |
 | "Delegate creation of a 3D simulation" | Compose both skills; 95/100 gate remains binding. |
+| Compact room with raw pixel/line/page wheel spikes | Single owner, normalized bounded zoom, native pinch retained and no post-flush drift. |
+| Enclosed room with cutaway and interior presets | Complete shell always exists; visibility switches automatically, nominal geometry and floor targets unchanged. |

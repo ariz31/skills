@@ -21,3 +21,12 @@ class WalkthroughVerifierTests(unittest.TestCase):
             result = subprocess.run(["node", str(script), str(html)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 1)
             self.assertIn("Missing/ambiguous", result.stderr)
+
+    def test_registered_m14_contract(self):
+        registry = json.loads((ROOT / "registry.json").read_text())
+        skill = next(s for s in registry["skills"] if s["id"] == "architecture-walkthrough")
+        source = (ROOT / skill["scripts"][0]).read_text()
+        self.assertIn("M1.4 wheel anti-spike and walkthrough isolation", source)
+        self.assertIn("walkableZones", source)
+        self.assertNotIn("ctx.SPEC", source)
+        self.assertEqual(skill["version"], "1.1.0")
