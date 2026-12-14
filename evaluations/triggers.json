@@ -2911,6 +2911,16 @@
       "forbidden_skills": [
         "chatgpt-persist"
       ]
+    },
+    {
+      "id": "TRG-249",
+      "category": "negative_non_trigger",
+      "prompt": "Review the artifact against the grading rubric without investigating its history",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "investigate"
+      ]
     }
   ]
 }
