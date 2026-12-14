@@ -1,11 +1,11 @@
 ---
 name: chatgpt-persist
-description: "ChatGPT Chat only: sticky completion verification, context recovery and bounded authorized remediation, with optional scheduled continuation. Use @chatgpt-persist or @persist."
+description: "ChatGPT Chat only: sticky completion verification, context recovery and bounded authorized remediation, with optional scheduled continuation. Use @chatgpt-persist."
 ---
 
 # ChatGPT Persist
 
-A sticky completion guard exclusively for ChatGPT Chat. Explicit commands enable it for the current conversation; do not activate from quoted examples, ordinary use of the word persist, or questions defining the skill. Do not imply a native hook or access to inaccessible history. On later substantive task turns, reuse recoverable activation and reload canonical instructions. Standalone "persist off" or "chatgpt-persist off" disables it; honor cancellation immediately, including its own authorized pending task when controls exist. New unrelated chats do not inherit activation.
+A sticky completion guard exclusively for ChatGPT Chat. Use @chatgpt-persist, /chatgpt-persist or $chatgpt-persist; the portable @persist is a different skill. Explicit commands enable it for the current conversation; do not activate from quoted examples, ordinary use of the word persist, or questions defining the skill. Do not imply a native hook or access to inaccessible history. On later substantive task turns, reuse recoverable activation and reload canonical instructions. Standalone "chatgpt-persist off" disables it; honor cancellation immediately, including its own authorized pending task when controls exist. New unrelated chats do not inherit activation.
 
 ## Completion loop
 
