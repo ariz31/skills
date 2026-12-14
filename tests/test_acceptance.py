@@ -847,6 +847,39 @@ class AcceptanceTests(unittest.TestCase):
             result = subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", key, "--platform", host, "--dry-run"], capture_output=True)
             self.assertNotEqual(result.returncode, 0)
 
+    def test_chatgpt_chat_diff_zip_byte_integrity(self):
+        import hashlib
+        helper = ROOT / self.skills["chatgpt-chat"]["scripts"][0]
+        diff = "diff --git a/x b/x\n--- a/x\n+++ b/x\n@@ -1 +1 @@\n-old\n+Unicode: café  "
+        record = {"number": 17, "diff": diff, "sha256": hashlib.sha256(diff.encode("utf-8")).hexdigest()}
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "input.json"
+            output = Path(td) / "diffs.zip"
+            def run(payload, *extra):
+                source.write_text(json.dumps(payload), encoding="utf-8")
+                return subprocess.run([sys.executable, str(helper), str(source), str(output), *extra],
+                                      capture_output=True, text=True)
+            self.assertNotEqual(run({"expected_prs": [17, 18], "diffs": [record]}).returncode, 0)
+            self.assertFalse(output.exists())
+            self.assertNotEqual(run({"expected_prs": [17], "diffs": [dict(record, sha256="bad")]}).returncode, 0)
+            self.assertNotEqual(run({"expected_prs": [17], "diffs": [record, record]}).returncode, 0)
+            self.assertNotEqual(run({"expected_prs": [17], "diffs": [dict(record, diff="", sha256=hashlib.sha256(b"").hexdigest())]}).returncode, 0)
+            result = run({"expected_prs": [17, 18], "diffs": [record]}, "--partial")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["missing"], [18])
+            self.assertEqual(json.loads(result.stdout)["status"], "PARTIAL")
+            with zipfile.ZipFile(output) as archive:
+                self.assertIsNone(archive.testzip())
+                self.assertEqual(archive.namelist(), ["PR-17.diff"])
+                self.assertEqual(archive.read("PR-17.diff"), diff.encode("utf-8"))
+            before = output.read_bytes()
+            self.assertNotEqual(run({"expected_prs": [17], "diffs": [record]}).returncode, 0)
+            self.assertEqual(output.read_bytes(), before)
+            output.unlink()
+            result = run({"expected_prs": [17], "diffs": [record]})
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["status"], "COMPLETE_BYTES_ONLY")
+
     def test_super_ultra_mega_max_routes_and_contract(self):
         key = "super-ultra-mega-max"
         expected = ["delegate", "max", "compact", "ultra", key]
