@@ -10,7 +10,8 @@ if (!path || process.argv.length !== 3) {
   console.error('Usage: node verify_walkthrough_template.mjs <trusted-viewer.html>');
   process.exit(2);
 }
-const html = readFileSync(path, 'utf8');
+const bytes = readFileSync(path);
+const html = bytes.toString('utf8');
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
   .filter(m => /\bid\s*=\s*["']walkthrough-controller["']/i.test(m[1]));
 const ids = ['floating-overlay','floating-title','btn-walkthrough','btn-sidebar',
@@ -41,7 +42,7 @@ function setup() {
   code.runInContext(ctx,{timeout:1000});
   vm.runInContext('globalThis.controller = createWalkthroughController(env)',ctx,{timeout:1000});
   const run = expr=>vm.runInContext(expr,ctx,{timeout:1000});
-  const snap = ()=>JSON.parse(JSON.stringify(run('controller.snapshot()')));
+  const snap = ()=>JSON.parse(run('JSON.stringify(controller.snapshot())'));
   const send = event=>{ctx.event=event;run('controller.handle(event)');};
   const tick = (dt=0.05)=>{ctx.dt=dt;run('controller.tick(dt)');};
   const key=(key,down=true,extra={})=>send({type:'key',key,down,...extra});
@@ -50,10 +51,10 @@ function setup() {
   const joy=()=>{p('pointerdown',1,60,540);p('pointermove',1,100,500);tick();};
   return {env,orbit,camera,captured,calls,snap,send,tick,key,p,enter,joy};
 }
-const zero=s=>{for(const n of ['moveX','moveY','velX','velZ'])assert.equal(s[n],0,n);};
+const zero=s=>{for(const n of ['moveX','moveY','velX','velZ','orbitZoomVel'])assert.equal(s[n],0,n);};
 const pos=s=>[s.position.x,s.position.y,s.position.z];
 const same=(a,b)=>a.forEach((x,i)=>assert.ok(Math.abs(x-b[i])<1e-8));
-const finite=s=>{for(const x of [...pos(s),s.yaw,s.pitch,s.eyeHeight,s.moveX,s.moveY,s.velX,s.velZ])assert.ok(Number.isFinite(x));};
+const finite=s=>{for(const x of [...pos(s),s.yaw,s.pitch,s.eyeHeight,s.moveX,s.moveY,s.velX,s.velZ,s.orbitZoomVel])assert.ok(Number.isFinite(x));};
 function test(name,fn){try{fn(setup());tests.push({name,pass:true});}catch(e){tests.push({name,pass:false,error:String(e.message||e)});}}
 test('M1 boot finite, orbit active',t=>{finite(t.snap());assert.equal(t.snap().walking,false);assert.equal(t.orbit.enabled,true);zero(t.snap());});
 test('M1 W entry/repeat no motion',t=>{const p=pos(t.snap());t.key('w');t.key('w',true,{repeat:true});t.tick();assert.equal(t.snap().walking,true);same(pos(t.snap()),p);zero(t.snap());});
@@ -104,7 +105,7 @@ test('M1.4 wheel anti-spike and walkthrough isolation',t=>{
   const after=dist(burst);frames(burst);assert.ok(Math.abs(dist(burst)-after)<1e-6);
 });
 const passed=tests.filter(t=>t.pass).length;
-console.log(JSON.stringify({artifact:path,sha256:createHash('sha256').update(html).digest('hex'),
+console.log(JSON.stringify({artifact:path,sha256:createHash('sha256').update(bytes).digest('hex'),
   mode:'NODE_CONTROLLER_MOCK',passed,total:tests.length,verdict:passed===tests.length?'PASS':'FAIL',
   visual_runtime_verified:false,tests},null,2));
 process.exitCode=passed===tests.length?0:1;

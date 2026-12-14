@@ -92,16 +92,25 @@ def finite(x):
 def audit(data, eps, area_eps):
     errors = []
     warnings = []
+    if not isinstance(data, dict) or not isinstance(data.get("camera"), dict) or not isinstance(data.get("meshes"), list):
+        raise ValueError("Invalid scene evidence schema")
     camera = data["camera"]
     near, far = camera["near"], camera["far"]
     log = camera.get("logarithmic_depth_buffer") is True
     perspective = camera.get("perspective", True)
+    if type(perspective) is not bool or type(camera.get("logarithmic_depth_buffer", False)) is not bool:
+        raise ValueError("Camera flags must be boolean")
+    span = data.get("span_m", 0)
+    if not finite(span) or span < 0:
+        raise ValueError("Invalid scene span")
     valid = finite(near) and finite(far) and far > near and (near > 0 if perspective else near >= 0)
     ratio = far/near if valid and near > 0 else None
+    if ratio is not None and not finite(ratio):
+        raise ValueError("Nonfinite camera clipping ratio")
     needs_log = perspective and ((ratio is not None and ratio > 10000)
-                                or data.get("span_m", 0) > 100 or data.get("thin_layers") is True)
+                                or span > 100 or data.get("thin_layers") is True)
     if not valid:
-        errors.append("Invalid camera clipping range")
+        raise ValueError("Invalid camera clipping range")
     if needs_log and not log:
         errors.append("Logarithmic depth required by scene/frustum budget")
     if perspective and ratio is not None and ratio > 10000:
@@ -119,15 +128,25 @@ def audit(data, eps, area_eps):
     triangles = []
     seen = set()
     for mesh in data["meshes"]:
+        if not isinstance(mesh, dict) or not isinstance(mesh.get("triangles"), list):
+            raise ValueError("Invalid mesh evidence")
         name = mesh["id"]
         if not isinstance(name, str) or not name or name in seen:
             raise ValueError("Mesh IDs must be nonempty and unique")
         seen.add(name)
+        for flag in ("transparent", "depth_write", "primary", "allow_coplanar"):
+            if flag in mesh and type(mesh[flag]) is not bool:
+                raise ValueError("Mesh flags must be boolean: " + name)
+        offset = mesh.get("offset", [0, 0])
+        if not isinstance(offset, list) or len(offset) != 2 or not all(finite(v) for v in offset):
+            raise ValueError("Invalid polygon offset: " + name)
+        if "object_id" in mesh and (not isinstance(mesh["object_id"], str) or not mesh["object_id"]):
+            raise ValueError("Invalid object ID: " + name)
         if mesh.get("transparent") or mesh.get("depth_write") is False:
             warnings.append("Separate visual transparency/sorting check: " + name)
             continue
         for tri in mesh["triangles"]:
-            if len(tri) != 3 or any(len(p) != 3 or not all(finite(v) for v in p) for p in tri):
+            if not isinstance(tri, list) or len(tri) != 3 or any(not isinstance(p, list) or len(p) != 3 or not all(finite(v) and abs(v) <= 1e9 for v in p) for p in tri):
                 raise ValueError("Invalid world triangle")
             n = unit(cross(sub(tri[1], tri[0]), sub(tri[2], tri[0])))
             if n is None:
@@ -152,7 +171,9 @@ def audit(data, eps, area_eps):
             if comparisons > MAX_COMPARISONS:
                 raise ValueError("Comparison limit exceeded; coverage incomplete")
             olo, ohi, on, ot, om = other
-            if mesh.get("object_id", mesh["id"]) == om.get("object_id", om["id"]):
+            # Audit across distinct material groups even within one object. A shared
+            # object_id is metadata, never a blanket overlap exemption.
+            if mesh["id"] == om["id"]:
                 continue
             if any(hi[i]+eps < olo[i] or ohi[i]+eps < lo[i] for i in (1, 2)):
                 continue
@@ -179,6 +200,8 @@ def audit(data, eps, area_eps):
                 "polygon_offset_distinct": distinct, "severity": "REVIEW" if mitigated else "CRITICAL",
                 "reason": (mesh.get("reason") if overlay(mesh) else om.get("reason")) if mitigated else None})
             row["overlap_area_m2"] += overlap
+            if not finite(row["overlap_area_m2"]):
+                raise ValueError("Nonfinite overlap area")
             row["delta_m"] = min(row["delta_m"], delta)
         active.append(current)
     rows = [r for r in pairs.values() if r["overlap_area_m2"] > area_eps or r["delta_m"] <= 1e-12]
@@ -204,6 +227,7 @@ PROBE = r"""() => {
  scene.traverseVisible(o => {
    if (o.isLight && o.castShadow) {shadow=true; bias ||= !!o.shadow?.normalBias;}
    if (!o.isMesh) return;
+   if (!o.layers.test(camera.layers)) return;
    if (o.isSkinnedMesh || o.isBatchedMesh || o.morphTargetInfluences?.some(x=>x!==0)) {
      unsupported.push(o.name||o.uuid); return;
    }
@@ -217,7 +241,7 @@ PROBE = r"""() => {
      if(o.isInstancedMesh){const m=matrix.clone();o.getMatrixAt(i,m);matrix.multiply(m);}
      for(let j=0;j<groups.length;j++){
        const group=groups[j], mat=Array.isArray(o.material)?o.material[group.materialIndex]:o.material;
-       if(!mat || !mat.visible) continue;
+       if(!mat || !mat.visible || mat.depthTest===false) continue;
        custom ||= !!mat.isShaderMaterial;
        if(mat.clippingPlanes?.length || mat.displacementMap || mat.alphaTest>0 || mat.isShaderMaterial){
          unsupported.push(o.name||o.uuid);continue;
@@ -246,7 +270,7 @@ PROBE = r"""() => {
  });
  return {complete:true, unsupported, meshes, camera:{near:camera.near,far:camera.far,
    perspective:!!camera.isPerspectiveCamera,logarithmic_depth_buffer:!!renderer.capabilities.logarithmicDepthBuffer},
-   span_m:Math.hypot(...max.map((v,i)=>v-min[i])), thin_layers:!!c.thinLayers,
+   span_m:count?Math.hypot(...max.map((v,i)=>v-min[i])):0, thin_layers:!!c.thinLayers,
    custom_shader:custom,shadow_enabled:shadow,shadow_normal_bias:bias};
 }"""
 
@@ -271,7 +295,11 @@ def static(path):
     parser.feed(source)
     if len(parser.blocks) != 1:
         raise ValueError("Exactly one generated zfight-audit JSON manifest required; arbitrary JS geometry unverified")
-    data = json.loads(parser.blocks[0])
+    if parser.active:
+        raise ValueError("Unclosed scene manifest")
+    def reject_constant(value):
+        raise ValueError("Nonfinite JSON constant: " + value)
+    data = json.loads(parser.blocks[0], parse_constant=reject_constant)
     # Recognize literal PerspectiveCamera near/far and cross-check declared evidence.
     pattern = r"(?:THREE\.)?PerspectiveCamera\s*\(\s*[^,]+,\s*[^,]+,\s*([0-9.eE+-]+)\s*,\s*([0-9.eE+-]+)\s*\)"
     literals = re.findall(pattern, source)
@@ -333,7 +361,13 @@ def main():
         result.update(audit(runtime(a.html) if a.runtime else static(a.html),a.epsilon,a.area_epsilon))
     except Exception as exc:
         result.update(verdict="FAIL",errors=[str(exc)],camera_checks={"status":"UNVERIFIED"},coplanar_pairs=[])
-    output=json.dumps(result,indent=2,allow_nan=False)+"\n"
+    try:
+        output=json.dumps(result,indent=2,allow_nan=False)+"\n"
+    except (ValueError, OverflowError, TypeError) as exc:
+        result={"artifact":str(a.html),"mode":result["mode"],"runtime_visual_verified":False,
+                "verdict":"FAIL","errors":["Invalid audit evidence: "+str(exc)],
+                "camera_checks":{"status":"UNVERIFIED"},"coplanar_pairs":[]}
+        output=json.dumps(result,indent=2,allow_nan=False)+"\n"
     if a.json_out:
         a.json_out.write_text(output,encoding="utf-8")
     print(output,end="")

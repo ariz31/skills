@@ -30,3 +30,34 @@ class WalkthroughVerifierTests(unittest.TestCase):
         self.assertIn("walkableZones", source)
         self.assertNotIn("ctx.SPEC", source)
         self.assertEqual(skill["version"], "1.1.0")
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js unavailable")
+    def test_full_controller_positive_and_negative(self):
+        registry = json.loads((ROOT / "registry.json").read_text())
+        skill = next(s for s in registry["skills"] if s["id"] == "architecture-walkthrough")
+        script = ROOT / skill["scripts"][0]
+        fixture = (ROOT / "tests/fixtures/walkthrough_controller.js").read_text()
+        ids = ("floating-overlay", "floating-title", "btn-walkthrough", "btn-sidebar",
+               "pane-3d", "canvas-3d-wrap", "walk-joystick", "walk-joy-knob",
+               "cam-presets-bar", "sidebar")
+        prefix = "<html><body>" + "".join(f'<div id="{i}"></div>' for i in ids)
+        with tempfile.TemporaryDirectory() as temp:
+            html = Path(temp) / "fixture.html"
+            for name, source, expected in (
+                ("positive", fixture, 0),
+                ("wheel ignored", fixture.replace("case 'wheel':{", "case 'wheel':{return;"), 1),
+                ("missing controller", "globalThis.createWalkthroughController = null;", 1),
+            ):
+                with self.subTest(name=name):
+                    html.write_text(prefix + '<script id="walkthrough-controller">' + source + "</script></body></html>")
+                    run = subprocess.run(["node", str(script), str(html)], capture_output=True, text=True, timeout=30)
+                    self.assertEqual(run.returncode, expected, run.stdout + run.stderr)
+                    result = json.loads(run.stdout)
+                    self.assertEqual(result["total"], 21)
+                    self.assertFalse(result["visual_runtime_verified"])
+                    if expected == 0:
+                        self.assertEqual(result["passed"], 21, result)
+                    else:
+                        self.assertLess(result["passed"], 21)
+                        if name == "wheel ignored":
+                            self.assertFalse(next(x for x in result["tests"] if x["name"].startswith("M1.4"))["pass"])
