@@ -1,0 +1,3 @@
+# Gemini Task adapter
+
+Check that native user-skill inventory and skills:save_skill are exposed. Inspect only authorized user-skill metadata, never system:* content. Stage the audited package in a permitted temporary directory and invoke skills:save_skill using the actual host schema; do not invent parameters. On already_exists, stop and request update or rename. Use skills:update_skill only after explicit update confirmation and review of the existing user skill and proposed changes. Recheck the target, verify saved files and native identifier through authorized readback, and remove only owned staging. If native save, collision checks or verification are unavailable, deliver the portable Markdown bundle and disclose the limitation. No remote writes or schedule changes.

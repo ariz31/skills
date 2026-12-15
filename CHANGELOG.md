@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.19.0
+
+- Create Skill v1.0.0: explicit-only conversation-to-local-workflow authoring with collision confirmation, secret removal, audited package creation, verified native save or portable fallback.
+- Integrate 44 active skills (42 portable, two ChatGPT Chat-only), core pack, coordinators, router, platform adapter, trigger and distribution coverage. No local skill sync or release tag implied.
+
 ## 1.18.0
 
 - Audio v1.0.0: explicit opt-in natural 1.00x neural narration, phase-aligned offline MP3, procedural Web Audio SFX/ducking and real-time VP9/Opus or VP8/Opus export with Include Audio; retain Animate/3D/Sim gates.

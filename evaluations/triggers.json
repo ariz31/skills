@@ -3265,6 +3265,103 @@
         "concise"
       ],
       "forbidden_skills": []
+    },
+    {
+      "id": "TRG-282",
+      "category": "explicit_command",
+      "prompt": "@create-skill",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "create-skill"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-283",
+      "category": "explicit_command",
+      "prompt": "/create-skill",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "create-skill"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-284",
+      "category": "explicit_command",
+      "prompt": "$create-skill",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "create-skill"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-285",
+      "category": "composition",
+      "prompt": "@create-skill @ask @compact",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "create-skill",
+        "ask",
+        "compact"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-286",
+      "category": "negative_non_trigger",
+      "prompt": "what skills do I have?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "create-skill"
+      ]
+    },
+    {
+      "id": "TRG-287",
+      "category": "negative_non_trigger",
+      "prompt": "how do I improve my coding skills?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "create-skill"
+      ]
+    },
+    {
+      "id": "TRG-288",
+      "category": "semantic_positive",
+      "prompt": "promote this skill to ariz31/skills",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "promote"
+      ],
+      "forbidden_skills": [
+        "create-skill"
+      ]
+    },
+    {
+      "id": "TRG-289",
+      "category": "negative_non_trigger",
+      "prompt": "What is @create-skill?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "create-skill"
+      ]
+    },
+    {
+      "id": "TRG-290",
+      "category": "semantic_positive",
+      "prompt": "turn this conversation into a local skill",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "create-skill"
+      ],
+      "forbidden_skills": [
+        "promote",
+        "update"
+      ]
     }
   ]
 }

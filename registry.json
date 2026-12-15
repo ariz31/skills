@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.18.0",
+  "version": "1.19.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1198,7 +1198,8 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill"
       ],
       "capabilities": {
         "preferred": [
@@ -2368,7 +2369,8 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill"
       ],
       "capabilities": {
         "preferred": [
@@ -2603,7 +2605,8 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill"
       ],
       "capabilities": {
         "preferred": [
@@ -3355,6 +3358,72 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/orchestration/promote/agents/openai.yaml"
       }
+    },
+    {
+      "id": "create-skill",
+      "name": "Create Skill",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "core",
+      "subcategory": "discovery",
+      "path": "skills/core/discovery/create-skill/SKILL.md",
+      "description": "Convert a conversation or recurring procedure into a repeatable local workflow skill aligned with ariz31/skills conventions. Use @create-skill or /create-skill.",
+      "triggers": [
+        "@create-skill",
+        "/create-skill",
+        "$create-skill",
+        "turn this conversation into a local skill",
+        "create a local workflow skill from this chat"
+      ],
+      "tags": [
+        "core",
+        "discovery",
+        "skills",
+        "workflow",
+        "authoring"
+      ],
+      "outputs": [
+        "markdown",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "compact",
+        "promote",
+        "update"
+      ],
+      "capabilities": {
+        "preferred": [
+          "conversation-history",
+          "file-creation",
+          "artifact-verification"
+        ],
+        "fallback": "Return a copyable SKILL.md and quality checklist when native local skill persistence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/core/discovery/create-skill/references/quality-checklist.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/core/discovery/create-skill/adapters/gemini-task.md",
+        "codex": "skills/core/discovery/create-skill/adapters/codex.md",
+        "antigravity": "skills/core/discovery/create-skill/adapters/antigravity.md"
+      },
+      "codex": {
+        "display_name": "Create Skill",
+        "short_description": "Turn conversations into repeatable local workflow skills",
+        "default_prompt": "Use $create-skill to distill this conversation into a repeatable local workflow skill aligned with ariz31/skills.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/core/discovery/create-skill/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -3378,7 +3447,8 @@
         "persist",
         "improve",
         "intent",
-        "promote"
+        "promote",
+        "create-skill"
       ]
     },
     "ce": {
@@ -3465,7 +3535,8 @@
       "improve",
       "minimalist-ui",
       "audio",
-      "intent"
+      "intent",
+      "create-skill"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -3575,7 +3646,8 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill"
       ],
       "interview": [
         "delegate",
@@ -3651,7 +3723,8 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill"
       ],
       "fast": [
         "delegate",
@@ -3693,7 +3766,8 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill"
       ],
       "android": [
         "ask",
@@ -3757,6 +3831,12 @@
         "plan",
         "update",
         "concise"
+      ],
+      "create-skill": [
+        "ask",
+        "compact",
+        "promote",
+        "update"
       ]
     },
     "pack_exempt": []
