@@ -63,7 +63,7 @@ class ThreeJSRuntimeContractTests(unittest.TestCase):
                 text = self.reference(skill, name)
                 for token in tokens:
                     self.assertIn(token, text)
-        for skill, version in {"3d": "2.4.0", "animate": "1.6.0", "audio": "1.1.0",
+        for skill, version in {"3d": "2.5.0", "animate": "1.6.0", "audio": "1.1.0",
                                "delegate": "1.2.2", "improve": "1.1.1"}.items():
             self.assertEqual(self.skills[skill]["version"], version)
 
