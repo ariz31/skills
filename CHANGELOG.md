@@ -4,6 +4,10 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.24.1
+
+- Promote 3D to v2.5.1 with single-flight animation-frame scheduling, PBR-preserving drag performance safeguards, and a real pointer-drag profiling gate.
+
 ## 1.24.0
 
 - Promote Architecture Interior to v1.1.0 with contextual editing, movable partitions and hosted openings, cabinetry details, Labels and Clean views, and a mandatory fixture geometry and spatial order audit.

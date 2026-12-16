@@ -63,7 +63,7 @@ class ThreeJSRuntimeContractTests(unittest.TestCase):
                 text = self.reference(skill, name)
                 for token in tokens:
                     self.assertIn(token, text)
-        for skill, version in {"3d": "2.5.0", "animate": "1.6.0", "audio": "1.1.0",
+        for skill, version in {"3d": "2.5.1", "animate": "1.6.0", "audio": "1.1.0",
                                "delegate": "1.2.2", "improve": "1.1.1"}.items():
             self.assertEqual(self.skills[skill]["version"], version)
 
@@ -117,6 +117,28 @@ assert.throws(() => resolveTexture({bumpMap: {isTexture: false}}, 'bumpMap'), Ty
 assert.throws(() => resolveTexture({roughnessMap: {map: tex}}, 'roughnessMap'), TypeError);
 """
         subprocess.run([node, "-e", script], check=True, capture_output=True, timeout=20)
+
+
+    def test_3d_v251_single_flight_raf_and_drag_gate(self):
+        skill = (Path(__file__).resolve().parents[1]
+                 / "skills/visualization/3d-modeling/3d/SKILL.md").read_text(encoding="utf-8")
+        for token in ("inTick", "!rafId", "requestAnimationFrame"):
+            self.assertIn(token, skill)
+        for reference, tokens in (
+            ("rendering-delivery.md", (
+                "Single-flight", "2^N", "inTick", "!rafId", "PMREMGenerator",
+                "vertexColors: true", "setPixelRatio",
+            )),
+            ("audit-protocol.md", (
+                "Interactive drag & single-flight rAF performance gate",
+                "mousePressed", "shadowMap.needsUpdate",
+                "activeLoopCompiles === 0", "idle_frames_1s === 0",
+            )),
+        ):
+            source = self.reference("3d", reference)
+            for token in tokens:
+                with self.subTest(reference=reference, token=token):
+                    self.assertIn(token, source)
 
 
 if __name__ == "__main__":

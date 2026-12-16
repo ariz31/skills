@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.24.0",
+  "version": "1.24.1",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -189,7 +189,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.5.0",
+      "version": "2.5.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",

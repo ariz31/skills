@@ -23,6 +23,8 @@ Apply the realism, grounding, close-up, orthographic and idle-render invariants 
 Apply [scale-adaptive rendering](references/rendering-delivery.md): keep Early-Z for bounded scenes and switch tiers at 500 source meshes.
 Follow [rendering and delivery](references/rendering-delivery.md). Prefer self-contained single HTML; pin compatible dependencies and disclose network/server needs. Robust startup, resize, DPR, error and WebGL feedback; never silently blank. Use instancing, shared resources, LOD/disposal as applicable. Separate model, geometry, rendering, interactions and verification; no placeholders, fake dimensions, dead controls or broken assets. Save verified artifact or complete source with limitation.
 
+Enforce single-flight `requestAnimationFrame` scheduling (`inTick` + `!rafId` guard) so `controls.update()` `'change'` callbacks never fork duplicate loops, and preserve PBR quality rather than downgrading materials to mask scheduling lag.
+
 ## 5. Verify
 Run the [Z-fighting auditor](scripts/zfighting_audit.py) on the exact artifact; unresolved primary Z-fighting vetoes PASS. Static evidence never replaces actual visual/runtime checks.
 
