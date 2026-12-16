@@ -63,7 +63,7 @@ class ThreeJSRuntimeContractTests(unittest.TestCase):
                 text = self.reference(skill, name)
                 for token in tokens:
                     self.assertIn(token, text)
-        for skill, version in {"3d": "2.4.0", "animate": "1.6.0", "audio": "1.1.0",
+        for skill, version in {"3d": "2.5.0", "animate": "1.6.0", "audio": "1.1.0",
                                "delegate": "1.2.2", "improve": "1.1.1"}.items():
             self.assertEqual(self.skills[skill]["version"], version)
 
@@ -121,3 +121,11 @@ assert.throws(() => resolveTexture({roughnessMap: {map: tex}}, 'roughnessMap'), 
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_scale_adaptive_rendering_contract():
+    root = Path(__file__).resolve().parents[1] / "skills/visualization/3d-modeling"
+    rendering = (root / "3d/references/rendering-delivery.md").read_text()
+    interior = (root / "architecture-interior/references/interior-protocol.md").read_text()
+    for contract in (rendering, interior):
+        for token in ("500", "10000", "1.5", "512×512", "256×256"):
+            assert token in contract

@@ -19,6 +19,8 @@ Use a semantic assembly hierarchy and complete inventory. Canonical parametric d
 Apply the realism, grounding, close-up, orthographic and idle-render invariants in the linked protocols. Use appropriate PBR materials, plausible texture scale, correct normals, lights, shadows, transparency and color management. Balance technical legibility, detail and performance. Default responsive orbit/pan/zoom, fit, perspective/orthographic presets, orientation and component visibility; inspection, isolation, measurements and cutaways as relevant. Support units, annotations, touch, keyboard, fullscreen, compact working controls and instant feedback. Normalize and clamp wheel zoom, preserve touch pinch, flush residual zoom on mode changes. For enclosed interiors model complete walls, ceiling and fixtures; cutaway is reversible visibility, not omitted geometry. Preserve camera/selection on updates. Validate inputs and regenerate dependent geometry consistently; engineering calculations require verified equations and units.
 
 ## 4. Build and deliver
+
+Apply [scale-adaptive rendering](references/rendering-delivery.md): keep Early-Z for bounded scenes and switch tiers at 500 source meshes.
 Follow [rendering and delivery](references/rendering-delivery.md). Prefer self-contained single HTML; pin compatible dependencies and disclose network/server needs. Robust startup, resize, DPR, error and WebGL feedback; never silently blank. Use instancing, shared resources, LOD/disposal as applicable. Separate model, geometry, rendering, interactions and verification; no placeholders, fake dimensions, dead controls or broken assets. Save verified artifact or complete source with limitation.
 
 ## 5. Verify

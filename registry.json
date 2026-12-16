@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.22.0",
+  "version": "1.23.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -189,7 +189,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.4.0",
+      "version": "2.5.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -1206,7 +1206,8 @@
         "2d",
         "how-it-works",
         "infographic",
-        "workbook"
+        "workbook",
+        "architecture-interior"
       ],
       "capabilities": {
         "preferred": [
@@ -2381,7 +2382,8 @@
         "2d",
         "how-it-works",
         "infographic",
-        "workbook"
+        "workbook",
+        "architecture-interior"
       ],
       "capabilities": {
         "preferred": [
@@ -2621,7 +2623,8 @@
         "2d",
         "how-it-works",
         "infographic",
-        "workbook"
+        "workbook",
+        "architecture-interior"
       ],
       "capabilities": {
         "preferred": [
@@ -2738,12 +2741,12 @@
     {
       "id": "architecture-walkthrough",
       "name": "Architecture Walkthrough",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
       "path": "skills/visualization/3d-modeling/architecture-walkthrough/SKILL.md",
-      "description": "Build interactive architectural and landscape Three.js walkthroughs with unified touch/keyboard controls, Pegman placement and a 95/100 audit. CAD/DXF only on explicit request.",
+      "description": "Interactive Three.js architecture and landscape walkthroughs.",
       "triggers": [
         "@architecture-walkthrough",
         "/architecture-walkthrough",
@@ -3796,6 +3799,80 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/education/instructional-materials/workbook/agents/openai.yaml"
       }
+    },
+    {
+      "id": "architecture-interior",
+      "name": "Architecture Interior",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "3d-modeling",
+      "path": "skills/visualization/3d-modeling/architecture-interior/SKILL.md",
+      "description": "Editable 3D interiors with furniture and live clearances.",
+      "triggers": [
+        "@architecture-interior",
+        "/architecture-interior",
+        "$architecture-interior",
+        "architecture-interior",
+        "interactive 3d interior floorplan",
+        "movable furniture 3d studio",
+        "3d room layout planner",
+        "parametric doors and windows 3d",
+        "sketchup-style 3d floorplan"
+      ],
+      "tags": [
+        "architecture",
+        "interiors",
+        "threejs",
+        "floorplan",
+        "furniture"
+      ],
+      "outputs": [
+        "html",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "3d",
+        "cad",
+        "delegate",
+        "max",
+        "animate",
+        "audio"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "javascript-execution",
+          "browser-rendering",
+          "source-retrieval"
+        ],
+        "fallback": "Static review and verified Node behavior where possible; disclose unavailable visual/runtime evidence and do not certify essential unverified requirements."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/visualization/3d-modeling/architecture-interior/references/interior-protocol.md"
+      ],
+      "scripts": [],
+      "adapters": {
+        "gemini-task": "skills/visualization/3d-modeling/architecture-interior/adapters/gemini-task.md",
+        "antigravity": "skills/visualization/3d-modeling/architecture-interior/adapters/antigravity.md",
+        "codex": "skills/visualization/3d-modeling/architecture-interior/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Architecture Interior",
+        "short_description": "Interactive 3D interior floorplan studios",
+        "default_prompt": "Use $architecture-interior to build an interactive 3D interior layout studio.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/3d-modeling/architecture-interior/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -3837,7 +3914,8 @@
         "cad",
         "architecture-walkthrough",
         "audio",
-        "2d"
+        "2d",
+        "architecture-interior"
       ]
     },
     "dev": {
@@ -3890,7 +3968,8 @@
         "2d",
         "how-it-works",
         "infographic",
-        "workbook"
+        "workbook",
+        "architecture-interior"
       ]
     }
   },
@@ -4032,7 +4111,8 @@
         "2d",
         "how-it-works",
         "infographic",
-        "workbook"
+        "workbook",
+        "architecture-interior"
       ],
       "interview": [
         "delegate",
@@ -4113,7 +4193,8 @@
         "2d",
         "how-it-works",
         "infographic",
-        "workbook"
+        "workbook",
+        "architecture-interior"
       ],
       "fast": [
         "delegate",
@@ -4160,7 +4241,8 @@
         "2d",
         "how-it-works",
         "infographic",
-        "workbook"
+        "workbook",
+        "architecture-interior"
       ],
       "android": [
         "ask",
@@ -4267,6 +4349,14 @@
         "review",
         "analyze",
         "lit-review"
+      ],
+      "architecture-interior": [
+        "3d",
+        "cad",
+        "delegate",
+        "max",
+        "animate",
+        "audio"
       ]
     },
     "pack_exempt": []

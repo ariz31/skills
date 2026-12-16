@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 const usage = 'Usage: node verify_walkthrough_template.mjs <trusted-viewer.html>';
 const args = process.argv.slice(2);
 if (args.length === 1 && ['--help', '-h'].includes(args[0])) {
-  console.log(usage + '\nRun 21 deterministic controller cases against a trusted local HTML file.\n' +
+  console.log(usage + '\nRun deterministic controller and performance cases against a trusted local HTML file.\n' +
     'Exit 0: all controller checks passed; 1: missing/invalid evidence or failed checks; 2: invalid invocation.\n' +
     'Mock checks do not certify real browser rendering, event wiring, or hardware input.');
   process.exit(0);
@@ -45,7 +45,7 @@ try {
 const vector = (x=0,y=0,z=0) => ({x,y,z,set(a,b,c){this.x=a;this.y=b;this.z=c;return this;},
   copy(v){return this.set(v.x,v.y,v.z);},clone(){return vector(this.x,this.y,this.z);}});
 const tests = [];
-function setup() {
+function setup(configure = () => {}) {
   const captured = new Set(), calls = [];
   const orbit = {enabled:true,enableDamping:true,maxPolarAngle:Math.PI-0.01,minDistance:0.35,maxDistance:50,zoomSpeed:0.45,enableZoom:true,
     target:vector(0,1.66,-3),update(){calls.push(['orbit',this.enableDamping]);}};
@@ -58,6 +58,7 @@ function setup() {
     walkMinY:-0.2,walkMaxY:0.2,walkBounds:{minX:-20,maxX:20,minZ:-20,maxZ:20},
     SPEC:{walkableZones:[{id:'floor',minX:-20,maxX:20,minZ:-20,maxZ:20,y:0}],walkMinY:-0.2,walkMaxY:0.2,walkBounds:{minX:-20,maxX:20,minZ:-20,maxZ:20}},
     capture:id=>captured.add(id),release:id=>captured.delete(id),camera,orbit};
+  configure(env);
   const ctx = vm.createContext({env,console});
   code.runInContext(ctx,{timeout:1000});
   vm.runInContext('globalThis.controller = createWalkthroughController(env)',ctx,{timeout:1000});
@@ -69,7 +70,7 @@ function setup() {
   const p=(type,id,x,y,extra={})=>send({type,id,x,y,kind:'touch',buttons:1,...extra});
   const enter=()=>send({type:'toggle'});
   const joy=()=>{p('pointerdown',1,60,540);p('pointermove',1,100,500);tick();};
-  return {env,orbit,camera,captured,calls,snap,send,tick,key,p,enter,joy};
+  return {env,orbit,camera,captured,calls,snap,send,tick,key,p,enter,joy,run};
 }
 const zero=s=>{for(const n of ['moveX','moveY','velX','velZ','orbitZoomVel'])assert.equal(s[n],0,n);};
 const pos=s=>[s.position.x,s.position.y,s.position.z];
@@ -124,6 +125,48 @@ test('M1.4 wheel anti-spike and walkthrough isolation',t=>{
   burst.send({type:'blur'});assert.equal(burst.snap().orbitZoomVel,0);
   const after=dist(burst);frames(burst);assert.ok(Math.abs(dist(burst)-after)<1e-6);
 });
+test('PERF tier threshold and Early-Z bounds', t => {
+  for (const [meshCount, near, far, span, tier, logDepth, dprCap, textureSize] of [
+    [499, 0.01, 100, 100, 'compact', false, 2, 512],
+    [500, 0.01, 100, 100, 'large', false, 1.5, 256],
+    [500, 0.009, 100, 100, 'large', true, 1.5, 256],
+    [499, 0.02, 101, 101, 'compact', true, 2, 512],
+  ]) {
+    const input = JSON.stringify({meshCount, near, far, span});
+    const policy = JSON.parse(t.run('JSON.stringify(chooseWalkthroughPerformance(' + input + '))'));
+    assert.deepEqual(
+      [policy.tier, policy.logarithmicDepthBuffer, policy.dprCap, policy.textureSize],
+      [tier, logDepth, dprCap, textureSize]
+    );
+  }
+});
+if (/<[a-z][^>]*\sdata-walkthrough-multilevel\s*=\s*["']true["']/i.test(html)) {
+  test('M7 connected ascent, descent and gap rejection', () => {
+    const t = setup(env => {
+      env.SPEC.multilevel = true;
+      env.SPEC.walkMinY = env.walkMinY = 0;
+      env.SPEC.walkMaxY = env.walkMaxY = 1;
+      env.SPEC.walkableZones.push({id:'ramp',minX:-2,maxX:2,minZ:-2.5,maxZ:0,slope:0.5});
+      env.ground = (x, z, fromY = 0) => {
+        if (Math.abs(x) > 2 || z < -2.5) return null;
+        const y = Math.min(1, Math.max(0, -z / 2));
+        return Math.abs(y - fromY) <= 0.2 ? y : null;
+      };
+    });
+    t.enter();
+    t.key('w'); t.key('w', false); t.key('w');
+    for (let i = 0; i < 30; i++) t.tick();
+    let snap = t.snap();
+    assert.ok(Math.abs(snap.position.y - snap.eyeHeight - 1) < 1e-8);
+    assert.ok(snap.position.z <= -2 && snap.position.z >= -2.5);
+    assert.equal(snap.velZ, 0);
+    t.key('w', false); t.key('s');
+    for (let i = 0; i < 30; i++) t.tick();
+    snap = t.snap();
+    assert.ok(Math.abs(snap.position.y - snap.eyeHeight) < 1e-8);
+    assert.ok(snap.position.z >= 0);
+  });
+}
 const passed=tests.filter(t=>t.pass).length;
 console.log(JSON.stringify({artifact:path,sha256:createHash('sha256').update(bytes).digest('hex'),
   mode:'NODE_CONTROLLER_MOCK',passed,total:tests.length,verdict:passed===tests.length?'PASS':'FAIL',

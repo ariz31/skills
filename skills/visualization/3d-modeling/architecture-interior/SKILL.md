@@ -1,0 +1,24 @@
+---
+name: architecture-interior
+description: "Editable 3D interiors with furniture and live clearances."
+---
+
+# Architecture Interior
+
+Create a single-file interactive Three.js studio for editing furnished interior layouts. Use @architecture-interior, /architecture-interior or $architecture-interior, or clear intent to edit a 3D interior floorplan. Choose architecture-walkthrough for first-person circulation, 3d for general modeling, cad for CAD deliverables, and 2d for static schematics. Compose them on request. Use delegate or max for independent review when authorized, and animate or audio for optional narrated demonstrations.
+
+## Define the layout
+
+Resolve room dimensions, wall thickness, ceiling height, openings, fixed services, furniture needs, units and output. Record assumptions and preserve supplied dimensions. Set a metric datum, stable IDs, plan coordinates and one canonical model for 3D rendering, plan overlays, editing, collision and measurements.
+
+## Build the studio
+
+Follow [interior protocol](references/interior-protocol.md). Provide an orbit view, top view, accessible object selection, numeric edits and touch/pointer drag. Show live four-direction clearances against walls and neighboring footprints. Place functional furniture at realistic dimensions, with snapping, rotation and collision feedback. Keep openings, door swing and required routes free where dimensions permit. Reject illegal commits and preserve the last valid layout.
+
+Expose parametric doors and windows with reversible wall rebuilding. Keep roof/ceiling and near-wall cutaways reversible. Provide prompt-to-add controls for supported furniture and opening types using a bounded parser, a ghost preview and explicit placement. Keep unsupported requests visible and never silently add or discard objects.
+
+## Deliver and verify
+
+Deliver one interactive HTML file with embedded model data and stated Three.js dependency. Honor any offline requirement. Apply scale-adaptive rendering and the depth and z-fighting rules in the interior protocol. Keep selections and editable objects independent of static batches.
+
+Verify geometry, dimensions, clearances, invalid move recovery, opening updates, prompt previews, save/load round trips, desktop/mobile input and both rendering tiers. Score geometry 30, editing 30, visual clarity 15, performance 15 and evidence 10. Require 95/100 and zero unresolved collisions, bad openings, persistent z-fighting or lost edits. Report missing essential browser evidence as provisional and disclose self-review when independent audit is unavailable.

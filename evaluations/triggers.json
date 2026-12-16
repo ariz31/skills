@@ -3818,6 +3818,46 @@
       "forbidden_skills": [
         "chatgpt-diff"
       ]
+    },
+    {
+      "id": "TRG-332",
+      "category": "explicit_command",
+      "prompt": "@architecture-interior furnish a room",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "architecture-interior"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-333",
+      "category": "explicit_command",
+      "prompt": "/architecture-interior move furniture",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "architecture-interior"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-334",
+      "category": "explicit_command",
+      "prompt": "$architecture-interior build a room layout",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "architecture-interior"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-335",
+      "category": "negative_non_trigger",
+      "prompt": "What is @architecture-interior?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "architecture-interior"
+      ]
     }
   ]
 }

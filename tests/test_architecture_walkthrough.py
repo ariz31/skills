@@ -19,7 +19,7 @@ class WalkthroughVerifierTests(unittest.TestCase):
             help_result = subprocess.run(["node", str(script), flag], capture_output=True, text=True, timeout=20)
             self.assertEqual(help_result.returncode, 0, help_result.stderr)
             self.assertIn("Usage:", help_result.stdout)
-            self.assertIn("21 deterministic", help_result.stdout)
+            self.assertIn("deterministic controller and performance", help_result.stdout)
         for args in ([], ["--unknown"], ["--help", "extra"]):
             invalid = subprocess.run(["node", str(script), *args], capture_output=True, text=True, timeout=20)
             self.assertEqual(invalid.returncode, 2, invalid.stderr)
@@ -50,7 +50,7 @@ class WalkthroughVerifierTests(unittest.TestCase):
         self.assertIn("M1.4 wheel anti-spike and walkthrough isolation", source)
         self.assertIn("walkableZones", source)
         self.assertNotIn("ctx.SPEC", source)
-        self.assertEqual(skill["version"], "1.1.0")
+        self.assertEqual(skill["version"], "1.2.0")
 
     @unittest.skipUnless(shutil.which("node"), "Node.js unavailable")
     def test_full_controller_positive_and_negative(self):
@@ -61,12 +61,14 @@ class WalkthroughVerifierTests(unittest.TestCase):
         ids = ("floating-overlay", "floating-title", "btn-walkthrough", "btn-sidebar",
                "pane-3d", "canvas-3d-wrap", "walk-joystick", "walk-joy-knob",
                "cam-presets-bar", "sidebar")
-        prefix = "<html><body>" + "".join(f'<div id="{i}"></div>' for i in ids)
+        prefix = '<html data-walkthrough-multilevel="true"><body>' + "".join(f'<div id="{i}"></div>' for i in ids)
         with tempfile.TemporaryDirectory() as temp:
             html = Path(temp) / "fixture.html"
             for name, source, expected in (
                 ("positive", fixture, 0),
                 ("wheel ignored", fixture.replace("case 'wheel':{", "case 'wheel':{return;"), 1),
+                ("ramp ignored", fixture.replace("xx,zz,camera.position.y-eyeHeight", "xx,zz"), 1),
+                ("invalid tier", fixture.replace("meshCount >= 500", "meshCount > 500"), 1),
                 ("missing controller", "globalThis.createWalkthroughController = null;", 1),
             ):
                 with self.subTest(name=name):
@@ -74,11 +76,11 @@ class WalkthroughVerifierTests(unittest.TestCase):
                     run = subprocess.run(["node", str(script), str(html)], capture_output=True, text=True, timeout=30)
                     self.assertEqual(run.returncode, expected, run.stdout + run.stderr)
                     result = json.loads(run.stdout)
-                    self.assertEqual(result["total"], 21)
+                    self.assertEqual(result["total"], 23)
                     self.assertFalse(result["visual_runtime_verified"])
                     if expected == 0:
-                        self.assertEqual(result["passed"], 21, result)
+                        self.assertEqual(result["passed"], 23, result)
                     else:
-                        self.assertLess(result["passed"], 21)
+                        self.assertLess(result["passed"], 23)
                         if name == "wheel ignored":
                             self.assertFalse(next(x for x in result["tests"] if x["name"].startswith("M1.4"))["pass"])

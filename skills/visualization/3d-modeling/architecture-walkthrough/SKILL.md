@@ -1,6 +1,6 @@
 ---
 name: architecture-walkthrough
-description: Build interactive architectural and landscape Three.js walkthroughs with unified touch/keyboard controls, Pegman placement and a 95/100 audit. CAD/DXF only on explicit request.
+description: "Interactive Three.js architecture and landscape walkthroughs."
 ---
 
 # Architecture Walkthrough
@@ -17,15 +17,17 @@ Use [scene and UI protocol](references/scene-and-ui-protocol.md). One metric par
 
 ## 3. Movement and input
 
-Follow [walkthrough input contract](references/walkthrough-input-contract.md) for M1-M6: one authoritative mode/state; clean orbit handoff; no entry-key double trigger; automatic concurrent keyboard, pointer and touch; dynamic bottom-left joystick, independent full-screen look, complete synchronous cleanup; Pegman filters walkable elevations, normals and bounds. Preserve orientation with quaternion-based Euler conversion; reset/presets/orthographic/measure exit walkthrough cleanly. Never teleport to roof/basin or stale landing. Use a deterministic tick and collision/walk-ground policy; apply canonical 3d wheel anti-spike normalization, pinch preservation and zero residual zoom.
+Follow [walkthrough input contract](references/walkthrough-input-contract.md) for M1-M7: one authoritative mode/state; clean orbit handoff; no entry-key double trigger; automatic concurrent keyboard, pointer and touch; dynamic bottom-left joystick, independent full-screen look, complete synchronous cleanup; Pegman filters walkable elevations, normals and bounds. Preserve orientation with quaternion-based Euler conversion; reset/presets/orthographic/measure exit walkthrough cleanly. Never teleport to roof/basin or stale landing. When levels are connected, sample explicit walkable stairs and ramps with bounded elevation changes and reject disconnected surfaces. Use a deterministic tick and collision/walk-ground policy; apply canonical 3d wheel anti-spike normalization, pinch preservation and zero residual zoom.
 
 ## 4. Implement and deliver
+
+Apply scale-adaptive tiering, Early-Z, shadow invalidation and GPU hygiene from the [scene protocol](references/scene-and-ui-protocol.md).
 
 Separate SPEC, scene builder, controller and shell. Bind actual viewer events to the testable controller; expose the required DOM and the same controller factory for verification. Validate finite buffers/transforms, resize/DPR, touch, keyboard focus, resource cleanup and initialization/error states. Use textContent for untrusted inspector values. No fake controls, duplicate state machines or fabricated tests. Deliver exact verified HTML, instructions and assumptions.
 
 ## 5. Verify
 
-Run [behavior verifier](scripts/verify_walkthrough_template.mjs) with Node on the exact HTML (21/21, including M1.4 wheel isolation), plus canonical 3d coplanarity/geometry checks. Follow [audit protocol](references/audit-protocol.md): scene 25, visuals/UI 20, M1-M6 30, performance/resilience 15, code/evidence 10; PASS >=95/100, no critical veto. Require independent audit where available; disclose SELF-REVIEW otherwise. Real browser orbit, multi-touch, device layout and visual inspection are separate from deterministic mock tests. If runtime/essential evidence missing, report provisional/FAIL, not certified.
+Run [behavior verifier](scripts/verify_walkthrough_template.mjs) with Node on the exact HTML (all applicable cases, including M1.4, PERF and M7 for multilevel circulation), plus canonical 3d coplanarity/geometry checks. Follow [audit protocol](references/audit-protocol.md): scene 25, visuals/UI 20, M1-M7 30, performance/resilience 15, code/evidence 10; PASS >=95/100, no critical veto. Require independent audit where available; disclose SELF-REVIEW otherwise. Real browser orbit, multi-touch, device layout and visual inspection are separate from deterministic mock tests. If runtime/essential evidence missing, report provisional/FAIL, not certified.
 
 ## 6. Composition and remediation
 
