@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.23.0",
+  "version": "1.24.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -3803,7 +3803,7 @@
     {
       "id": "architecture-interior",
       "name": "Architecture Interior",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",

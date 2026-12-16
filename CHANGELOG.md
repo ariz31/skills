@@ -4,6 +4,10 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.24.0
+
+- Promote Architecture Interior to v1.1.0 with contextual editing, movable partitions and hosted openings, cabinetry details, Labels and Clean views, and a mandatory fixture geometry and spatial order audit.
+
 ## 1.23.0
 
 - Add Architecture Interior v1.0.0 for editable Three.js floorplans, furniture, clearances and openings.

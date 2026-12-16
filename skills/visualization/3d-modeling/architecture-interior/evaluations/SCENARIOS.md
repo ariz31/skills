@@ -4,3 +4,9 @@
 - Add a catalog chair from a prompt, preview and commit it, undo, then round-trip the layout through export/import.
 - Compare 499 and 500 source meshes and confirm tier caps, stable picking and toggles.
 - Route first-person landscape circulation to Architecture Walkthrough and explicit 2D DXF drafting to CAD.
+
+- Click a partition with a hosted door; drag, rotate and shorten it. Verify whole-footprint clamping, door position, swing, collision and four-direction clearances update together. Reject an undersized host without changing saved state; Undo/Redo and JSON round-trip must restore the relationship.
+- Use the contextual bar with mouse, keyboard and touch. Exercise quick and slider rotation, snap, arrow nudge, duplicate, delete and Undo/Redo; an invalid duplicate must not be committed.
+- Inspect a kitchen’s toe-kick, module alignment, drawer reveals, hardware, countertop and backsplash. Confirm an open appliance door or drawer cannot obstruct the planned aisle.
+- Toggle Labels and Clean View, then change lighting and cutaway. Confirm no visible room/fixture/dimension text in Clean, a reachable exit, intact model export and restored working settings.
+- Introduce a floating chair, reversed fixture, overlapping cabinet or blocked door swing in one variant. Confirm the final fixture geometry/spatial order audit reports each failure and vetoes delivery until repaired.
