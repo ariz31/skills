@@ -1,6 +1,6 @@
 ---
 name: 3d
-description: Create source-grounded interactive Three.js 3D models, default single HTML, with a 95/100 gate. Use @3d, /3d, Three.js, WebGL, CAD or cutaway requests.
+description: Source-grounded interactive Three.js models, single HTML, with a 95/100 gate.
 ---
 
 # 3D

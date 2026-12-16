@@ -45,3 +45,7 @@ The Three.js r160 six-phase Torsion of Circular Shafts teaching lab postmortem r
 | 6 hollow-core morph | 451.9 ms avg | 4.9 ms |
 
 The reported hot loop recreated 22 meshes, 19 MeshStandardMaterials, 7 TubeGeometries, 2 LatheGeometries and 24 cutaway arrows each update. Avoid repeating that pattern; reproduce measurements on the actual deliverable instead.
+
+## v1.5.0 export parity
+
+Snapshot cameraOrientation, bgTheme, phaseFocusEnabled, camera pose and material baselines before export. Select Landscape orientation from 16:9 or Portrait from 9:16, resize renderer and recompute per-phase framing. Use aspectFactor = h > w ? 0.82 : 1; multiply the existing scale by aspectFactor consistently for text measurement and Canvas drawing. Share solveLeaderLabels with live DOM/SVG using export dimensions and safeInsets. Draw halo text, anchor dots and hairline leaders without background rectangles. Apply focusIds from sampled phase with in-place material mutation, no geometry rebuild or per-frame material allocation. Restore all snapshot state in try/finally on completion, cancel and errors; test actual rendered export and reverse seek.

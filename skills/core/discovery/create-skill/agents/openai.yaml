@@ -1,0 +1,6 @@
+interface:
+  display_name: "Create Skill"
+  short_description: "Turn conversations into repeatable local workflow skills"
+  default_prompt: "Use $create-skill to distill this conversation into a repeatable local workflow skill aligned with ariz31/skills."
+policy:
+  allow_implicit_invocation: false

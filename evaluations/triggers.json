@@ -3265,6 +3265,205 @@
         "concise"
       ],
       "forbidden_skills": []
+    },
+    {
+      "id": "TRG-282",
+      "category": "explicit_command",
+      "prompt": "@create-skill",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "create-skill"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-283",
+      "category": "explicit_command",
+      "prompt": "/create-skill",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "create-skill"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-284",
+      "category": "explicit_command",
+      "prompt": "$create-skill",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "create-skill"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-285",
+      "category": "composition",
+      "prompt": "@create-skill @ask @compact",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "create-skill",
+        "ask",
+        "compact"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-286",
+      "category": "negative_non_trigger",
+      "prompt": "what skills do I have?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "create-skill"
+      ]
+    },
+    {
+      "id": "TRG-287",
+      "category": "negative_non_trigger",
+      "prompt": "how do I improve my coding skills?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "create-skill"
+      ]
+    },
+    {
+      "id": "TRG-288",
+      "category": "semantic_positive",
+      "prompt": "promote this skill to ariz31/skills",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "promote"
+      ],
+      "forbidden_skills": [
+        "create-skill"
+      ]
+    },
+    {
+      "id": "TRG-289",
+      "category": "negative_non_trigger",
+      "prompt": "What is @create-skill?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "create-skill"
+      ]
+    },
+    {
+      "id": "TRG-290",
+      "category": "semantic_positive",
+      "prompt": "turn this conversation into a local skill",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "create-skill"
+      ],
+      "forbidden_skills": [
+        "promote",
+        "update"
+      ]
+    },
+    {
+      "id": "TRG-291",
+      "category": "explicit_command",
+      "prompt": "@2d",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "2d"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-292",
+      "category": "explicit_command",
+      "prompt": "/2d",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "2d"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-293",
+      "category": "explicit_command",
+      "prompt": "$2d",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "2d"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-294",
+      "category": "negative_non_trigger",
+      "prompt": "what does 2D mean?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "2d"
+      ]
+    },
+    {
+      "id": "TRG-295",
+      "category": "explicit_command",
+      "prompt": "@how-it-works refrigerator",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-296",
+      "category": "explicit_command",
+      "prompt": "/how-it-works",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-297",
+      "category": "explicit_command",
+      "prompt": "$how-it-works",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-298",
+      "category": "negative_non_trigger",
+      "prompt": "how does a fridge work?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "how-it-works"
+      ]
+    },
+    {
+      "id": "TRG-299",
+      "category": "semantic_positive",
+      "prompt": "explain how a jet engine works with a 3D model and audio",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-300",
+      "category": "composition",
+      "prompt": "@how-it-works @fast @2d",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works",
+        "fast",
+        "2d"
+      ],
+      "forbidden_skills": []
     }
   ]
 }

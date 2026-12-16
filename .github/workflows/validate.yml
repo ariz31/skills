@@ -122,7 +122,7 @@ jobs:
                   assert {n.split("/")[1] for n in names if n.endswith("/SKILL.md")}==active
                   assert not any(n.startswith("skills/chatgpt-") for n in names)
                   assert "skills/handout/SKILL.md" in names
-                  for key in ("persist", "improve", "investigate", "minimalist-ui", "audio", "intent", "promote"):
+                  for key in ("persist", "improve", "investigate", "minimalist-ui", "audio", "intent", "promote", "create-skill", "2d", "how-it-works"):
                       assert f"skills/{key}/SKILL.md" in names
                   assert not any(n.startswith("skills/chatgpt-") for n in names)
                   assert "skills/analyze/SKILL.md" in names

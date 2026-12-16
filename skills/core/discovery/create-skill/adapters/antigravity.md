@@ -1,0 +1,3 @@
+# Antigravity adapter
+
+Detect the actual supported user-skill root and local authoring capability before choosing a save path. Inspect authorized user metadata only; never access system skill contents. Validate the ID, aliases and canonical destination, reject traversal and symlink escapes, and use a collision-safe create operation. On an existing target or already_exists, pause for explicit update or rename confirmation. An approved update must preserve unrelated content and verify the intended target and saved files. Clean only staging owned by this task. If native persistence or collision verification is absent, provide copyable SKILL.md, supporting references and manifest with manual save instructions. Do not mutate remote repositories or schedules.

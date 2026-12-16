@@ -1,6 +1,6 @@
 ---
 name: structural
-description: Perform deterministic structural analysis and member design with code checks, engineering figures and structural_model.v1.json. Use @structural or /structural.
+description: Deterministic structural analysis, code checks, design diagrams and model interchange.
 ---
 
 # Structural
@@ -24,3 +24,5 @@ Follow [audit protocol](references/audit-protocol.md) with >=95/100 and no criti
 - [Codex adapter](adapters/codex.md)
 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
+
+Compose with `2d` for read-only planar rendering and shared presentation state.

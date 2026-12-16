@@ -1,6 +1,6 @@
 ---
 name: sim
-description: Create interactive numerical simulations with validated equations, live parameter sweeps, deterministic state and a 95/100 audit. Use @sim or /simulate.
+description: Interactive numerical simulations, validated equations, parameter sweeps and 95/100 audit.
 ---
 
 # Sim
@@ -30,3 +30,5 @@ Apply [audit protocol](references/audit-protocol.md) on exact candidate: >=95/10
 When explicitly selected, `audio` adds natural narration, procedural SFX and synchronized export without changing this skill's domain or verification gates.
 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
+
+Compose with `2d` for read-only planar rendering and shared presentation state.

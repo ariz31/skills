@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.18.0",
+  "version": "1.19.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -194,7 +194,7 @@
       "category": "visualization",
       "subcategory": "3d-modeling",
       "path": "skills/visualization/3d-modeling/3d/SKILL.md",
-      "description": "Create source-grounded interactive Three.js 3D models, default single HTML, with a 95/100 gate. Use @3d, /3d, Three.js, WebGL, CAD or cutaway requests.",
+      "description": "Source-grounded interactive Three.js models, single HTML, with a 95/100 gate.",
       "triggers": [
         "@3d",
         "/3d",
@@ -357,12 +357,12 @@
     {
       "id": "animate",
       "name": "Animate",
-      "version": "1.4.1",
+      "version": "1.5.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "animation",
       "path": "skills/visualization/animation/animate/SKILL.md",
-      "description": "Create deterministic technical animations with movable-sidebar UI, pill-free editorial captions, adjustable typography, removable legends and high-quality video export; conditional Delegate and a 95/100 gate.",
+      "description": "Deterministic technical animations with dual framing, Dark/Light themes, leader labels, focus dimming, export and a 95/100 gate.",
       "triggers": [
         "@animate",
         "/animate",
@@ -407,7 +407,8 @@
         "delegate",
         "3d",
         "sim",
-        "audio"
+        "audio",
+        "2d"
       ],
       "capabilities": {
         "preferred": [
@@ -442,8 +443,8 @@
       },
       "codex": {
         "display_name": "Animate",
-        "short_description": "Minimalist technical animations, pill-free captions and export",
-        "default_prompt": "Use $animate for phase-based technical animations with a minimalist movable-sidebar UI, pill-free editorial captions, adjustable typography size, and built-in video export.",
+        "short_description": "Technical animations: dual layout, Dark/Light, leader labels",
+        "default_prompt": "Use $animate for deterministic phase animations with dual framing, Dark/Light themes, leader labels, focus dimming and video export.",
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/visualization/animation/animate/agents/openai.yaml"
       }
@@ -972,7 +973,7 @@
       "category": "visualization",
       "subcategory": "interactive-simulations",
       "path": "skills/visualization/interactive-simulations/sim/SKILL.md",
-      "description": "Create interactive numerical simulations with validated equations, live parameter sweeps, deterministic state and a 95/100 audit. Use @sim or /simulate.",
+      "description": "Interactive numerical simulations, validated equations, parameter sweeps and 95/100 audit.",
       "triggers": [
         "@sim",
         "/sim",
@@ -1008,7 +1009,8 @@
         "ask",
         "review",
         "structural",
-        "audio"
+        "audio",
+        "2d"
       ],
       "capabilities": {
         "preferred": [
@@ -1054,7 +1056,7 @@
       "category": "civil-engineering",
       "subcategory": "structural",
       "path": "skills/civil-engineering/structural/structural/SKILL.md",
-      "description": "Perform deterministic structural analysis and member design with code checks, engineering figures and structural_model.v1.json. Use @structural or /structural.",
+      "description": "Deterministic structural analysis, code checks, design diagrams and model interchange.",
       "triggers": [
         "@structural",
         "/structural",
@@ -1088,7 +1090,8 @@
         "3d",
         "estimate",
         "ask",
-        "review"
+        "review",
+        "2d"
       ],
       "capabilities": {
         "preferred": [
@@ -1198,7 +1201,10 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill",
+        "2d",
+        "how-it-works"
       ],
       "capabilities": {
         "preferred": [
@@ -1413,7 +1419,7 @@
       "category": "visualization",
       "subcategory": "2d-illustration",
       "path": "skills/visualization/2d-illustration/process/SKILL.md",
-      "description": "Map end-to-end system lifecycles into single-file interactive ISO/ANSI SVG flowcharts with clickable step specs, orthogonal routing and progress tracking. Use @process or /process.",
+      "description": "Interactive ISO/ANSI SVG lifecycle flowcharts with clickable steps and progress.",
       "triggers": [
         "@process",
         "/process",
@@ -2368,7 +2374,10 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill",
+        "2d",
+        "how-it-works"
       ],
       "capabilities": {
         "preferred": [
@@ -2603,7 +2612,10 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill",
+        "2d",
+        "how-it-works"
       ],
       "capabilities": {
         "preferred": [
@@ -2647,7 +2659,7 @@
       "category": "software-engineering",
       "subcategory": "implementation",
       "path": "skills/software-engineering/implementation/android/SKILL.md",
-      "description": "Build, compile, sign and verify native Kotlin Android apps and games as APK and Android Studio source ZIP deliverables after confirmed intake. Use @android, /android, $android or native app/APK requests.",
+      "description": "Build, compile, sign and verify Kotlin Android apps/APKs after confirmed intake.",
       "triggers": [
         "@android",
         "/android",
@@ -3201,7 +3213,8 @@
         "3d",
         "sim",
         "fast",
-        "delegate"
+        "delegate",
+        "2d"
       ],
       "capabilities": {
         "preferred": [
@@ -3355,6 +3368,214 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/orchestration/promote/agents/openai.yaml"
       }
+    },
+    {
+      "id": "create-skill",
+      "name": "Create Skill",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "core",
+      "subcategory": "discovery",
+      "path": "skills/core/discovery/create-skill/SKILL.md",
+      "description": "Explicit local workflow skill authoring with collision guards and verified persistence.",
+      "triggers": [
+        "@create-skill",
+        "/create-skill",
+        "$create-skill",
+        "turn this conversation into a local skill",
+        "create a local workflow skill from this chat"
+      ],
+      "tags": [
+        "core",
+        "discovery",
+        "skills",
+        "workflow",
+        "authoring"
+      ],
+      "outputs": [
+        "markdown",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "compact",
+        "promote",
+        "update"
+      ],
+      "capabilities": {
+        "preferred": [
+          "conversation-history",
+          "file-creation",
+          "artifact-verification"
+        ],
+        "fallback": "Return a copyable SKILL.md and quality checklist when native local skill persistence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/core/discovery/create-skill/references/quality-checklist.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/core/discovery/create-skill/adapters/gemini-task.md",
+        "codex": "skills/core/discovery/create-skill/adapters/codex.md",
+        "antigravity": "skills/core/discovery/create-skill/adapters/antigravity.md"
+      },
+      "codex": {
+        "display_name": "Create Skill",
+        "short_description": "Turn conversations into repeatable local workflow skills",
+        "default_prompt": "Use $create-skill to distill this conversation into a repeatable local workflow skill aligned with ariz31/skills.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/core/discovery/create-skill/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "2d",
+      "name": "2D",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "2d-illustration",
+      "path": "skills/visualization/2d-illustration/2d/SKILL.md",
+      "description": "Interactive parametric SVG/Canvas models, schematics and plans with a 95/100 gate.",
+      "triggers": [
+        "@2d",
+        "/2d",
+        "$2d",
+        "interactive 2d model",
+        "parametric 2d schematic"
+      ],
+      "tags": [
+        "visualization",
+        "2d-illustration",
+        "education",
+        "visualization",
+        "verification"
+      ],
+      "outputs": [
+        "html",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "animate",
+        "audio",
+        "sim",
+        "structural"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "source-retrieval",
+          "browser-rendering",
+          "artifact-verification"
+        ],
+        "fallback": "Deliver verified partial results and disclose unavailable runtime, source or media evidence."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/visualization/2d-illustration/2d/references/geometry-protocol.md",
+        "skills/visualization/2d-illustration/2d/references/rendering-delivery.md",
+        "skills/visualization/2d-illustration/2d/references/audit-protocol.md"
+      ],
+      "scripts": [
+        "skills/visualization/2d-illustration/2d/scripts/layout_2d_audit.py"
+      ],
+      "adapters": {
+        "gemini-task": "skills/visualization/2d-illustration/2d/adapters/gemini-task.md",
+        "codex": "skills/visualization/2d-illustration/2d/adapters/codex.md",
+        "antigravity": "skills/visualization/2d-illustration/2d/adapters/antigravity.md"
+      },
+      "codex": {
+        "display_name": "2D",
+        "short_description": "Interactive 2D engineering schematics and models",
+        "default_prompt": "Use $2d for source-grounded interactive technical explainers.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/2d-illustration/2d/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "name": "How It Works",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "education",
+      "subcategory": "instructional-materials",
+      "path": "skills/education/instructional-materials/how-it-works/SKILL.md",
+      "description": "Source-grounded interactive mechanism explainers with adaptive visuals, synced audio and a 95/100 gate.",
+      "triggers": [
+        "@how-it-works",
+        "/how-it-works",
+        "$how-it-works",
+        "explain how a jet engine works with a 3d model and audio"
+      ],
+      "tags": [
+        "education",
+        "instructional-materials",
+        "education",
+        "visualization",
+        "verification"
+      ],
+      "outputs": [
+        "html",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "3d",
+        "2d",
+        "process",
+        "sim",
+        "animate",
+        "audio",
+        "delegate",
+        "fast",
+        "ask",
+        "intent"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "source-retrieval",
+          "browser-rendering",
+          "artifact-verification"
+        ],
+        "fallback": "Deliver verified partial results and disclose unavailable runtime, source or media evidence."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {
+        "gemini-task": "skills/education/instructional-materials/how-it-works/adapters/gemini-task.md",
+        "codex": "skills/education/instructional-materials/how-it-works/adapters/codex.md",
+        "antigravity": "skills/education/instructional-materials/how-it-works/adapters/antigravity.md"
+      },
+      "codex": {
+        "display_name": "How It Works",
+        "short_description": "Interactive 3D/2D mechanism explainers with synced audio",
+        "default_prompt": "Use $how-it-works for source-grounded interactive technical explainers.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/education/instructional-materials/how-it-works/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -3378,7 +3599,8 @@
         "persist",
         "improve",
         "intent",
-        "promote"
+        "promote",
+        "create-skill"
       ]
     },
     "ce": {
@@ -3394,7 +3616,8 @@
         "msdeck",
         "cad",
         "architecture-walkthrough",
-        "audio"
+        "audio",
+        "2d"
       ]
     },
     "dev": {
@@ -3443,7 +3666,9 @@
         "count",
         "mcq",
         "architecture-walkthrough",
-        "audio"
+        "audio",
+        "2d",
+        "how-it-works"
       ]
     }
   },
@@ -3465,7 +3690,8 @@
       "improve",
       "minimalist-ui",
       "audio",
-      "intent"
+      "intent",
+      "create-skill"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -3486,7 +3712,8 @@
         "ask",
         "review",
         "structural",
-        "audio"
+        "audio",
+        "2d"
       ],
       "structural": [
         "delegate",
@@ -3494,7 +3721,8 @@
         "3d",
         "estimate",
         "ask",
-        "review"
+        "review",
+        "2d"
       ],
       "3d": [
         "sim",
@@ -3503,7 +3731,8 @@
       ],
       "animate": [
         "sim",
-        "audio"
+        "audio",
+        "2d"
       ],
       "delegate": [
         "sim"
@@ -3575,7 +3804,10 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill",
+        "2d",
+        "how-it-works"
       ],
       "interview": [
         "delegate",
@@ -3651,7 +3883,10 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill",
+        "2d",
+        "how-it-works"
       ],
       "fast": [
         "delegate",
@@ -3693,7 +3928,10 @@
         "minimalist-ui",
         "audio",
         "intent",
-        "promote"
+        "promote",
+        "create-skill",
+        "2d",
+        "how-it-works"
       ],
       "android": [
         "ask",
@@ -3747,7 +3985,8 @@
         "3d",
         "sim",
         "fast",
-        "delegate"
+        "delegate",
+        "2d"
       ],
       "intent": [
         "ask",
@@ -3757,6 +3996,30 @@
         "plan",
         "update",
         "concise"
+      ],
+      "create-skill": [
+        "ask",
+        "compact",
+        "promote",
+        "update"
+      ],
+      "2d": [
+        "animate",
+        "audio",
+        "sim",
+        "structural"
+      ],
+      "how-it-works": [
+        "3d",
+        "2d",
+        "process",
+        "sim",
+        "animate",
+        "audio",
+        "delegate",
+        "fast",
+        "ask",
+        "intent"
       ]
     },
     "pack_exempt": []

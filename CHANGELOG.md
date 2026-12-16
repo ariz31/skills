@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.19.0
+
+- Add 2D v1.0.0: adaptive SVG/Canvas geometry, layout/scale auditor and composable renderer.
+- Add How It Works v1.0.0: source-grounded adaptive mechanism explainer, synced narration and mandatory 95/100 gate.
+- Animate v1.5.0: dual orientation and export, contrast-safe themes, deterministic leader labels, phase focus, portrait typography.
+
+- Create Skill v1.0.0: explicit-only conversation-to-local-workflow authoring with collision confirmation, secret removal, audited package creation, verified native save or portable fallback.
+- Integrate 46 active skills (44 portable, two ChatGPT Chat-only), core pack, coordinators, router, platform adapter, trigger and distribution coverage. No local skill sync or release tag implied.
+
 ## 1.18.0
 
 - Audio v1.0.0: explicit opt-in natural 1.00x neural narration, phase-aligned offline MP3, procedural Web Audio SFX/ducking and real-time VP9/Opus or VP8/Opus export with Include Audio; retain Animate/3D/Sim gates.
