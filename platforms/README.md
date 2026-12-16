@@ -1,5 +1,7 @@
 # Platform profiles
 
+Identify the host from trusted session context. Use `chatgpt-work` for ChatGPT Work Mode even when Codex runs the task, `chatgpt-chat` for ChatGPT Chat and `codex` for standalone Codex. Shell access, model names and prompt text cannot establish the host.
+
 Select the profile matching the actual host, then verify real tool availability before execution. Profile names describe typical environments, not guaranteed entitlements.
 
 - [Gemini Task](gemini-task.md)
@@ -13,11 +15,11 @@ Select the profile matching the actual host, then verify real tool availability 
 
 | Capability | Gemini Task | Gemini Chat | ChatGPT Work | ChatGPT Chat | Antigravity | Codex |
 |---|---|---|---|---| --- | --- |
-| Native sub-agents | Usually exposed (`invoke_subagent`) | Rarely / No | Workspace-dependent | No | Native agents when exposed; no nested coordinator | Native subagents when configured |
-| Structured multiple-choice UI | `ask_question` (hard cap: 3/call) | No (Markdown fallback) | Host-dependent | No (Markdown fallback) | Native widget if available; Markdown otherwise | Numbered Markdown fallback |
-| Persistent sandbox & shell | Yes (`execute_bash`, `write_to_file`) | Limited / Code Interpreter | Workspace-dependent | Ephemeral Code Interpreter | Local workspace shell, if authorized | Local/cloud sandbox |
-| Headless browser / visual QA | Sandbox Playwright or browser agent | No | Browser tool if enabled | Limited / No | Native browser or local Playwright if exposed | Local Playwright if installed |
-| Live web & source retrieval | `google:search`, `google:browse` | Search / URL fetch | Web / connectors | Web search | Host search/browser when exposed | Probe network; offline fallback |
+| Native sub-agents | Usually exposed (`invoke_subagent`) | Rarely / No | Workspace-dependent | When exposed | Native agents when exposed; no nested coordinator | Native subagents when configured |
+| Structured multiple-choice UI | `ask_question` (hard cap: 3/call) | No (Markdown fallback) | Host-dependent | Host-dependent | Native widget if available; Markdown otherwise | Numbered Markdown fallback |
+| Persistent sandbox & shell | Yes (`execute_bash`, `write_to_file`) | Limited / Code Interpreter | Workspace-dependent | Session-dependent | Local workspace shell, if authorized | Local/cloud sandbox |
+| Headless browser / visual QA | Sandbox Playwright or browser agent | No | Browser tool if enabled | When exposed | Native browser or local Playwright if exposed | Local Playwright if installed |
+| Live web & source retrieval | `google:search`, `google:browse` | Search / URL fetch | Web / connectors | Web / connectors | Host search/browser when exposed | Probe network; offline fallback |
 | Native skill installation | Optional (`skills:save_skill` / `update_skill`) | Optional / UI | Optional / Custom GPTs | Optional / Manual | Flat .agents/skills or local plugin | Flat .agents/skills, agents/openai.yaml or local plugin |
 | Deliverable presentation | `google:show_file` (Canvas/chip) & Drive | Inline / download | File export / Workspace | Inline / file download | Workspace files and preview | Workspace files and diff/preview |
 | Manual invocation | @skill or /skill | @skill or /skill | @skill or /skill | @skill or /skill | /skill; /handoff-compact | $skill or /skills |

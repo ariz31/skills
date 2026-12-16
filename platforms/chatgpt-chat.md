@@ -7,9 +7,9 @@ Use the connected repository or supplied pinned skill files and the actual avail
 - Without independent workers, use bounded sequential passes labeled SELF-REVIEW. Without browser rendering, use STATIC-CHECKED (RUNTIME UNVERIFIED).
 - Use manual Ultra handoff unless a separately authorized durable scheduling capability is actually exposed.
 
-## Chat-only workflow
+## Live ChatGPT workflows
 
-All canonical `chatgpt-*` skill IDs are reserved for this host. They are automatically excluded from native installation, portable packages, pack coverage and cross-host coordinator coverage. The registry must declare exactly `chatgpt-chat`; other-host execution is forbidden.
+All canonical `chatgpt-*` skill IDs are available live in ChatGPT Chat and Work, including sessions powered by Codex. They are automatically excluded from native installation, portable packages, pack coverage and cross-host coordinator coverage. The registry must declare exactly `chatgpt-chat` and `chatgpt-work`; other-host execution is forbidden.
 
 ChatGPT Diff v1.1.0 (`@chatgpt-diff`, `@chat-gpt-diff`, `@pr-diffs`) returns only a raw PR diff ZIP link on success. Report missing IDs and mark incomplete archives PARTIAL. Run hash, CRC and revision checks only on explicit request.
 

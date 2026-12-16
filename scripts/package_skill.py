@@ -201,7 +201,7 @@ def stage_skills(root, registry, targets, *, platform="portable", output_dir,
             if ID.fullmatch(token): aliases.setdefault(token, set()).add(k)
     for k in targets:
         if is_chatgpt_only(skills[k]):
-            raise ValueError("ChatGPT Chat-only skill uses live invocation, not native packaging: " + k)
+            raise ValueError("ChatGPT-only skill uses live invocation, not native packaging: " + k)
         if a.platform!="portable" and a.platform not in skills[k]["platforms"]:
             raise ValueError("unsupported skill platform: "+k+" / "+a.platform)
         if skills[k]["status"]!="active" and not (a.allow_draft and skills[k]["status"]=="draft"):
