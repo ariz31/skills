@@ -28,3 +28,5 @@ Provide an Include Audio toggle. Capture the actual rendered canvas and mixed We
 Verify actual speech timing, phase cues, offline playback, ducking and transport, user mute, >2.5x behavior, audio-enabled and silent exports, codec/track metadata, duration alignment and signal levels using available browser and media probes. No silent narration, clipping, stale sources, external dependencies, fabricated verification or unverified essential audio features. Preserve all independent selected skill gates. Report limitations, exact artifacts and evidence.
 
 See [Gemini Task adapter](adapters/gemini-task.md), [Codex adapter](adapters/codex.md), [Antigravity adapter](adapters/antigravity.md) and [scenarios](evaluations/SCENARIOS.md).
+
+Compose with `2d` for read-only planar rendering and shared presentation state.

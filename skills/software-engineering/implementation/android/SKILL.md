@@ -1,6 +1,6 @@
 ---
 name: android
-description: Build, compile, sign and verify native Kotlin Android apps and games as APK and Android Studio source ZIP deliverables after confirmed intake. Use @android, /android, $android or native app/APK requests.
+description: Build, compile, sign and verify Kotlin Android apps/APKs after confirmed intake.
 ---
 # Android
 

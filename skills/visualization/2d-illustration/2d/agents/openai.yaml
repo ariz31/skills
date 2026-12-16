@@ -1,0 +1,6 @@
+interface:
+  display_name: "2D"
+  short_description: "Interactive 2D engineering schematics and models"
+  default_prompt: "Use $2d for source-grounded interactive technical explainers."
+policy:
+  allow_implicit_invocation: true

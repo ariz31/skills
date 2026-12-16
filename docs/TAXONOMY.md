@@ -7,10 +7,10 @@ Categories and subcategories organize the library; they are not executable instr
 | `core` | `discovery` (`interview`, `create-skill`) | — |
 | `orchestration` | `delegation` (`delegate`), `planning` (`ask`, `plan`, `intent`, `promote`), `execution` (`max`, `ultra`, `ultra-max`, `super-ultra-mega-max`, `update`, `fast`, `concise`), `session-handoff` (`compact`), `scheduling` (`good-morning`) | — |
 | `civil-engineering` | `construction-management` (`estimate`), `structural` (`structural`) | `geotechnical`, `hydraulics`, `surveying`, `transportation`, `materials-testing`, `environmental` |
-| `visualization` | `3d-modeling` (`3d`, `architecture-walkthrough`), `animation` (`animate`, `audio`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`), `cad` (`cad`) | — |
+| `visualization` | `3d-modeling` (`3d`, `architecture-walkthrough`), `animation` (`animate`, `audio`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`, `2d`), `cad` (`cad`) | — |
 | `artifact-production` | `presentations` (`msdeck`) | `html`, `documents`, `spreadsheets`, `pdf` |
 | `quality-assurance` | `artifact-audit` (`review`), `technical-audit` (`live-browser-qa`) , `code-audit` (`pr-audit`) | `remediation` |
-| `education` | `instructional-materials` (`handout`), `assessment` (`mcq`, `zip-present`) | `curriculum`, `pedagogy` |
+| `education` | `instructional-materials` (`handout`, `how-it-works`), `assessment` (`mcq`, `zip-present`) | `curriculum`, `pedagogy` |
 | `research` | `literature-review` (`lit-review`), `methodology` (`manuscript`) | `source-verification` |
 | `data-analysis` | `statistics` (`analyze`) | `data-cleaning`, `data-visualization` |
 | `software-engineering` | `debugging` (`debug`), `implementation` (`android`) | `architecture`, `performance` |

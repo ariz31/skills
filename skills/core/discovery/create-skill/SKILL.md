@@ -1,6 +1,6 @@
 ---
 name: create-skill
-description: Turn conversations into reusable local workflow skills. Use @create-skill or /create-skill.
+description: Explicit local workflow skill authoring with collision guards and verified persistence.
 ---
 
 # Create Skill

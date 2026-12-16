@@ -1,6 +1,6 @@
 ---
 name: process
-description: "Map end-to-end system lifecycles into single-file interactive ISO/ANSI SVG flowcharts with clickable step specs, orthogonal routing and progress tracking. Use @process or /process."
+description: Interactive ISO/ANSI SVG lifecycle flowcharts with clickable steps and progress.
 ---
 
 # Process
