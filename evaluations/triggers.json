@@ -3731,6 +3731,93 @@
         "workbook"
       ],
       "forbidden_skills": []
+    },
+    {
+      "id": "TRG-324",
+      "category": "explicit_command",
+      "prompt": "@chatgpt-implement apply the uploaded migration plan",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-implement"
+      ],
+      "forbidden_skills": [
+        "plan",
+        "chatgpt-diff"
+      ]
+    },
+    {
+      "id": "TRG-325",
+      "category": "explicit_command",
+      "prompt": "/chatgpt-implement execute step 1 to 3",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-implement"
+      ],
+      "forbidden_skills": [
+        "plan"
+      ]
+    },
+    {
+      "id": "TRG-326",
+      "category": "explicit_command",
+      "prompt": "$chatgpt-implement apply this fix plan",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-implement"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-327",
+      "category": "alias",
+      "prompt": "@chat-gpt-implement apply the plan",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-implement"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-328",
+      "category": "negative_non_trigger",
+      "prompt": "What is @chatgpt-implement?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "chatgpt-implement"
+      ]
+    },
+    {
+      "id": "TRG-329",
+      "category": "negative_non_trigger",
+      "prompt": "Implement this plan in Python",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "chatgpt-implement"
+      ]
+    },
+    {
+      "id": "TRG-330",
+      "category": "alias",
+      "prompt": "@chat-gpt-diff ariz31/FlowMap",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "chatgpt-diff"
+      ],
+      "forbidden_skills": [
+        "pr-audit"
+      ]
+    },
+    {
+      "id": "TRG-331",
+      "category": "negative_non_trigger",
+      "prompt": "What is @chat-gpt-diff?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "chatgpt-diff"
+      ]
     }
   ]
 }

@@ -38,14 +38,14 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.21.0")
+        self.assertEqual(self.registry["version"], "1.22.0")
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## " + self.registry["version"] + "\n", changelog)
         active = [s for s in self.registry["skills"] if s["status"] == "active"]
-        self.assertEqual(len(active), 48)
+        self.assertEqual(len(active), 49)
         self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 46)
         self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
-                         {"chatgpt-diff", "chatgpt-persist"})
+                         {"chatgpt-diff", "chatgpt-implement", "chatgpt-persist"})
 
     def test_positive(self):
         result = self.validate_copy()
@@ -1290,13 +1290,33 @@ class AcceptanceTests(unittest.TestCase):
         self.assertTrue(is_chatgpt_only(entry))
         self.assertNotIn(key, self.registry["policies"]["pack_exempt"])  # automatic, not per-ID
         self.assertFalse(any(key in p["skills"] for p in self.registry["packs"].values()))
-        for token in ("@chatgpt-diff", "/pr-diffs", "$pr-diffs"):
+        for token in ("@chatgpt-diff", "@chat-gpt-diff", "/pr-diffs", "$pr-diffs"):
             self.assertEqual(deterministic_route(token, self.skills, platform="chatgpt-chat"), ("execute", [key]))
             for host in ("gemini-chat", "gemini-task", "chatgpt-work", "antigravity", "codex", "unknown"):
                 with self.assertRaises(ValueError):
                     deterministic_route(token, self.skills, platform=host)
         with self.assertRaises(ValueError):
             deterministic_route("install ariz31/skills chatgpt-diff", self.skills, platform="chatgpt-chat")
+        for host in ("portable", "codex", "gemini-task", "chatgpt-work", "antigravity"):
+            result = subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", key, "--platform", host, "--dry-run"], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+
+    def test_chatgpt_implement_routing_and_namespace(self):
+        key = "chatgpt-implement"
+        entry = self.skills[key]
+        self.assertEqual(entry["platforms"], ["chatgpt-chat"])
+        self.assertNotIn("codex", entry)
+        self.assertTrue(is_chatgpt_only(entry))
+        self.assertNotIn(key, self.registry["policies"]["pack_exempt"])  # automatic, not per-ID
+        self.assertFalse(any(key in p["skills"] for p in self.registry["packs"].values()))
+        self.assertIn(key, self.registry["policies"]["explicit_only"])
+        for token in ("@chatgpt-implement", "/chatgpt-implement", "$chatgpt-implement", "@chat-gpt-implement"):
+            self.assertEqual(deterministic_route(token, self.skills, platform="chatgpt-chat"), ("execute", [key]))
+            for host in ("gemini-chat", "gemini-task", "chatgpt-work", "antigravity", "codex", "unknown"):
+                with self.assertRaises(ValueError):
+                    deterministic_route(token, self.skills, platform=host)
+        with self.assertRaises(ValueError):
+            deterministic_route("install ariz31/skills chatgpt-implement", self.skills, platform="chatgpt-chat")
         for host in ("portable", "codex", "gemini-task", "chatgpt-work", "antigravity"):
             result = subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"), "--skill", key, "--platform", host, "--dry-run"], capture_output=True)
             self.assertNotEqual(result.returncode, 0)
