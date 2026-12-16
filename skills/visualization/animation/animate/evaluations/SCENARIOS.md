@@ -43,11 +43,6 @@ These are test specifications, not executed platform test results.
 | Rolling, geared, or articulated mechanism animation | Verify true local rotation axis and travel-coordinate coupling (no-slip Δθ=Δs/r for constant radius), applicable gear ratios, zero wrong-axis spin, and IK/linkage/contact residual within tolerance across every phase. |
 | Material transfer (pouring, dumping, fluid fill, or part placement) | Discharged media lands on the true receiving surface (never hover height or unintended empty ground), accumulates at the impact zone with matched material and clearance; verify mass/count balance including in-transit and outflow; veto remote disconnected accumulation. |
 | Load impact on compliant body & pooled dynamic meshes | Deterministic timeline-driven static deflection and damped impulse survive seek/scrub/export; dynamic particle/mound pools share geometries/materials or instances without avoidable software-WebGL stalls. |
-
-## v1.5.0 scenarios
-
-| Case | Expected evidence |
-|---|---|
 | Landscape/Portrait switch | per-phase fit, export ratio binding, restored camera |
 | Dark/Light switch | subject contrast, halo parity |
 | Dense labels | deterministic collision solver, no pills |

@@ -639,7 +639,7 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
         self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 44)
-        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 18)
+        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 19)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
         self.assertFalse(entry["codex"]["allow_implicit_invocation"])
