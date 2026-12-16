@@ -4,6 +4,11 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.23.0
+
+- Add Architecture Interior v1.0.0 for editable Three.js floorplans, furniture, clearances and openings.
+- Add mesh-count performance tiers and Early-Z defaults in 3D v2.5.0 and Architecture Walkthrough v1.2.0. Add M7 stair and ramp circulation checks.
+
 ## 1.22.0
 
 - Add ChatGPT Implement v1.0.0 for explicit plan execution with optional checks skipped by default and a single report of at most 45 words.

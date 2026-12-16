@@ -57,7 +57,7 @@ globalThis.createWalkthroughController = function(env) {
       let y=moveY+Number(keys.has('w')||keys.has('arrowup'))-Number(keys.has('s')||keys.has('arrowdown'));
       const n=Math.max(1,Math.hypot(x,y));x/=n;y/=n;
       velX=(x*Math.cos(yaw)-y*Math.sin(yaw))*2;velZ=(-y*Math.cos(yaw)-x*Math.sin(yaw))*2;
-      const xx=camera.position.x+velX*dt,zz=camera.position.z+velZ*dt,g=env.ground(xx,zz);
+      const xx=camera.position.x+velX*dt,zz=camera.position.z+velZ*dt,g=env.ground(xx,zz,camera.position.y-eyeHeight);
       if(g!==null)camera.position.set(xx,g+eyeHeight,zz);else velX=velZ=0;
     }else if(orbit.enabled&&orbitZoomVel){
       const step=orbitZoomVel*Math.min(1,dt*14);orbitZoomVel-=step;if(Math.abs(orbitZoomVel)<1e-10)orbitZoomVel=0;
@@ -69,3 +69,13 @@ globalThis.createWalkthroughController = function(env) {
   function snapshot(){return {walking,orthographic,moveX,moveY,velX,velZ,yaw,pitch,joystick,lookId,landing,position:{x:camera.position.x,y:camera.position.y,z:camera.position.z},eyeHeight,orbitZoomVel};}
   return {handle,tick,snapshot};
 };
+
+function chooseWalkthroughPerformance({meshCount, near, far, span}) {
+  const large = meshCount >= 500;
+  return {
+    tier: large ? 'large' : 'compact',
+    logarithmicDepthBuffer: far / near > 10000 || span > 100,
+    dprCap: large ? 1.5 : 2,
+    textureSize: large ? 256 : 512,
+  };
+}

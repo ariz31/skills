@@ -1,0 +1,6 @@
+interface:
+  display_name: "Architecture Interior"
+  short_description: "Interactive 3D interior floorplan studios"
+  default_prompt: "Use $architecture-interior to build an interactive 3D interior layout studio."
+policy:
+  allow_implicit_invocation: true

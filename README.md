@@ -31,6 +31,7 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Plan](skills/orchestration/plan/SKILL.md): read-only ten-section implementation blueprints. Commands: `@plan`, `/plan`.
 - [Delegate](skills/orchestration/delegate/SKILL.md): 3-6 adaptive workers, 1 reserved independent auditor, strict 9/10 gate. Commands: `@delegate`, `/delegate`.
 - [3D](skills/visualization/3d-modeling/3d/SKILL.md): source-grounded interactive 3D models with a 95/100 technical quality gate. Commands: `@3d`, `/3d`, `@threejs-modeling`, `/threejs-modeling`.
+- [Architecture Interior](skills/visualization/3d-modeling/architecture-interior/SKILL.md) builds editable 3D interior layouts with furniture, live clearances and parametric openings. Use `@architecture-interior`.
 - [Architecture Walkthrough](skills/visualization/3d-modeling/architecture-walkthrough/SKILL.md): interactive walkable architecture and landscapes, CAD-free by default, 95/100 gate. Commands: `@architecture-walkthrough`, `/architecture-walkthrough`.
 - [Audio](skills/visualization/animation/audio/SKILL.md): opt-in natural-speed narration, procedural SFX and ducking, offline assets and synchronized WebM export. Commands: `@audio`, `/audio`, `$audio`.
 - [Animate](skills/visualization/animation/animate/SKILL.md): deterministic technical animations, dual Landscape/Portrait framing, Dark/Light themes, leader labels, phase focus and video export. Commands: `@animate`, `/animate`.
@@ -74,7 +75,7 @@ The repository is not an automatically installed plugin. The assistant must have
 
 - [Concise](skills/orchestration/concise/SKILL.md): sticky ultra-terse chat replies with one-turn detail expansion; preserves full deliverable depth. Commands: `@concise`, `/concise`, `$concise`.
 
-Codex invokes all 46 portable active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+Codex invokes all 47 portable active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -94,7 +95,7 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
-v1.22.0 adds ChatGPT Implement and streamlines ChatGPT Diff.
+v1.23.0 adds Architecture Interior and scale-adaptive rendering for 3D and Architecture Walkthrough.
 
 v1.21.0 adds Workbook v1.0.0: print-first A4 PDF workbooks and training manuals with a canonical 5-part flow, three-tier embedded visuals, 1-page Master Worksheets and Pull-Out Cheat Sheets, two-stage integer TOC sync, clickable `pypdf` bookmarks, deterministic PDF verifier and a conjunctive 95/100 gate. Existing domain and coordinator gates are unchanged.
 
@@ -108,7 +109,7 @@ v1.17.0 hardens Persist and Improve (both v1.1.0): unanimous >=9.7/10 and >=9.4/
 
 v1.14.1 also upgrades Android to v1.1.0 with reusable minimalist UI, centralized Okabe-Ito high-contrast accessibility, pure Kotlin JVM tests, pooled rendering/audio, verified packaging and rolling release retention. v1.14.1 hardens Three.js runtime animation and multi-agent interface contracts (Animate v1.4.1, 3D v2.3.2, Delegate v1.2.1): validated texture slots, reusable hot-loop resources, shader pre-warming, idle draw gating, scientific label/mobile hygiene, phase-by-phase runtime evidence, coupled kinematics/contact, spatial mass conservation and deterministic load response. v1.14.0 adds Architecture Walkthrough and universal 3D Z-fighting prevention; Animate v1.4.0 standardizes a minimalist movable sidebar, pill-free editorial captions, adjustable typography and Video Export Studio, while 3D v2.3.1 adds anti-spike wheel zoom and complete enclosed interiors with auto-cutaway. v1.13.0 adds Android app/APK delivery and activates the software implementation subcategory. v1.12.0 introduced adaptive orchestration, upfront auditor reservations, separate turn/session caps, static-first two-stage audits, and the bundled compact MCQ PDF template. Ultra-Max requires at least five planned passes, with early success only after three full passes and an independent 10/10 Pass-3 audit.
 
-The registry contains 49 active skills (46 portable and three ChatGPT-only) in 26 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 50 active skills (47 portable and three ChatGPT-only) in 26 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 
