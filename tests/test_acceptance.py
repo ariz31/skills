@@ -38,12 +38,12 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.20.0")
+        self.assertEqual(self.registry["version"], "1.21.0")
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## " + self.registry["version"] + "\n", changelog)
         active = [s for s in self.registry["skills"] if s["status"] == "active"]
-        self.assertEqual(len(active), 47)
-        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 45)
+        self.assertEqual(len(active), 48)
+        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 46)
         self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
                          {"chatgpt-diff", "chatgpt-persist"})
 
@@ -236,6 +236,45 @@ class AcceptanceTests(unittest.TestCase):
                 for path, digest in manifest["files"].items():
                     self.assertEqual(digest, "sha256:" + hashlib.sha256((skill/path).read_bytes()).hexdigest())
 
+    def test_workbook_routes_and_packaging(self):
+        entry = self.skills["workbook"]
+        self.assertEqual(entry["version"], "1.0.0")
+        self.assertIn("workbook", self.registry["packs"]["teaching"]["skills"])
+        self.assertTrue(entry["codex"]["allow_implicit_invocation"])
+        for key in ("ultra", "ultra-max", "super-ultra-mega-max"):
+            self.assertIn("workbook", self.skills[key]["optional_dependencies"])
+            self.assertIn("workbook", self.registry["policies"]["contextual_composition"][key])
+        for command in ("@workbook", "/workbook", "$workbook"):
+            for host in entry["platforms"]:
+                self.assertEqual(deterministic_route(command + " structural steel workbook", self.skills, platform=host),
+                                 ("execute", ["workbook"]))
+            self.assertEqual(deterministic_route("What is " + command + "?", self.skills),
+                             ("ordinary_assistance", []))
+        self.assertEqual(deterministic_route("@ask @workbook @analyze build hydraulics workbook", self.skills),
+                         ("clarify_first", ["ask", "workbook", "analyze"]))
+        self.assertEqual(deterministic_route("@ultra @workbook timber manual", self.skills),
+                         ("execute", ["delegate", "max", "compact", "ultra", "workbook"]))
+        self.assertEqual(deterministic_route("install ariz31/skills workbook", self.skills),
+                         ("install", ["workbook"]))
+        self.assertNotIn("workbook", deterministic_route("@handout 2-page statics formula sheet", self.skills)[1])
+        with tempfile.TemporaryDirectory() as td:
+            for platform in ("gemini-task", "antigravity", "codex", "portable"):
+                dest = Path(td) / platform
+                subprocess.run([sys.executable, str(ROOT/"scripts/package_skill.py"), "--skill", "workbook",
+                                "--platform", platform, "--bundle-invariants", "--output-dir", str(dest)],
+                               check=True, capture_output=True)
+                skill = dest / "workbook"
+                self.assertEqual((skill/"references/invariants.md").read_bytes(),
+                                 (ROOT/"docs/INVARIANTS.md").read_bytes())
+                self.assertTrue((skill/"scripts/verify_workbook_pdf.py").is_file())
+                self.assertEqual((skill/"SKILL.md").read_text(encoding="utf-8").count("Apply the bundled"), 1)
+                self.assertEqual((skill/"agents/openai.yaml").exists(), platform in ("codex", "portable"))
+                manifest = json.loads((skill/"PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["id"], "workbook")
+                self.assertNotIn("evaluations/SCENARIOS.md", manifest["files"])
+                for path, digest in manifest["files"].items():
+                    self.assertEqual(digest, "sha256:" + hashlib.sha256((skill/path).read_bytes()).hexdigest())
+
     def test_platform_packaging(self):
         with tempfile.TemporaryDirectory() as td:
             for platform in ("gemini-task","antigravity","codex","portable"):
@@ -418,7 +457,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 45)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 46)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"} - {k for k in active if is_chatgpt_only(self.skills[k])})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -518,7 +557,7 @@ class AcceptanceTests(unittest.TestCase):
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 45)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 46)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -638,7 +677,7 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 45)
+        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 46)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 19)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])

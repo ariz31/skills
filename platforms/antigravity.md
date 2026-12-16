@@ -9,3 +9,5 @@ Use flat skill folders, project `.agents/skills`, supported user directories or 
 See https://antigravity.google/docs/skills.
 
 Invoke `/infographic` or `/infographics`; use the [adapter](../skills/visualization/animation/infographic/adapters/antigravity.md) for actual terminal/browser/media checks.
+
+Invoke `/workbook`; use the [adapter](../skills/education/instructional-materials/workbook/adapters/antigravity.md) for authorized two-stage PDF builds, `verify_workbook_pdf.py`, and PNG layout checks.

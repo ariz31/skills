@@ -27,3 +27,5 @@ Common rules: verify real tools at runtime, honor authorization, load only relev
 Interview has optimized Gemini Task, Codex and Antigravity adapters. Other hosts may use the canonical workflow, stdlib renderer when available, and disclosed chat fallback; this does not imply native installation or browser parity.
 
 Infographic supports all six hosts through its canonical [workflow](../skills/visualization/animation/infographic/SKILL.md). Actual source retrieval, neural speech, browser-rendered sweeps, independent workers and media probes are capability-dependent; no host name implies a verified narration/export or independence gate.
+
+Workbook supports all six hosts through its canonical [workflow](../skills/education/instructional-materials/workbook/SKILL.md). Headless PDF compilation, `pypdf` verification, rendered PNG preview inspection and native independent subagents depend on actual host capabilities; disclose gaps honestly.

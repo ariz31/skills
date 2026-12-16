@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.21.0
+
+- Add Workbook v1.0.0: print-first A4 PDF workbooks and training manuals with canonical 5-Part flow, three-tier embedded visuals, hands-on labs, 1-page Master Worksheets and Pull-Out Cheat Sheets, two-stage integer TOC sync, clickable `pypdf` bookmarks, read-only `verify_workbook_pdf.py` verifier and conjunctive 95/100 gate.
+- Integrate 48 active skills (46 portable, two ChatGPT Chat-only), teaching pack, router, taxonomy, platform profiles, trigger and distribution assertions. No release tag or local sync implied.
+
 ## 1.20.0
 
 - Add Infographic v1.0.0: narrated editorial 3D/2D motion explainers, dual-aspect/theme and full-beat rendered craft, natural narration and offline HTML with independent 95/100 gate. Optional Blender GLB/video track.

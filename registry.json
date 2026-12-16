@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1205,7 +1205,8 @@
         "create-skill",
         "2d",
         "how-it-works",
-        "infographic"
+        "infographic",
+        "workbook"
       ],
       "capabilities": {
         "preferred": [
@@ -2379,7 +2380,8 @@
         "create-skill",
         "2d",
         "how-it-works",
-        "infographic"
+        "infographic",
+        "workbook"
       ],
       "capabilities": {
         "preferred": [
@@ -2618,7 +2620,8 @@
         "create-skill",
         "2d",
         "how-it-works",
-        "infographic"
+        "infographic",
+        "workbook"
       ],
       "capabilities": {
         "preferred": [
@@ -3661,6 +3664,93 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/visualization/animation/infographic/agents/openai.yaml"
       }
+    },
+    {
+      "id": "workbook",
+      "name": "Workbook",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "education",
+      "subcategory": "instructional-materials",
+      "path": "skills/education/instructional-materials/workbook/SKILL.md",
+      "description": "Print-first PDF workbooks with visuals, labs, keys & 95/100 gate.",
+      "triggers": [
+        "@workbook",
+        "/workbook",
+        "$workbook",
+        "comprehensive PDF workbook",
+        "printable workbook",
+        "multi-chapter training manual",
+        "printable study book"
+      ],
+      "tags": [
+        "education",
+        "instructional-materials",
+        "workbook",
+        "pdf",
+        "print-ready",
+        "images",
+        "worksheets",
+        "cheat-sheets",
+        "bookmarks",
+        "verification"
+      ],
+      "outputs": [
+        "pdf",
+        "html",
+        "markdown"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "super-ultra-mega-max",
+        "handout",
+        "review",
+        "analyze",
+        "lit-review"
+      ],
+      "capabilities": {
+        "preferred": [
+          "python-execution",
+          "file-creation",
+          "image-generation",
+          "browser-rendering",
+          "artifact-verification",
+          "native-subagents",
+          "shared-workspace"
+        ],
+        "fallback": "Sequential role passes labeled SELF-REVIEW without independent sub-agents; disclose STATIC-CHECKED (VISUAL UNVERIFIED) without PNG rendering; deliver verified HTML marked incomplete if headless PDF compilation is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/education/instructional-materials/workbook/references/workbook-architecture.md",
+        "skills/education/instructional-materials/workbook/references/audit-protocol.md"
+      ],
+      "scripts": [
+        "skills/education/instructional-materials/workbook/scripts/verify_workbook_pdf.py"
+      ],
+      "adapters": {
+        "antigravity": "skills/education/instructional-materials/workbook/adapters/antigravity.md",
+        "codex": "skills/education/instructional-materials/workbook/adapters/codex.md",
+        "gemini-task": "skills/education/instructional-materials/workbook/adapters/gemini-task.md"
+      },
+      "codex": {
+        "display_name": "Workbook",
+        "short_description": "Print-first PDF workbooks with images, labs and 95/100 gate",
+        "default_prompt": "Use $workbook to create a print-first PDF workbook with accompanying images, vector diagrams, hands-on labs, 1-page worksheets, pull-out cheat sheets and clickable bookmarks.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/education/instructional-materials/workbook/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -3754,7 +3844,8 @@
         "audio",
         "2d",
         "how-it-works",
-        "infographic"
+        "infographic",
+        "workbook"
       ]
     }
   },
@@ -3894,7 +3985,8 @@
         "create-skill",
         "2d",
         "how-it-works",
-        "infographic"
+        "infographic",
+        "workbook"
       ],
       "interview": [
         "delegate",
@@ -3974,7 +4066,8 @@
         "create-skill",
         "2d",
         "how-it-works",
-        "infographic"
+        "infographic",
+        "workbook"
       ],
       "fast": [
         "delegate",
@@ -4020,7 +4113,8 @@
         "create-skill",
         "2d",
         "how-it-works",
-        "infographic"
+        "infographic",
+        "workbook"
       ],
       "android": [
         "ask",
@@ -4116,6 +4210,17 @@
         "sim",
         "delegate",
         "improve"
+      ],
+      "workbook": [
+        "ask",
+        "delegate",
+        "max",
+        "ultra",
+        "super-ultra-mega-max",
+        "handout",
+        "review",
+        "analyze",
+        "lit-review"
       ]
     },
     "pack_exempt": []

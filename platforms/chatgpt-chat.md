@@ -18,3 +18,5 @@ All canonical `chatgpt-*` skill IDs are reserved for this host. They are automat
 The portable `persist` and `improve` audit loops use their own explicit commands, not the sticky ChatGPT guard. Without actual independent agents, disclose SELF-REVIEW; never certify unanimous independent acceptance. Five-minute scheduling is conditional on supported cadence, durable state and task-specific authorization. `investigate` is read-only.
 
 Use [Infographic](../skills/visualization/animation/infographic/SKILL.md) via `@infographic` or `/infographics` for narrated motion explainers; if required neural, runtime or independent QA is unavailable, deliver verified partial results only.
+
+Use [Workbook](../skills/education/instructional-materials/workbook/SKILL.md) via `@workbook` or `/workbook` for print-first workbooks; if headless PDF compilation, PNG preview inspection or independent QA is unavailable, deliver verified partial results only.

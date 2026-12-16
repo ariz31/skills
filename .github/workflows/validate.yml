@@ -122,7 +122,7 @@ jobs:
                   assert {n.split("/")[1] for n in names if n.endswith("/SKILL.md")}==active
                   assert not any(n.startswith("skills/chatgpt-") for n in names)
                   assert "skills/handout/SKILL.md" in names
-                  for key in ("persist", "improve", "investigate", "minimalist-ui", "audio", "intent", "promote", "create-skill", "2d", "how-it-works", "infographic"):
+                  for key in ("persist", "improve", "investigate", "minimalist-ui", "audio", "intent", "promote", "create-skill", "2d", "how-it-works", "infographic", "workbook"):
                       assert f"skills/{key}/SKILL.md" in names
                   assert not any(n.startswith("skills/chatgpt-") for n in names)
                   assert "skills/analyze/SKILL.md" in names
@@ -134,6 +134,7 @@ jobs:
                   assert "skills/architecture-walkthrough/scripts/verify_walkthrough_template.mjs" in names
                   assert "skills/3d/scripts/zfighting_audit.py" in names
                   assert "skills/infographic/references/craft-blueprint.md" in names
+                  assert "skills/workbook/scripts/verify_workbook_pdf.py" in names
                   assert "skills/android/SKILL.md" in names
                   assert "skills/android/references/toolchain-and-audit-contract.md" in names
                   if manifest["platform"]=="antigravity":
