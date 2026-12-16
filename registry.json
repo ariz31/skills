@@ -2824,7 +2824,7 @@
       "category": "software-engineering",
       "subcategory": "implementation",
       "path": "skills/software-engineering/implementation/chatgpt-diff/SKILL.md",
-      "description": "ChatGPT Chat only. Export raw GitHub PR diffs as one ZIP for manual Gemini handoff. Use @chatgpt-diff or @pr-diffs.",
+      "description": "ChatGPT Chat and Work. Export raw GitHub PR diffs as one ZIP for manual Gemini handoff. Use @chatgpt-diff or @pr-diffs.",
       "triggers": [
         "@chatgpt-diff",
         "/chatgpt-diff",
@@ -2838,6 +2838,7 @@
       ],
       "tags": [
         "chatgpt-chat",
+        "chatgpt-work",
         "github",
         "pull-requests",
         "diff",
@@ -2857,7 +2858,8 @@
         "fallback": "Return explicit missing PR IDs and a qualified partial archive only when the actual retrieved diffs can be saved; otherwise report the blocker."
       },
       "platforms": [
-        "chatgpt-chat"
+        "chatgpt-chat",
+        "chatgpt-work"
       ],
       "references": [
         "skills/software-engineering/implementation/chatgpt-diff/references/pr-diff-handoff.md"
@@ -2875,7 +2877,7 @@
       "category": "software-engineering",
       "subcategory": "implementation",
       "path": "skills/software-engineering/implementation/chatgpt-implement/SKILL.md",
-      "description": "ChatGPT Chat only. Implement a supplied plan with minimal tokens and a single short paragraph. Use @chatgpt-implement.",
+      "description": "ChatGPT Chat and Work. Implement a supplied plan with minimal tokens and a single short paragraph. Use @chatgpt-implement.",
       "triggers": [
         "@chatgpt-implement",
         "/chatgpt-implement",
@@ -2884,6 +2886,7 @@
       ],
       "tags": [
         "chatgpt-chat",
+        "chatgpt-work",
         "implementation",
         "github"
       ],
@@ -2900,7 +2903,8 @@
         "fallback": "Report blocked changes briefly if write access is unavailable."
       },
       "platforms": [
-        "chatgpt-chat"
+        "chatgpt-chat",
+        "chatgpt-work"
       ],
       "references": [],
       "adapters": {},
@@ -2914,7 +2918,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/chatgpt-persist/SKILL.md",
-      "description": "ChatGPT Chat only: sticky completion verification, context recovery and bounded authorized remediation, with optional scheduled continuation. Use @chatgpt-persist.",
+      "description": "ChatGPT Chat and Work: sticky completion verification, context recovery and bounded authorized remediation, with optional scheduled continuation. Use @chatgpt-persist.",
       "triggers": [
         "@chatgpt-persist",
         "/chatgpt-persist",
@@ -2922,6 +2926,7 @@
       ],
       "tags": [
         "chatgpt-chat",
+        "chatgpt-work",
         "completion",
         "context-recovery",
         "verification",
@@ -2945,7 +2950,8 @@
         "fallback": "Continue verified in-scope work within the current turn; report missing context, blocked evidence or unavailable scheduling explicitly."
       },
       "platforms": [
-        "chatgpt-chat"
+        "chatgpt-chat",
+        "chatgpt-work"
       ],
       "references": [
         "skills/orchestration/chatgpt-persist/references/completion-contract.md"

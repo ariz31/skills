@@ -1231,13 +1231,14 @@ class AcceptanceTests(unittest.TestCase):
         key = "chatgpt-persist"
         entry = self.skills[key]
         self.assertTrue(is_chatgpt_only(entry))
-        self.assertEqual(entry["platforms"], ["chatgpt-chat"])
+        self.assertEqual(entry["platforms"], ["chatgpt-chat", "chatgpt-work"])
         self.assertIn(key, self.registry["policies"]["explicit_only"])
         self.assertNotIn(key, self.registry["policies"]["pack_exempt"])
         self.assertFalse(any(key in p["skills"] for p in self.registry["packs"].values()))
         for token in ("@chatgpt-persist", "/chatgpt-persist", "$chatgpt-persist"):
-            self.assertEqual(deterministic_route(token, self.skills, platform="chatgpt-chat"), ("execute", [key]))
-            for host in ("gemini-chat", "gemini-task", "chatgpt-work", "codex", "antigravity", "unknown"):
+            for host in ("chatgpt-chat", "chatgpt-work"):
+                self.assertEqual(deterministic_route(token, self.skills, platform=host), ("execute", [key]))
+            for host in ("gemini-chat", "gemini-task", "codex", "antigravity", "unknown"):
                 with self.assertRaises(ValueError):
                     deterministic_route(token, self.skills, platform=host)
         self.assertEqual(deterministic_route("What is @persist?", self.skills), ("ordinary_assistance", []))
@@ -1247,7 +1248,7 @@ class AcceptanceTests(unittest.TestCase):
         from package_skill import stage_skills
         with tempfile.TemporaryDirectory() as td:
             for host in ("portable", "codex", "gemini-task", "chatgpt-work", "antigravity"):
-                with self.assertRaisesRegex(ValueError, "ChatGPT Chat-only"):
+                with self.assertRaisesRegex(ValueError, "ChatGPT-only"):
                     stage_skills(ROOT, self.registry, [key], platform=host, output_dir=td)
 
     def test_chatgpt_persist_completion_gate(self):
@@ -1285,14 +1286,15 @@ class AcceptanceTests(unittest.TestCase):
     def test_chatgpt_diff_only_pr_diff_handoff(self):
         key = "chatgpt-diff"
         entry = self.skills[key]
-        self.assertEqual(entry["platforms"], ["chatgpt-chat"])
+        self.assertEqual(entry["platforms"], ["chatgpt-chat", "chatgpt-work"])
         self.assertNotIn("codex", entry)
         self.assertTrue(is_chatgpt_only(entry))
         self.assertNotIn(key, self.registry["policies"]["pack_exempt"])  # automatic, not per-ID
         self.assertFalse(any(key in p["skills"] for p in self.registry["packs"].values()))
         for token in ("@chatgpt-diff", "@chat-gpt-diff", "/pr-diffs", "$pr-diffs"):
-            self.assertEqual(deterministic_route(token, self.skills, platform="chatgpt-chat"), ("execute", [key]))
-            for host in ("gemini-chat", "gemini-task", "chatgpt-work", "antigravity", "codex", "unknown"):
+            for host in ("chatgpt-chat", "chatgpt-work"):
+                self.assertEqual(deterministic_route(token, self.skills, platform=host), ("execute", [key]))
+            for host in ("gemini-chat", "gemini-task", "antigravity", "codex", "unknown"):
                 with self.assertRaises(ValueError):
                     deterministic_route(token, self.skills, platform=host)
         with self.assertRaises(ValueError):
@@ -1304,15 +1306,16 @@ class AcceptanceTests(unittest.TestCase):
     def test_chatgpt_implement_routing_and_namespace(self):
         key = "chatgpt-implement"
         entry = self.skills[key]
-        self.assertEqual(entry["platforms"], ["chatgpt-chat"])
+        self.assertEqual(entry["platforms"], ["chatgpt-chat", "chatgpt-work"])
         self.assertNotIn("codex", entry)
         self.assertTrue(is_chatgpt_only(entry))
         self.assertNotIn(key, self.registry["policies"]["pack_exempt"])  # automatic, not per-ID
         self.assertFalse(any(key in p["skills"] for p in self.registry["packs"].values()))
         self.assertIn(key, self.registry["policies"]["explicit_only"])
         for token in ("@chatgpt-implement", "/chatgpt-implement", "$chatgpt-implement", "@chat-gpt-implement"):
-            self.assertEqual(deterministic_route(token, self.skills, platform="chatgpt-chat"), ("execute", [key]))
-            for host in ("gemini-chat", "gemini-task", "chatgpt-work", "antigravity", "codex", "unknown"):
+            for host in ("chatgpt-chat", "chatgpt-work"):
+                self.assertEqual(deterministic_route(token, self.skills, platform=host), ("execute", [key]))
+            for host in ("gemini-chat", "gemini-task", "antigravity", "codex", "unknown"):
                 with self.assertRaises(ValueError):
                     deterministic_route(token, self.skills, platform=host)
         with self.assertRaises(ValueError):
@@ -1330,10 +1333,10 @@ class AcceptanceTests(unittest.TestCase):
             (directory / "SKILL.md").write_text(
                 "---\nname: chatgpt-fixture\ndescription: ChatGPT-only fixture.\n---\n# Fixture\n", encoding="utf-8")
             (directory / "evaluations/SCENARIOS.md").write_text("# Fixture\n", encoding="utf-8")
-        def add_fixture(data, platform="chatgpt-chat"):
+        def add_fixture(data, platform="chatgpt-work"):
             entry = copy.deepcopy(self.skills["chatgpt-diff"])
             entry.update(id=key, name="ChatGPT Fixture", path=path + "/SKILL.md",
-                         triggers=["@" + key], platforms=[platform], references=[], scripts=[])
+                         triggers=["@" + key], platforms=["chatgpt-chat", platform], references=[], scripts=[])
             data["skills"].append(entry)
         self.assertEqual(self.validate_copy(write_fixture, add_fixture)["status"], "pass")
         bad = self.validate_copy(write_fixture, lambda data: add_fixture(data, "codex"))
@@ -1358,7 +1361,7 @@ class AcceptanceTests(unittest.TestCase):
         from package_skill import stage_skills
         with tempfile.TemporaryDirectory() as td:
             for host in ("portable", "codex", "gemini-task", "chatgpt-work", "antigravity"):
-                with self.assertRaisesRegex(ValueError, "ChatGPT Chat-only"):
+                with self.assertRaisesRegex(ValueError, "ChatGPT-only"):
                     stage_skills(ROOT, data, [key], platform=host, output_dir=td)
 
     def test_chatgpt_diff_diff_zip_byte_integrity(self):

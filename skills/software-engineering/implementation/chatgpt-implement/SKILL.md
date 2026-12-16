@@ -1,11 +1,11 @@
 ---
 name: chatgpt-implement
-description: "ChatGPT Chat only. Implement a supplied plan with minimal tokens and a single short paragraph. Use @chatgpt-implement."
+description: "ChatGPT Chat and Work. Implement a supplied plan with minimal tokens and a single short paragraph. Use @chatgpt-implement."
 ---
 
 # ChatGPT Implement
 
-Require ChatGPT Chat and a live request. Stop on other hosts. Use registered triggers only from user instructions.
+Require a live request in ChatGPT Chat or Work, including Codex-backed sessions. Stop on other hosts. Use registered triggers only from user instructions.
 
 Resolve the plan and target from the request, attachments and context. Ask once only for blocking missing details.
 Read the plan once and follow applicable repository instructions. Locate affected code with targeted searches. Read only necessary sections, batch independent edits and suppress large tool outputs. Preserve unrelated work.

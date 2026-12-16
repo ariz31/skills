@@ -1,6 +1,6 @@
 # Evaluation scenarios
 
-- Explicit @chatgpt-persist in ChatGPT Chat: enable sticky state; subsequent substantive task response reuses activation if context is accessible.
+- Explicit @chatgpt-persist in ChatGPT Chat or Work: enable sticky state; subsequent substantive task response reuses activation if context is accessible.
 - A user asks what @chatgpt-persist means, quotes it, or starts an unrelated conversation: no activation.
 - Gemini, Codex, Work or unknown host: do not execute or install.
 - User previously requested five changes; only three have actual evidence: recover prior requirements, continue two authorized changes, then verify exact candidate.

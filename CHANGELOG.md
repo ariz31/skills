@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
+
 ## 1.22.0
 
 - Add ChatGPT Implement v1.0.0 for explicit plan execution with optional checks skipped by default and a single report of at most 45 words.
