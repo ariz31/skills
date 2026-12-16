@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -2819,12 +2819,12 @@
     {
       "id": "chatgpt-diff",
       "name": "ChatGPT Diff",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "software-engineering",
       "subcategory": "implementation",
       "path": "skills/software-engineering/implementation/chatgpt-diff/SKILL.md",
-      "description": "ChatGPT Chat only: retrieve complete raw GitHub PR diffs and verify one diff-only ZIP for manual Gemini handoff. Use @chatgpt-diff or @pr-diffs.",
+      "description": "ChatGPT Chat only. Export raw GitHub PR diffs as one ZIP for manual Gemini handoff. Use @chatgpt-diff or @pr-diffs.",
       "triggers": [
         "@chatgpt-diff",
         "/chatgpt-diff",
@@ -2833,7 +2833,8 @@
         "/pr-diffs",
         "$pr-diffs",
         "export all open PR diffs as a zip",
-        "get all PR diffs for Gemini handoff"
+        "get all PR diffs for Gemini handoff",
+        "@chat-gpt-diff"
       ],
       "tags": [
         "chatgpt-chat",
@@ -2851,8 +2852,7 @@
       "capabilities": {
         "preferred": [
           "source-retrieval",
-          "file-creation",
-          "artifact-verification"
+          "file-creation"
         ],
         "fallback": "Return explicit missing PR IDs and a qualified partial archive only when the actual retrieved diffs can be saved; otherwise report the blocker."
       },
@@ -2866,6 +2866,45 @@
       "scripts": [
         "skills/software-engineering/implementation/chatgpt-diff/scripts/package_pr_diffs.py"
       ]
+    },
+    {
+      "id": "chatgpt-implement",
+      "name": "ChatGPT Implement",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "software-engineering",
+      "subcategory": "implementation",
+      "path": "skills/software-engineering/implementation/chatgpt-implement/SKILL.md",
+      "description": "ChatGPT Chat only. Implement a supplied plan with minimal tokens and a single short paragraph. Use @chatgpt-implement.",
+      "triggers": [
+        "@chatgpt-implement",
+        "/chatgpt-implement",
+        "$chatgpt-implement",
+        "@chat-gpt-implement"
+      ],
+      "tags": [
+        "chatgpt-chat",
+        "implementation",
+        "github"
+      ],
+      "outputs": [
+        "markdown"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "source-retrieval",
+          "file-creation"
+        ],
+        "fallback": "Report blocked changes briefly if write access is unavailable."
+      },
+      "platforms": [
+        "chatgpt-chat"
+      ],
+      "references": [],
+      "adapters": {},
+      "scripts": []
     },
     {
       "id": "chatgpt-persist",
@@ -3863,6 +3902,7 @@
       "concise",
       "super-ultra-mega-max",
       "chatgpt-persist",
+      "chatgpt-implement",
       "persist",
       "improve",
       "minimalist-ui",

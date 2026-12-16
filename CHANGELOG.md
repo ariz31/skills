@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.22.0
+
+- Add ChatGPT Implement v1.0.0 for explicit plan execution with optional checks skipped by default and a single report of at most 45 words.
+- Streamline ChatGPT Diff v1.1.0 with ZIP-link-only success, @chat-gpt-diff and opt-in verification.
+- Register 49 active skills (46 portable and three ChatGPT Chat-only) with routing and host exclusion coverage.
+
 ## 1.21.0
 
 - Add Workbook v1.0.0: print-first A4 PDF workbooks and training manuals with canonical 5-Part flow, three-tier embedded visuals, hands-on labs, 1-page Master Worksheets and Pull-Out Cheat Sheets, two-stage integer TOC sync, clickable `pypdf` bookmarks, read-only `verify_workbook_pdf.py` verifier and conjunctive 95/100 gate.

@@ -13,6 +13,7 @@ In any supported chat or work environment, say:
 The repository is not an automatically installed plugin. The assistant must have repository access (GitHub connector or web retrieval), or the user must provide the files. Invocation is a conversational convention, not a guarantee of execution or persistent installation.
 
 - [ChatGPT Persist](skills/orchestration/chatgpt-persist/SKILL.md): sticky conversation-scoped completion guard; recovers requirements, verifies actual results, continues authorized work, optionally schedules a bounded continuation, and reports truthfully. Commands: `@chatgpt-persist`, `/chatgpt-persist`. ChatGPT Chat only.
+- [ChatGPT Implement](skills/software-engineering/implementation/chatgpt-implement/SKILL.md) applies a plan in ChatGPT Chat with a 45-word report. Use `@chatgpt-implement` or `/chatgpt-implement`.
 - [ChatGPT Diff](skills/software-engineering/implementation/chatgpt-diff/SKILL.md): ChatGPT Chat-only raw PR diff ZIP export for manual Gemini analysis. Commands: `@chatgpt-diff`, `/chatgpt-diff`, `@pr-diffs`, `/pr-diffs`. Live invocation only; excluded from native distribution packs and unavailable on other hosts.
 - [Router](ROUTER.md): selection, composition, execution and fallback.
 - [Invariants](docs/INVARIANTS.md): shared execution, honesty, fallback and security rules.
@@ -93,6 +94,8 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
+v1.22.0 adds ChatGPT Implement and streamlines ChatGPT Diff.
+
 v1.21.0 adds Workbook v1.0.0: print-first A4 PDF workbooks and training manuals with a canonical 5-part flow, three-tier embedded visuals, 1-page Master Worksheets and Pull-Out Cheat Sheets, two-stage integer TOC sync, clickable `pypdf` bookmarks, deterministic PDF verifier and a conjunctive 95/100 gate. Existing domain and coordinator gates are unchanged.
 
 v1.20.0 adds Infographic v1.0.0 and hardens 3D v2.4.0, Animate v1.6.0, Audio v1.1.0, Delegate v1.2.2 and Improve v1.1.1: realistic hero geometry/materials, dense Z-fighting checks, synchronized interfaces/audio, zero idle frames, full-beat visual audits and worker headroom. Independent gates are preserved.
@@ -105,7 +108,7 @@ v1.17.0 hardens Persist and Improve (both v1.1.0): unanimous >=9.7/10 and >=9.4/
 
 v1.14.1 also upgrades Android to v1.1.0 with reusable minimalist UI, centralized Okabe-Ito high-contrast accessibility, pure Kotlin JVM tests, pooled rendering/audio, verified packaging and rolling release retention. v1.14.1 hardens Three.js runtime animation and multi-agent interface contracts (Animate v1.4.1, 3D v2.3.2, Delegate v1.2.1): validated texture slots, reusable hot-loop resources, shader pre-warming, idle draw gating, scientific label/mobile hygiene, phase-by-phase runtime evidence, coupled kinematics/contact, spatial mass conservation and deterministic load response. v1.14.0 adds Architecture Walkthrough and universal 3D Z-fighting prevention; Animate v1.4.0 standardizes a minimalist movable sidebar, pill-free editorial captions, adjustable typography and Video Export Studio, while 3D v2.3.1 adds anti-spike wheel zoom and complete enclosed interiors with auto-cutaway. v1.13.0 adds Android app/APK delivery and activates the software implementation subcategory. v1.12.0 introduced adaptive orchestration, upfront auditor reservations, separate turn/session caps, static-first two-stage audits, and the bundled compact MCQ PDF template. Ultra-Max requires at least five planned passes, with early success only after three full passes and an independent 10/10 Pass-3 audit.
 
-The registry contains 48 active skills (46 portable and two ChatGPT Chat-only) in 26 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 49 active skills (46 portable and three ChatGPT Chat-only) in 26 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 

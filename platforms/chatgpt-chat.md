@@ -11,7 +11,9 @@ Use the connected repository or supplied pinned skill files and the actual avail
 
 All canonical `chatgpt-*` skill IDs are reserved for this host. They are automatically excluded from native installation, portable packages, pack coverage and cross-host coordinator coverage. The registry must declare exactly `chatgpt-chat`; other-host execution is forbidden.
 
-`chatgpt-diff` (alias `pr-diffs`) retrieves exact GitHub pull-request diffs through the connected GitHub app, then creates and verifies a single downloadable ZIP in the ephemeral file runtime. Default scope is all open PRs including drafts. Use lossless transfer of full structured results, never snippets or model-reconstructed diffs. Only the user manually hands off the ZIP to Gemini; do not upload it automatically. If direct file transfer is unavailable, use a user-authorized private temporary staging route or report the blocker. This skill cannot run in ChatGPT Work or any other host.
+ChatGPT Diff v1.1.0 (`@chatgpt-diff`, `@chat-gpt-diff`, `@pr-diffs`) returns only a raw PR diff ZIP link on success. Report missing IDs and mark incomplete archives PARTIAL. Run hash, CRC and revision checks only on explicit request.
+
+ChatGPT Implement v1.0.0 requires an explicit `@chatgpt-implement`, `/chatgpt-implement`, `$chatgpt-implement` or `@chat-gpt-implement` command. Apply only authorized changes and summarize results and skipped checks in one paragraph of at most 45 words.
 
 `chatgpt-persist` is an explicitly enabled sticky completion guard for the current conversation. Use actual available conversation context and relevant authorized file/repository retrieval; do not claim access to inaccessible history. Recheck actual task evidence before final replies. Continue remaining authorized work within the turn's limits. When a real scheduler is exposed, offer or create a bounded continuation only with task-specific authority, recoverable state and duplicate prevention. A new conversation or inaccessible state is not proof of activation. Cancellation and stricter existing coordinators take precedence.
 

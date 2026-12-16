@@ -1,3 +1,6 @@
+> Only explicit verification requests use the SHA-256, CRC, revision rechecks and reporting below.
+> Default exports return only the ZIP link on success and disclose partial results with missing PR IDs.
+
 # PR diff handoff contract
 
 ## Inventory
