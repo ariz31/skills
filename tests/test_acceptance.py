@@ -38,12 +38,12 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.19.0")
+        self.assertEqual(self.registry["version"], "1.20.0")
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## " + self.registry["version"] + "\n", changelog)
         active = [s for s in self.registry["skills"] if s["status"] == "active"]
-        self.assertEqual(len(active), 46)
-        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 44)
+        self.assertEqual(len(active), 47)
+        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 45)
         self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
                          {"chatgpt-diff", "chatgpt-persist"})
 
@@ -350,8 +350,8 @@ class AcceptanceTests(unittest.TestCase):
     def test_v114_animate_and_3d_contracts(self):
         animate = self.skills["animate"]
         three_d = self.skills["3d"]
-        self.assertEqual(animate["version"], "1.5.0")
-        self.assertEqual(three_d["version"], "2.3.2")
+        self.assertEqual(animate["version"], "1.6.0")
+        self.assertEqual(three_d["version"], "2.4.0")
         animate_dir = (ROOT / animate["path"]).parent
         three_d_dir = (ROOT / three_d["path"]).parent
 
@@ -418,7 +418,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 44)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 45)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"} - {k for k in active if is_chatgpt_only(self.skills[k])})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -518,7 +518,7 @@ class AcceptanceTests(unittest.TestCase):
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 44)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 45)
         entry = self.skills["fast"]
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
@@ -638,7 +638,7 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 44)
+        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 45)
         self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 19)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
@@ -903,7 +903,7 @@ class AcceptanceTests(unittest.TestCase):
             entry = self.skills[key]
             body = (ROOT / entry["path"]).read_text(encoding="utf-8")
             contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
-            self.assertEqual(entry["version"], "1.1.0")
+            self.assertEqual(entry["version"], "1.1.1" if key == "improve" else "1.1.0")
             self.assertIn("delegate", entry["optional_dependencies"])
             self.assertIn("delegate", self.registry["policies"]["contextual_composition"][key])
             self.assertLessEqual(len(body.split()), 650)
@@ -1071,10 +1071,55 @@ class AcceptanceTests(unittest.TestCase):
             for token in ("solveLeaderLabels", "phaseFocusEnabled", "portrait"):
                 self.assertIn(token.lower(), body.lower())
 
+    def test_infographic_promotion_and_packaging(self):
+        entry = self.skills["infographic"]
+        required = ["how-it-works", "animate", "audio"]
+        self.assertEqual(entry["version"], "1.0.0")
+        self.assertEqual(entry["required_dependencies"], required)
+        self.assertEqual(set(entry["optional_dependencies"]), {"3d", "2d", "sim", "delegate", "improve"})
+        self.assertIn("infographic", self.registry["packs"]["teaching"]["skills"])
+        self.assertTrue(entry["codex"]["allow_implicit_invocation"])
+        self.assertEqual(set(entry["platforms"]), set(self.skills["animate"]["platforms"]))
+        for key in ("ultra", "ultra-max", "super-ultra-mega-max"):
+            self.assertIn("infographic", self.skills[key]["optional_dependencies"])
+            self.assertIn("infographic", self.registry["policies"]["contextual_composition"][key])
+        ordered = required + ["infographic"]
+        for prefix in ("@", "/", "$"):
+            for alias in ("infographic", "infographics"):
+                for host in entry["platforms"]:
+                    self.assertEqual(deterministic_route(prefix + alias, self.skills, platform=host), ("execute", ordered))
+                self.assertEqual(deterministic_route("What is " + prefix + alias + "?", self.skills), ("ordinary_assistance", []))
+        for prompt in ("Create a static chart", "Create a poster infographic", "Create a slide deck", "Summarize this"):
+            self.assertNotIn("infographic", deterministic_route(prompt, self.skills)[1])
+        self.assertEqual(deterministic_route("install ariz31/skills infographics", self.skills), ("install", ordered))
+        self.assertEqual(set(deterministic_route("@infographics @3d @improve", self.skills)[1]),
+                         set(ordered + ["3d", "improve"]))
+        directory = (ROOT / entry["path"]).parent
+        body = (directory / "SKILL.md").read_text()
+        blueprint = (directory / "references/craft-blueprint.md").read_text()
+        self.assertLessEqual(len(body.split()), 550)
+        for needle in ("95/100", "9/10", "9.4/10", "Z-fighting", "blender-video", "No averaging"):
+            self.assertIn(needle, body)
+        for needle in ("GLB", "9:16", "16:9", "1.00x", "0.10 s", "full sweep", "EEVEE Next", "faster-whisper", "safeInsets"):
+            self.assertIn(needle, blueprint)
+        for platform in ("gemini-task", "codex", "antigravity", "chatgpt-work", "portable"):
+            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as td:
+                subprocess.run([sys.executable, str(ROOT / "scripts/package_skill.py"),
+                                "--skill", "infographic", "--platform", platform, "--format", "dir",
+                                "--output-dir", td], cwd=ROOT, check=True, capture_output=True, text=True)
+                package = Path(td) / "infographic"
+                manifest = json.loads((package / "PACKAGE_MANIFEST.json").read_text())
+                self.assertEqual(manifest["version"], "1.0.0")
+                self.assertTrue((package / "references/craft-blueprint.md").is_file())
+                self.assertEqual((package / "agents/openai.yaml").is_file(), platform in ("codex", "portable"))
+                self.assertNotIn("evaluations/SCENARIOS.md", manifest["files"])
+                for relative, digest in manifest["files"].items():
+                    self.assertEqual(digest, "sha256:" + hashlib.sha256((package / relative).read_bytes()).hexdigest())
+
     def test_audio_intent_routing_and_contracts(self):
         for key in ("audio", "intent"):
             entry = self.skills[key]
-            self.assertEqual(entry["version"], "1.0.0")
+            self.assertEqual(entry["version"], "1.1.0" if key == "audio" else "1.0.0")
             self.assertIn(key, self.registry["policies"]["explicit_only"])
             self.assertFalse(entry["codex"]["allow_implicit_invocation"])
             self.assertEqual(entry["required_dependencies"], [])
@@ -1132,7 +1177,7 @@ class AcceptanceTests(unittest.TestCase):
                     package = Path(td) / key
                     manifest = json.loads((package / "PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
                     self.assertEqual(manifest["id"], key)
-                    self.assertEqual(manifest["version"], "1.0.0")
+                    self.assertEqual(manifest["version"], "1.1.0" if key == "audio" else "1.0.0")
                     self.assertFalse(list(package.rglob("*.mjs")))
                     self.assertEqual((package / "agents/openai.yaml").is_file(), platform in ("codex", "portable"))
                     if platform in ("codex", "portable"):

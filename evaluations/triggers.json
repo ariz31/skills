@@ -3464,6 +3464,178 @@
         "2d"
       ],
       "forbidden_skills": []
+    },
+    {
+      "id": "TRG-301",
+      "category": "explicit_command",
+      "prompt": "@infographic bridge construction",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works",
+        "animate",
+        "audio",
+        "infographic"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-302",
+      "category": "alias",
+      "prompt": "@infographics candy manufacture",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works",
+        "animate",
+        "audio",
+        "infographic"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-303",
+      "category": "explicit_command",
+      "prompt": "/infographic bridge construction",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works",
+        "animate",
+        "audio",
+        "infographic"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-304",
+      "category": "alias",
+      "prompt": "/infographics candy manufacture",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works",
+        "animate",
+        "audio",
+        "infographic"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-305",
+      "category": "explicit_command",
+      "prompt": "$infographic bridge construction",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works",
+        "animate",
+        "audio",
+        "infographic"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-306",
+      "category": "alias",
+      "prompt": "$infographics candy manufacture",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works",
+        "animate",
+        "audio",
+        "infographic"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-307",
+      "category": "semantic_positive",
+      "prompt": "Make a narrated 9:16 motion infographic of bridge foundations",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works",
+        "animate",
+        "audio",
+        "infographic",
+        "3d",
+        "delegate"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-308",
+      "category": "negative_non_trigger",
+      "prompt": "Make a static pie chart infographic",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "infographic"
+      ]
+    },
+    {
+      "id": "TRG-309",
+      "category": "negative_non_trigger",
+      "prompt": "Design a still poster infographic",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "infographic"
+      ]
+    },
+    {
+      "id": "TRG-310",
+      "category": "negative_non_trigger",
+      "prompt": "Make a slide deck with infographics",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "infographic"
+      ]
+    },
+    {
+      "id": "TRG-311",
+      "category": "negative_non_trigger",
+      "prompt": "Summarize this article in plain text",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "infographic"
+      ]
+    },
+    {
+      "id": "TRG-312",
+      "category": "negative_non_trigger",
+      "prompt": "What is @infographic?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "infographic"
+      ]
+    },
+    {
+      "id": "TRG-313",
+      "category": "composition",
+      "prompt": "@infographic @3d @improve",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "how-it-works",
+        "animate",
+        "audio",
+        "infographic",
+        "3d",
+        "delegate",
+        "improve"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-314",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills infographics",
+      "expected_mode": "install",
+      "expected_skills": [
+        "how-it-works",
+        "animate",
+        "audio",
+        "infographic"
+      ],
+      "forbidden_skills": []
     }
   ]
 }

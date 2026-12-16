@@ -7,3 +7,5 @@ Use flat skill folders, project `.agents/skills`, supported user directories or 
 - Stage and verify packages outside the canonical checkout, then install only after user confirmation.
 
 See https://antigravity.google/docs/skills.
+
+Invoke `/infographic` or `/infographics`; use the [adapter](../skills/visualization/animation/infographic/adapters/antigravity.md) for actual terminal/browser/media checks.
