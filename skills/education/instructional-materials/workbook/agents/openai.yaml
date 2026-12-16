@@ -1,0 +1,6 @@
+interface:
+  display_name: "Workbook"
+  short_description: "Print-first PDF workbooks with images, labs and 95/100 gate"
+  default_prompt: "Use $workbook to create a print-first PDF workbook with accompanying images, vector diagrams, hands-on labs, 1-page worksheets, pull-out cheat sheets and clickable bookmarks."
+policy:
+  allow_implicit_invocation: true

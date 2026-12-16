@@ -1,0 +1,3 @@
+# Workbook — Codex
+
+Use `$workbook`. Probe the sandbox for Python (`pypdf`, `matplotlib`), Chromium/Playwright PDF rendering, and local image assets before committing to compiled PDF or rendered PNG verification. Run two-stage compilation, inject `>=20` hierarchical bookmarks, execute `scripts/verify_workbook_pdf.py`, and inspect rendered PNG previews of representative pages. Without PNG rendering, report `STATIC-CHECKED (VISUAL UNVERIFIED)`; without headless PDF printing, deliver verified HTML marked incomplete; without independent sub-agents, label sequential passes `SELF-REVIEW`. Preserve read-only source files and shared orchestration gates.

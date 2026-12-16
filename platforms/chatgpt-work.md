@@ -7,3 +7,5 @@ Use authorized workspace files, connected repositories, cloud browser and other 
 - Use actual durable scheduling tools only with explicit authority; otherwise deliver a manual Ultra handoff. Verify completed actions before reporting success.
 
 Use [Infographic](../skills/visualization/animation/infographic/SKILL.md) via `@infographic` or `/infographics` with actual workspace, browser, neural speech and media tools; report unavailable required gates.
+
+Use [Workbook](../skills/education/instructional-materials/workbook/SKILL.md) via `@workbook` or `/workbook` with actual workspace Python, PDF/Chromium and PNG tools; report unavailable required gates.

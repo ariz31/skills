@@ -10,7 +10,7 @@ Categories and subcategories organize the library; they are not executable instr
 | `visualization` | `3d-modeling` (`3d`, `architecture-walkthrough`), `animation` (`animate`, `audio`, `infographic`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`, `2d`), `cad` (`cad`) | — |
 | `artifact-production` | `presentations` (`msdeck`) | `html`, `documents`, `spreadsheets`, `pdf` |
 | `quality-assurance` | `artifact-audit` (`review`), `technical-audit` (`live-browser-qa`) , `code-audit` (`pr-audit`) | `remediation` |
-| `education` | `instructional-materials` (`handout`, `how-it-works`), `assessment` (`mcq`, `zip-present`) | `curriculum`, `pedagogy` |
+| `education` | `instructional-materials` (`handout`, `how-it-works`, `workbook`), `assessment` (`mcq`, `zip-present`) | `curriculum`, `pedagogy` |
 | `research` | `literature-review` (`lit-review`), `methodology` (`manuscript`) | `source-verification` |
 | `data-analysis` | `statistics` (`analyze`) | `data-cleaning`, `data-visualization` |
 | `software-engineering` | `debugging` (`debug`), `implementation` (`android`) | `architecture`, `performance` |

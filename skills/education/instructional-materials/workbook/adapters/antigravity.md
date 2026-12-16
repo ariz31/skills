@@ -1,0 +1,3 @@
+# Workbook — Antigravity
+
+Use exposed terminal, workspace, Python (`pypdf`, `matplotlib`), image, and browser/Chromium tools only with authorization. Prefer self-contained HTML compiled to A4 PDF via headless Chromium in two stages, run `scripts/verify_workbook_pdf.py` on the final saved PDF, and inspect rendered PNG previews of front matter, chapters, 1-page worksheets, and cheat sheets. Respect the top-level coordinator's shared budget with zero nested dispatch. If PNG rendering is unavailable, disclose `STATIC-CHECKED (VISUAL UNVERIFIED)`; if PDF compilation is unavailable, deliver verified HTML marked incomplete; if independent sub-agents are absent, label `SELF-REVIEW`.

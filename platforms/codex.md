@@ -9,3 +9,5 @@ Invoke native `$skill` or the `/skills` picker after installation. Use flat `.ag
 See https://developers.openai.com/plugins/build/skills.
 
 Invoke `$infographic` (alias `$infographics` when supported); use the [adapter](../skills/visualization/animation/infographic/adapters/codex.md) for authorized offline HTML, media and full-beat rendered QA.
+
+Invoke `$workbook`; use the [adapter](../skills/education/instructional-materials/workbook/adapters/codex.md) for authorized two-stage PDF compilation, bookmarking and `verify_workbook_pdf.py` checks.

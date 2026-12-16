@@ -3636,6 +3636,101 @@
         "infographic"
       ],
       "forbidden_skills": []
+    },
+    {
+      "id": "TRG-315",
+      "category": "explicit_command",
+      "prompt": "@workbook structural timber design training manual",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "workbook"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-316",
+      "category": "explicit_command",
+      "prompt": "/workbook geotechnical soil testing study book",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "workbook"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-317",
+      "category": "explicit_command",
+      "prompt": "$workbook hydraulics lab manual with answer keys",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "workbook"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-318",
+      "category": "semantic_positive",
+      "prompt": "Create a comprehensive printable PDF workbook with chapters, hands-on labs, 1-page worksheets, pull-out cheat sheets, and bookmarks",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "workbook",
+        "delegate"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-319",
+      "category": "negative_non_trigger",
+      "prompt": "@handout create a 2-page statics formula sheet",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "handout"
+      ],
+      "forbidden_skills": [
+        "workbook"
+      ]
+    },
+    {
+      "id": "TRG-320",
+      "category": "negative_non_trigger",
+      "prompt": "Make a 16:9 learning slide deck for beam bending",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "workbook"
+      ]
+    },
+    {
+      "id": "TRG-321",
+      "category": "negative_non_trigger",
+      "prompt": "What is @workbook?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "workbook"
+      ]
+    },
+    {
+      "id": "TRG-322",
+      "category": "composition",
+      "prompt": "@ask @workbook @analyze build a hydrology lab workbook",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask",
+        "workbook",
+        "analyze"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-323",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills workbook",
+      "expected_mode": "install",
+      "expected_skills": [
+        "workbook"
+      ],
+      "forbidden_skills": []
     }
   ]
 }

@@ -7,3 +7,5 @@ Use direct reasoning, accessible files, verified retrieval and code execution on
 - Without real independent agents, use bounded sequential SELF-REVIEW. Without browser execution, label STATIC-CHECKED (RUNTIME UNVERIFIED). Do not claim durable Ultra follow-up without a real authorized scheduler.
 
 Use [Infographic](../skills/visualization/animation/infographic/SKILL.md) via `@infographic` or `/infographics`; only certify actual available speech, media, runtime and independent checks.
+
+Use [Workbook](../skills/education/instructional-materials/workbook/SKILL.md) via `@workbook` or `/workbook`; disclose `STATIC-CHECKED (VISUAL UNVERIFIED)` or incomplete HTML if headless PDF/PNG verification is unavailable.
