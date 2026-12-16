@@ -10,6 +10,26 @@ Use pointer capture during drag and a plane intersection for plan motion. Keep a
 
 Parse prompt-to-add text into a predefined catalog item or opening with bounded dimensions and optional placement hints. Preview the candidate and its clearance conflicts. Require a valid explicit commit. Treat prompt text as data, disable arbitrary code and escape UI text.
 
+## Click-to-edit and movable partitions
+
+On click or keyboard selection, anchor a focusable contextual bar to the furniture or partition, with horizontal XZ drag on Y = 0, −90°/+90°/45° and slider rotation, G for grid snapping, R for rotation, arrow nudge, duplicate, delete and Undo/Redo (Ctrl/⌘+Z, Ctrl+Y or Ctrl/⌘+Shift+Z). Ignore shortcuts inside text fields and return focus when closing. Desktop and touch use the same validation. Keep preview edits separate; duplicate with a fresh ID and a collision-free placement, or reject without mutating the document.
+
+Store movable partitions in `partitions[]` as `{id, x, z, length, thickness, height, rotationY, material, hostedOpeningIds}`: stable IDs, SI lengths, radians and Y = 0 base. The perimeter shell is fixed. Clamp or reject using the entire rotated footprint, floor-to-partition contact and intended end junctions, not the center alone. On every move, rotation, resize or delete, revalidate hosted openings in wall-local coordinates, preserving clear width, jambs and usable swing. If a valid fit is impossible, reject rather than orphan or silently delete an opening. Commit geometry, opening transforms, collision/swing footprints, picking, dimensions and all four clearance rays atomically; Undo/Redo and versioned import must restore the same relationships.
+
+## Cabinetry and room intent
+
+- Base/island: 0.85–0.90 m finished counter height, nominal 0.60 m depth and a 0.10 m toe-kick plinth recessed behind the fronts. Use separate doors/drawers with 2–4 mm reveals and visible pulls, a 25–40 mm countertop, 20–30 mm overhang and a backsplash where against a wall.
+- Upper modules: 0.32–0.38 m deep and undersides 0.45–0.55 m above the counter; align joints with base modules where function permits. Tall/pantry: 2.10–2.40 m, coordinated with ceiling and nearby openings.
+- Check primary aisles ≥0.90 m and secondary aisles ≥0.75 m as design defaults, not accessibility or code certification. Include handle projections and appliance/cabinet door and drawer sweeps. Flag tighter existing conditions explicitly; do not silently shrink furniture or claim compliance. Keep seating oriented to usable surfaces and fixed fixtures to their actual access side.
+
+## Display variations
+
+Ship a labelled working view, a Labels toggle that hides room/fixture tags and dimension text, and Clean/Presentation mode that hides grid, guides, labels, dimensions and nonessential HUD while retaining an accessible way to exit. Restore prior Labels and working settings on exit. Layout presets load a validated candidate; light and cutaway presets change only rendering. Presentation toggles never alter model geometry, delete label data or affect JSON export.
+
+## Final fixture geometry and spatial order audit
+
+On the exact deliverable, record reproducible evidence per layout variation for every fixture, cabinet, partition and furniture item. Check finite geometry and transforms; exact Y = 0 or specified mount contact within disclosed tolerance; functional orientation and logical wall/zone order; usable opening and appliance swings; zero unintended overlaps and zero unresolved coplanar Z-fighting pairs. Evaluate canonical geometry even when hidden by cutaways, clean view or batching. Inspect cabinet reveals, grounding and narrow aisles in plan and close-up. Record variant, item IDs, evidence, tolerances and defects; recheck any changed geometry. Any unresolved fixture or ordering defect, blocked swing, or missing essential evidence vetoes the 95/100 gate.
+
 ## Rendering
 
 At far/near <= 10000 and span <= 100 m set logarithmicDepthBuffer false. Verify alternative depth settings outside this envelope. Freeze shadow maps after boot and invalidate on lights, edits and cutaways. Disable invisible lights and avoid foliage raycasts, redundant HUD updates and hidden or idle rendering.
