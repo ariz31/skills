@@ -7,3 +7,5 @@ Invoke native `$skill` or the `/skills` picker after installation. Use flat `.ag
 - Native independent subagents are configuration-dependent; otherwise use bounded SELF-REVIEW. Keep one top-level coordinator.
 
 See https://developers.openai.com/plugins/build/skills.
+
+Invoke `$infographic` (alias `$infographics` when supported); use the [adapter](../skills/visualization/animation/infographic/adapters/codex.md) for authorized offline HTML, media and full-beat rendered QA.

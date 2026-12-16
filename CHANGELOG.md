@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.20.0
+
+- Add Infographic v1.0.0: narrated editorial 3D/2D motion explainers, dual-aspect/theme and full-beat rendered craft, natural narration and offline HTML with independent 95/100 gate. Optional Blender GLB/video track.
+- 3D v2.4.0: hero-asset, physical grounding, water/texture and shadow hygiene, close-up/orthographic and zero-idle-render checks; automatically spatial-chunk dense Z-fighting evidence, retaining cross-chunk pairs and fail-closed limits.
+- Animate v1.6.0: frozen UI/app/export interface, drag threshold and cross-beat manual release, paused label projection, immediate theme/orientation snaps, dedicated ortho framing and visual sweep.
+- Audio v1.1.0: single canonical manifest, decoded duration parity, RAF boundary checks, word-level alignment when available and unified progress/cancel/MIME export contract.
+- Delegate v1.2.2 and Improve v1.1.1: session launch headroom and full-preset/beat multi-lighting pre-check. Preserve all independent gates and existing scheduling/authority limits.
+- Integrate 47 active skills (45 portable, two ChatGPT Chat-only), teaching pack, router, platform profiles, trigger and distribution assertions. No release tag or local sync implied.
+
 ## 1.19.0
 
 - Add 2D v1.0.0: adaptive SVG/Canvas geometry, layout/scale auditor and composable renderer.

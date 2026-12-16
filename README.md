@@ -34,6 +34,7 @@ The repository is not an automatically installed plugin. The assistant must have
 - [Audio](skills/visualization/animation/audio/SKILL.md): opt-in natural-speed narration, procedural SFX and ducking, offline assets and synchronized WebM export. Commands: `@audio`, `/audio`, `$audio`.
 - [Animate](skills/visualization/animation/animate/SKILL.md): deterministic technical animations, dual Landscape/Portrait framing, Dark/Light themes, leader labels, phase focus and video export. Commands: `@animate`, `/animate`.
 - [2D](skills/visualization/2d-illustration/2d/SKILL.md): parametric SVG/Canvas technical schematics with automated layout audit. Commands: `@2d`, `/2d`.
+- [Infographic](skills/visualization/animation/infographic/SKILL.md): narrated 3D/2D motion explainers with dual framing, natural cadence, offline HTML and a 95/100 gate. Commands: `@infographic`, `/infographics`, `$infographic`.
 - [How It Works](skills/education/instructional-materials/how-it-works/SKILL.md): adaptive mechanism explainers with synchronized narration and a 95/100 gate. Commands: `@how-it-works`, `/how-it-works`.
 
 - [Ultra](skills/orchestration/ultra/SKILL.md): top-level multi-skill execution, 5-8 adaptive workers and 2 reserved independent auditors per phase, cap separation and drift-safe cold-start verification. Commands: `@ultra`, `/ultra`.
@@ -71,7 +72,7 @@ The repository is not an automatically installed plugin. The assistant must have
 
 - [Concise](skills/orchestration/concise/SKILL.md): sticky ultra-terse chat replies with one-turn detail expansion; preserves full deliverable depth. Commands: `@concise`, `/concise`, `$concise`.
 
-Codex invokes all 44 portable active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
+Codex invokes all 45 portable active skills via `$<id>` (for example, `$structural`). See the registry for semantic triggers and platform-specific collision handling.
 
 ## Optional installation and sync
 
@@ -91,6 +92,8 @@ Preset bundles: `python3 scripts/package_skill.py --pack teaching --platform cod
 
 ## Status
 
+v1.20.0 adds Infographic v1.0.0 and hardens 3D v2.4.0, Animate v1.6.0, Audio v1.1.0, Delegate v1.2.2 and Improve v1.1.1: realistic hero geometry/materials, dense Z-fighting checks, synchronized interfaces/audio, zero idle frames, full-beat visual audits and worker headroom. Independent gates are preserved.
+
 v1.19.0 adds 2D v1.0.0, How It Works v1.0.0, Animate v1.5.0 and Create Skill v1.0.0. Create Skill provides explicit-only local workflow skill authoring, collision confirmation, secret removal, verified persistence or portable fallback. Existing domain and coordinator gates are unchanged.
 
 v1.18.0 adds explicit-only Audio v1.0.0 (natural neural narration, offline procedural SFX and synchronized WebM export) Intent v1.0.0 (zero-question 3-5 line approval pause with optional sticky mode), and Promote v1.0.0 (read-only skill/workflow promotion blueprint with live duplicate checks). Existing domain and coordinator gates are unchanged.
@@ -99,7 +102,7 @@ v1.17.0 hardens Persist and Improve (both v1.1.0): unanimous >=9.7/10 and >=9.4/
 
 v1.14.1 also upgrades Android to v1.1.0 with reusable minimalist UI, centralized Okabe-Ito high-contrast accessibility, pure Kotlin JVM tests, pooled rendering/audio, verified packaging and rolling release retention. v1.14.1 hardens Three.js runtime animation and multi-agent interface contracts (Animate v1.4.1, 3D v2.3.2, Delegate v1.2.1): validated texture slots, reusable hot-loop resources, shader pre-warming, idle draw gating, scientific label/mobile hygiene, phase-by-phase runtime evidence, coupled kinematics/contact, spatial mass conservation and deterministic load response. v1.14.0 adds Architecture Walkthrough and universal 3D Z-fighting prevention; Animate v1.4.0 standardizes a minimalist movable sidebar, pill-free editorial captions, adjustable typography and Video Export Studio, while 3D v2.3.1 adds anti-spike wheel zoom and complete enclosed interiors with auto-cutaway. v1.13.0 adds Android app/APK delivery and activates the software implementation subcategory. v1.12.0 introduced adaptive orchestration, upfront auditor reservations, separate turn/session caps, static-first two-stage audits, and the bundled compact MCQ PDF template. Ultra-Max requires at least five planned passes, with early success only after three full passes and an independent 10/10 Pass-3 audit.
 
-The registry contains 46 active skills (44 portable and two ChatGPT Chat-only) in 26 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
+The registry contains 47 active skills (45 portable and two ChatGPT Chat-only) in 26 active subcategories. Other categories and subcategories are reserved for future specialized skills; they are not implemented merely by being listed. Platform functionality is capability-dependent and must be checked at runtime.
 
 ## Execution coordinators
 

@@ -5,3 +5,5 @@ Use direct reasoning, accessible files, verified retrieval and code execution on
 - Use numbered Markdown for Ask intake if native questions are unavailable; complete the Intent Check first.
 - Execute packaged helpers only with accessible inputs and a supported interpreter; deliver verified output or source.
 - Without real independent agents, use bounded sequential SELF-REVIEW. Without browser execution, label STATIC-CHECKED (RUNTIME UNVERIFIED). Do not claim durable Ultra follow-up without a real authorized scheduler.
+
+Use [Infographic](../skills/visualization/animation/infographic/SKILL.md) via `@infographic` or `/infographics`; only certify actual available speech, media, runtime and independent checks.

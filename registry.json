@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -112,7 +112,7 @@
     {
       "id": "delegate",
       "name": "Delegate",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "status": "active",
       "category": "orchestration",
       "subcategory": "delegation",
@@ -189,7 +189,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.3.2",
+      "version": "2.4.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -357,7 +357,7 @@
     {
       "id": "animate",
       "name": "Animate",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "animation",
@@ -1204,7 +1204,8 @@
         "promote",
         "create-skill",
         "2d",
-        "how-it-works"
+        "how-it-works",
+        "infographic"
       ],
       "capabilities": {
         "preferred": [
@@ -2377,7 +2378,8 @@
         "promote",
         "create-skill",
         "2d",
-        "how-it-works"
+        "how-it-works",
+        "infographic"
       ],
       "capabilities": {
         "preferred": [
@@ -2615,7 +2617,8 @@
         "promote",
         "create-skill",
         "2d",
-        "how-it-works"
+        "how-it-works",
+        "infographic"
       ],
       "capabilities": {
         "preferred": [
@@ -2986,7 +2989,7 @@
     {
       "id": "improve",
       "name": "Improve",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -3183,7 +3186,7 @@
     {
       "id": "audio",
       "name": "Audio",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "visualization",
       "subcategory": "animation",
@@ -3576,6 +3579,88 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/education/instructional-materials/how-it-works/agents/openai.yaml"
       }
+    },
+    {
+      "id": "infographic",
+      "name": "Infographic",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "animation",
+      "path": "skills/visualization/animation/infographic/SKILL.md",
+      "description": "Produce narrated editorial 3D/2D motion infographics with natural cadence, dual framing, synchronized labels, audio, export and an independent 95/100 quality gate.",
+      "triggers": [
+        "@infographic",
+        "/infographic",
+        "$infographic",
+        "@infographics",
+        "/infographics",
+        "$infographics",
+        "narrated motion infographic",
+        "narrated 9:16 3d/2d motion infographic explainer"
+      ],
+      "tags": [
+        "infographic",
+        "visualization",
+        "animation",
+        "3d",
+        "2d",
+        "narration",
+        "education",
+        "webm",
+        "audit"
+      ],
+      "outputs": [
+        "html",
+        "source-code",
+        "video"
+      ],
+      "required_dependencies": [
+        "how-it-works",
+        "animate",
+        "audio"
+      ],
+      "optional_dependencies": [
+        "3d",
+        "2d",
+        "sim",
+        "delegate",
+        "improve"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "source-retrieval",
+          "javascript-execution",
+          "browser-rendering",
+          "artifact-verification",
+          "native-subagents"
+        ],
+        "fallback": "Verified partial artifacts with explicit gaps for absent neural speech, runtime, media or required independent evidence; no false PASS."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/visualization/animation/infographic/references/craft-blueprint.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/visualization/animation/infographic/adapters/gemini-task.md",
+        "antigravity": "skills/visualization/animation/infographic/adapters/antigravity.md",
+        "codex": "skills/visualization/animation/infographic/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Infographic",
+        "short_description": "Narrated 9:16 3D/2D motion infographics with 95/100 gate",
+        "default_prompt": "Use $infographic to build a polished, source-grounded narrated motion infographic with dual framing, offline HTML, synchronized audio and verified export.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/animation/infographic/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -3668,7 +3753,8 @@
         "architecture-walkthrough",
         "audio",
         "2d",
-        "how-it-works"
+        "how-it-works",
+        "infographic"
       ]
     }
   },
@@ -3807,7 +3893,8 @@
         "promote",
         "create-skill",
         "2d",
-        "how-it-works"
+        "how-it-works",
+        "infographic"
       ],
       "interview": [
         "delegate",
@@ -3886,7 +3973,8 @@
         "promote",
         "create-skill",
         "2d",
-        "how-it-works"
+        "how-it-works",
+        "infographic"
       ],
       "fast": [
         "delegate",
@@ -3931,7 +4019,8 @@
         "promote",
         "create-skill",
         "2d",
-        "how-it-works"
+        "how-it-works",
+        "infographic"
       ],
       "android": [
         "ask",
@@ -4020,6 +4109,13 @@
         "fast",
         "ask",
         "intent"
+      ],
+      "infographic": [
+        "3d",
+        "2d",
+        "sim",
+        "delegate",
+        "improve"
       ]
     },
     "pack_exempt": []

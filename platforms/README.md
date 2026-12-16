@@ -25,3 +25,5 @@ Select the profile matching the actual host, then verify real tool availability 
 Common rules: verify real tools at runtime, honor authorization, load only relevant skills, never fabricate agents/tool outputs/links, and fall back to portable sequential execution with explicit `SELF-REVIEW` disclosure when native orchestration is absent.
 
 Interview has optimized Gemini Task, Codex and Antigravity adapters. Other hosts may use the canonical workflow, stdlib renderer when available, and disclosed chat fallback; this does not imply native installation or browser parity.
+
+Infographic supports all six hosts through its canonical [workflow](../skills/visualization/animation/infographic/SKILL.md). Actual source retrieval, neural speech, browser-rendered sweeps, independent workers and media probes are capability-dependent; no host name implies a verified narration/export or independence gate.

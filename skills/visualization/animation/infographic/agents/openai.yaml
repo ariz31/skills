@@ -1,0 +1,6 @@
+interface:
+  display_name: "Infographic"
+  short_description: "Narrated 9:16 3D/2D motion infographics with 95/100 gate"
+  default_prompt: "Use $infographic to build a polished, source-grounded narrated motion infographic with dual framing, offline HTML, synchronized audio and verified export."
+policy:
+  allow_implicit_invocation: true

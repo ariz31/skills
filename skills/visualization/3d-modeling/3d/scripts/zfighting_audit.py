@@ -2,14 +2,19 @@
 """Read-only Three.js depth/coplanarity audit. Static evidence is not GPU proof."""
 import argparse
 import json
+from itertools import combinations, product
 import math
 import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+# Preserve the former triangle limit as the automatic spatial-chunk threshold.
 MAX_TRIANGLES = 20000
+MAX_TOTAL_TRIANGLES = 250000  # fail closed rather than exhaust browser/Python memory
 MAX_COMPARISONS = 1000000
+MAX_BROAD_PHASE_CHECKS = 10000000
+DEFAULT_CHUNK_SIZE = 32
 
 
 class Evidence(HTMLParser):
@@ -89,7 +94,99 @@ def finite(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
-def audit(data, eps, area_eps):
+def bounds_overlap(lo, hi, olo, ohi, eps):
+    return all(hi[i] + eps >= olo[i] and ohi[i] + eps >= lo[i]
+               for i in range(3))
+
+
+class SpatialChunk:
+    """Disjoint triangle membership, overlapping world AABBs; no centroid-only pruning."""
+
+    def __init__(self, triangles, size):
+        self.lo = tuple(min(t[0][i] for t in triangles) for i in range(3))
+        self.hi = tuple(max(t[1][i] for t in triangles) for i in range(3))
+        self.count = len(triangles)
+        name = triangles[0][4]["id"]
+        self.mesh_id = name if all(t[4]["id"] == name for t in triangles) else None
+        self.children = None
+        self.triangles = triangles
+        if self.count > size:
+            # Split by median center on the widest center axis. Child bounds include
+            # each whole triangle, even long diagonals crossing the split plane.
+            centers = [(min(t[0][i] + t[1][i] for t in triangles),
+                        max(t[0][i] + t[1][i] for t in triangles)) for i in range(3)]
+            axis = max(range(3), key=lambda i: centers[i][1] - centers[i][0])
+            triangles.sort(key=lambda t: t[0][axis] + t[1][axis])
+            middle = self.count // 2
+            self.children = (SpatialChunk(triangles[:middle], size),
+                             SpatialChunk(triangles[middle:], size))
+            self.triangles = None
+
+
+def spatial_pairs(triangles, eps, chunk_size):
+    """Visit every unordered candidate pair once, including neighboring chunks.
+
+    Inclusive epsilon-expanded bounds are a conservative broad phase. Leaf
+    membership is disjoint, so intersecting chunk bounds cannot double-count
+    triangle-pair area. Walk both within-chunk and between-chunk pairs.
+    """
+    if not triangles:
+        return
+    root = SpatialChunk(list(triangles), chunk_size)
+    broad_checks = 0
+
+    def tick():
+        nonlocal broad_checks
+        broad_checks += 1
+        if broad_checks > MAX_BROAD_PHASE_CHECKS:
+            raise ValueError("Spatial broad-phase limit exceeded; coverage incomplete")
+
+    def leaf_pairs(candidates):
+        for a, b in candidates:
+            tick()
+            if a[4]["id"] != b[4]["id"] and bounds_overlap(a[0], a[1], b[0], b[1], eps):
+                yield a, b
+
+    def visit(a, b):
+        tick()
+        if a.mesh_id is not None and a.mesh_id == b.mesh_id:
+            return  # original same material-group exemption
+        if not bounds_overlap(a.lo, a.hi, b.lo, b.hi, eps):
+            return
+        if a is b:
+            if a.children:
+                left, right = a.children
+                yield from visit(left, left)
+                yield from visit(left, right)
+                yield from visit(right, right)
+            else:
+                yield from leaf_pairs(combinations(a.triangles, 2))
+        elif a.children and (not b.children or a.count >= b.count):
+            for child in a.children:
+                yield from visit(child, b)
+        elif b.children:
+            for child in b.children:
+                yield from visit(a, child)
+        else:
+            yield from leaf_pairs(product(a.triangles, b.triangles))
+
+    yield from visit(root, root)
+
+
+def sweep_pairs(triangles, eps):
+    """Retain the legacy sweep for normal-sized scenes."""
+    active = []
+    for current in sorted(triangles, key=lambda t: t[0][0]):
+        active = [t for t in active if t[1][0] + eps >= current[0][0]]
+        for other in active:
+            yield current, other
+        active.append(current)
+
+
+def audit(data, eps, area_eps, chunk_size=None):
+    if chunk_size is not None and (type(chunk_size) is not int or chunk_size <= 0 or
+                                   chunk_size > MAX_TRIANGLES):
+        raise ValueError("Chunk size must be an integer in [1, 20000]")
     errors = []
     warnings = []
     if not isinstance(data, dict) or not isinstance(data.get("camera"), dict) or not isinstance(data.get("meshes"), list):
@@ -126,6 +223,7 @@ def audit(data, eps, area_eps):
     if data.get("complete") is not True:
         errors.append("Complete scene coverage not declared")
     triangles = []
+    triangle_count = 0
     seen = set()
     for mesh in data["meshes"]:
         if not isinstance(mesh, dict) or not isinstance(mesh.get("triangles"), list):
@@ -145,6 +243,9 @@ def audit(data, eps, area_eps):
         if mesh.get("transparent") or mesh.get("depth_write") is False:
             warnings.append("Separate visual transparency/sorting check: " + name)
             continue
+        triangle_count += len(mesh["triangles"])
+        if triangle_count > MAX_TOTAL_TRIANGLES:
+            raise ValueError("Total triangle safety limit exceeded; coverage incomplete")
         for tri in mesh["triangles"]:
             if not isinstance(tri, list) or len(tri) != 3 or any(not isinstance(p, list) or len(p) != 3 or not all(finite(v) and abs(v) <= 1e9 for v in p) for p in tri):
                 raise ValueError("Invalid world triangle")
@@ -155,55 +256,51 @@ def audit(data, eps, area_eps):
             mins = tuple(min(p[i] for p in tri) for i in range(3))
             maxs = tuple(max(p[i] for p in tri) for i in range(3))
             triangles.append((mins, maxs, n, tri, mesh))
-            if len(triangles) > MAX_TRIANGLES:
-                raise ValueError("Triangle limit exceeded; split audit into documented complete scopes")
     if not triangles:
         errors.append("No opaque depth-writing triangles evidenced")
-    triangles.sort(key=lambda t: t[0][0])
-    active = []
     pairs = {}
     comparisons = 0
-    for current in triangles:
+    candidates = (spatial_pairs(triangles, eps, chunk_size or DEFAULT_CHUNK_SIZE)
+                  if chunk_size is not None or len(triangles) > MAX_TRIANGLES
+                  else sweep_pairs(triangles, eps))
+    for current, other in candidates:
         lo, hi, n, tri, mesh = current
-        active = [t for t in active if t[1][0] + eps >= lo[0]]
-        for other in active:
-            comparisons += 1
-            if comparisons > MAX_COMPARISONS:
-                raise ValueError("Comparison limit exceeded; coverage incomplete")
-            olo, ohi, on, ot, om = other
-            # Audit across distinct material groups even within one object. A shared
-            # object_id is metadata, never a blanket overlap exemption.
-            if mesh["id"] == om["id"]:
-                continue
-            if any(hi[i]+eps < olo[i] or ohi[i]+eps < lo[i] for i in (1, 2)):
-                continue
-            if abs(dot(n, on)) <= 0.999:
-                continue
-            delta = max(max(abs(dot(n, sub(p, tri[0]))) for p in ot),
-                        max(abs(dot(on, sub(p, ot[0]))) for p in tri))
-            if delta > eps:
-                continue
-            axis = max(range(3), key=lambda i: abs(n[i]))
-            indices = [i for i in range(3) if i != axis]
-            proj = lambda t: [tuple(p[i] for i in indices) for p in t]
-            overlap = intersection(proj(tri), proj(ot))/abs(n[axis])
-            if overlap <= 0:
-                continue
-            key = tuple(sorted((mesh["id"], om["id"])))
-            distinct = mesh.get("offset", [0, 0]) != om.get("offset", [0, 0])
-            def overlay(m):
-                return (m.get("primary") is False and m.get("allow_coplanar") is True
-                        and isinstance(m.get("reason"), str) and bool(m["reason"].strip()))
-            mitigated = distinct and (overlay(mesh) or overlay(om))
-            row = pairs.setdefault(key, {"mesh_a": key[0], "mesh_b": key[1],
-                "axis": "xyz"[axis], "delta_m": delta, "overlap_area_m2": 0.0,
-                "polygon_offset_distinct": distinct, "severity": "REVIEW" if mitigated else "CRITICAL",
-                "reason": (mesh.get("reason") if overlay(mesh) else om.get("reason")) if mitigated else None})
-            row["overlap_area_m2"] += overlap
-            if not finite(row["overlap_area_m2"]):
-                raise ValueError("Nonfinite overlap area")
-            row["delta_m"] = min(row["delta_m"], delta)
-        active.append(current)
+        comparisons += 1
+        if comparisons > MAX_COMPARISONS:
+            raise ValueError("Comparison limit exceeded; coverage incomplete")
+        olo, ohi, on, ot, om = other
+        # Audit across distinct material groups even within one object. A shared
+        # object_id is metadata, never a blanket overlap exemption.
+        if mesh["id"] == om["id"]:
+            continue
+        if not bounds_overlap(lo, hi, olo, ohi, eps):
+            continue
+        if abs(dot(n, on)) <= 0.999:
+            continue
+        delta = max(max(abs(dot(n, sub(p, tri[0]))) for p in ot),
+                    max(abs(dot(on, sub(p, ot[0]))) for p in tri))
+        if delta > eps:
+            continue
+        axis = max(range(3), key=lambda i: abs(n[i]))
+        indices = [i for i in range(3) if i != axis]
+        proj = lambda t: [tuple(p[i] for i in indices) for p in t]
+        overlap = intersection(proj(tri), proj(ot))/abs(n[axis])
+        if overlap <= 0:
+            continue
+        key = tuple(sorted((mesh["id"], om["id"])))
+        distinct = mesh.get("offset", [0, 0]) != om.get("offset", [0, 0])
+        def overlay(m):
+            return (m.get("primary") is False and m.get("allow_coplanar") is True
+                    and isinstance(m.get("reason"), str) and bool(m["reason"].strip()))
+        mitigated = distinct and (overlay(mesh) or overlay(om))
+        row = pairs.setdefault(key, {"mesh_a": key[0], "mesh_b": key[1],
+            "axis": "xyz"[axis], "delta_m": delta, "overlap_area_m2": 0.0,
+            "polygon_offset_distinct": distinct, "severity": "REVIEW" if mitigated else "CRITICAL",
+            "reason": (mesh.get("reason") if overlay(mesh) else om.get("reason")) if mitigated else None})
+        row["overlap_area_m2"] += overlap
+        if not finite(row["overlap_area_m2"]):
+            raise ValueError("Nonfinite overlap area")
+        row["delta_m"] = min(row["delta_m"], delta)
     rows = [r for r in pairs.values() if r["overlap_area_m2"] > area_eps or r["delta_m"] <= 1e-12]
     if any(r["severity"] == "CRITICAL" for r in rows):
         errors.append("Unmitigated coplanar opaque overlap")
@@ -251,7 +348,7 @@ PROBE = r"""() => {
        if(start%3 || end%3){unsupported.push(o.name||o.uuid);continue;}
        const triangles=[];
        if(!mat.transparent && mat.depthWrite) for(let k=start;k+2<end;k+=3){
-         if(++count>20000) throw Error('Triangle limit exceeded');
+         if(++count>__MAX_TOTAL_TRIANGLES__) throw Error('Total triangle safety limit exceeded; coverage incomplete');
          const tri=[];
          for(let l=0;l<3;l++){
            const p=o.position.clone().fromBufferAttribute(pos,index?index.getX(k+l):k+l);
@@ -272,7 +369,7 @@ PROBE = r"""() => {
    perspective:!!camera.isPerspectiveCamera,logarithmic_depth_buffer:!!renderer.capabilities.logarithmicDepthBuffer},
    span_m:count?Math.hypot(...max.map((v,i)=>v-min[i])):0, thin_layers:!!c.thinLayers,
    custom_shader:custom,shadow_enabled:shadow,shadow_normal_bias:bias};
-}"""
+}""".replace("__MAX_TOTAL_TRIANGLES__", str(MAX_TOTAL_TRIANGLES))
 
 
 def runtime(path):
@@ -346,6 +443,9 @@ def main():
     parser.add_argument("--json-out",type=Path)
     parser.add_argument("--epsilon",type=float,default=0.001)
     parser.add_argument("--area-epsilon",type=float,default=0.0001)
+    parser.add_argument("--chunk-size",type=int,help=(
+        "Maximum triangles per spatial leaf (1-20000); default automatically "
+        "uses 32 above 20000 triangles. Overlapping AABBs retain cross-chunk pairs."))
     parser.add_argument("--self-test",action="store_true")
     a=parser.parse_args()
     if a.self_test:
@@ -353,12 +453,14 @@ def main():
         return 0
     if not a.html or not finite(a.epsilon) or not finite(a.area_epsilon) or a.epsilon<=0 or a.area_epsilon<0:
         parser.error("HTML and valid tolerances required")
+    if a.chunk_size is not None and not 1 <= a.chunk_size <= MAX_TRIANGLES:
+        parser.error("--chunk-size must be in [1, 20000]")
     if a.json_out and a.json_out.resolve()==a.html.resolve():
         parser.error("JSON output must not overwrite the source")
     result={"artifact":str(a.html),"mode":"runtime" if a.runtime else "static",
             "runtime_visual_verified":False}
     try:
-        result.update(audit(runtime(a.html) if a.runtime else static(a.html),a.epsilon,a.area_epsilon))
+        result.update(audit(runtime(a.html) if a.runtime else static(a.html),a.epsilon,a.area_epsilon,a.chunk_size))
     except Exception as exc:
         result.update(verdict="FAIL",errors=[str(exc)],camera_checks={"status":"UNVERIFIED"},coplanar_pairs=[])
     try:

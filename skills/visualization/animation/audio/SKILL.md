@@ -7,13 +7,13 @@ description: Opt-in natural-speed narration, offline Web Audio SFX and synchroni
 
 ## Activation and scope
 
-Explicit @audio, /audio or $audio only; no activation from incidental audio mentions. Add narration, sound effects and synchronized export to an interactive HTML animation, 3D model or simulation (animate, 3d, sim), or retrofit an existing user-authorized HTML artifact. Preserve domain equations, controls, quality gates and original output format. Fast may accelerate preparation and Delegate may distribute authorized work, but neither waives verification. Use the [audio pipeline and export contract](references/audio-pipeline-and-export.md).
+Explicit @audio, /audio or $audio, or an authorized narrated how-it-works/infographic composition; no activation from incidental audio mentions. Add narration, sound effects and synchronized export to an interactive HTML animation, 3D model or simulation (animate, 3d, sim), or retrofit an existing user-authorized HTML artifact. Preserve domain equations, controls, quality gates and original output format. Fast may accelerate preparation and Delegate may distribute authorized work, but neither waives verification. Use the [audio pipeline and export contract](references/audio-pipeline-and-export.md).
 
 ## Narration
 
 Write concise phase-aligned narration grounded in verified model state, with clear units and pronunciation. Use an actually available neural TTS engine with a natural voice at 1.00x; no atempo speedup, forced uniform phase lengths, or clipping to fit. Generate and inspect each phase separately, measure decoded duration, and extend the presentation phase or adjust the script to accommodate natural speech without changing simulation physics. Provide a transcript and captions. Disclose unavailable neural TTS rather than claim success; local or non-neural fallback requires explicit disclosure and cannot satisfy the neural gate. Do not clone a voice without appropriate authorization.
 
-Embed complete locally encoded MP3 narration as base64 data, decode before playback, and verify zero external requests at cold offline load. Never expose credentials or depend on a network TTS call from the delivered artifact.
+Use one phase manifest, verify decoded speech-budget parity and the shared export response contract. Embed complete locally encoded MP3 narration as base64 data, decode before playback, and verify zero external requests at cold offline load. Never expose credentials or depend on a network TTS call from the delivered artifact.
 
 ## Sound and transport
 

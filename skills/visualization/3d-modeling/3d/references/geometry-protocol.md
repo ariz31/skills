@@ -55,3 +55,11 @@ For intentional visual layers only, use this fallback tier convention (factor, u
 | 4 | Markings/decals/overlays | -3, -3 plus 2–5 mm normal separation at building scale |
 
 Do not use distinct tiers to excuse duplicate primary solids or guarantee correctness across GPUs. An intentional non-primary overlay exemption requires an explicit reason, distinct effective material offset tiers, and visual verification; use userData.allowCoplanar and userData.coplanarReason only on that overlay. Transparent/non-depth-writing layers require separate visual depth/sorting checks. Preserve metadata and rerun after geometry, camera or animation changes.
+
+## Realism floor and close-up clearance
+
+Use a recognizable sculpted hero mesh (bespoke curves/profiles, modeled detail or verified Blender bpy/GLB) whenever generic primitives fail the required close-up silhouette. Inspect body profiles, windshield sit (flush/proud as sourced), layered rims/brake dishes and analogous mechanical details against the reference. Preserve physical/nominal measurements and stable IDs; do not invent dimensions for realism. Validate imported GLB transforms, normals, materials, triangle evidence, licenses and offline decoding (embed base64 and any Draco decoder locally, or use uncompressed GLB).
+
+Confirm every assembly is physically grounded: source-appropriate retaining profiles with supported horizontal bases when applicable; embed riprap/supports into substrate rather than float at the surface; model pile-cap wet waterline bands and continuous bedrock/subsurface material when relevant. Distinguish render-only stylistic offsets from measured geometry; report section/datum depths. Verify cable/rail clearances and outboard positions against source or stated assumptions using local-axis sections; inspect joints, windshields, rims and interfaces from grazing angles and close range.
+
+For reversible cutaways use a solid closed shell and correctly capped section edges; inspect missing faces, gaps, bleed-through, Z-fighting and transparent sorting. Never omit required enclosure geometry. Offset micro-loupes away from the central hero and bottom HUD, anchor to the detail and check both aspect ratios; a loupe cannot conceal a defective or essential component.
