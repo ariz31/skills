@@ -54,3 +54,7 @@ The packager rejects the canonical checkout, its descendants and ancestors, incl
 
 ### Interview installation
 Stage `python3 scripts/package_skill.py --skill interview --platform gemini-task --output-dir /tmp/interview-stage`; the packager emits the manifest and bundles shared invariants. Compare the installed record and diff before any native update; use the verified absolute staged interview directory rather than the canonical source directory. For Antigravity, a thin optional workflow may invoke the installed skill by canonical ID; do not install wrappers without approval. Codex uses the generated agents/openai.yaml. Never claim a native install based on staging alone.
+
+## Explicitly installing a named draft
+
+Opt in with `install ariz31/skills --include-drafts <id>` or use Update Mode 3 for named draft selections. Verify the pinned package and approve the exact DRAFT diff before installing. Package only an individually named draft: `python3 scripts/package_skill.py --skill <id> --include-drafts --output-dir <directory>`. Inspect the package manifest for `status: draft` and `is_draft: true`; no implicit invocation, bulk opt-in, or ChatGPT-only native install is permitted. A manifest flag does not guarantee host enforcement. On hosts lacking an enforceable explicit-only mechanism, use the package manually outside native skill discovery; do not install it into an automatically scanned skill directory.

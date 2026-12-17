@@ -11,7 +11,7 @@ Use @promote, /promote, $promote or an unmistakable request to promote a skill o
 
 ## 1. Identify the candidate
 
-Inspect the accessible current conversation, user-supplied skill files, confirmed decisions, tested behaviors and reusable procedures. Classify as new skill, workflow extraction, hardening patch, or promotion of a named local skill. Identify intended users, activation, exclusions, inputs, outputs, constraints, quality gates, dependencies and reproducible evidence. Separate source facts, user-confirmed requirements and assumptions. Never invent local skill contents or claim access to inaccessible conversations. If no clear candidate exists, ask one or two targeted clarifying questions; otherwise proceed without redundant intake.
+Inspect the accessible current conversation, user-supplied skill files, confirmed decisions, tested behaviors and reusable procedures. Classify as new skill, workflow extraction, hardening patch, or promotion of a named local skill, or an in-repo draft. For a draft, inspect its pinned registered files and check projected Codex catalog headroom against 6,400. Include the promotion helper command and expected dry-run gate in the handoff; do not apply it during planning. Identify intended users, activation, exclusions, inputs, outputs, constraints, quality gates, dependencies and reproducible evidence. Separate source facts, user-confirmed requirements and assumptions. Never invent local skill contents or claim access to inaccessible conversations. If no clear candidate exists, ask one or two targeted clarifying questions; otherwise proceed without redundant intake.
 
 ## 2. Verify upstream read-only
 

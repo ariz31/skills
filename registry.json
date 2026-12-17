@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -26,7 +26,9 @@
         "transportation",
         "construction-management",
         "materials-testing",
-        "environmental"
+        "environmental",
+        "mepf",
+        "permitting"
       ]
     },
     {
@@ -4041,6 +4043,426 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/visualization/3d-modeling/render/agents/openai.yaml"
       }
+    },
+    {
+      "id": "geotech",
+      "name": "Geotechnical Investigation",
+      "version": "0.1.0",
+      "status": "draft",
+      "category": "civil-engineering",
+      "subcategory": "geotechnical",
+      "path": "drafts/civil-engineering/geotech/SKILL.md",
+      "description": "Draft geotechnical investigation and foundation input schedules from verified subsurface records.",
+      "triggers": [
+        "@geotech",
+        "/geotech",
+        "$geotech"
+      ],
+      "tags": [
+        "philippines",
+        "building-permit",
+        "geotechnical"
+      ],
+      "outputs": [
+        "markdown",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "artifact-verification"
+        ],
+        "fallback": "Provide an incomplete source and review checklist if evidence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {}
+    },
+    {
+      "id": "geodetic",
+      "name": "Geodetic Site Survey",
+      "version": "0.1.0",
+      "status": "draft",
+      "category": "civil-engineering",
+      "subcategory": "surveying",
+      "path": "drafts/civil-engineering/geodetic/SKILL.md",
+      "description": "Draft a Philippine site survey handoff from authenticated lot and field records.",
+      "triggers": [
+        "@geodetic",
+        "/geodetic",
+        "$geodetic"
+      ],
+      "tags": [
+        "philippines",
+        "building-permit",
+        "surveying"
+      ],
+      "outputs": [
+        "markdown",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "artifact-verification"
+        ],
+        "fallback": "Provide an incomplete source and review checklist if evidence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {}
+    },
+    {
+      "id": "electrical",
+      "name": "Electrical Permit Draft",
+      "version": "0.1.0",
+      "status": "draft",
+      "category": "civil-engineering",
+      "subcategory": "mepf",
+      "path": "drafts/civil-engineering/electrical/SKILL.md",
+      "description": "Draft electrical service loads, feeders and emergency power handoffs for permit coordination.",
+      "triggers": [
+        "@electrical",
+        "/electrical",
+        "$electrical"
+      ],
+      "tags": [
+        "philippines",
+        "building-permit",
+        "mepf"
+      ],
+      "outputs": [
+        "markdown",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "artifact-verification"
+        ],
+        "fallback": "Provide an incomplete source and review checklist if evidence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {}
+    },
+    {
+      "id": "plumbing",
+      "name": "Plumbing Permit Draft",
+      "version": "0.1.0",
+      "status": "draft",
+      "category": "civil-engineering",
+      "subcategory": "mepf",
+      "path": "drafts/civil-engineering/plumbing/SKILL.md",
+      "description": "Draft plumbing fixture-unit, drainage, water supply and storm handoffs for permit coordination.",
+      "triggers": [
+        "@plumbing",
+        "/plumbing",
+        "$plumbing"
+      ],
+      "tags": [
+        "philippines",
+        "building-permit",
+        "mepf"
+      ],
+      "outputs": [
+        "markdown",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "artifact-verification"
+        ],
+        "fallback": "Provide an incomplete source and review checklist if evidence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {}
+    },
+    {
+      "id": "mechanical",
+      "name": "Mechanical Permit Draft",
+      "version": "0.1.0",
+      "status": "draft",
+      "category": "civil-engineering",
+      "subcategory": "mepf",
+      "path": "drafts/civil-engineering/mechanical/SKILL.md",
+      "description": "Draft HVAC, ventilation and fire-pump loads for permit coordination.",
+      "triggers": [
+        "@mechanical",
+        "/mechanical",
+        "$mechanical"
+      ],
+      "tags": [
+        "philippines",
+        "building-permit",
+        "mepf"
+      ],
+      "outputs": [
+        "markdown",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "artifact-verification"
+        ],
+        "fallback": "Provide an incomplete source and review checklist if evidence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {}
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics Permit Draft",
+      "version": "0.1.0",
+      "status": "draft",
+      "category": "civil-engineering",
+      "subcategory": "mepf",
+      "path": "drafts/civil-engineering/electronics/SKILL.md",
+      "description": "Draft fire-alarm and low-voltage electronics loads and interfaces for permit coordination.",
+      "triggers": [
+        "@electronics",
+        "/electronics",
+        "$electronics"
+      ],
+      "tags": [
+        "philippines",
+        "building-permit",
+        "mepf"
+      ],
+      "outputs": [
+        "markdown",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "artifact-verification"
+        ],
+        "fallback": "Provide an incomplete source and review checklist if evidence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {}
+    },
+    {
+      "id": "code-check",
+      "name": "Building Code Check",
+      "version": "0.1.0",
+      "status": "draft",
+      "category": "civil-engineering",
+      "subcategory": "permitting",
+      "path": "drafts/civil-engineering/code-check/SKILL.md",
+      "description": "Draft a sourced building, fire, zoning and accessibility compliance matrix.",
+      "triggers": [
+        "@code-check",
+        "/code-check",
+        "$code-check"
+      ],
+      "tags": [
+        "philippines",
+        "building-permit",
+        "permitting"
+      ],
+      "outputs": [
+        "markdown",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "artifact-verification"
+        ],
+        "fallback": "Provide an incomplete source and review checklist if evidence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {}
+    },
+    {
+      "id": "specs",
+      "name": "Technical Specifications Draft",
+      "version": "0.1.0",
+      "status": "draft",
+      "category": "civil-engineering",
+      "subcategory": "construction-management",
+      "path": "drafts/civil-engineering/specs/SKILL.md",
+      "description": "Draft coordinated technical specifications and measurable construction acceptance criteria.",
+      "triggers": [
+        "@specs",
+        "/specs",
+        "$specs"
+      ],
+      "tags": [
+        "philippines",
+        "building-permit",
+        "construction-management"
+      ],
+      "outputs": [
+        "markdown",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "artifact-verification"
+        ],
+        "fallback": "Provide an incomplete source and review checklist if evidence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {}
+    },
+    {
+      "id": "permit-pack",
+      "name": "Building Permit Draft Pack",
+      "version": "0.1.0",
+      "status": "draft",
+      "category": "civil-engineering",
+      "subcategory": "permitting",
+      "path": "drafts/civil-engineering/permit-pack/SKILL.md",
+      "description": "Assemble a Philippine building-permit draft dossier and signatory dependency ledger.",
+      "triggers": [
+        "@permit-pack",
+        "/permit-pack",
+        "$permit-pack"
+      ],
+      "tags": [
+        "philippines",
+        "building-permit",
+        "permitting"
+      ],
+      "outputs": [
+        "markdown",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "artifact-verification"
+        ],
+        "fallback": "Provide an incomplete source and review checklist if evidence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {}
+    },
+    {
+      "id": "cshp",
+      "name": "Construction Safety and Health Program Draft",
+      "version": "0.1.0",
+      "status": "draft",
+      "category": "civil-engineering",
+      "subcategory": "construction-management",
+      "path": "drafts/civil-engineering/cshp/SKILL.md",
+      "description": "Draft project-specific construction safety and health planning and cost inputs.",
+      "triggers": [
+        "@cshp",
+        "/cshp",
+        "$cshp"
+      ],
+      "tags": [
+        "philippines",
+        "building-permit",
+        "construction-management"
+      ],
+      "outputs": [
+        "markdown",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "artifact-verification"
+        ],
+        "fallback": "Provide an incomplete source and review checklist if evidence is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {}
     }
   ],
   "packs": {
@@ -4552,6 +4974,47 @@
         "architecture-interior"
       ]
     },
-    "pack_exempt": []
+    "pack_exempt": [],
+    "draft_shared_contracts": {
+      "contracts/site_lot.v1.schema.json": [
+        "geodetic",
+        "geotech",
+        "code-check",
+        "structural",
+        "cad",
+        "bim",
+        "permit-pack"
+      ],
+      "contracts/geotech.v1.schema.json": [
+        "geotech",
+        "structural",
+        "specs",
+        "estimate",
+        "cshp",
+        "permit-pack"
+      ],
+      "contracts/mepf_loads.v1.schema.json": [
+        "electrical",
+        "plumbing",
+        "mechanical",
+        "electronics",
+        "structural",
+        "code-check",
+        "specs",
+        "cad",
+        "bim",
+        "estimate",
+        "permit-pack"
+      ],
+      "contracts/permit_manifest.v1.schema.json": [
+        "permit-pack",
+        "code-check",
+        "specs",
+        "estimate",
+        "cshp",
+        "cad",
+        "bim"
+      ]
+    }
   }
 }

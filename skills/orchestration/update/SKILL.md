@@ -16,7 +16,7 @@ Use one menu unless the user already specified a mode. Optional Ask may present 
 3. **Selective update:** request exact IDs/aliases to install or refresh.
 4. **Dry-run diff only:** compare full alignment by default, or the specified subset; zero writes/deletes to local files, including staging.
 
-Mode selection is not write authorization.
+Mode 3 alone accepts named drafts explicitly requested with `--include-drafts`; package one per invocation and label the diff **Add/Update (DRAFT)**. Modes 1/2/4 remain active-only; treat unselected local drafts as Local-only. Never silently add draft dependencies. If the host cannot enforce explicit-only invocation, offer isolated manual package use instead of installing into native discovery. Mode selection is not write authorization.
 
 ## 2. Retrieve and inventory
 

@@ -1,0 +1,260 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "units": {
+      "const": "SI"
+    },
+    "project_meta": {
+      "$ref": "#/$defs/project"
+    },
+    "verification_status": {
+      "enum": [
+        "verified",
+        "failed",
+        "incomplete"
+      ]
+    },
+    "title_ref": {
+      "$ref": "#/$defs/evidence"
+    },
+    "traverse_legs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "leg_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quadrant": {
+            "enum": [
+              "NE",
+              "SE",
+              "SW",
+              "NW"
+            ]
+          },
+          "bearing_deg": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 90
+          },
+          "distance_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "leg_id",
+          "quadrant",
+          "bearing_deg",
+          "distance_m"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3
+    },
+    "closure_ratio": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lot_area_m2": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rrow_m": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "easements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "basis": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "required": [
+          "id",
+          "width_m",
+          "basis"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "grid_origin_transform": {
+      "type": "object",
+      "properties": {
+        "crs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "easting_m": {
+          "type": "number"
+        },
+        "northing_m": {
+          "type": "number"
+        },
+        "elevation_m": {
+          "type": "number"
+        },
+        "rotation_deg": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "crs",
+        "easting_m",
+        "northing_m",
+        "elevation_m",
+        "rotation_deg"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "units",
+    "project_meta",
+    "verification_status",
+    "title_ref",
+    "traverse_legs",
+    "closure_ratio",
+    "lot_area_m2",
+    "rrow_m",
+    "easements",
+    "grid_origin_transform"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Site lot v1",
+  "$defs": {
+    "project": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable revision; issue a new revision when inputs or outputs change."
+        },
+        "units": {
+          "const": "SI"
+        },
+        "code_standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "project_id",
+        "revision",
+        "units",
+        "code_standard",
+        "assumptions"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "failed",
+            "incomplete"
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "revision",
+        "sha256",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

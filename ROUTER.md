@@ -109,3 +109,7 @@ Select `@infographic`, `/infographic`, `$infographic`, `@infographics`, `/infogr
 ## Print-first workbook selection
 
 Select `@workbook`, `/workbook`, `$workbook` or unmistakable requests for comprehensive print-first PDF workbooks, multi-chapter training manuals or printable study books. Route short 1-4 page lecture handouts, formula sheets or guided notes to `handout`, 16:9 learning slide decks to `msdeck`, projected classroom quizzes to `zip-present` and standalone IMRaD papers to `manuscript`. Require `delegate` for multi-chapter workbooks (`>=4` chapters), preserve one coordinator's shared retry budget, consume verified upstream `analyze`/`lit-review` inputs unchanged, keep audited workbooks read-only under `review`, and verify the compiled PDF against the conjunctive `>=95/100` gate (`0` sparse pages, synced integer Page 1 TOC and `>=20` outline bookmarks).
+
+## Draft incubation
+
+Drafts are excluded from live routing and bulk packages. Only explicit selection of a named draft via `install ariz31/skills --include-drafts <id>` or Update Mode 3 with draft opt-in can plan its native installation; confirm the exact DRAFT diff before writing. Promote remains read-only and may prepare the separate local promotion handoff.

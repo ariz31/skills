@@ -36,7 +36,7 @@ def render_openai_yaml(s, target):
         if len(prompt)>240: raise ValueError("renamed default prompt exceeds 240 characters")
         lines.append("  default_prompt: " + json.dumps(prompt, ensure_ascii=False))
     lines.extend(["policy:", "  allow_implicit_invocation: " +
-                  ("true" if meta.get("allow_implicit_invocation", True) else "false")])
+                  ("true" if (s["status"] != "draft" and meta.get("allow_implicit_invocation", True)) else "false")])
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
@@ -105,7 +105,7 @@ def package_files(root, s, target, platform, bundle, include_evals, emit_openai_
         end=body.index("\n---\n",3)+4
         body=body[:end]+"\n\nApply the bundled [library invariants](references/invariants.md)."+body[end:]
         files["SKILL.md"]=body.encode("utf-8")
-    if emit_openai_yaml:
+    if emit_openai_yaml and (s["status"] != "draft" or s.get("codex")):
         static = s.get("codex", {}).get("openai_yaml")
         disk = directory/"agents/openai.yaml"
         if not static and disk.is_file(): static=str(disk.relative_to(root))
@@ -113,8 +113,9 @@ def package_files(root, s, target, platform, bundle, include_evals, emit_openai_
             add(static, "agents/openai.yaml")
         else:
             files["agents/openai.yaml"] = render_openai_yaml(s, target)
-    if include_evals:
-        add(str((directory/"evaluations/SCENARIOS.md").relative_to(root)))
+    scenario = directory/"evaluations/SCENARIOS.md"
+    if include_evals and (s["status"] != "draft" or scenario.exists()):
+        add(str(scenario.relative_to(root)))
     # Remove package-local links to intentionally omitted optional adapters/evaluations,
     # retaining their visible label and indicating that the resource was not bundled.
     for dest,raw in list(files.items()):
@@ -194,6 +195,15 @@ def stage_skills(root, registry, targets, *, platform="portable", output_dir,
         dry_run=dry_run, allow_draft=allow_draft)
     skills = {s["id"]: s for s in registry["skills"]}
     if set(targets) - skills.keys(): raise ValueError("unknown skill target")
+    if allow_draft:
+        draft_targets = [k for k in targets if skills[k]["status"] == "draft"]
+        if len(draft_targets) != 1:
+            raise ValueError("draft opt-in requires exactly one named draft skill")
+        closure = dependency_order(skills, draft_targets)
+        if any(k not in draft_targets and skills[k]["status"] != "active" for k in closure):
+            raise ValueError("draft opt-in cannot implicitly stage an inactive dependency")
+        if set(targets) - set(closure):
+            raise ValueError("draft opt-in cannot include unrelated skills")
     aliases = {}
     for k, s in skills.items():
         for token in [k] + s["triggers"]:
@@ -206,6 +216,8 @@ def stage_skills(root, registry, targets, *, platform="portable", output_dir,
             raise ValueError("unsupported skill platform: "+k+" / "+a.platform)
         if skills[k]["status"]!="active" and not (a.allow_draft and skills[k]["status"]=="draft"):
             raise ValueError("non-active skill: "+k)
+    if allow_draft and not include_manifest:
+        raise ValueError("a draft package requires its status manifest")
     if a.output_dir.is_symlink(): raise ValueError("refuse symlink output: " + str(a.output_dir))
     out=a.output_dir.resolve()
     if out == root or out.is_relative_to(root) or root.is_relative_to(out):
@@ -228,7 +240,12 @@ def stage_skills(root, registry, targets, *, platform="portable", output_dir,
             if resolved == root or resolved.is_relative_to(root) or root.is_relative_to(resolved):
                 raise ValueError("unsafe output path: "+str(dest))
             if dest.is_symlink(): raise ValueError("refuse symlink output: "+str(dest))
-        files=package_files(root,s,target,a.platform,bundle,a.include_evals,emit,registry.get("policies", {}).get("shared_contracts", {}))
+        policies = registry.get("policies", {})
+        contracts = dict(policies.get("shared_contracts", {}))
+        if s["status"] == "draft":
+            for path, consumers in policies.get("draft_shared_contracts", {}).items():
+                contracts[path] = sorted(set(contracts.get(path, [])) | set(consumers))
+        files=package_files(root,s,target,a.platform,bundle,a.include_evals,emit,contracts)
         directory=resolve_path(root,s["path"]).parent
         script_dests={resolve_path(root,path).relative_to(directory).as_posix() for path in s.get("scripts",[])}
         manifest={"schema_version":1,"id":target,"name":s["name"],"version":s["version"],
@@ -237,9 +254,13 @@ def stage_skills(root, registry, targets, *, platform="portable", output_dir,
                   "required_dependencies":s["required_dependencies"],"optional_dependencies":s["optional_dependencies"],
                   "files":{name:"sha256:"+hashlib.sha256(raw).hexdigest() for name,raw in sorted(files.items())}}
         if target!=k: manifest["source_id"]=k
-        if emit:
-            manifest["allow_implicit_invocation"]=parse_openai_yaml(
-                files["agents/openai.yaml"].decode("utf-8"))["policy"]["allow_implicit_invocation"]
+        if s["status"] == "draft":
+            manifest.update(status="draft", is_draft=True, allow_implicit_invocation=False)
+        if emit and "agents/openai.yaml" in files:
+            implicit = parse_openai_yaml(files["agents/openai.yaml"].decode("utf-8"))["policy"]["allow_implicit_invocation"]
+            if s["status"] == "draft" and implicit is not False:
+                raise ValueError("draft metadata must disable implicit invocation")
+            manifest["allow_implicit_invocation"] = implicit
         if a.include_manifest:
             files["PACKAGE_MANIFEST.json"]=(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode()
         dest=archive if a.format=="zip" else stage
@@ -310,9 +331,11 @@ def main():
     p.add_argument("--include-manifest",action=argparse.BooleanOptionalAction,default=True)
     p.add_argument("--bundle-invariants",action=argparse.BooleanOptionalAction,default=None)
     p.add_argument("--include-evals",action="store_true")
-    p.add_argument("--allow-draft",action="store_true")
+    p.add_argument("--include-drafts", "--allow-draft", dest="allow_draft", action="store_true")
     p.add_argument("--dry-run",action="store_true")
     a=p.parse_args()
+    if a.allow_draft and (not a.skill or len(a.skill) != 1):
+        p.error("--include-drafts requires a single --skill; incompatible with --all or --pack")
     if a.rename and (a.all or a.pack or not a.skill or len(a.skill)!=1 or not ID.fullmatch(a.rename)):
         p.error("--rename requires a single --skill and lowercase kebab-case name")
     if a.exclude and not (a.all or a.pack): p.error("--exclude requires --all or --pack")
@@ -330,6 +353,8 @@ def main():
     skills={s["id"]:s for s in registry["skills"]}
     aliases={}
     for k,s in skills.items():
+        if s["status"] != "active":
+            continue
         for token in [k]+s["triggers"]:
             token=token.lower().lstrip("@/$")
             if ID.fullmatch(token):
@@ -353,7 +378,7 @@ def main():
         else:
             for token in a.skill:
                 normalized=token.lower().lstrip("@/$")
-                options={normalized} if normalized in skills else aliases.get(normalized,set())
+                options={normalized} if normalized in skills else (set() if a.allow_draft else aliases.get(normalized,set()))
                 if len(options)!=1: raise ValueError("unknown or ambiguous skill: "+token)
                 k=next(iter(options))
                 if k not in targets: targets.append(k)

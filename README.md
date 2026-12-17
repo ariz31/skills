@@ -153,3 +153,7 @@ Canonical skills are small, independently executable and composable. A hierarchi
 ## Cross-host distribution
 
 Use pinned release ZIPs or the flat dist branch for local plugin installation. Canonical main retains nested taxonomy. See [installation](docs/INSTALLATION.md) and [release runbook](docs/RELEASE.md); verify native host compatibility separately.
+
+## Draft incubation
+
+See [Drafts](drafts/README.md) for explicit single-skill opt-ins and the [local promotion helper](scripts/promote_draft.py). Drafts are not active skills, included in distribution, or eligible for default installation.
