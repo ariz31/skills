@@ -102,6 +102,7 @@ class DraftCoreTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "repo"
             shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+            (target / "drafts").chmod(0o755)  # Only the disposable fixture is writable.
             bad = copy.deepcopy(REGISTRY)
             skills = {s["id"]: s for s in bad["skills"]}
             skills["geotech"]["triggers"].append("@structural")

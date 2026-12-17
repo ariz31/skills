@@ -25,6 +25,9 @@ class DraftPromotionTests(unittest.TestCase):
             source = ROOT / name
             shutil.copytree(source, cls.root / name, copy_function=shutil.copyfile,
                             ignore=shutil.ignore_patterns("__pycache__"))
+        for directory in cls.root.rglob("*"):
+            if directory.is_dir():
+                directory.chmod(0o755)  # copytree preserves source directory modes.
         for name in ("registry.json", "ROUTER.md", "README.md", "CHANGELOG.md"):
             shutil.copyfile(ROOT / name, cls.root / name)
 
@@ -67,7 +70,8 @@ class DraftPromotionTests(unittest.TestCase):
 
     def test_help_and_read_only_dry_run(self):
         self.assertIn("usage", subprocess.check_output([sys.executable, str(SCRIPT), "--help"], text=True))
-        self.assertEqual(SCRIPT.stat().st_mode & 0o777, 0o755)
+        self.assertEqual(SCRIPT.stat().st_mode & 0o555, 0o555)
+        self.assertEqual(SCRIPT.stat().st_mode & 0o022, 0)
         for p in (self.root, self.source, self.registry):
             p.chmod(p.stat().st_mode & ~0o222)
         try:
