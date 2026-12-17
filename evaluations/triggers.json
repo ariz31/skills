@@ -3858,6 +3858,312 @@
       "forbidden_skills": [
         "architecture-interior"
       ]
+    },
+    {
+      "id": "TRG-336",
+      "category": "explicit_command",
+      "prompt": "@bim Build an interactive 3D BIM X-ray viewer of a 2-storey reinforced concrete office building with rebar and MEPF layers",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "bim"
+      ],
+      "forbidden_skills": [
+        "cad",
+        "architecture-walkthrough",
+        "architecture-interior"
+      ]
+    },
+    {
+      "id": "TRG-337",
+      "category": "explicit_command",
+      "prompt": "/bim Strip this 3-storey school building into architectural, structural, rebar, electrical, plumbing, and fire-protection X-ray layers",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "bim"
+      ],
+      "forbidden_skills": [
+        "cad",
+        "3d",
+        "structural"
+      ]
+    },
+    {
+      "id": "TRG-338",
+      "category": "explicit_command",
+      "prompt": "$bim Create a multi-discipline 3D BIM HTML5 model of a reinforced concrete retaining wall with rebar cage and drainage",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "bim"
+      ],
+      "forbidden_skills": [
+        "cad",
+        "structural"
+      ]
+    },
+    {
+      "id": "TRG-339",
+      "category": "semantic_positive",
+      "prompt": "Create an interactive multi-discipline 3D BIM X-ray HTML5 viewer of a 2-storey concrete building with toggleable architectural, structural, rebar, electrical, plumbing, and fire-protection layers",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "bim"
+      ],
+      "forbidden_skills": [
+        "cad",
+        "architecture-walkthrough",
+        "architecture-interior",
+        "structural"
+      ]
+    },
+    {
+      "id": "TRG-340",
+      "category": "composition",
+      "prompt": "@bim @render Build a multi-discipline 3D BIM HTML viewer of this 2-storey office building and generate photorealistic architectural renders from it",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "bim",
+        "render"
+      ],
+      "forbidden_skills": [
+        "cad",
+        "count"
+      ]
+    },
+    {
+      "id": "TRG-341",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills bim",
+      "expected_mode": "install",
+      "expected_skills": [
+        "bim"
+      ],
+      "forbidden_skills": [
+        "cad",
+        "3d"
+      ]
+    },
+    {
+      "id": "TRG-342",
+      "category": "negative_non_trigger",
+      "prompt": "What is @bim?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "bim"
+      ]
+    },
+    {
+      "id": "TRG-343",
+      "category": "negative_non_trigger",
+      "prompt": "Explain what BIM LOD 350 and IFC files are in civil engineering",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "bim",
+        "cad",
+        "structural"
+      ]
+    },
+    {
+      "id": "TRG-344",
+      "category": "semantic_positive",
+      "prompt": "Draft a 2D AutoCAD DXF reinforcement detail sheet of a continuous beam with title block",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "cad"
+      ],
+      "forbidden_skills": [
+        "bim",
+        "3d"
+      ]
+    },
+    {
+      "id": "TRG-345",
+      "category": "semantic_positive",
+      "prompt": "Create an interactive 3D room interior studio where I can drag and rearrange movable living room furniture",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "architecture-interior"
+      ],
+      "forbidden_skills": [
+        "bim",
+        "cad"
+      ]
+    },
+    {
+      "id": "TRG-346",
+      "category": "semantic_positive",
+      "prompt": "Run NSCP 2015 seismic load combinations and design reinforcement ratios for this 3-bay RC frame",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "structural"
+      ],
+      "forbidden_skills": [
+        "bim",
+        "cad"
+      ]
+    },
+    {
+      "id": "TRG-347",
+      "category": "semantic_positive",
+      "prompt": "Create a first-person walkable 3D architectural tour of a courtyard villa without rebar or MEPF X-ray layers",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "3d",
+        "architecture-walkthrough"
+      ],
+      "forbidden_skills": [
+        "bim",
+        "cad"
+      ]
+    },
+    {
+      "id": "TRG-348",
+      "category": "semantic_positive",
+      "prompt": "Build a standalone Three.js interactive cutaway of a centrifugal water pump impeller",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "3d"
+      ],
+      "forbidden_skills": [
+        "bim",
+        "architecture-walkthrough"
+      ]
+    },
+    {
+      "id": "TRG-349",
+      "category": "explicit_command",
+      "prompt": "@render Capture screenshots from this 3D HTML building viewer and generate geometry-locked photorealistic architectural renders",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "render"
+      ],
+      "forbidden_skills": [
+        "3d",
+        "bim",
+        "count"
+      ]
+    },
+    {
+      "id": "TRG-350",
+      "category": "explicit_command",
+      "prompt": "/render Turn the uploaded 3D HTML house model into 5 photorealistic daylight and golden-hour renders",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "render"
+      ],
+      "forbidden_skills": [
+        "3d",
+        "bim",
+        "count"
+      ]
+    },
+    {
+      "id": "TRG-351",
+      "category": "explicit_command",
+      "prompt": "$render Render photorealistic views from this interactive Three.js HTML viewer",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "render"
+      ],
+      "forbidden_skills": [
+        "3d",
+        "bim",
+        "count"
+      ]
+    },
+    {
+      "id": "TRG-352",
+      "category": "semantic_positive",
+      "prompt": "Take headless browser views of my uploaded 3D HTML viewer and generate photorealistic architectural renders faithful to the exact geometry",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "render"
+      ],
+      "forbidden_skills": [
+        "3d",
+        "bim",
+        "count",
+        "architecture-walkthrough"
+      ]
+    },
+    {
+      "id": "TRG-353",
+      "category": "composition",
+      "prompt": "@ask @render Help me choose camera angles and lighting, then render photorealistic shots from this 3D HTML viewer",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "ask",
+        "render"
+      ],
+      "forbidden_skills": [
+        "3d",
+        "bim",
+        "count"
+      ]
+    },
+    {
+      "id": "TRG-354",
+      "category": "install_protocol",
+      "prompt": "install ariz31/skills render",
+      "expected_mode": "install",
+      "expected_skills": [
+        "render"
+      ],
+      "forbidden_skills": [
+        "3d",
+        "bim"
+      ]
+    },
+    {
+      "id": "TRG-355",
+      "category": "negative_non_trigger",
+      "prompt": "What is @render?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "render"
+      ]
+    },
+    {
+      "id": "TRG-356",
+      "category": "negative_non_trigger",
+      "prompt": "Brighten and crop this vacation photo from my personal gallery and remove the tourists in the background",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "render",
+        "count",
+        "3d",
+        "bim"
+      ]
+    },
+    {
+      "id": "TRG-357",
+      "category": "semantic_positive",
+      "prompt": "Count how many concrete hollow blocks are stacked in this uploaded construction site photo",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "count"
+      ],
+      "forbidden_skills": [
+        "render",
+        "bim",
+        "3d"
+      ]
+    },
+    {
+      "id": "TRG-358",
+      "category": "semantic_positive",
+      "prompt": "Build a new interactive Three.js 3D viewer of a suspension bridge from scratch",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "3d"
+      ],
+      "forbidden_skills": [
+        "render",
+        "bim"
+      ]
     }
   ]
 }

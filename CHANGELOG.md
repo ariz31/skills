@@ -4,6 +4,12 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.25.0
+
+- Add BIM v1.2.0 for multi-discipline HTML viewers with X-ray, structural rebar, MEPF and clash verification.
+- Add Render v1.1.0 for Chromium view capture and geometry-locked photorealistic rendering.
+- Register 52 active skills (49 portable and three ChatGPT-only). Preserve the 6,400 character Codex catalog cap.
+
 ## 1.24.1
 
 - Promote 3D to v2.5.1 with single-flight animation-frame scheduling, PBR-preserving drag performance safeguards, and a real pointer-drag profiling gate.

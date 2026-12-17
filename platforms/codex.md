@@ -11,3 +11,5 @@ See https://developers.openai.com/plugins/build/skills.
 Invoke `$infographic` (alias `$infographics` when supported); use the [adapter](../skills/visualization/animation/infographic/adapters/codex.md) for authorized offline HTML, media and full-beat rendered QA.
 
 Invoke `$workbook`; use the [adapter](../skills/education/instructional-materials/workbook/adapters/codex.md) for authorized two-stage PDF compilation, bookmarking and `verify_workbook_pdf.py` checks.
+
+Use `$render` with the [Codex adapter](../skills/visualization/3d-modeling/render/adapters/codex.md) for local Chromium capture. When image generation is unavailable, deliver verified captures and a geometry-locked prompt pack.
