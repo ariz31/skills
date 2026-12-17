@@ -1,0 +1,7 @@
+# skills/visualization/3d-modeling/render/agents/openai.yaml
+interface:
+  display_name: "Render"
+  short_description: "Capture 3D HTML views into geometry-locked photoreal renders"
+  default_prompt: "Use $render to capture 3D HTML views and generate photorealistic renders."
+policy:
+  allow_implicit_invocation: true
