@@ -66,3 +66,7 @@ Interview v1.0.0 adds a stdlib HTML renderer, explicit discovery routing, three 
 ## v1.11.0 Concise gate
 
 31 active skills; 13 core skills. Require strict registry and trigger validation with zero errors and warnings, writable and read-only acceptance suites including the two Concise regression methods, deterministic ZIP packaging across all five supported platforms, full/core archive inclusion and distribution checksum and artifact round-trip verification. Sticky state, one-turn expansion, exits and composition scenarios are behavioral specifications pending real-host verification. Merging does not authorize tagging, publishing or native installation.
+
+## v1.26.0 Drafts gate
+
+Require 52 active and 10 draft skills; Codex catalog 6,269 characters, zero validation errors or warnings. Run strict registry and trigger checks, all unit tests (writable and read-only), CAD/MCQ regression tests, and the four permit schema checks. Exercise explicit named draft packages with and without opt-in; bulk packs and release ZIPs must contain no draft entry, metadata or skill files. Validate promotion in a temporary checkout (including failure rollback); do not promote the real ten drafts. After a clean candidate commit, run the deterministic distribution build and verify all SHA256SUMS manifests. Require green exact-head CI before merge. A tag, production release, and native installation each require separate authorization.

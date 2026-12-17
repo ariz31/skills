@@ -15,7 +15,7 @@ MODES = set("execute clarify_first install sync update ordinary_assistance".spli
 
 
 CODEX_FIELDS = {"display_name","short_description","default_prompt","allow_implicit_invocation","openai_yaml"}
-REPO_PATH = re.compile(r"(?<![\w/.:-])(?:(?:docs|platforms|scripts|skills|evaluations|tests)/[A-Za-z0-9._/-]+\.(?:md|json|py|ya?ml)|ROUTER\.md|registry\.json)(?![\w/-])")
+REPO_PATH = re.compile(r"(?<![\w/.:-])(?:(?:docs|platforms|scripts|skills|drafts|evaluations|tests)/[A-Za-z0-9._/-]+\.(?:md|json|py|ya?ml)|ROUTER\.md|registry\.json)(?![\w/-])")
 GOVERNANCE = {"docs/INVARIANTS.md","docs/INSTALLATION.md","docs/SKILL_STANDARD.md","docs/TAXONOMY.md","docs/RELEASE.md","ROUTER.md","registry.json"}
 
 
@@ -143,10 +143,10 @@ def dependency_order(skills, targets, optional=False):
     return order
 
 
-def alias_map(skills):
+def alias_map(skills, include_drafts=False):
     aliases = {}
     for key, s in skills.items():
-        if s["status"] != "active":
+        if s["status"] != "active" and not (include_drafts and s["status"] == "draft"):
             continue
         for token in [key] + s["triggers"]:
             normalized = token.lower().lstrip("@/$")
@@ -180,6 +180,17 @@ def deterministic_route(prompt, skills, platform=None):
     command = re.match(r"^\s*(install|sync|update)\s+ariz31/skills(?:\s+(.*))?\s*$", prompt, re.I)
     if command:
         mode, tail = command.group(1).lower(), command.group(2)
+        if tail and "--include-drafts" in tail.lower().split():
+            match = re.fullmatch(r"--include-drafts\s+([@/$]?[a-z0-9-]+)", tail.strip(), re.I)
+            if mode != "install" or not match:
+                raise ValueError("draft opt-in requires install --include-drafts and one ID")
+            token = match[1].lower().lstrip("@/$")
+            if token not in skills or skills[token]["status"] != "draft" or is_chatgpt_only(skills[token]):
+                raise ValueError("expected one portable draft ID: " + token)
+            targets = enforce_host(dependency_order(skills, [token]))
+            if any(k != token and (skills[k]["status"] != "active" or is_chatgpt_only(skills[k])) for k in targets):
+                raise ValueError("draft install would require an unapproved dependency")
+            return mode, targets
         if tail:
             tokens = [x.lower().lstrip("@/$") for x in re.split(r"[\s,]+", tail.strip()) if x]
             for token in tokens:
@@ -256,7 +267,13 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
     if not isinstance(shared_contracts, dict):
         issue("V17", "invalid shared_contracts policy")
         shared_contracts = {}
-    for contract in shared_contracts:
+    draft_contracts = policies.get("draft_shared_contracts", {})
+    if not isinstance(draft_contracts, dict):
+        issue("V17", "invalid draft_shared_contracts policy")
+        draft_contracts = {}
+    for contract in shared_contracts.keys() | draft_contracts.keys():
+        if not isinstance(contract, str) or not contract.startswith("contracts/") or not contract.endswith(".schema.json"):
+            issue("V17", "invalid contract path", path=contract)
         check_path("V17", contract)
     cats = {}
     category_list = registry.get("categories")
@@ -321,6 +338,11 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
         if file:
             if file.name != "SKILL.md":
                 issue("V6","skill path must name SKILL.md",k,file)
+            if s.get("status") == "draft":
+                if file.relative_to(root).as_posix() != f"drafts/{category}/{k}/SKILL.md" or s.get("path") != f"drafts/{category}/{k}/SKILL.md":
+                    issue("V6", "noncanonical draft location", k, file)
+            elif s.get("status") == "active" and (not file.is_relative_to(root / "skills") or not str(s.get("path")).startswith("skills/")):
+                issue("V6", "active skill must reside under skills/", k, file)
             valid_dirs[k] = file.parent
             try:
                 body = file.read_text(encoding="utf-8")
@@ -356,7 +378,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
             if platform not in s["platforms"] or not isinstance(path,str) or not path.endswith("/adapters/"+platform+".md"):
                 issue("V13","adapter/platform mismatch",k,path)
         codex=s.get("codex")
-        if codex is not None or "codex" in s["platforms"]:
+        if codex is not None or ("codex" in s["platforms"] and s.get("status") != "draft"):
             if not isinstance(codex,dict):
                 issue("V15","codex metadata must be an object",k)
             else:
@@ -368,7 +390,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                         issue("V15","invalid codex."+field,k)
                 if type(codex.get("allow_implicit_invocation")) is not bool:
                     issue("V15","implicit invocation policy must be boolean",k)
-                if k in explicit_only and codex.get("allow_implicit_invocation") is not False:
+                if (k in explicit_only or s.get("status") == "draft") and codex.get("allow_implicit_invocation") is not False:
                     issue("V15","explicit-only policy required",k)
                 if file:
                     expected=file.parent/"agents/openai.yaml"
@@ -433,6 +455,11 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
         for contract, consumers in shared_contracts.items():
             if not string_list(consumers) or not consumers or set(consumers) - active:
                 issue("V17", "invalid shared contract consumers: " + contract)
+        for contract, consumers in draft_contracts.items():
+            if not string_list(consumers) or not consumers or len(consumers) != len(set(consumers)) or any(
+                dep not in skills or skills[dep].get("status") not in ("active", "draft") for dep in consumers
+            ):
+                issue("V17", "invalid draft contract consumers: " + contract)
         contextual_policy = policies.get("contextual_composition", {})
         if not isinstance(contextual_policy, dict):
             issue("V17", "invalid contextual composition policy")
@@ -448,6 +475,9 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
         for dep in s["required_dependencies"]:
             if s.get("status") == "active" and dep in skills and skills[dep].get("status") != "active":
                 issue("V10","required dependency not active: "+dep,k)
+        for dep in s["optional_dependencies"]:
+            if s.get("status") == "active" and dep in skills and skills[dep].get("status") == "draft":
+                issue("V10", "active skill references optional draft: " + dep, k)
     try:
         dependency_order(skills,skills)
     except ValueError as exc:
@@ -485,7 +515,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 bare_prose=re.sub(r"https?://[^\s<>\x60]+","",scrubbed)
                 for match in REPO_PATH.finditer(bare_prose):
                     ref=match.group(0)
-                    if (root/ref).exists() or ref in GOVERNANCE or ref.startswith(("platforms/","skills/")):
+                    if (root/ref).exists() or ref in GOVERNANCE or ref.startswith(("platforms/","skills/","drafts/")):
                         issue("V12","repo-root path reference "+ref,k,md)
             for target in targets:
                 target = unquote(target.split("#",1)[0].split("?",1)[0])
@@ -493,18 +523,20 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 if target.startswith("../") or target.startswith("/") or "\\" in target:
                     issue("V12","unsafe relative link "+target,k,md)
                     continue
-                if target in GOVERNANCE or target.startswith(("platforms/","skills/")) or (REPO_PATH.fullmatch(target) and (root/target).exists()):
+                if target in GOVERNANCE or target.startswith(("platforms/","skills/","drafts/")) or (REPO_PATH.fullmatch(target) and (root/target).exists()):
                     issue("V12","repo-root link "+target,k,md)
                     continue
                 resolved = (md.parent/target).resolve()
                 if not resolved.is_relative_to(d) or not resolved.is_file():
                     issue("V12","broken or escaped relative link "+target,k,md)
     try:
-        alias_map(skills)
+        alias_map(skills, include_drafts=True)
     except (ValueError,KeyError,TypeError) as exc:
         issue("V14",str(exc))
     # Also reject Markdown outside registered skill roots, rather than silently skipping it.
-    for md in (root / "skills").rglob("*.md"):
+    for md in (*((root / "skills").rglob("*.md")), *((root / "drafts").rglob("*.md"))):
+        if md == root / "drafts/README.md" and not md.is_symlink():
+            continue
         if not any(md.resolve().is_relative_to(d) for d in valid_dirs.values()):
             issue("V12", "Markdown outside registered skill package", path=md)
     registered_scripts = set()
@@ -515,7 +547,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
             except (ValueError, OSError):
                 pass  # The registered-path validation has already reported this defect.
     for suffix in ("*.py", "*.mjs"):
-        for script in (root / "skills").rglob(suffix):
+        for script in (*((root / "skills").rglob(suffix)), *((root / "drafts").rglob(suffix))):
             if script.resolve() not in registered_scripts:
                 issue("V12", "Unregistered skill script", path=script)
     # Enforce active-catalog, host matrix, composition and local-link parity.
@@ -610,7 +642,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
     if catalog>max_catalog_chars: issue("V16","Codex catalog exceeds budget")
     elif catalog>int(max_catalog_chars*0.8): issue("V16","Codex catalog exceeds 80% of budget",warn=True)
     return {"codex_catalog_chars":catalog,"status":"fail" if errors else "pass","registry_version":registry.get("version"),
-            "skills_checked":len(entries),"active_skills":sum(s.get("status")=="active" for s in skills.values()),
+            "skills_checked":len(entries),"draft_skills":sum(s.get("status")=="draft" for s in skills.values()),"active_skills":sum(s.get("status")=="active" for s in skills.values()),
             "word_counts":counts,"errors":errors,"warnings":warnings,
             "triggers_routed":triggers_routed,"triggers_schema_only":triggers_schema_only}
 
@@ -640,7 +672,7 @@ def main():
     if args.strict and result["warnings"]: result["status"]="fail"
     if args.format=="json": print(json.dumps(result,indent=2))
     else:
-        print(f'{result["status"].upper()}: {result["active_skills"]} active skills; {len(result["errors"])} errors, {len(result["warnings"])} warnings')
+        print(f'{result["status"].upper()}: {result["active_skills"]} active skills; {result["draft_skills"]} drafts; {len(result["errors"])} errors, {len(result["warnings"])} warnings')
         print(f'Triggers: {result["triggers_routed"]} deterministically routed; {result["triggers_schema_only"]} schema-only')
         for severity in ("errors","warnings"):
             for item in result[severity]: print(severity[:-1].upper(),item)

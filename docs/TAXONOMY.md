@@ -31,3 +31,8 @@ Add new subcategories to registry.json as needed. Prefer separate skills when th
 
 
 10 categories, 43 subcategories: 25 active and 18 planned/reserved.
+
+The civil-engineering category also contains two draft incubator subcategories:
+`mepf` (electrical, plumbing, mechanical, electronics) and `permitting`
+(code-check, permit-pack). Draft subcategories do not increase the active
+catalog or release pack counts.

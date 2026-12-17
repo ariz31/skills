@@ -53,6 +53,8 @@ jobs:
           from jsonschema import Draft202012Validator
           schema = json.loads(Path("contracts/structural_model.v1.schema.json").read_text())
           Draft202012Validator.check_schema(schema)
+          for filename in ("site_lot", "geotech", "mepf_loads", "permit_manifest"):
+              Draft202012Validator.check_schema(json.loads(Path(f"contracts/{filename}.v1.schema.json").read_text()))
           for name in ("structural_model.v1.json", "rc-model.json"):
               Draft202012Validator(schema).validate(json.loads((Path(os.environ["RUNNER_TEMP"])/name).read_text()))
           PY
@@ -85,6 +87,13 @@ jobs:
           (cd "$readonly_root/repo" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v)
           (cd "$readonly_root/repo" && PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -p no:cacheprovider -q tests/test_cad_audit.py tests/test_mcq_audit.py)
 
+      - name: Verify explicit draft opt-in and bulk exclusion
+        run: |
+          python3 scripts/package_skill.py --skill geotech --include-drafts --platform portable --dry-run
+          if python3 scripts/package_skill.py --skill geotech --platform portable --dry-run; then exit 1; fi
+          if python3 scripts/package_skill.py --all --include-drafts --dry-run; then exit 1; fi
+          if python3 scripts/package_skill.py --pack ce --include-drafts --dry-run; then exit 1; fi
+
       - name: Smoke-test deterministic skill packaging (dir & zip)
         run: |
           for platform in gemini-task chatgpt-work antigravity codex portable; do
@@ -115,6 +124,19 @@ jobs:
           from validate_registry import is_chatgpt_only
           root=pathlib.Path(os.environ["RUNNER_TEMP"])/"verified-bundle"
           active={s["id"] for s in json.loads(pathlib.Path("registry.json").read_text())["skills"] if s["status"]=="active" and not is_chatgpt_only(s)}
+          drafts={s["id"] for s in json.loads(pathlib.Path("registry.json").read_text())["skills"] if s["status"]=="draft"}
+          assert len(drafts)==10
+          for archive in (root/"assets").rglob("*.zip"):
+              with zipfile.ZipFile(archive) as z:
+                  names=set(z.namelist())
+                  assert not any(n.startswith("drafts/") for n in names)
+                  assert not any(n.startswith("skills/"+d+"/") for n in names for d in drafts)
+                  for n in names:
+                      if n.endswith("/PACKAGE_MANIFEST.json"):
+                          manifest=json.loads(z.read(n))
+                          assert not manifest.get("is_draft") and manifest.get("status")!="draft"
+          assert not (root/"dist"/"drafts").exists()
+          assert not any((root/"dist"/"skills"/d).exists() for d in drafts)
           for archive in (root/"assets").glob("*.zip"):
               with zipfile.ZipFile(archive) as z:
                   names=set(z.namelist())

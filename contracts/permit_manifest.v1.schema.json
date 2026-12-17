@@ -1,0 +1,483 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "units": {
+      "const": "SI"
+    },
+    "project_meta": {
+      "$ref": "#/$defs/project"
+    },
+    "verification_status": {
+      "enum": [
+        "verified",
+        "failed",
+        "incomplete"
+      ]
+    },
+    "occupancy": {
+      "type": "object",
+      "properties": {
+        "pd1096_group": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "storeys": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tgfa_m2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "soil_boring_required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "pd1096_group",
+        "storeys",
+        "tgfa_m2",
+        "soil_boring_required"
+      ],
+      "additionalProperties": false
+    },
+    "contract_refs": {
+      "type": "object",
+      "properties": {
+        "site_lot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geotech": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "structural_model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mepf_loads": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "site_lot",
+        "geotech",
+        "structural_model",
+        "mepf_loads"
+      ],
+      "additionalProperties": false
+    },
+    "ancillary_permits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "permit_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "failed",
+              "incomplete"
+            ]
+          }
+        },
+        "required": [
+          "permit_type",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "signatory_matrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "enum": [
+              "RLA",
+              "CE",
+              "GE",
+              "PEE",
+              "PME",
+              "PECE",
+              "RMP",
+              "SE",
+              "DOLE_SO"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "reviewed",
+              "signed",
+              "not_applicable"
+            ]
+          }
+        },
+        "required": [
+          "role",
+          "scope",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "sheet_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sheet_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "discipline": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+          }
+        },
+        "required": [
+          "sheet_id",
+          "discipline",
+          "revision",
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "compliance_gates": {
+      "type": "object",
+      "properties": {
+        "building": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "failed",
+                "incomplete"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "fire": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "failed",
+                "incomplete"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "accessibility": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "failed",
+                "incomplete"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "structural": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "failed",
+                "incomplete"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "mepf": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "failed",
+                "incomplete"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "safety": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "failed",
+                "incomplete"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "building",
+        "fire",
+        "accessibility",
+        "structural",
+        "mepf",
+        "safety"
+      ],
+      "additionalProperties": false
+    },
+    "cost_estimate_ref": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/artifact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "units",
+    "project_meta",
+    "verification_status",
+    "occupancy",
+    "contract_refs",
+    "ancillary_permits",
+    "signatory_matrix",
+    "sheet_index",
+    "compliance_gates",
+    "cost_estimate_ref"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Permit manifest v1",
+  "$defs": {
+    "project": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable revision; issue a new revision when inputs or outputs change."
+        },
+        "units": {
+          "const": "SI"
+        },
+        "code_standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "project_id",
+        "revision",
+        "units",
+        "code_standard",
+        "assumptions"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "failed",
+            "incomplete"
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "revision",
+        "sha256",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

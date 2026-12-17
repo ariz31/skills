@@ -1,0 +1,321 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "units": {
+      "const": "SI"
+    },
+    "project_meta": {
+      "$ref": "#/$defs/project"
+    },
+    "verification_status": {
+      "enum": [
+        "verified",
+        "failed",
+        "incomplete"
+      ]
+    },
+    "site_lot_ref": {
+      "$ref": "#/$defs/artifact"
+    },
+    "boreholes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "easting_m": {
+            "type": "number"
+          },
+          "northing_m": {
+            "type": "number"
+          },
+          "depth_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "gwt_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "strata": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "top_m": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "bottom_m": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "uscs": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "spt_n60": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence": {
+                  "$ref": "#/$defs/evidence"
+                }
+              },
+              "required": [
+                "top_m",
+                "bottom_m",
+                "uscs",
+                "spt_n60",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "easting_m",
+          "northing_m",
+          "depth_m",
+          "gwt_m",
+          "strata"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "soil_profile": {
+      "anyOf": [
+        {
+          "enum": [
+            "S_A",
+            "S_B",
+            "S_C",
+            "S_D",
+            "S_E",
+            "S_F"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "seismic_zone": {
+      "anyOf": [
+        {
+          "enum": [
+            2,
+            4
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "allowable_bearing_kPa": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "subgrade_modulus_kN_m3": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "liquefaction_flag": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "earth_pressure": {
+      "type": "object",
+      "properties": {
+        "Ka": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "K0": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "Kp": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "Ka",
+        "K0",
+        "Kp"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "units",
+    "project_meta",
+    "verification_status",
+    "site_lot_ref",
+    "boreholes",
+    "soil_profile",
+    "seismic_zone",
+    "allowable_bearing_kPa",
+    "subgrade_modulus_kN_m3",
+    "liquefaction_flag",
+    "earth_pressure"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Geotechnical handoff v1",
+  "$defs": {
+    "project": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable revision; issue a new revision when inputs or outputs change."
+        },
+        "units": {
+          "const": "SI"
+        },
+        "code_standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "project_id",
+        "revision",
+        "units",
+        "code_standard",
+        "assumptions"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "failed",
+            "incomplete"
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "revision",
+        "sha256",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

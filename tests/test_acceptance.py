@@ -38,11 +38,12 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.25.0")
+        self.assertEqual(self.registry["version"], "1.26.0")
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## " + self.registry["version"] + "\n", changelog)
         active = [s for s in self.registry["skills"] if s["status"] == "active"]
         self.assertEqual(len(active), 52)
+        self.assertEqual(len([s for s in self.registry["skills"] if s["status"] == "draft"]), 10)
         self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 49)
         self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
                          {"chatgpt-diff", "chatgpt-implement", "chatgpt-persist"})
@@ -367,6 +368,7 @@ class AcceptanceTests(unittest.TestCase):
                     continue  # Live-only scripts are tested directly, never distributed.
                 out=Path(td)/skill["id"]
                 args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--skill",skill["id"],"--output-dir",str(out)]
+                if skill["status"] == "draft": args.append("--include-drafts")
                 subprocess.run(args,check=True,capture_output=True)
                 subprocess.run(args+["--format","zip"],check=True,capture_output=True)
                 with zipfile.ZipFile(next(out.glob("*.zip"))) as z:

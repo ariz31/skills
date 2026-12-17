@@ -30,7 +30,10 @@ def checksum(root, files):
 def build(root, platform, version, revision, pack=None, *, registry):
     skills = {s["id"]: s for s in registry["skills"]}
     selected = registry["packs"][pack]["skills"] if pack else [k for k,s in skills.items() if s["status"]=="active" and not is_chatgpt_only(s)]
-    stage_skills(ROOT, registry, dependency_order(skills, selected), platform=platform,
+    targets = dependency_order(skills, selected)
+    if any(skills[k]["status"] != "active" or is_chatgpt_only(skills[k]) for k in targets):
+        raise ValueError("distribution cannot include inactive or live-only skills")
+    stage_skills(ROOT, registry, targets, platform=platform,
                  output_dir=root, layout="plugin", bundle_invariants=True, revision=revision)
     plugin_id = "ariz31-skills" + ("-" + pack if pack else "")
     description="Portable engineering, visualization, QA and orchestration skills."

@@ -4,6 +4,12 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.26.0
+
+- Add an isolated draft-skill lifecycle: explicit single-skill opt-in, validation, local atomic promotion and active-only release packs.
+- Incubate ten Philippine building-permit preparation skills and four versioned SI handoff schemas; no drafts are active or included in release packages.
+- Keep 52 active skills and the existing Codex catalog budget. No tag, publication, native sync or legal certification is implied.
+
 ## 1.25.0
 
 - Add BIM v1.2.0 for multi-discipline HTML viewers with X-ray, structural rebar, MEPF and clash verification.

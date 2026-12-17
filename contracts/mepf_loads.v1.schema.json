@@ -1,0 +1,622 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "units": {
+      "const": "SI"
+    },
+    "project_meta": {
+      "$ref": "#/$defs/project"
+    },
+    "verification_status": {
+      "enum": [
+        "verified",
+        "failed",
+        "incomplete"
+      ]
+    },
+    "electrical": {
+      "type": "object",
+      "properties": {
+        "in_scope": {
+          "type": "boolean"
+        },
+        "service_kVA": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "demand_kW": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feeder_A": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "emergency_kVA": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "in_scope",
+        "service_kVA",
+        "demand_kW",
+        "feeder_A",
+        "emergency_kVA"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "in_scope": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "service_kVA": {
+                "type": "null"
+              },
+              "demand_kW": {
+                "type": "null"
+              },
+              "feeder_A": {
+                "type": "null"
+              },
+              "emergency_kVA": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "plumbing": {
+      "type": "object",
+      "properties": {
+        "in_scope": {
+          "type": "boolean"
+        },
+        "water_wsfu": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drainage_dfu": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "water_demand_Lps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cistern_m3": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "septic_m3": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "storm_Lps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "in_scope",
+        "water_wsfu",
+        "drainage_dfu",
+        "water_demand_Lps",
+        "cistern_m3",
+        "septic_m3",
+        "storm_Lps"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "in_scope": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "water_wsfu": {
+                "type": "null"
+              },
+              "drainage_dfu": {
+                "type": "null"
+              },
+              "water_demand_Lps": {
+                "type": "null"
+              },
+              "cistern_m3": {
+                "type": "null"
+              },
+              "septic_m3": {
+                "type": "null"
+              },
+              "storm_Lps": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mechanical": {
+      "type": "object",
+      "properties": {
+        "in_scope": {
+          "type": "boolean"
+        },
+        "hvac_kW": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outdoor_air_Lps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "air_changes_per_h": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fire_pump_kW": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sprinkler_Lps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "in_scope",
+        "hvac_kW",
+        "outdoor_air_Lps",
+        "air_changes_per_h",
+        "fire_pump_kW",
+        "sprinkler_Lps"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "in_scope": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "hvac_kW": {
+                "type": "null"
+              },
+              "outdoor_air_Lps": {
+                "type": "null"
+              },
+              "air_changes_per_h": {
+                "type": "null"
+              },
+              "fire_pump_kW": {
+                "type": "null"
+              },
+              "sprinkler_Lps": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "electronics": {
+      "type": "object",
+      "properties": {
+        "in_scope": {
+          "type": "boolean"
+        },
+        "fdas_battery_Ah": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "standby_A": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alarm_A": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "in_scope",
+        "fdas_battery_Ah",
+        "standby_A",
+        "alarm_A"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "in_scope": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "fdas_battery_Ah": {
+                "type": "null"
+              },
+              "standby_A": {
+                "type": "null"
+              },
+              "alarm_A": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "structural_load_transfers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "load_kN": {
+            "type": "number",
+            "minimum": 0
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_member_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_node_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "load_kN",
+          "source"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "target_member_id"
+            ]
+          },
+          {
+            "required": [
+              "target_node_id"
+            ]
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "penetrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "host_structural_member_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "height_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "approval_status": {
+            "enum": [
+              "pending",
+              "approved",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "host_structural_member_id",
+          "width_mm",
+          "height_mm",
+          "approval_status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "quantity_takeoff": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "item_id",
+          "quantity",
+          "unit",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "units",
+    "project_meta",
+    "verification_status",
+    "electrical",
+    "plumbing",
+    "mechanical",
+    "electronics",
+    "structural_load_transfers",
+    "penetrations",
+    "quantity_takeoff"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MEPF loads v1",
+  "$defs": {
+    "project": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable revision; issue a new revision when inputs or outputs change."
+        },
+        "units": {
+          "const": "SI"
+        },
+        "code_standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "project_id",
+        "revision",
+        "units",
+        "code_standard",
+        "assumptions"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "failed",
+            "incomplete"
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "revision",
+        "sha256",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
