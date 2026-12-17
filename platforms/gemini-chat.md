@@ -9,3 +9,5 @@ Use direct reasoning, accessible files, verified retrieval and code execution on
 Use [Infographic](../skills/visualization/animation/infographic/SKILL.md) via `@infographic` or `/infographics`; only certify actual available speech, media, runtime and independent checks.
 
 Use [Workbook](../skills/education/instructional-materials/workbook/SKILL.md) via `@workbook` or `/workbook`; disclose `STATIC-CHECKED (VISUAL UNVERIFIED)` or incomplete HTML if headless PDF/PNG verification is unavailable.
+
+Use [Render](../skills/visualization/3d-modeling/render/SKILL.md) via `@render` or `/render`. If Chromium capture is unavailable, use user-supplied viewport images before image generation; do not invent geometry.

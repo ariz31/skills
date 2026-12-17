@@ -1,6 +1,6 @@
 ---
 name: good-morning
-description: Concisely analyze authorized conversation timestamps to recommend a five-hour daily work-window anchor and recalibration; never change schedules without approval. Use @good-morning or /good-morning.
+description: Analyze authorized conversation timestamps to recommend a 5-hour daily work-window anchor; never change schedules without approval.
 ---
 
 # Good Morning

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.24.1",
+  "version": "1.25.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1137,7 +1137,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/ultra/SKILL.md",
-      "description": "Coordinate rigorous multi-skill delivery via Max: 5-8 adaptive workers, 2 independent auditor slots, separated caps and bounded cold-start verification. Use @ultra, /ultra or explicit two-phase verification.",
+      "description": "Coordinate rigorous multi-skill delivery via Max with 5-8 adaptive workers, 2 auditor slots and cold-start verification.",
       "triggers": [
         "@ultra",
         "/ultra",
@@ -1207,7 +1207,9 @@
         "how-it-works",
         "infographic",
         "workbook",
-        "architecture-interior"
+        "architecture-interior",
+        "bim",
+        "render"
       ],
       "capabilities": {
         "preferred": [
@@ -1564,7 +1566,7 @@
       "category": "quality-assurance",
       "subcategory": "code-audit",
       "path": "skills/quality-assurance/code-audit/pr-audit/SKILL.md",
-      "description": "Audit the last five merged PRs or recent merged changes directly on the codebase without browser use, score a 10-point rubric and produce a fix plan below 9/10. Use @pr-audit or /pr-audit.",
+      "description": "Audit recent merged PRs directly on the codebase with a 10-point rubric scorecard, issue table and fix plan below 9/10.",
       "triggers": [
         "@pr-audit",
         "/pr-audit",
@@ -1926,7 +1928,7 @@
       "category": "orchestration",
       "subcategory": "scheduling",
       "path": "skills/orchestration/good-morning/SKILL.md",
-      "description": "Concisely analyze authorized conversation timestamps to recommend a five-hour daily work-window anchor and recalibration; never change schedules without approval. Use @good-morning or /good-morning.",
+      "description": "Analyze authorized conversation timestamps to recommend a 5-hour daily work-window anchor; never change schedules without approval.",
       "triggers": [
         "@good-morning",
         "/good-morning",
@@ -2383,7 +2385,9 @@
         "how-it-works",
         "infographic",
         "workbook",
-        "architecture-interior"
+        "architecture-interior",
+        "bim",
+        "render"
       ],
       "capabilities": {
         "preferred": [
@@ -2624,7 +2628,9 @@
         "how-it-works",
         "infographic",
         "workbook",
-        "architecture-interior"
+        "architecture-interior",
+        "bim",
+        "render"
       ],
       "capabilities": {
         "preferred": [
@@ -3873,6 +3879,168 @@
         "allow_implicit_invocation": true,
         "openai_yaml": "skills/visualization/3d-modeling/architecture-interior/agents/openai.yaml"
       }
+    },
+    {
+      "id": "bim",
+      "name": "BIM",
+      "version": "1.2.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "3d-modeling",
+      "path": "skills/visualization/3d-modeling/bim/SKILL.md",
+      "description": "Multi-discipline 3D BIM X-ray HTML5 viewer with rebar & MEPF.",
+      "triggers": [
+        "@bim",
+        "/bim",
+        "$bim",
+        "bim",
+        "3d bim viewer",
+        "bim x-ray model",
+        "multi-discipline bim html5",
+        "structural rebar mepf viewer",
+        "building information model 3d"
+      ],
+      "tags": [
+        "bim",
+        "threejs",
+        "webgl",
+        "rebar",
+        "mepf",
+        "x-ray",
+        "structural",
+        "architecture",
+        "civil-engineering",
+        "clash-detection",
+        "html",
+        "audit"
+      ],
+      "outputs": [
+        "html",
+        "source-code"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "structural",
+        "estimate",
+        "cad",
+        "delegate",
+        "max",
+        "render"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "javascript-execution",
+          "browser-rendering",
+          "source-retrieval"
+        ],
+        "fallback": "Complete HTML source and stdlib static audit where possible; disclose unavailable Node/browser runtime or clash-verification evidence and do not certify unverified gates."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/visualization/3d-modeling/bim/references/bim-architecture-contract.md",
+        "skills/visualization/3d-modeling/bim/references/audit-protocol.md"
+      ],
+      "scripts": [
+        "skills/visualization/3d-modeling/bim/scripts/bim_static_audit.py"
+      ],
+      "adapters": {
+        "gemini-task": "skills/visualization/3d-modeling/bim/adapters/gemini-task.md",
+        "antigravity": "skills/visualization/3d-modeling/bim/adapters/antigravity.md",
+        "codex": "skills/visualization/3d-modeling/bim/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "BIM",
+        "short_description": "Multi-discipline 3D BIM X-ray HTML5 viewer with rebar & MEPF",
+        "default_prompt": "Use $bim to build a multi-discipline 3D BIM X-ray HTML5 viewer.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/3d-modeling/bim/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "render",
+      "name": "Render",
+      "version": "1.1.0",
+      "status": "active",
+      "category": "visualization",
+      "subcategory": "3d-modeling",
+      "path": "skills/visualization/3d-modeling/render/SKILL.md",
+      "description": "Capture 3D HTML views into geometry-locked photoreal renders.",
+      "triggers": [
+        "@render",
+        "/render",
+        "$render",
+        "render",
+        "photorealistic architectural render",
+        "render 3d html viewer",
+        "html to photorealistic render",
+        "geometry-locked architectural render"
+      ],
+      "tags": [
+        "render",
+        "photorealistic",
+        "architecture",
+        "threejs",
+        "cdp",
+        "visualization",
+        "image-generation",
+        "audit"
+      ],
+      "outputs": [
+        "image",
+        "html"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "bim",
+        "3d",
+        "architecture-walkthrough",
+        "architecture-interior"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "browser-rendering",
+          "image-generation"
+        ],
+        "fallback": "Run headless CDP view capture and output geometry-locked prompt specs when native image generation is unavailable; disclose missing Chromium/WebGL or image-gen tools without fabricating renders."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/visualization/3d-modeling/render/references/render-protocol.md",
+        "skills/visualization/3d-modeling/render/references/audit-protocol.md"
+      ],
+      "scripts": [
+        "skills/visualization/3d-modeling/render/scripts/capture_html_views.py"
+      ],
+      "adapters": {
+        "gemini-task": "skills/visualization/3d-modeling/render/adapters/gemini-task.md",
+        "antigravity": "skills/visualization/3d-modeling/render/adapters/antigravity.md",
+        "codex": "skills/visualization/3d-modeling/render/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Render",
+        "short_description": "Capture 3D HTML views into geometry-locked photoreal renders",
+        "default_prompt": "Use $render to capture 3D HTML views and generate photorealistic renders.",
+        "allow_implicit_invocation": true,
+        "openai_yaml": "skills/visualization/3d-modeling/render/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -3915,7 +4083,9 @@
         "architecture-walkthrough",
         "audio",
         "2d",
-        "architecture-interior"
+        "architecture-interior",
+        "bim",
+        "render"
       ]
     },
     "dev": {
@@ -3969,7 +4139,8 @@
         "how-it-works",
         "infographic",
         "workbook",
-        "architecture-interior"
+        "architecture-interior",
+        "bim"
       ]
     }
   },
@@ -4112,7 +4283,9 @@
         "how-it-works",
         "infographic",
         "workbook",
-        "architecture-interior"
+        "architecture-interior",
+        "bim",
+        "render"
       ],
       "interview": [
         "delegate",
@@ -4194,7 +4367,9 @@
         "how-it-works",
         "infographic",
         "workbook",
-        "architecture-interior"
+        "architecture-interior",
+        "bim",
+        "render"
       ],
       "fast": [
         "delegate",
@@ -4242,7 +4417,9 @@
         "how-it-works",
         "infographic",
         "workbook",
-        "architecture-interior"
+        "architecture-interior",
+        "bim",
+        "render"
       ],
       "android": [
         "ask",
@@ -4357,6 +4534,22 @@
         "max",
         "animate",
         "audio"
+      ],
+      "bim": [
+        "ask",
+        "structural",
+        "estimate",
+        "cad",
+        "delegate",
+        "max",
+        "render"
+      ],
+      "render": [
+        "ask",
+        "bim",
+        "3d",
+        "architecture-walkthrough",
+        "architecture-interior"
       ]
     },
     "pack_exempt": []

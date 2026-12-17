@@ -1,6 +1,6 @@
 ---
 name: pr-audit
-description: "Audit the last five merged PRs or recent merged changes directly on the codebase without browser use, score a 10-point rubric and produce a fix plan below 9/10. Use @pr-audit or /pr-audit."
+description: "Audit recent merged PRs directly on the codebase with a 10-point rubric scorecard, issue table and fix plan below 9/10."
 ---
 
 # PR Audit

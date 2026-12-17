@@ -1,0 +1,6 @@
+interface:
+  display_name: "BIM"
+  short_description: "Multi-discipline 3D BIM X-ray HTML5 viewer with rebar & MEPF"
+  default_prompt: "Use $bim to build a multi-discipline 3D BIM X-ray HTML5 viewer."
+policy:
+  allow_implicit_invocation: true
