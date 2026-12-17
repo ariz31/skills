@@ -1,6 +1,6 @@
 ---
 name: ultra
-description: Coordinate rigorous multi-skill delivery via Max: 5-8 adaptive workers, 2 independent auditor slots, separated caps and bounded cold-start verification. Use @ultra, /ultra or explicit two-phase verification.
+description: Coordinate rigorous multi-skill delivery via Max with 5-8 adaptive workers, 2 auditor slots and cold-start verification.
 ---
 
 # Ultra
