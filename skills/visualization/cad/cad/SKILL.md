@@ -1,6 +1,6 @@
 ---
 name: cad
-description: Create AutoCAD/DXF/DWG 2D plans, details, and 3D CAD or AutoLISP scripts with deterministic Python audit and a 95/100 gate. Use @cad, /cad, or CAD drafting requests.
+description: AutoCAD/DXF/DWG drawings, AutoLISP and Python audit. Use @cad.
 ---
 # CAD
 

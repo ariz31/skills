@@ -1060,7 +1060,7 @@
       "category": "civil-engineering",
       "subcategory": "structural",
       "path": "skills/civil-engineering/structural/structural/SKILL.md",
-      "description": "Deterministic structural analysis, code checks, design diagrams and model interchange.",
+      "description": "Structural analysis, code checks, design diagrams and model interchange.",
       "triggers": [
         "@structural",
         "/structural",
@@ -2061,7 +2061,7 @@
       "category": "visualization",
       "subcategory": "cad",
       "path": "skills/visualization/cad/cad/SKILL.md",
-      "description": "Create AutoCAD/DXF/DWG 2D plans, details, and 3D CAD or AutoLISP scripts with deterministic Python audit and a 95/100 gate. Use @cad, /cad, or CAD drafting requests.",
+      "description": "AutoCAD/DXF/DWG drawings, AutoLISP and Python audit. Use @cad.",
       "triggers": [
         "@cad",
         "/cad",

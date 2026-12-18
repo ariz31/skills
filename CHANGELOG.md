@@ -6,6 +6,7 @@
 
 ## 1.29.0
 
+- Compact CAD and Structural catalog descriptions to retain draft-promotion headroom.
 - Add Minima v1.0.0 as a portable direct-execution mode, with one bounded recovery, no optional audits or subagents, explicit composition conflicts and preserved required verification.
 - Reconcile already promoted BIM v1.2.0 and Render v1.1.0 with optional domain handoffs; harden 3D v2.6.1, Architecture Walkthrough v1.2.1 and Architecture Interior v1.1.1 for import maps, source-preserving revisions, orientation and host-wall cutaways.
 

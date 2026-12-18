@@ -1,6 +1,6 @@
 ---
 name: structural
-description: Deterministic structural analysis, code checks, design diagrams and model interchange.
+description: Structural analysis, code checks, design diagrams and model interchange.
 ---
 
 # Structural
