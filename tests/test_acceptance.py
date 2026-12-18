@@ -38,7 +38,7 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.31.2")
+        self.assertEqual(self.registry["version"], "1.32.0")
         for key, version in {"3d": "2.7.1", "bim": "1.3.1", "architecture-walkthrough": "1.3.2",
                              "architecture-interior": "1.2.2", "2d": "1.0.1", "sim": "1.0.3",
                              "process": "1.0.2"}.items():
@@ -46,9 +46,9 @@ class AcceptanceTests(unittest.TestCase):
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## " + self.registry["version"] + "\n", changelog)
         active = [s for s in self.registry["skills"] if s["status"] == "active"]
-        self.assertEqual(len(active), 53)
+        self.assertEqual(len(active), 54)
         self.assertEqual(len([s for s in self.registry["skills"] if s["status"] == "draft"]), 10)
-        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 50)
+        self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 51)
         self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
                          {"chatgpt-diff", "chatgpt-implement", "chatgpt-persist"})
 
@@ -390,7 +390,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_pack_packaging_and_dependencies(self):
         args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
         report=subprocess.run(args,check=True,capture_output=True,text=True)
-        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast","minima","concise","super-ultra-mega-max","persist","improve","intent","promote","create-skill"})
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","update-all","fast","minima","concise","super-ultra-mega-max","persist","improve","intent","promote","create-skill"})
         bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
         self.assertNotEqual(bad.returncode,0)
         self.assertIn("excluded required dependencies",bad.stderr)
@@ -508,7 +508,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(deterministic_route("@ultra", self.skills), ("execute", ["delegate", "max", "compact", "ultra"]))
         self.assertEqual(deterministic_route("What is the maximum ultra-wide resolution?", self.skills), ("execute", []))
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 50)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 51)
         entry = self.skills["ultra-max"]
         self.assertEqual(set(entry["optional_dependencies"]) | set(entry["required_dependencies"]), active - {"ultra-max"} - {k for k in active if is_chatgpt_only(self.skills[k])})
         self.assertIn("ultra-max", self.registry["policies"]["explicit_only"])
@@ -608,7 +608,7 @@ class AcceptanceTests(unittest.TestCase):
 
         # 2. Registry, pack, policy, and V18 coordinator parity assertions.
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
-        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 50)
+        self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 51)
         entry = self.skills["fast"]
         self.assertEqual(entry["version"], "1.1.0")
         self.assertEqual(entry["category"], "orchestration")
@@ -758,8 +758,8 @@ class AcceptanceTests(unittest.TestCase):
         for text in ("What is a concise definition of Young's modulus?", "Write a concise email", "abc@concise.example", "@concise-extra"):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
-        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 50)
-        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 20)
+        self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 51)
+        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 21)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
         self.assertFalse(entry["codex"]["allow_implicit_invocation"])

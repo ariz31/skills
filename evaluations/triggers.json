@@ -4241,6 +4241,87 @@
         "fast",
         "delegate"
       ]
+    },
+    {
+      "id": "TRG-365",
+      "category": "explicit_command",
+      "prompt": "@update-all",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "update-all"
+      ],
+      "forbidden_skills": [
+        "update"
+      ]
+    },
+    {
+      "id": "TRG-366",
+      "category": "explicit_command",
+      "prompt": "/update-all --dry-run",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "update-all"
+      ],
+      "forbidden_skills": [
+        "update"
+      ]
+    },
+    {
+      "id": "TRG-367",
+      "category": "explicit_command",
+      "prompt": "$update-all",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "update-all"
+      ],
+      "forbidden_skills": [
+        "update"
+      ]
+    },
+    {
+      "id": "TRG-368",
+      "category": "semantic_positive",
+      "prompt": "Install and update all active portable skills from ariz31/skills",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "update-all"
+      ],
+      "forbidden_skills": [
+        "update"
+      ]
+    },
+    {
+      "id": "TRG-369",
+      "category": "negative_non_trigger",
+      "prompt": "What does @update-all do?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "update-all"
+      ]
+    },
+    {
+      "id": "TRG-370",
+      "category": "negative_non_trigger",
+      "prompt": "Update all application dependencies",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "update-all",
+        "update"
+      ]
+    },
+    {
+      "id": "TRG-371",
+      "category": "explicit_command",
+      "prompt": "@update full alignment",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "update"
+      ],
+      "forbidden_skills": [
+        "update-all"
+      ]
     }
   ]
 }
