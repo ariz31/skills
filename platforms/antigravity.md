@@ -13,3 +13,5 @@ Invoke `/infographic` or `/infographics`; use the [adapter](../skills/visualizat
 Invoke `/workbook`; use the [adapter](../skills/education/instructional-materials/workbook/adapters/antigravity.md) for authorized two-stage PDF builds, `verify_workbook_pdf.py`, and PNG layout checks.
 
 Use `/render` with the [Antigravity adapter](../skills/visualization/3d-modeling/render/adapters/antigravity.md) for local Chromium capture; disclose unavailable native image generation.
+
+Use /minima with the [adapter](../skills/orchestration/minima/adapters/antigravity.md) for minimal direct execution; preserve required verification.

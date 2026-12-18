@@ -1,0 +1,6 @@
+interface:
+  display_name: "Minima"
+  short_description: "Minimal-tool-call, minimal-token direct execution mode"
+  default_prompt: "Use $minima for direct execution with minimal tool calls and no optional audits."
+policy:
+  allow_implicit_invocation: false

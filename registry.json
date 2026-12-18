@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.28.0",
+  "version": "1.29.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -191,7 +191,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.6.0",
+      "version": "2.6.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -256,7 +256,9 @@
         "delegate",
         "sim",
         "structural",
-        "audio"
+        "audio",
+        "bim",
+        "render"
       ],
       "capabilities": {
         "preferred": [
@@ -1093,7 +1095,9 @@
         "estimate",
         "ask",
         "review",
-        "2d"
+        "2d",
+        "bim",
+        "render"
       ],
       "capabilities": {
         "preferred": [
@@ -1211,7 +1215,8 @@
         "workbook",
         "architecture-interior",
         "bim",
-        "render"
+        "render",
+        "minima"
       ],
       "capabilities": {
         "preferred": [
@@ -2111,7 +2116,9 @@
         "structural",
         "3d",
         "estimate",
-        "review"
+        "review",
+        "bim",
+        "render"
       ],
       "capabilities": {
         "preferred": [
@@ -2389,7 +2396,8 @@
         "workbook",
         "architecture-interior",
         "bim",
-        "render"
+        "render",
+        "minima"
       ],
       "capabilities": {
         "preferred": [
@@ -2492,6 +2500,70 @@
         "default_prompt": "Use $fast for speed-first direct execution or a single-wave 4-10 worker parallel fan-out without audit loops.",
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/fast/agents/openai.yaml"
+      }
+    },
+    {
+      "id": "minima",
+      "name": "Minima",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/minima/SKILL.md",
+      "description": "Minimal direct execution; no optional audits. Use @minima.",
+      "triggers": [
+        "@minima",
+        "/minima",
+        "minimal-tool-call minimal-token direct execution"
+      ],
+      "tags": [
+        "orchestration",
+        "execution",
+        "token-efficiency",
+        "direct"
+      ],
+      "outputs": [
+        "markdown",
+        "html",
+        "pdf",
+        "docx",
+        "xlsx",
+        "source-code",
+        "structured-chat"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "interview",
+        "concise"
+      ],
+      "capabilities": {
+        "preferred": [
+          "file-creation",
+          "shell-execution"
+        ],
+        "fallback": "Return a concise verified partial result with exact limitations when direct execution is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [],
+      "adapters": {
+        "gemini-task": "skills/orchestration/minima/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/minima/adapters/antigravity.md",
+        "codex": "skills/orchestration/minima/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Minima",
+        "short_description": "Minimal-tool-call, minimal-token direct execution mode",
+        "default_prompt": "Use $minima for direct execution with minimal tool calls and no optional audits.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/minima/agents/openai.yaml"
       }
     },
     {
@@ -2632,7 +2704,8 @@
         "workbook",
         "architecture-interior",
         "bim",
-        "render"
+        "render",
+        "minima"
       ],
       "capabilities": {
         "preferred": [
@@ -2749,7 +2822,7 @@
     {
       "id": "architecture-walkthrough",
       "name": "Architecture Walkthrough",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -2787,7 +2860,9 @@
         "ask",
         "cad",
         "delegate",
-        "max"
+        "max",
+        "bim",
+        "render"
       ],
       "capabilities": {
         "preferred": [
@@ -3811,7 +3886,7 @@
     {
       "id": "architecture-interior",
       "name": "Architecture Interior",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -3846,7 +3921,9 @@
         "delegate",
         "max",
         "animate",
-        "audio"
+        "audio",
+        "bim",
+        "render"
       ],
       "capabilities": {
         "preferred": [
@@ -3928,7 +4005,9 @@
         "cad",
         "delegate",
         "max",
-        "render"
+        "render",
+        "3d",
+        "architecture-walkthrough"
       ],
       "capabilities": {
         "preferred": [
@@ -4487,7 +4566,8 @@
         "improve",
         "intent",
         "promote",
-        "create-skill"
+        "create-skill",
+        "minima"
       ]
     },
     "ce": {
@@ -4586,7 +4666,8 @@
       "minimalist-ui",
       "audio",
       "intent",
-      "create-skill"
+      "create-skill",
+      "minima"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -4617,12 +4698,16 @@
         "estimate",
         "ask",
         "review",
-        "2d"
+        "2d",
+        "bim",
+        "render"
       ],
       "3d": [
         "sim",
         "structural",
-        "audio"
+        "audio",
+        "bim",
+        "render"
       ],
       "animate": [
         "sim",
@@ -4707,7 +4792,8 @@
         "workbook",
         "architecture-interior",
         "bim",
-        "render"
+        "render",
+        "minima"
       ],
       "interview": [
         "delegate",
@@ -4733,7 +4819,9 @@
         "structural",
         "3d",
         "estimate",
-        "review"
+        "review",
+        "bim",
+        "render"
       ],
       "mcq": [
         "ask",
@@ -4791,7 +4879,8 @@
         "workbook",
         "architecture-interior",
         "bim",
-        "render"
+        "render",
+        "minima"
       ],
       "fast": [
         "delegate",
@@ -4841,7 +4930,8 @@
         "workbook",
         "architecture-interior",
         "bim",
-        "render"
+        "render",
+        "minima"
       ],
       "android": [
         "ask",
@@ -4859,7 +4949,9 @@
         "ask",
         "cad",
         "delegate",
-        "max"
+        "max",
+        "bim",
+        "render"
       ],
       "chatgpt-persist": [
         "ask",
@@ -4955,7 +5047,9 @@
         "delegate",
         "max",
         "animate",
-        "audio"
+        "audio",
+        "bim",
+        "render"
       ],
       "bim": [
         "ask",
@@ -4964,7 +5058,9 @@
         "cad",
         "delegate",
         "max",
-        "render"
+        "render",
+        "3d",
+        "architecture-walkthrough"
       ],
       "render": [
         "ask",
@@ -4972,6 +5068,11 @@
         "3d",
         "architecture-walkthrough",
         "architecture-interior"
+      ],
+      "minima": [
+        "ask",
+        "interview",
+        "concise"
       ]
     },
     "pack_exempt": [],

@@ -73,6 +73,7 @@ The repository is not an automatically installed plugin. The assistant must have
 
 - [Update](skills/orchestration/update/SKILL.md): four-mode installed user skill reconciliation with explicit diff confirmation. Commands: `@update`, `/update`, `$update`.
 
+- [Minima](skills/orchestration/minima/SKILL.md): minimal-tool-call direct execution, no optional tests/audits or workers; mandatory gates remain. Commands: `@minima`, `/minima`, `$minima`.
 - [Fast](skills/orchestration/fast/SKILL.md): speed-first execution via a single-file or small coupled multi-file (<= ~1,000 LoC total) bypass gate or single-wave 4-10 worker parallel fan-out with disk-first programmatic stitching and no audit loops. Commands: `@fast`, `/fast`, `$fast`.
 
 - [Concise](skills/orchestration/concise/SKILL.md): sticky ultra-terse chat replies with one-turn detail expansion; preserves full deliverable depth. Commands: `@concise`, `/concise`, `$concise`.

@@ -213,3 +213,7 @@ When raycasting interactive components for inspection:
   ```
 - **Leak-free selection highlight:** Never call `mesh.material.clone()` on every click without tracking and disposing the clone. Use a single shared highlight material (or reusable `EdgesGeometry` / emissive-tint pool) and restore the exact original `material` reference on deselect or reset.
 - **Complete Reset:** A "Reset" or "Reset All" control must atomically restore default camera preset and target, default projection (Perspective), all layer toggles enabled, default cutaway/section state, all explode axes collapsed to `0`, active selection cleared, and `flushOrbitDamping()` invoked before restoring the final camera so zero residual orbit velocity persists. Clear custom smooth zoom and drag state too; request one final frame after restoring the defaults.
+
+## ES module and revision identity
+
+When loading remote ES modules, map `three` and `three/addons/` in a single `<script type="importmap">` before any module script, pin both to the same release and verify resolved imports and browser startup. Offline deliverables must embed or bundle verified dependencies; no network-only fallback claimed offline. For revisions, load the exact current source and canonical model; do not rebuild from a summary or screenshot unless explicitly requested. Preserve stable IDs, controls, camera and geometry while applying only the requested change. Compose bim for discipline data and render for downstream captures as appropriate.

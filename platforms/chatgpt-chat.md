@@ -22,3 +22,5 @@ The portable `persist` and `improve` audit loops use their own explicit commands
 Use [Infographic](../skills/visualization/animation/infographic/SKILL.md) via `@infographic` or `/infographics` for narrated motion explainers; if required neural, runtime or independent QA is unavailable, deliver verified partial results only.
 
 Use [Workbook](../skills/education/instructional-materials/workbook/SKILL.md) via `@workbook` or `/workbook` for print-first workbooks; if headless PDF compilation, PNG preview inspection or independent QA is unavailable, deliver verified partial results only.
+
+Use [Minima](../skills/orchestration/minima/SKILL.md) via `@minima` for scoped direct execution; retain required gates and report unavailable capabilities.

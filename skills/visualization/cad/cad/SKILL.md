@@ -42,3 +42,5 @@ Load [audit protocol](references/audit-protocol.md) and [evaluation scenarios](e
 - [antigravity adapter](adapters/antigravity.md)
 - [codex adapter](adapters/codex.md)
 - [gemini-task adapter](adapters/gemini-task.md)
+
+Compose bim or render only for distinct requested multidisciplinary viewer or geometry-locked capture deliverables; preserve CAD verification.

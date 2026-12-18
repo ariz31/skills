@@ -17,7 +17,7 @@ Follow [interior protocol](references/interior-protocol.md). Provide an orbit vi
 
 Click furniture or a movable partition to open a contextual action bar: drag, nudge, snap, duplicate, delete, rotate by −90°/+90°/45° or slider, and Undo/Redo. Keep drag grounded on Y = 0; preserve a valid mounting elevation where applicable. Allow partitions to move, rotate and resize within the room, updating hosted openings, colliders and clearances in the same transaction.
 
-Model cabinetry as distinct base, upper and tall modules. Include recessed toe kicks, door and drawer reveals, pulls, countertop overhangs and backsplash. Use the protocol’s planning dimensions and verify aisle clearances. Provide independent Labels and Clean presentation controls plus layout, light and cutaway variations; display changes must not mutate the model.
+Model cabinetry as distinct base, upper and tall modules. Include recessed toe kicks, door and drawer reveals, pulls, countertop overhangs and backsplash. Use the protocol’s planning dimensions and verify aisle clearances. Bind fixtures to their actual host walls in cutaway views; use +Z front and consistent wall-local door swing transforms. Provide independent Labels and Clean presentation controls plus layout, light and cutaway variations; display changes must not mutate the model.
 
 Expose parametric doors and windows with reversible wall rebuilding. Keep roof/ceiling and near-wall cutaways reversible. Provide prompt-to-add controls for supported furniture and opening types using a bounded parser, a ghost preview and explicit placement. Keep unsupported requests visible and never silently add or discard objects.
 
@@ -26,3 +26,5 @@ Expose parametric doors and windows with reversible wall rebuilding. Keep roof/c
 Deliver one interactive HTML file with embedded model data and stated Three.js dependency. Honor any offline requirement. Apply scale-adaptive rendering and the depth and z-fighting rules in the interior protocol. Keep selections and editable objects independent of static batches.
 
 Verify geometry, dimensions, clearances, invalid move recovery, opening updates, prompt previews, save/load round trips, desktop/mobile input and both rendering tiers. Score geometry 30, editing 30, visual clarity 15, performance 15 and evidence 10. Require 95/100 and zero unresolved collisions, bad openings, persistent z-fighting or lost edits. Run the protocol’s mandatory final fixture audit across every bundled variation. Nonfinite geometry, incorrect floor or mount grounding, reversed or out-of-order fixtures, invalid partition geometry, overlaps, blocked door swings and unresolved coplanar overlap veto PASS. Report missing essential browser evidence as provisional and disclose self-review when independent audit is unavailable.
+
+Compose bim for discipline coordination and render for geometry-locked downstream captures when requested; preserve all gates.

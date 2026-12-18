@@ -5,7 +5,7 @@ Categories and subcategories organize the library; they are not executable instr
 | Category | Active Subcategories (Implemented Skills) | Planned / Reserved Subcategories (Not Implemented) |
 |---|---|---|
 | `core` | `discovery` (`interview`, `create-skill`) | — |
-| `orchestration` | `delegation` (`delegate`), `planning` (`ask`, `plan`, `intent`, `promote`), `execution` (`max`, `ultra`, `ultra-max`, `super-ultra-mega-max`, `update`, `fast`, `concise`), `session-handoff` (`compact`), `scheduling` (`good-morning`) | — |
+| `orchestration` | `delegation` (`delegate`), `planning` (`ask`, `plan`, `intent`, `promote`), `execution` (`max`, `ultra`, `ultra-max`, `super-ultra-mega-max`, `update`, `fast`, `minima`, `concise`), `session-handoff` (`compact`), `scheduling` (`good-morning`) | — |
 | `civil-engineering` | `construction-management` (`estimate`), `structural` (`structural`) | `geotechnical`, `hydraulics`, `surveying`, `transportation`, `materials-testing`, `environmental` |
 | `visualization` | `3d-modeling` (`3d`, `architecture-walkthrough`), `animation` (`animate`, `audio`, `infographic`), `image-analysis` (`count`), `interactive-simulations` (`sim`), `2d-illustration` (`process`, `2d`), `cad` (`cad`) | — |
 | `artifact-production` | `presentations` (`msdeck`) | `html`, `documents`, `spreadsheets`, `pdf` |
@@ -36,3 +36,5 @@ The civil-engineering category also contains two draft incubator subcategories:
 `mepf` (electrical, plumbing, mechanical, electronics) and `permitting`
 (code-check, permit-pack). Draft subcategories do not increase the active
 catalog or release pack counts.
+
+Minima owns explicit current-turn direct execution with minimal calls and no optional audits; it never replaces mandatory verification or an audited coordinator.
