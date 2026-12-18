@@ -4,6 +4,10 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.30.1
+
+- Promote CAD v1.2.0: closed-loop and vector-join safeguards, annotation masks, Paper Space dash guidance, monochrome/DPWH-style plot presets, unit-aware near-closed checks, read-only PDF verification, five 600-DPI crops and unsigned title-block policy with regressions.
+
 ## 1.30.0
 
 - Promote standalone Super-Ultra-Mega-Max v1.1.0: stdlib campaign ledger, atomic generation-guarded transitions, replay/claim protection, exact-candidate milestones, scoped write intents and explicit cap extensions.

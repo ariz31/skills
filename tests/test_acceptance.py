@@ -38,7 +38,7 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.30.0")
+        self.assertEqual(self.registry["version"], "1.30.1")
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## " + self.registry["version"] + "\n", changelog)
         active = [s for s in self.registry["skills"] if s["status"] == "active"]
