@@ -23,3 +23,5 @@ Specifications, not executed results.
 | BIM composed masonry openings and stairwell landing notch | Source lintel intervals split masonry, physical notch matches walkable SPEC; M7 ascent/descent and invalid void drop are tested in actual browser plus canonical .mjs fixture gates. |
 | BIM all disciplines hidden during X-ray QA | Actual scene traversal gives `vis_after_none === 0`, preserves nominal collision/level data and restores visibility. BIM rebar/clash/clearance gates remain required. |
 | Renderer requested for walkthrough | Freeze audited HTML, nominal geometry and view presets; output capture cannot replace or mutate navigation/geometry. |
+
+| Compose walkthrough + interior + BIM; change a shared wall, opening or level | Emit separate standalone HTMLs with full native UX, same frozen manifest revision and nominal geometry to millimeter precision; rebuild all deterministically, reject mixed revisions, rerun M1–M7, 3d and BIM gates; no missing/stale companion or CAD implied. |

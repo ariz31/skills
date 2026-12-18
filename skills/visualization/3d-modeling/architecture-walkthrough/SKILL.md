@@ -31,6 +31,6 @@ Run [behavior verifier](scripts/verify_walkthrough_template.mjs) with Node on th
 
 ## 6. Composition and remediation
 
-For complex sites use delegate with architecture, landscape and controller/QA workstreams; preserve one integrated shell and exact final candidate gate. Under max use its unified three-round remediation cap and no nested budget. Correct defects and rerun affected tests; at blocker report verified partial work and gaps. Do not activate CAD implicitly.
+For complex sites use delegate with architecture, landscape and controller/QA workstreams; preserve one integrated shell and exact final candidate gate. Under max use its unified three-round remediation cap and no nested budget. Correct defects and rerun affected tests; at blocker report verified partial work and gaps. Do not activate CAD implicitly. When composed with sibling architecture or BIM skills on one building, deliver independent standalone HTML per skill from one shared frozen plan_manifest.json/SPEC and modular geometry builder; deterministically rebuild every companion after shared geometry edits, preserving each native UX and audit gate.
 
 Host-specific guidance: [Gemini Task](adapters/gemini-task.md), [Antigravity](adapters/antigravity.md), [Codex](adapters/codex.md). See [evaluation scenarios](evaluations/SCENARIOS.md).

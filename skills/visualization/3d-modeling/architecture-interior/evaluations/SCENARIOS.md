@@ -16,3 +16,5 @@
 - Protect physical stairwell slab/landing notches against furniture placement and routing even when cutaway changes visible geometry. Test actual collision and maintain clear physical landings/headroom.
 - Toggle all BIM disciplines off, prove `vis_after_none === 0` via scene traversal, restore layer state and retain separate BIM rebar/clash/clearance/runtime and interior fixture gates.
 - Request Render capture after studio audit; freeze exact viewer, model document and camera, reject any geometry mutation/redesign, and require fresh upstream checks if edited afterward.
+
+- Compose interior + walkthrough + BIM on one building: commit a valid shared wall/opening/level edit via the manifest, regenerate separate standalone HTMLs, compare stable IDs and coordinates at millimeter precision and verify identical revision. Reject invalid geometry or incomplete rebuild without losing local editor state. Keep full native studio and walkthrough UX; rerun independent fixture, M1–M7, 3d and BIM gates.

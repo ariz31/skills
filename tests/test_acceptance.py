@@ -38,9 +38,9 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.31.1")
-        for key, version in {"3d": "2.7.1", "bim": "1.3.1", "architecture-walkthrough": "1.3.1",
-                             "architecture-interior": "1.2.1", "2d": "1.0.1", "sim": "1.0.3",
+        self.assertEqual(self.registry["version"], "1.31.2")
+        for key, version in {"3d": "2.7.1", "bim": "1.3.1", "architecture-walkthrough": "1.3.2",
+                             "architecture-interior": "1.2.2", "2d": "1.0.1", "sim": "1.0.3",
                              "process": "1.0.2"}.items():
             self.assertEqual(self.skills[key]["version"], version)
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
@@ -51,6 +51,23 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 50)
         self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
                          {"chatgpt-diff", "chatgpt-implement", "chatgpt-persist"})
+
+    def test_architecture_companion_ssot_contract(self):
+        for key, protocol in (("architecture-walkthrough", "scene-and-ui-protocol.md"),
+                              ("architecture-interior", "interior-protocol.md")):
+            root = (ROOT / self.skills[key]["path"]).parent
+            skill = (root / "SKILL.md").read_text()
+            reference = (root / "references" / protocol).read_text()
+            scenarios = (root / "evaluations/SCENARIOS.md").read_text()
+            self.assertLessEqual(len(skill.split()), 750)
+            for token in ("standalone HTML per skill", "plan_manifest.json/SPEC", "rebuild"):
+                self.assertIn(token, skill)
+            for token in ("plan_manifest.json", "stable", "millimeter precision", "same shared revision",
+                          "mixed-revision", "native controls", "last valid revision", "walkableZones",
+                          "interiorZones", "penetrations", "lintel"):
+                self.assertIn(token, reference)
+            for token in ("standalone HTML", "millimeter precision", "M1–M7", "BIM gates"):
+                self.assertIn(token, scenarios)
 
     def test_minima_promotion(self):
         entry = self.skills["minima"]
@@ -262,7 +279,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_architecture_interior_routes(self):
         key = "architecture-interior"
         entry = self.skills[key]
-        self.assertEqual(entry["version"], "1.2.1")
+        self.assertEqual(entry["version"], "1.2.2")
         self.assertLessEqual(len(entry["description"]), 62)
         for alias in ("@", "/", "$"):
             self.assertEqual(deterministic_route(alias + key, self.skills), ("execute", [key]))
