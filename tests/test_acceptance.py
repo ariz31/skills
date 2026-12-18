@@ -38,7 +38,7 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.29.0")
+        self.assertEqual(self.registry["version"], "1.30.0")
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## " + self.registry["version"] + "\n", changelog)
         active = [s for s in self.registry["skills"] if s["status"] == "active"]
@@ -1472,7 +1472,8 @@ class AcceptanceTests(unittest.TestCase):
         self.assertFalse(entry["codex"]["allow_implicit_invocation"])
         body = (ROOT / entry["path"]).read_text(encoding="utf-8")
         contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
-        self.assertLessEqual(len(body.split()), 750)
+        self.assertLessEqual(len(body.split()), 520)
+        self.assertLessEqual(len(contract.split()), 1500)
         for token in ("max_passes", "interval_minutes", "SELF-REVIEW", "STOPPED_BY_USER", "PAUSED", "NOT SCHEDULED", "external_write_ledger"):
             self.assertIn(token, body)
         router = (ROOT / "ROUTER.md").read_text(encoding="utf-8")
@@ -1492,7 +1493,7 @@ class AcceptanceTests(unittest.TestCase):
         entry = self.skills["super-ultra-mega-max"]
         body = (ROOT / entry["path"]).read_text(encoding="utf-8")
         contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
-        self.assertEqual(entry["version"], "1.0.4")
+        self.assertEqual(entry["version"], "1.1.0")
         for token in ("max_passes: 15", "extension_increment: 10", "PAUSED_AT_PASS_CAP", "+10", "No score-based early stop"):
             self.assertIn(token, body)
         for token in ('"max_passes": 15', '"extension_increment": 10', "cap_extension_ledger", "cap_revision", "15 -> 25 -> 35", "No Pass 16", "strictly above the completed count", "extension acceptance + authorized interval", "never reserve or schedule beyond", "no automatic extension", "legacy campaign", "no active or ambiguous claim/reservation", "never as authorization for an extension"):
@@ -1503,7 +1504,7 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertIn(token, adapter)
 
     def test_window_steering_contracts(self):
-        for key, version in (("ultra", "1.2.1"), ("ultra-max", "1.1.1"), ("super-ultra-mega-max", "1.0.4")):
+        for key, version in (("ultra", "1.2.1"), ("ultra-max", "1.1.1"), ("super-ultra-mega-max", "1.1.0")):
             with self.subTest(skill=key):
                 entry = self.skills[key]
                 self.assertEqual(entry["version"], version)

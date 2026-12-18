@@ -4,6 +4,11 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.30.0
+
+- Promote standalone Super-Ultra-Mega-Max v1.1.0: stdlib campaign ledger, atomic generation-guarded transitions, replay/claim protection, exact-candidate milestones, scoped write intents and explicit cap extensions.
+- Compress the runtime contract and preserve stricter Ultra-Max and Fast boundaries.
+
 ## 1.29.0
 
 - Compact CAD and Structural catalog descriptions to retain draft-promotion headroom.
