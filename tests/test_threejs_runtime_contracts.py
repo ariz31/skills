@@ -63,7 +63,7 @@ class ThreeJSRuntimeContractTests(unittest.TestCase):
                 text = self.reference(skill, name)
                 for token in tokens:
                     self.assertIn(token, text)
-        for skill, version in {"3d": "2.5.1", "animate": "1.6.0", "audio": "1.1.0",
+        for skill, version in {"3d": "2.6.0", "animate": "1.6.0", "audio": "1.1.0",
                                "delegate": "1.2.2", "improve": "1.1.1"}.items():
             self.assertEqual(self.skills[skill]["version"], version)
 
@@ -139,6 +139,76 @@ assert.throws(() => resolveTexture({roughnessMap: {map: tex}}, 'roughnessMap'), 
             for token in tokens:
                 with self.subTest(reference=reference, token=token):
                     self.assertIn(token, source)
+
+
+    def test_3d_v260_hardening_contracts(self):
+        for ref, tokens in (
+            ("rendering-delivery.md", ("RoomEnvironment", "PMREMGenerator",
+             "envRT?.dispose()", "CanvasTexture", "NoColorSpace", "maxPolarAngle",
+             "getBoundingClientRect()", "isObjectVisible(obj)", "flushOrbitDamping()",
+             "finally", "cancelDemandFrame")),
+            ("audit-protocol.md", ("renderCalls <= rafFrames", "pendingRaf <= 1",
+             "scene.environment", "maxPolarAngle >= Math.PI * 0.9", "512 triangles",
+             "3,000,000", "resource exhaustion fails closed")),
+            ("geometry-protocol.md", ("Owning-layer fastener", "owning structural/mechanical",
+             "axial/radial explode vectors", "userData")),
+        ):
+            source = self.reference("3d", ref)
+            for token in tokens:
+                self.assertIn(token, source)
+
+    def test_3d_v260_scheduler_example_single_flight(self):
+        # Execute the exact documentation example against synchronous change
+        # notifications, deterministic RAF ticks and lifecycle transitions.
+        node = shutil.which("node")
+        self.assertIsNotNone(node)
+        source = self.reference("3d", "rendering-delivery.md")
+        example = re.search(r"```js\n(let rafId = 0;\nlet inTick = false;.*?\n)```", source, re.S)
+        self.assertIsNotNone(example)
+        script = r"""
+const assert = require('node:assert/strict');
+const document = {hidden:false};
+let next=0, frames=0, renders=0, dampingFrames=0, throwUpdate=false, throwRender=false;
+const queue = new Map();
+function requestAnimationFrame(cb) {
+  queue.set(++next,cb);
+  assert.ok(queue.size <= 1, 'more than one pending viewer frame');
+  return next;
+}
+function cancelAnimationFrame(id) {queue.delete(id);}
+const scene={}, activeCamera={};
+const controls={enableDamping:true, update(){
+  if (throwUpdate) throw Error('update failure');
+  if (this.enableDamping && dampingFrames > 0) {dampingFrames--; requestRender(); return true;}
+  if (!this.enableDamping) {dampingFrames=0; requestRender();}
+  return false;
+}};
+function applySmoothZoom(){return false;}
+const renderer={render(){if(throwRender) throw Error('render failure'); renders++;}};
+function frame(){
+  const callbacks=[...queue.entries()];
+  for(const [id,cb] of callbacks) {queue.delete(id); frames++; cb(frames*16);}
+  assert.ok(queue.size<=1 && renders<=frames);
+}
+""" + example.group(1) + r"""
+for (let i=0;i<15;i++) {dampingFrames=10;requestRender();requestRender();frame();}
+for (let i=0;i<12;i++) frame();
+assert.equal(queue.size,0);
+assert.equal(renders,frames);
+dampingFrames=10;requestRender();flushOrbitDamping();
+assert.equal(queue.size,0); assert.equal(controls.enableDamping,true); assert.equal(needsRender,false);
+throwUpdate=true;assert.throws(()=>flushOrbitDamping(),/update failure/);
+assert.equal(inTick,false);assert.equal(controls.enableDamping,true);assert.equal(queue.size,0);
+throwUpdate=false;throwRender=true;requestRender();assert.throws(frame,/render failure/);
+assert.equal(inTick,false);assert.equal(queue.size,0);
+throwRender=false;requestRender();frame();
+requestRender();document.hidden=true;cancelDemandFrame();requestRender();assert.equal(queue.size,0);
+document.hidden=false;requestRender();frame();
+requestRender();contextLost=true;cancelDemandFrame();requestRender();assert.equal(queue.size,0);
+contextLost=false;requestRender();frame();
+disposed=true;cancelDemandFrame();requestRender();assert.equal(queue.size,0);
+"""
+        subprocess.run([node, "-e", script], check=True, capture_output=True, timeout=20)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Regression tests for actual CLI evidence, strict failure and malformed input."""
 import importlib.util
 import json
+import math
 import random
 from pathlib import Path
 import subprocess
@@ -132,6 +133,55 @@ class ZFightingTests(unittest.TestCase):
                 self.assertAlmostEqual(p["overlap_area_m2"], expected[key]["overlap_area_m2"])
                 self.assertAlmostEqual(p["delta_m"], expected[key]["delta_m"])
                 self.assertEqual(p["severity"], expected[key]["severity"])
+
+    def test_same_mesh_pairs_excluded_from_comparison_budget(self):
+        repeated = triangle("dense", 0)
+        repeated["triangles"] *= 1200
+        separated = triangle("separated", 0.025)
+        data = self.scene([repeated, separated])
+        with patch.object(AUDITOR, "MAX_COMPARISONS", 200):
+            # Default BVH plus forced legacy sweep both avoid charging disjoint
+            # AABBs and same-mesh pairs against the narrow-phase budget.
+            result = AUDITOR.audit(data, 0.001, 0.0001)
+            self.assertEqual(result["verdict"], "PASS")
+            self.assertEqual(result["triangles_checked"], 1201)
+            with patch.object(AUDITOR, "AUTO_SPATIAL_THRESHOLD", 2000):
+                result = AUDITOR.audit(data, 0.001, 0.0001)
+                self.assertEqual(result["verdict"], "PASS")
+            # An actual overlapping cross-mesh pair still consumes the budget.
+            with patch.object(AUDITOR, "MAX_COMPARISONS", 0):
+                with self.assertRaisesRegex(ValueError, "coverage incomplete"):
+                    AUDITOR.audit(self.scene([triangle("a", 0), triangle("b", 0)]),
+                                  0.001, 0.0001)
+
+    def test_curved_mechanical_30k_scene_audits_cleanly(self):
+        # Three coaxial 100-segment cylinders, each 50 bands and two
+        # triangles per quad, separated radially by 3 mm.
+        def cylinder(name, radius):
+            ring = [(radius * math.cos(2 * math.pi * i / 100),
+                     radius * math.sin(2 * math.pi * i / 100))
+                    for i in range(100)]
+            tris = []
+            for j in range(50):
+                for i in range(100):
+                    x, y = ring[i]
+                    u, v = ring[(i + 1) % 100]
+                    a, b = [x, y, j / 50], [u, v, j / 50]
+                    c, d = [x, y, (j + 1) / 50], [u, v, (j + 1) / 50]
+                    tris.extend([[a, b, c], [b, d, c]])
+            return {"id": name, "triangles": tris}
+        groups = [cylinder(str(i), 1 + i * 0.003) for i in range(3)]
+        result = AUDITOR.audit(self.scene(groups), 0.001, 0.0001)
+        self.assertEqual(result["verdict"], "PASS", result)
+        self.assertEqual(result["triangles_checked"], 30000)
+        # Inject a true near-coplanar flange overlap away from the cylinders.
+        result = AUDITOR.audit(self.scene(groups + [triangle("flange-a", 2),
+                                                   triangle("flange-b", 2.0004)]),
+                               0.001, 0.0001)
+        self.assertEqual(result["verdict"], "FAIL")
+        self.assertEqual(result["triangles_checked"], 30002)
+        self.assertEqual(len(result["coplanar_pairs"]), 1)
+        self.assertEqual(result["coplanar_pairs"][0]["severity"], "CRITICAL")
 
     def test_dense_limits_fail_closed_and_cli_rejects_bad_chunk_size(self):
         data = self.scene([triangle("a",0), triangle("b",0)])

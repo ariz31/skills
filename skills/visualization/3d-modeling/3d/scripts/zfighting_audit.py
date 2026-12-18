@@ -9,10 +9,12 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-# Preserve the former triangle limit as the automatic spatial-chunk threshold.
-MAX_TRIANGLES = 20000
+# Reference non-chunked capacity; automatic spatial routing begins much earlier.
+MAX_TRIANGLES = 60000
+AUTO_SPATIAL_THRESHOLD = 512
+MAX_CHUNK_SIZE = 20000
 MAX_TOTAL_TRIANGLES = 250000  # fail closed rather than exhaust browser/Python memory
-MAX_COMPARISONS = 1000000
+MAX_COMPARISONS = 3000000
 MAX_BROAD_PHASE_CHECKS = 10000000
 DEFAULT_CHUNK_SIZE = 32
 
@@ -185,7 +187,7 @@ def sweep_pairs(triangles, eps):
 
 def audit(data, eps, area_eps, chunk_size=None):
     if chunk_size is not None and (type(chunk_size) is not int or chunk_size <= 0 or
-                                   chunk_size > MAX_TRIANGLES):
+                                   chunk_size > MAX_CHUNK_SIZE):
         raise ValueError("Chunk size must be an integer in [1, 20000]")
     errors = []
     warnings = []
@@ -261,13 +263,10 @@ def audit(data, eps, area_eps, chunk_size=None):
     pairs = {}
     comparisons = 0
     candidates = (spatial_pairs(triangles, eps, chunk_size or DEFAULT_CHUNK_SIZE)
-                  if chunk_size is not None or len(triangles) > MAX_TRIANGLES
+                  if chunk_size is not None or len(triangles) > AUTO_SPATIAL_THRESHOLD
                   else sweep_pairs(triangles, eps))
     for current, other in candidates:
         lo, hi, n, tri, mesh = current
-        comparisons += 1
-        if comparisons > MAX_COMPARISONS:
-            raise ValueError("Comparison limit exceeded; coverage incomplete")
         olo, ohi, on, ot, om = other
         # Audit across distinct material groups even within one object. A shared
         # object_id is metadata, never a blanket overlap exemption.
@@ -275,6 +274,9 @@ def audit(data, eps, area_eps, chunk_size=None):
             continue
         if not bounds_overlap(lo, hi, olo, ohi, eps):
             continue
+        comparisons += 1
+        if comparisons > MAX_COMPARISONS:
+            raise ValueError("Comparison limit exceeded; coverage incomplete")
         if abs(dot(n, on)) <= 0.999:
             continue
         delta = max(max(abs(dot(n, sub(p, tri[0]))) for p in ot),
@@ -445,7 +447,7 @@ def main():
     parser.add_argument("--area-epsilon",type=float,default=0.0001)
     parser.add_argument("--chunk-size",type=int,help=(
         "Maximum triangles per spatial leaf (1-20000); default automatically "
-        "uses 32 above 20000 triangles. Overlapping AABBs retain cross-chunk pairs."))
+        "uses 32 above 512 triangles. Overlapping AABBs retain cross-chunk pairs."))
     parser.add_argument("--self-test",action="store_true")
     a=parser.parse_args()
     if a.self_test:
@@ -453,7 +455,7 @@ def main():
         return 0
     if not a.html or not finite(a.epsilon) or not finite(a.area_epsilon) or a.epsilon<=0 or a.area_epsilon<0:
         parser.error("HTML and valid tolerances required")
-    if a.chunk_size is not None and not 1 <= a.chunk_size <= MAX_TRIANGLES:
+    if a.chunk_size is not None and not 1 <= a.chunk_size <= MAX_CHUNK_SIZE:
         parser.error("--chunk-size must be in [1, 20000]")
     if a.json_out and a.json_out.resolve()==a.html.resolve():
         parser.error("JSON output must not overwrite the source")
