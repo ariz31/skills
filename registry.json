@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.31.0",
+  "version": "1.31.1",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -191,7 +191,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.7.0",
+      "version": "2.7.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -972,7 +972,7 @@
     {
       "id": "sim",
       "name": "Sim",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "status": "active",
       "category": "visualization",
       "subcategory": "interactive-simulations",
@@ -1426,7 +1426,7 @@
     {
       "id": "process",
       "name": "Process",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "active",
       "category": "visualization",
       "subcategory": "2d-illustration",
@@ -2825,7 +2825,7 @@
     {
       "id": "architecture-walkthrough",
       "name": "Architecture Walkthrough",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -3578,7 +3578,7 @@
     {
       "id": "2d",
       "name": "2D",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "2d-illustration",
@@ -3889,7 +3889,7 @@
     {
       "id": "architecture-interior",
       "name": "Architecture Interior",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -3965,7 +3965,7 @@
     {
       "id": "bim",
       "name": "BIM",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
