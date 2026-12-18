@@ -16,7 +16,8 @@ from package_skill import stage_skills
 from validate_registry import deterministic_route, validate
 
 REGISTRY = json.loads((ROOT / "registry.json").read_text())
-DRAFT_IDS = {s["id"] for s in REGISTRY["skills"] if s["status"] == "draft"}
+DRAFT_VERSIONS = {s["id"]: s["version"] for s in REGISTRY["skills"] if s["status"] == "draft"}
+DRAFT_IDS = set(DRAFT_VERSIONS)
 EXPECTED = {"geotech", "geodetic", "electrical", "plumbing", "mechanical", "electronics",
             "code-check", "specs", "permit-pack", "cshp"}
 
@@ -48,7 +49,7 @@ class DraftCoreTests(unittest.TestCase):
                             folder = out / platform / run
                             stage_skills(ROOT, REGISTRY, [skill], platform=platform, output_dir=folder,
                                          fmt="zip", include_evals=True, allow_draft=True, revision="test")
-                            payloads.append((folder / (skill + "-v0.1.0.zip")).read_bytes())
+                            payloads.append((folder / (skill + "-v" + DRAFT_VERSIONS[skill] + ".zip")).read_bytes())
                         self.assertEqual(*payloads)
                         with ZipFile(io.BytesIO(payloads[0])) as archive:
                             names = archive.namelist()

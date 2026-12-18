@@ -27,4 +27,4 @@ See [evaluation scenarios](evaluations/SCENARIOS.md).
 
 Compose with `2d` for read-only planar rendering and shared presentation state.
 
-Compose bim for discipline visualization and render for downstream captures; neither substitutes for deterministic structural checks.
+Compose bim strictly for read-only discipline visualization of verified structural envelopes and render for downstream geometry-locked captures. Supply revision/hash, SI coordinate transform, stable member and host IDs, verified member sizes/axes, concrete faces, cover, reinforcement and approved openings from the same structural model. Hand off RC lintel bearing, stairwell landing notches and slab/wall penetration exclusions only where checked. Unknown geometry or reinforcement stays unresolved; BIM must not infer or alter it. BIM coordination findings return to Structural for deterministic reanalysis, not direct solver mutations. Neither BIM clash clearance nor render approval substitutes for DCR, detailing or serviceability checks.

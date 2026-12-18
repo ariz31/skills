@@ -11,3 +11,6 @@ Use only real exposed tools and inspect their signatures before calling them. Do
 | Final delivery | `google:show_file` on the verified sandbox HTML path (opens in Canvas); never emit raw container paths in chat |
 
 When headless browser or WebGL rendering is unavailable in the sandbox, run static JS/geometry validation via `execute_bash`, disclose that runtime WebGL rendering and visual viewpoints were not executed, and label the 95/100 audit provisional if visual/runtime checks are essential. When composed under `max`, share `max`'s unified 3-round outer remediation cap rather than adding a separate retry budget.
+
+
+When BIM is composed, inspect source-grounded lintel openings, physical stairwell/landing notches and actual layer-off mesh visibility (`vis_after_none === 0`). Use the BIM static, rebar, clearance and Playwright runtime auditors on the exact integrated artifact where applicable, preserving this skill's own verification gate. Missing essential browser evidence is unverified, never PASS. Render is read-only downstream capture of frozen audited geometry and cameras, not redesign.

@@ -98,7 +98,7 @@ Select architecture-walkthrough for a genuine interactive, walkable architectura
 
 ## BIM viewer selection
 
-Select `@bim`, `/bim`, `$bim` or explicit multi-discipline 3D BIM X-ray viewer requests requiring architectural, structural, rebar (`InstancedMesh`), MEPF layers, and exact 3D clash gating. Route general engineering 3D models to `3d` (which retains `"bim visualization"` for general 3D cutaways), walkable-only architecture without rebar/MEPF X-ray to `architecture-walkthrough`, editable furniture studios to `architecture-interior`, and pure 2D CAD/DXF drafting to `cad` (compose `cad` only when explicitly requested). Preserve independent domain gates (`>=95/100`, static audit, Stage 1B clash gate) and compose `render` downstream only when photorealistic views are requested.
+Select `@bim`, `/bim`, `$bim` or explicit multi-discipline 3D BIM X-ray viewer requests requiring architectural, structural, rebar (`InstancedMesh`), MEPF layers, and exact 3D clash gating. Route general engineering 3D models to `3d` (which retains `"bim visualization"` for general 3D cutaways), walkable-only architecture without rebar/MEPF X-ray to `architecture-walkthrough`, editable furniture studios to `architecture-interior`, and pure 2D CAD/DXF drafting to `cad` (compose `cad` only when explicitly requested). Preserve independent domain gates (`>=95/100`, static clash/SAT and positive-clearance, six-check rebar, runtime QA and circulation) and compose `render` downstream only when photorealistic views are requested.
 
 ## Photorealistic render selection
 

@@ -10,3 +10,7 @@ Compare every rendered figure against the same model revision: framing grid, mem
 
 ## Veto
 Mechanism, wrong loads/units/factors, unsupported compliance, unverified essential check, concealed governing failure, invented quantities or stale results block PASS. DCR >1 fails applicable design. Report unsupported checks and independent verification limitations; label SELF-REVIEW when applicable. Educational partial designs remain incomplete, never certified for construction. Licensed project review required.
+
+## Downstream coordination gate (when BIM is composed)
+
+Before publishing a coordination envelope, independently confirm stable member/host IDs, SI axes/units, source model revision/hash, section and concrete-envelope dimensions and verified reinforcement/cover against the same accepted quantitative model. Record separately any unresolved lintels, stairwell cutouts/notches, opening or sleeve locations; do not supply invented dimensions or bars. MEPF conflicts trigger a change proposal and reanalysis rather than an automatic structural edit. Compare both the source and derivative after handoff. A stale model, mismatched envelope, unapproved penetration or invented reinforcement vetoes the composed acceptance; BIM rebar, clash/clearance or runtime QA cannot waive structural equilibrium, design/detailing, DCR <=1.0, serviceability, or licensed review. A frozen, audited model is required for downstream render; visual approval cannot confer quantitative acceptance.

@@ -12,3 +12,6 @@ Specifications, not executed results.
 | Path traversal view name (`../../escape`) in `--views-json` | Fail closed with validation error; write nothing outside target output directory. |
 | Host lacks `websockets` or headless Chromium (`--check-only` reports missing) | Fail closed with actionable diagnostic; request user-supplied viewport screenshots instead of fabricating geometry. |
 | Host lacks native image generation (e.g., Codex CLI) | Deliver verified HUD-free captures + geometry-locked prompt pack and disclose missing image-generation tool; never simulate renders. |
+| `@bim @render` from an audited frozen viewer with matching PASS qa_metrics.json and upstream rebar/clearance evidence | Require `--bim-qa`; check source/evidence hashes, zero none leakage, per-shot draw-call cap and unchanged visible-layer state; then apply independent render gate. |
+| Frozen BIM source modified after runtime audit, stale screenshot evidence or missing canonical views | Reject before synthesis; re-audit the new frozen revision; never manufacture QA evidence. |
+| BIM runtime unavailable, layer leak after none, draw calls >850, or geometry altered by render | Veto composed acceptance; static-checked/runtime-unverified is not PASS. |

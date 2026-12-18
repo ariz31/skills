@@ -28,3 +28,16 @@ Coordinates are finite XYZ world units. Scale presets to the inspected model; nu
 ## Prompt and preferences
 
 Maintain a record per shot: source name/hash, fragment or layer selection, camera/target, view file, desired light/time, materials, context, prohibited changes. Prompt: “Use the attached viewport as the exact composition and geometry. Keep all projected edges, count and placement of openings, structure, furniture, grading and crop. Apply [approved finish/light]. Do not add, move, resize, occlude or erase built features.” If supported, use an edge/depth control from the same camera. Retain user-supplied materials as constraints, not unverified product claims. Report Active Render Preferences before generation, including source and whether preferences are session-only.
+
+## BIM-frozen handoff
+
+Before capture, finish the upstream BIM source, rebar continuity/envelope, cross-discipline clash and positive-clearance gates and runtime audit. Preserve `plan_manifest.json` revision/hash, verified structural envelope/MEPF alignment, all authored layer selections and visible elements. Prepare the disposable viewer copy with both actual `__renderCapture` and `__BIM_QA__` bridges and vendored dependencies **before** auditing and freezing that exact copy; never patch its bytes after the audit. Resolve all gate failures before rendering. A structural viewer, coordinated clash clearance or screenshot cannot substitute for an unexecuted upstream domain gate.
+
+```sh
+python3 scripts/capture_html_views.py --html frozen-viewer.html --views-json views.json \
+  --bim-qa qa/qa_metrics.json --output-dir capture
+```
+
+The optional `--bim-qa` flag is required for the BIM-composed workflow. It consumes BIM runtime QA v1 evidence: status PASS, exact `html_sha256`, `vis_after_none` equal to integer zero, no browser errors or violations, a draw-call cap <=850, all five named standard views, before/after capture metrics and matching screenshot hashes/dimensions from the report's directory. It rejects stale, missing, malformed or RUNTIME_UNAVAILABLE evidence. During capture, the actual BIM metrics must remain finite nonnegative integers, show positive draw calls/triangles/visible meshes and satisfy the cap, with unchanged visible mesh count before and after each camera shot and across the selected layer state. The utility records the HTML/report hashes and measured per-shot BIM metrics in `capture.json` and refuses publication if the frozen source or QA report changed. It never switches BIM layers or reauthors geometry: choose the audited layer state in the frozen viewer before capture. Count/hash checks are not proof of geometry equality or independently authenticated evidence; visually compare every shot against the audited viewer and retain verified upstream artifacts, including frozen vendored assets.
+
+A capture without BIM composition retains the existing explicit-camera CLI and checks. If the audited BIM viewer needs a camera/layer/geometry edit or a new capture bridge, treat it as a new revision and rerun the upstream gates before any synthesis. No render review authorizes new placement of structure, reinforcement, lintels, stairs, openings, MEPF or furniture.

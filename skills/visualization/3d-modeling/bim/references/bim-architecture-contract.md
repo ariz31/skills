@@ -25,3 +25,16 @@ Mark the layer selection inputs as 12 distinct `data-bim-layer` values: site, en
 Inventory at most eight normal-pass rebar batches for straight and bent segment families, coloring via instance color rather than per-bar materials. Record explicit per-pass overhead for shadows/picking separately; use renderer-call deltas in a fixed equivalent frame and inspect mobile frame time. Batch by geometry/material, not storey. Attributes or a separate index map retain instance→bar→host provenance.
 
 Bundle local resources where possible; if approved, external script/import-map endpoints must be immutable-version HTTPS URLs on jsDelivr or unpkg. Static inspection is not a sandbox or a supply-chain certification. Only run a trusted viewer and inspect actual dependencies and network traffic.
+
+
+## Physical interface handoffs
+
+Model RC masonry lintels as distinct structural members with verified jamb bearing, opening head/reveal and a real cutout in hosted wall geometry; no coplanar duplicates or decorative beam overlapping an opening. Stairwell landing notches are physical voids with continuous landing, headroom and slab/beam interface IDs, not a visibility trick. Preserve verified geometry from structural_model.v1.json verbatim and flag any absent reinforcement or envelope rather than infer it. MEPF opt-in drafts publish only their discipline-owned load slice plus world-space centerlines/envelopes, hanger/saddle-clamp offsets to beam soffit, sleeve IDs cross-linked to penetrations, service/maintenance access and separation minima. Use separate manifest interface evidence when the unchanged load schema does not define a geometry field; never inject unknown properties into the strict schema. No permit certification.
+
+Both rebar and clash inputs come from the same plan manifest and measured world transforms. Export unique stable host/bar/segment/primitive IDs, map every instance to a host; any omitted family, clearance pair or unresolved assumptions prevent full PASS. The geometry-only audit never proves code compliance.
+
+## Runtime QA hook and freeze
+
+Expose `window.__BIM_QA__` with async or synchronous `setView(key)`, `getMetrics()` and `setLayer("none")` (or `setLayers([])`). getMetrics returns nonnegative integer `draw_calls`, `triangles` and `visible_meshes` from the actual rendered scene, never constants; optional fallback is actual `window.__BIM_RENDERER__.info.render` and `window.__BIM_SCENE__.traverseVisible`. Use five camera presets: exterior_hero, roof_tank, mepf_risers_brackets, structural_rebar_xray, rear_lintels_openings. Presets must show their intended system; capture after rendering settles. In every active view count real visible meshes and nonzero draws, <=850 draw calls; clear ALL layers and verify `vis_after_none === 0` with inherited visibility, including rebar/fixtures/clones. Restore defaults for interactive use. Never hide actual clash geometry to obtain PASS.
+
+Freeze exact audited HTML, dependency versions, geometry manifest and QA evidence hashes before handing to render; downstream capture preserves the source read-only and uses only audited camera/visibility presets. Editing interior openings/structure after freeze invalidates relevant clash/rebar/runtime/render proofs; re-audit before another freeze. Walkthrough and 3d composition retain independent circulation and z-fighting gates.

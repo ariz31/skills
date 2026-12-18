@@ -70,3 +70,10 @@ Parent fasteners and secondary connection hardware (bolts, nuts, washers, anchor
 - Hiding an owning layer must hide its attached fasteners automatically (zero floating bolts or orphan hardware).
 - Exploding along any axis must apply matched axial/radial explode vectors so fasteners separate cleanly along their installation axis without pulling sideways through housings, webs, or flanges.
 - Preserve exact nominal fastener IDs and counts in `userData` without mutating canonical local transforms.
+
+
+## BIM-composed architectural geometry
+
+When composing BIM, keep one SI plan_manifest and stable opening, host, lintel, slab, stair and discipline IDs; consume verified structural/MEPF envelopes and source dimensions without redesign. Generate actual RC lintel cutouts over masonry door/window heads in wall-local coordinates. Given verified lintel length, depth, elevation and jamb-bearing intervals, split masonry at both lintel ends and head/soffit elevations; insert the separate structural envelope with physically sourced reveals. Preserve clear opening width/height, frame clearances and nominal bearing lengths. Avoid overlapping wall/lintel volumes and positive-area coplanar depth-writing faces; remove redundant internal faces or use a documented render-only recess only for genuinely flush presentation. Never guess reinforcement, lintel capacity, or bearing dimensions; absent verified inputs require an explicitly provisional detail.
+
+Use the actual stair and landing envelopes to notch the slab and landing edges along the verified stairwell footprint. Verify connected lower/upper surfaces, slab aperture, tread nosings, landing support/junction geometry, walking clearance and headroom. A visual cutaway cannot stand in for a physical notch or opening. Compare clean and X-ray presets against unchanged nominal geometry, and run the source-grounded structural, BIM rebar/clash/positive-clearance and walkway gates when applicable. Do not label model coordination as a structural design certification.
