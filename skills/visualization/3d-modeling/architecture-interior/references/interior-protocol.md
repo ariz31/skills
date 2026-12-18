@@ -24,6 +24,8 @@ Store movable partitions in `partitions[]` as `{id, x, z, length, thickness, hei
 
 ## Display variations
 
+Inherit the canonical 3d default clean viewport shell (3d rendering-delivery.md, Default viewport shell): single-line title, icon-only controls drawer toggle, no permanent telemetry or mouse-hint footer. Keep the contextual edit bar visible only on selection; put Labels and Clean controls inside the drawer and retain accessible exit from Clean mode.
+
 Ship a labelled working view, a Labels toggle that hides room/fixture tags and dimension text, and Clean/Presentation mode that hides grid, guides, labels, dimensions and nonessential HUD while retaining an accessible way to exit. Restore prior Labels and working settings on exit. Layout presets load a validated candidate; light and cutaway presets change only rendering. Presentation toggles never alter model geometry, delete label data or affect JSON export.
 
 ## Final fixture geometry and spatial order audit

@@ -16,6 +16,8 @@ Universal Z-fighting prevention is mandatory for every 3D domain: resolve positi
 Use semantic assembly hierarchy and inventory. Canonical parameters drive placements, rotations, profiles, openings, connections, clearances and elevations. Use accurate primitives, extrusions, sweeps, curves, meshes or validated assets; label box abstractions. Model visible/hidden components and interfaces without invented reinforcement/services. Measure original geometry, not reversible exploded/cutaway presentation. Preserve stable IDs, names, dimensions, provenance, materials and layers. Load [geometry protocol](references/geometry-protocol.md) for detailed requirements.
 
 ## 3. Visual fidelity and interaction
+Use the [clean viewport shell](references/rendering-delivery.md#default-viewport-shell-clean-hud): icon-only controls; no permanent debug, status or mouse-hint HUD.
+
 Apply linked realism, grounding, close-up, orthographic and idle-render rules; use appropriate PBR, texture scale, normals, lights, shadows, transparency and color management. Balance technical legibility, detail and performance. Default responsive orbit/pan/zoom, fit, perspective/orthographic presets, orientation, visibility, inspection/isolation, measurements and cutaways as applicable. Support units, annotations, touch/keyboard, fullscreen, compact controls and instant feedback. Normalize and clamp wheel zoom, preserve touch pinch, flush residual zoom on mode changes. For enclosed interiors model complete walls, ceiling and fixtures; cutaway is reversible visibility, not omitted geometry. Preserve camera/selection on updates. Validate inputs and regenerate dependent geometry consistently; engineering calculations require verified equations and units.
 
 ## 4. Build and deliver

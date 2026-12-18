@@ -12,6 +12,14 @@ Use material/geometry reuse, instancing for repeats, spatial chunking/LOD for la
 
 Use perspective plus front/top/side/axonometric orthographic views where relevant. Provide fit, reset, orbit, pan, zoom, layer visibility and selection/inspection for complex models. Include meaningful component labels and dimensions, section planes and exploded/isolated modes when useful. Keep original geometry and presentation transforms separate; ensure clipping/visibility state and measurements are consistent. UI must remain usable on desktop and mobile without obscuring critical model content. Avoid adding unrelated features.
 
+## Default viewport shell (clean HUD)
+
+For standalone interactive 3D viewers, own the default responsive full-bleed canvas (100vw × 100vh, use actual available host dimensions when embedded); no fixed page header. Top-left: a non-interactive single-line uppercase short model/project title pill, truncated gracefully if necessary; no subtitle, dimension blurb or status/count pills. Top-right: one native icon-only controls toggle, `#btn-sidebar`, horizontal sliders icon (BIM may use stacked layers), 40–44 CSS px touch target, no visible Options text. Give it `aria-label="Viewer controls"`, `title="Viewer controls"`, `aria-expanded` linked to the drawer via `aria-controls`, visible keyboard focus and an accent/close-icon open state. Enter/Space activate; Escape closes and restores focus. Keep the closed drawer inert and out of pointer/focus navigation.
+
+Start the movable/collapsible floating controls drawer closed; put layers, lighting, projection, measure, sections, inspector and optional diagnostics inside it. Clamp the panel to the actual viewport; permit internal scrolling and avoid camera gestures starting on controls. Optional compact bottom-center camera presets only when useful: use horizontal scrolling, safe-area clearance (`env(safe-area-inset-bottom)`) and host-widget clearance on small screens; never cover essential geometry or touch input.
+
+No persistent on-canvas WebGL/QA telemetry (Draw Calls, Triangles, FPS, element/rebar/clash counts), status badge pills or desktop mouse-hint bars. Diagnostics stay in an opt-in drawer and/or machine-readable QA hooks; keep essential model annotations, measurements and actionable errors visible as appropriate. Domain skills inherit this shell, adding only their required tools. Explicitly selected Minimalist UI takes precedence for editorial pill-free captions and its type-scale/DOM collision gate; preserve accessibility and domain verification.
+
 ## Runtime verification matrix
 
 1. Open exact delivered HTML via the promised launch method; confirm model appears and no fatal console or loading errors.

@@ -50,7 +50,7 @@ class WalkthroughVerifierTests(unittest.TestCase):
         self.assertIn("M1.4 wheel anti-spike and walkthrough isolation", source)
         self.assertIn("walkableZones", source)
         self.assertNotIn("ctx.SPEC", source)
-        self.assertEqual(skill["version"], "1.3.0")
+        self.assertEqual(skill["version"], "1.3.1")
 
     @unittest.skipUnless(shutil.which("node"), "Node.js unavailable")
     def test_full_controller_positive_and_negative(self):

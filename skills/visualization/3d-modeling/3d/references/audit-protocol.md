@@ -28,6 +28,10 @@ Re-audit revised artifact after corrections. Stop blind retries when blocked by 
 
 Use local-axis measurements, reference points, analytical comparisons and section sampling when appropriate; world-axis bounds alone cannot verify rotated geometry. Inspect floating elements, clipping, z-fighting, normals and UI overlap on the actual artifact. Record tolerances and expected versus observed values.
 
+## Interaction/usability: default viewport HUD
+
+Inspect the exact artifact at 1440×900 and 375×812 CSS pixels with the drawer initially closed. Capture the default view and opened drawer; verify the single-line short title, icon-only `#btn-sidebar`, 40–44 px target, accessible name/state, keyboard open/close and restored focus. No tall summary cards, debug counters/status pills, clipped mouse hints, overlaps, horizontal page overflow or obscured model silhouette. Verify optional camera presets remain usable with safe-area/host clearance and that collapsed controls intercept neither focus nor pointer input. Respect explicitly selected Minimalist UI's pill-free override. Essential unusable controls or unverified required runtime evidence veto PASS.
+
 ## Mandatory Z-fighting gate
 
 Run the stdlib auditor linked from the canonical 3d SKILL.md against the exact artifact: python3 scripts/zfighting_audit.py --html viewer.html --strict --json-out audit.json. See the script help for the static evidence format and optional --runtime browser probe. Static checks cannot certify actual rendered geometry or GPU behavior; missing evidence, unsupported geometry and resource limits must remain explicitly unverified, not silently pass. Inspect all relevant cameras, grazing orbits, zoom, mobile and animated/parameter extremes. Unresolved visible Z-fighting or unmitigated coplanar overlap on primary geometry is a Visual Fidelity defect and critical veto regardless of total score. Record exact scene/revision, camera ratio, coplanar pairs, exemptions/reasons, tolerances, coverage and remediation. Re-run after changes.

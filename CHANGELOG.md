@@ -4,6 +4,10 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.31.1
+
+- Unify clean viewport chrome across 3D v2.7.1, BIM v1.3.1, Architecture Walkthrough v1.3.1, Architecture Interior v1.2.1, 2D v1.0.1, Sim v1.0.3 and Process v1.0.2: accessible icon-only drawer controls, collapsed diagnostics, single-line titles and mobile HUD verification. Preserve domain hooks, physics readouts and explicit Minimalist UI precedence; no schema, trigger or catalog changes.
+
 ## 1.31.0
 
 - Harden six active BIM/visualization/engineering skills and four opt-in MEPF drafts: add six-check rebar and headless runtime QA, oriented-box SAT and positive clearance verification, physical lintel/stairwell and MEPF handoffs, geometry-frozen read-only render capture, and verified structural envelopes. Drafts stay opt-in; shared schemas unchanged.
