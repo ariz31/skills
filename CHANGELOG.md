@@ -4,6 +4,11 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.27.0
+
+- Promote 3D to v2.6.0: exception-safe single-flight RAF and damping cleanup, studio IBL and procedural PBR baseline, viewport-safe callouts, underside orbit, selection/reset and owning-layer hardware.
+- Route dense geometry to conservative spatial chunks above 512 triangles; count only cross-mesh overlapping AABBs against the narrow-phase budget and preserve fail-closed safety limits.
+
 ## 1.26.0
 
 - Add an isolated draft-skill lifecycle: explicit single-skill opt-in, validation, local atomic promotion and active-only release packs.

@@ -92,7 +92,124 @@ On rebuild, dispose only unshared retired geometries, materials, textures and re
 Demand-driven render loops paired with `OrbitControls` damping (`controls.addEventListener('change', requestRender)`) are vulnerable to an exponential **`2^N` `requestAnimationFrame` fork bomb**: if `tick()` clears `rafId = null` at entry, calls `controls.update()` (which synchronously fires `'change'` -> `requestRender()` -> schedules rAF #1), and then calls `requestAnimationFrame(tick)` again at the end of `tick()` without checking `!rafId`, each frame doubles the number of concurrent `tick()` loops and locks up the browser regardless of GPU speed.
 
 Enforce all four rules in every interactive viewer:
-1. **Single-flight `inTick` + `!rafId` guard:** Track `let inTick = false`. Inside `requestRender()`, always set `needsRender = true`, and call `rafId = requestAnimationFrame(tick)` **only** when `!inTick && !rafId && !document.hidden`. Inside `tick()`, set `inTick = true` at entry, reset `needsRender = false` right after `renderer.render(...)`, set `inTick = false` at exit, and schedule at most **one** follow-up frame via `if ((keepGoing || needsRender) && !rafId && !document.hidden) rafId = requestAnimationFrame(tick)`.
+1. **Single-flight `inTick` + `!rafId` guard:** Track `let inTick = false`. Inside `requestRender()`, always set `needsRender = true`, and call `rafId = requestAnimationFrame(tick)` **only** when `!inTick && !rafId && !document.hidden`. Inside `tick()`, set `inTick = true` at entry, reset `needsRender = false` before control updates so change events retain demand, release `inTick` in finally, and schedule at most **one** follow-up frame via `if ((keepGoing || needsRender) && !rafId && !document.hidden) rafId = requestAnimationFrame(tick)`.
 2. **Never degrade PBR quality to mask scheduler/event lag:** Keep `MeshStandardMaterial` + procedural PBR maps + baked `PMREMGenerator` studio IBL + frozen `PCFSoftShadowMap` (`shadowMap.autoUpdate = false`); instead collapse draw calls with PBR vertex-color batching (`MeshStandardMaterial({ vertexColors: true })` per roughness/metalness tier) and fix loop/event bugs first.
 3. **Avoid mid-drag framebuffer reallocations & no-op shadow rebuilds:** Do not toggle `renderer.setPixelRatio(...)` inside `tick()` during active drag (causes WebGL backbuffer reallocation stalls). Guard `setLayer()`, `setPreset()`, and `setSectionCut()` so unchanged visibility/clipping states never trigger redundant scene traversals or `shadowMap.needsUpdate = true`.
 4. **Zero-allocation tick:** Pre-allocate scratch `THREE.Vector3` instances outside `tick()` so active orbiting/zooming produces zero per-frame GC churn.
+
+Enforce exception-safe re-entrancy inside `tick()` using `try { ... } finally { inTick = false; }` so synchronous OrbitControls `change` events only mark demand. Use the same lock while flushing damping: otherwise `controls.update()` can schedule a new frame after cancellation. One viewer owns one scheduler; no separate animation loop may also render it.
+
+```js
+let rafId = 0;
+let inTick = false;
+let needsRender = false;
+let disposed = false;
+let contextLost = false;
+let prevTime = null;
+
+function canRender() {
+  return !disposed && !contextLost && !document.hidden;
+}
+
+function requestRender() {
+  if (!canRender()) return;
+  needsRender = true;
+  if (!rafId && !inTick) rafId = requestAnimationFrame(tick);
+}
+
+function cancelDemandFrame() {
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = 0;
+  needsRender = false;
+  prevTime = null;
+}
+
+function flushOrbitDamping() {
+  cancelDemandFrame();
+  const previousLock = inTick;
+  const previousDamping = controls.enableDamping;
+  inTick = true;
+  try {
+    controls.enableDamping = false;
+    controls.update();
+  } finally {
+    controls.enableDamping = previousDamping;
+    needsRender = false;
+    inTick = previousLock;
+  }
+}
+
+function tick(now) {
+  rafId = 0;
+  if (!canRender()) return;
+  inTick = true;
+  needsRender = false;
+  try {
+    const dt = prevTime === null ? 1 / 60 :
+      Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000));
+    prevTime = now;
+    const zoomActive = applySmoothZoom(dt);
+    const orbitChanged = controls.update();
+    if (!canRender()) return;
+    renderer.render(scene, activeCamera);
+    if (zoomActive || orbitChanged) needsRender = true;
+  } finally {
+    inTick = false;
+  }
+  if (needsRender && !rafId && canRender()) rafId = requestAnimationFrame(tick);
+}
+```
+
+Wire `controls.change` to `requestRender()`. On visibility hide, context loss, and disposal call `cancelDemandFrame()`, setting `contextLost = true` or `disposed = true` respectively before cancellation. On visibility restore or successfully rebuilt WebGL context (clear `contextLost` only after recovery), request one frame; on disposal remove all listeners. For resize or user input, use `requestRender()`; reset must also clear smooth zoom/inertia, flush damping before restoring the camera, restore all defaults in a guarded transaction, then request exactly one frame. A rendering exception is not a reason to retry blindly; report it, leave the lock released, and let a later valid action request a frame.
+
+## Mandatory studio IBL and procedural PBR baseline
+
+Metallic (`metalness >= 0.3`) and reflective/glazed (`MeshPhysicalMaterial`, clearcoat, or low-roughness) materials render flat or dark under direct lights alone because PBR metals derive primary luminance from environment reflections. Whenever a scene includes metallic, glazed, or architectural/mechanical PBR surfaces, initialize a lightweight studio IBL environment via `PMREMGenerator` and `RoomEnvironment` (pinned to the same Three.js release), paired with a graceful hemisphere + directional fallback lighting rig:
+
+```js
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+let envRT = null;
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+let roomEnv = null;
+try {
+  roomEnv = new RoomEnvironment();
+  envRT = pmremGenerator.fromScene(roomEnv, 0.04);
+  scene.environment = envRT.texture;
+  if ('environmentIntensity' in scene) scene.environmentIntensity = 0.85; // tune 0.6–1.0
+} finally {
+  roomEnv?.dispose();
+  pmremGenerator.dispose();
+}
+// On scene teardown: if (scene.environment === envRT?.texture) scene.environment = null;
+// envRT?.dispose(); envRT = null;
+```
+
+Install the environment once per renderer/scene lifecycle, not per frame. Use try/finally for room and generator disposal even on setup failure; retain the render target until teardown. Pin/vendor Three.js core and addons with no external HDRI or runtime network requests. If IBL cannot be initialized, use the readable hemisphere/directional fallback and disclose the failed IBL gate, never certify reflective realism from fallback alone.
+
+For architectural, structural, or mechanical surfaces (concrete, brushed steel, machined metal, timber), avoid flat untextured solid colors where subtle grain improves legibility. Generate lightweight procedural `<canvas>` textures (`THREE.CanvasTexture`, 256×256–512×512) for `bumpMap` and/or `roughnessMap` (`NoColorSpace` for data maps, `SRGBColorSpace` for albedo maps, `RepeatWrapping` scaled to SI meters), pass through `resolveTexture`, and dispose generated textures on teardown. Reuse materials and cache maps by material class; use deterministic seeded texture generation rather than random frame updates.
+
+## Unrestricted polar orbit and viewport-safe 2D callouts
+
+Do not clamp `controls.maxPolarAngle` below `Math.PI * 0.5` (such as `0.495 * Math.PI`) whenever a model exposes underside, soffit, girder-bottom, bearing, undercarriage, or sub-grade inspection targets or presets. Set `controls.maxPolarAngle = Math.PI * 0.98` (and `minPolarAngle = 0.02`) so users and underside presets orbit smoothly below the horizon without snapping back above grade. Restrict `maxPolarAngle` near `Math.PI * 0.495` only for flat-terrain exterior scenes with no underside geometry or presets.
+
+When projecting 3D anchors to 2D HTML dimension labels or callouts:
+1. Hide anchors behind the camera (camera-space z >= 0) or outside depth clip (`projected.z > 1` or `projected.z < -1`); handle nonfinite projected coordinates.
+2. Read live HUD/sidebar bounding rects (`getBoundingClientRect()`) and viewport margins on layout/resize, then clamp or offset screen coordinates (or hide occluded callouts cleanly) accounting for the entire measured label box, so labels never clip behind open control panels, headers, or mobile sheets.
+
+## Canonical click-to-inspect, ancestor visibility, and complete reset
+
+When raycasting interactive components for inspection:
+- **Full-ancestor visibility:** Never check `hit.object.visible` alone—a child mesh stays `visible === true` when its parent layer or cutaway group is hidden. Filter hits with a canonical ancestor walk:
+  ```js
+  function isObjectVisible(obj) {
+    let cur = obj;
+    while (cur) {
+      if (!cur.visible) return false;
+      cur = cur.parent;
+    }
+    return true;
+  }
+  ```
+- **Leak-free selection highlight:** Never call `mesh.material.clone()` on every click without tracking and disposing the clone. Use a single shared highlight material (or reusable `EdgesGeometry` / emissive-tint pool) and restore the exact original `material` reference on deselect or reset.
+- **Complete Reset:** A "Reset" or "Reset All" control must atomically restore default camera preset and target, default projection (Perspective), all layer toggles enabled, default cutaway/section state, all explode axes collapsed to `0`, active selection cleared, and `flushOrbitDamping()` invoked before restoring the final camera so zero residual orbit velocity persists. Clear custom smooth zoom and drag state too; request one final frame after restoring the defaults.

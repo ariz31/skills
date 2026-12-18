@@ -63,3 +63,10 @@ Use a recognizable sculpted hero mesh (bespoke curves/profiles, modeled detail o
 Confirm every assembly is physically grounded: source-appropriate retaining profiles with supported horizontal bases when applicable; embed riprap/supports into substrate rather than float at the surface; model pile-cap wet waterline bands and continuous bedrock/subsurface material when relevant. Distinguish render-only stylistic offsets from measured geometry; report section/datum depths. Verify cable/rail clearances and outboard positions against source or stated assumptions using local-axis sections; inspect joints, windshields, rims and interfaces from grazing angles and close range.
 
 For reversible cutaways use a solid closed shell and correctly capped section edges; inspect missing faces, gaps, bleed-through, Z-fighting and transparent sorting. Never omit required enclosure geometry. Offset micro-loupes away from the central hero and bottom HUD, anchor to the detail and check both aspect ratios; a loupe cannot conceal a defective or essential component.
+
+## Owning-layer fastener and sub-component parenting
+
+Parent fasteners and secondary connection hardware (bolts, nuts, washers, anchor rods, pins, rivets, clip angles, and trim hardware) directly to their owning structural/mechanical assembly or flange group—never to a detached global bucket with mismatched visibility or explode vectors.
+- Hiding an owning layer must hide its attached fasteners automatically (zero floating bolts or orphan hardware).
+- Exploding along any axis must apply matched axial/radial explode vectors so fasteners separate cleanly along their installation axis without pulling sideways through housings, webs, or flanges.
+- Preserve exact nominal fastener IDs and counts in `userData` without mutating canonical local transforms.
