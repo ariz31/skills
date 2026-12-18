@@ -2324,7 +2324,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/update-all/SKILL.md",
-      "description": "Install or refresh clean portable ariz31/skills; protect local edits. Use @update-all.",
+      "description": "Sync clean portable ariz31/skills; protect local edits.",
       "triggers": [
         "@update-all",
         "/update-all",

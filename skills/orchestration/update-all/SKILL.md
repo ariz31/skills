@@ -1,6 +1,6 @@
 ---
 name: update-all
-description: "Install or refresh clean portable ariz31/skills; protect local edits. Use @update-all."
+description: "Sync clean portable ariz31/skills; protect local edits."
 ---
 
 # Update All
