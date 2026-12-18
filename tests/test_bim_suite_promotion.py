@@ -18,7 +18,7 @@ class BIMSuitePromotion(unittest.TestCase):
         self.assertEqual(len(active), 53)
         self.assertEqual(len(entries)-len(active), 10)
         self.assertLessEqual(sum(len(i)+len(entries[i]["description"]) for i in active if "codex" in entries[i]["platforms"]), 6400)
-        versions = {"bim":"1.3.0","3d":"2.7.0","architecture-walkthrough":"1.3.0","architecture-interior":"1.2.0","render":"1.2.0","structural":"1.3.0"}
+        versions = {"bim":"1.3.1","3d":"2.7.1","architecture-walkthrough":"1.3.1","architecture-interior":"1.2.1","render":"1.2.0","structural":"1.3.0"}
         for key, version in versions.items():
             e=entries[key]
             self.assertEqual(e["version"], version)
