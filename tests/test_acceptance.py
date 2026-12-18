@@ -38,7 +38,11 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.31.0")
+        self.assertEqual(self.registry["version"], "1.31.1")
+        for key, version in {"3d": "2.7.1", "bim": "1.3.1", "architecture-walkthrough": "1.3.1",
+                             "architecture-interior": "1.2.1", "2d": "1.0.1", "sim": "1.0.3",
+                             "process": "1.0.2"}.items():
+            self.assertEqual(self.skills[key]["version"], version)
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## " + self.registry["version"] + "\n", changelog)
         active = [s for s in self.registry["skills"] if s["status"] == "active"]
@@ -258,7 +262,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_architecture_interior_routes(self):
         key = "architecture-interior"
         entry = self.skills[key]
-        self.assertEqual(entry["version"], "1.2.0")
+        self.assertEqual(entry["version"], "1.2.1")
         self.assertLessEqual(len(entry["description"]), 62)
         for alias in ("@", "/", "$"):
             self.assertEqual(deterministic_route(alias + key, self.skills), ("execute", [key]))
@@ -420,7 +424,7 @@ class AcceptanceTests(unittest.TestCase):
         animate = self.skills["animate"]
         three_d = self.skills["3d"]
         self.assertEqual(animate["version"], "1.6.0")
-        self.assertEqual(three_d["version"], "2.7.0")
+        self.assertEqual(three_d["version"], "2.7.1")
         animate_dir = (ROOT / animate["path"]).parent
         three_d_dir = (ROOT / three_d["path"]).parent
 
@@ -1149,9 +1153,9 @@ class AcceptanceTests(unittest.TestCase):
                     self.assertEqual(digest, "sha256:" + hashlib.sha256((package / relative).read_bytes()).hexdigest())
 
     def test_new_visualization_skills(self):
-        for key in ("2d", "how-it-works"):
+        for key, version in {"2d": "1.0.1", "how-it-works": "1.0.0"}.items():
             entry = self.skills[key]
-            self.assertEqual(entry["version"], "1.0.0")
+            self.assertEqual(entry["version"], version)
             self.assertLessEqual(len((ROOT / entry["path"]).read_text().split()), 740)
             for prefix in ("@", "/", "$"):
                 self.assertEqual(deterministic_route(prefix + key, self.skills), ("execute", [key]))
