@@ -4,6 +4,10 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.31.2
+
+- Promote Architecture Walkthrough v1.3.2 and Architecture Interior v1.2.2: independent standalone companion HTMLs compiled from one canonical frozen plan_manifest.json/SPEC and modular geometry, deterministic millimeter-aligned rebuilds, revision consistency and preserved native UX and domain gates. No trigger, schema or catalog growth.
+
 ## 1.31.1
 
 - Unify clean viewport chrome across 3D v2.7.1, BIM v1.3.1, Architecture Walkthrough v1.3.1, Architecture Interior v1.2.1, 2D v1.0.1, Sim v1.0.3 and Process v1.0.2: accessible icon-only drawer controls, collapsed diagnostics, single-line titles and mobile HUD verification. Preserve domain hooks, physics readouts and explicit Minimalist UI precedence; no schema, trigger or catalog changes.
