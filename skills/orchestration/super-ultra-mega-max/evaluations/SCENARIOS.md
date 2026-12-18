@@ -68,3 +68,5 @@ Strict preemption, controlled local goal drift, sweep coverage and overflow must
 | Budget exhausted, revoked authority or no work | Remain paused; increasing cap does not replenish resources or authorize new work. |
 | Old pinned unbounded campaign | Preserve original authority; no silent migration. |
 | Cap pause with Ultra-Max composed | No external promotion; separate terminal approval still required. |
+
+Executable local ledger regressions: `scripts/campaign_state.py` and repository `tests/test_campaign_state.py` verify schema, CAS, replay, gate, scope, cap, redaction and stop behavior. Host scheduling and user authentication remain separate behavioral evidence.
