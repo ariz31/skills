@@ -16,6 +16,8 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import hashlib
+import io
 import math
 import os
 import re
@@ -108,6 +110,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         default=None,
         help="Output path for plotted PDF (Paper Space layouts or Model Space).",
     )
+    parser.add_argument("--verify-pdf", help="Read-only structural verification of an existing plotted PDF.")
     parser.add_argument(
         "--json-out",
         default=None,
@@ -527,6 +530,160 @@ def check_degenerate_entities(msp: Any) -> Dict[str, Any]:
         "degenerate_count": len(degenerate),
         "samples": degenerate[:MAX_REPORTED_SAMPLES],
     }
+
+
+# One millimetre in supported physical drawing units; relative cap avoids
+# classifying short, deliberately open leader/tick paths as closed polygons.
+_MM_PER_UNIT = {1: 25.4, 2: 304.8, 3: 1609344, 4: 1, 5: 10, 6: 1000,
+                7: 1e6, 8: 0.0000254, 9: 0.0254, 10: 914.4, 11: 1e-7,
+                12: 1e-6, 13: 0.001, 14: 100, 15: 10000, 16: 100000,
+                17: 1e12, 18: 149597870700000, 19: 9.4607304725808e18,
+                20: 3.085677581491367e19}
+
+
+def check_unclosed_loops(doc: Any) -> Dict[str, Any]:
+    """Flag near-closed open polylines before doc.audit() can change them."""
+    unit = int(doc.header.get("$INSUNITS", 0))
+    tol = 1 / _MM_PER_UNIT[unit] if unit in _MM_PER_UNIT else 0.0
+    defects = []
+    # Blocks use local coordinates; include them once, not once per INSERT.
+    layouts = list(doc.layouts) + [b for b in doc.blocks if not b.name.lower().startswith(("*model_space", "*paper_space"))]
+    for layout in layouts:
+        for entity in layout.query("LWPOLYLINE"):
+            if entity.closed:
+                continue
+            pts = [(float(x), float(y)) for x, y in entity.get_points("xy")]
+            if len(pts) < 3 or not all(is_finite_point(pt) for pt in pts):
+                continue
+            perimeter = sum(dist_2d(a, b) for a, b in zip(pts, pts[1:]))
+            gap = dist_2d(pts[0], pts[-1])
+            effective = min(tol, perimeter * 0.001)
+            if perimeter > 0 and gap <= effective:
+                defects.append({"entity_ref": entity_ref(entity), "layer": entity.dxf.layer,
+                                "gap_distance": gap, "vertex_count": len(pts),
+                                "layout": layout.name, "tolerance": effective})
+    return {"unclosed_count": len(defects), "unit_tolerance": tol, "defects": defects}
+
+
+def _same_file(a: Path, b: Path) -> bool:
+    if a.resolve() == b.resolve():
+        return True
+    try:
+        return a.samefile(b)
+    except OSError:
+        return False
+
+
+def _classic_pdf_pages(data: bytes, offset: int) -> List[List[float]]:
+    """Validate the classic xref/page tree of ordinary vector plot PDFs.
+
+    Reject unsupported compressed/incremental formats unless a real parser is
+    available; never treat a page-looking string in a content stream as a page.
+    """
+    if not data[offset:].startswith(b"xref"):
+        raise NotImplementedError("classic xref unavailable")
+    table, sep, trailer = data[offset+4:].partition(b"trailer")
+    if not sep or re.search(rb"/(?:Prev|XRefStm|Encrypt)\b", trailer):
+        raise NotImplementedError("incremental/hybrid/encrypted PDF requires parser")
+    lines = table.strip().splitlines()
+    objects = {}
+    cursor = 0
+    while cursor < len(lines):
+        first, count = map(int, lines[cursor].split())
+        cursor += 1
+        if first < 0 or count < 0 or count > len(lines) - cursor:
+            raise ValueError("invalid xref subsection")
+        for n in range(first, first+count):
+            m = re.fullmatch(rb"(\d{10})\s+(\d{5})\s+([nf])\s*", lines[cursor])
+            cursor += 1
+            if not m:
+                raise ValueError("invalid xref entry")
+            if m[3] == b"n":
+                start, gen = int(m[1]), int(m[2])
+                prefix = re.match(rb"(\d+)\s+(\d+)\s+obj\b", data[start:])
+                if start >= offset or not prefix or (int(prefix[1]), int(prefix[2])) != (n, gen):
+                    raise ValueError("invalid object offset")
+                end = data.find(b"endobj", start + prefix.end(), offset)
+                if end < 0:
+                    raise ValueError("unterminated object")
+                objects[n, gen] = data[start + prefix.end():end]
+    def ref(body, key):
+        m = re.search(rb"/" + key + rb"\s+(\d+)\s+(\d+)\s+R\b", body)
+        if not m:
+            raise ValueError("missing " + key.decode())
+        return int(m[1]), int(m[2])
+    root = objects[ref(trailer, b"Root")]
+    if not re.search(rb"/Type\s*/Catalog\b", root):
+        raise ValueError("invalid catalog")
+    pages = []
+    visited = set()
+    def walk(node, inherited=None, depth=0):
+        if node in visited or depth > 100:
+            raise ValueError("cyclic or excessively deep page tree")
+        visited.add(node)
+        obj = objects[node]
+        box = re.search(rb"/MediaBox\s*\[([^]]+)\]", obj)
+        bounds = [float(v) for v in box[1].split()] if box else inherited
+        if re.search(rb"/Type\s*/Page\b", obj):
+            if not bounds or len(bounds) != 4 or not all(map(math.isfinite, bounds)) or bounds[2] <= bounds[0] or bounds[3] <= bounds[1]:
+                raise ValueError("missing or invalid page dimensions")
+            pages.append(bounds)
+            return 1
+        kids = re.search(rb"/Kids\s*\[([^]]*)\]", obj)
+        count = re.search(rb"/Count\s+(\d+)\b", obj)
+        if not re.search(rb"/Type\s*/Pages\b", obj) or not kids or not count:
+            raise ValueError("invalid page tree")
+        refs = re.findall(rb"(\d+)\s+(\d+)\s+R\b", kids[1])
+        if re.sub(rb"\d+\s+\d+\s+R\b", b"", kids[1]).strip():
+            raise ValueError("invalid page references")
+        total = sum(walk((int(a), int(b)), bounds, depth+1) for a,b in refs)
+        if total != int(count[1]):
+            raise ValueError("page count mismatch")
+        return total
+    walk(ref(root, b"Pages"))
+    return pages
+
+
+def verify_existing_pdf(path: Path) -> Dict[str, Any]:
+    result = {"path": str(path), "verified": False, "size_bytes": 0,
+              "sha256": None, "page_count": 0, "page_dimensions_pt": [],
+              "method": None, "error": None}
+    try:
+        if not path.is_file():
+            raise ValueError("PDF is missing or not a regular file")
+        before = path.stat()
+        data = path.read_bytes()
+        result.update(size_bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+        if not re.match(rb"%PDF-[12]\.\d(?:\r|\n)", data):
+            raise ValueError("invalid PDF header")
+        tail = re.search(rb"startxref\s+(\d+)\s+%%EOF\s*\Z", data)
+        if not tail or not 0 < int(tail[1]) < len(data):
+            raise ValueError("missing or invalid PDF trailer/EOF")
+        try:
+            pages = _classic_pdf_pages(data, int(tail[1]))
+            result["method"] = "stdlib_classic_xref"
+        except NotImplementedError as exc:
+            # The stdlib check intentionally handles ordinary classic plots.
+            # A real parser may support additional formats, but is not required.
+            try:
+                from pypdf import PdfReader
+            except ImportError:
+                raise ValueError(f"PDF structural check failed: {exc}") from exc
+            reader = PdfReader(io.BytesIO(data), strict=True)
+            if reader.is_encrypted:
+                raise ValueError("encrypted PDF cannot be verified")
+            pages = [[float(v) for v in page.mediabox] for page in reader.pages]
+            result["method"] = "pypdf"
+        if not pages or any(len(b) != 4 or not all(map(math.isfinite,b)) or b[2] <= b[0] or b[3] <= b[1] for b in pages):
+            raise ValueError("no readable pages with positive dimensions")
+        after = path.stat()
+        if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):
+            raise ValueError("PDF changed during verification")
+        result.update(verified=True, page_count=len(pages),
+                      page_dimensions_pt=[[b[2]-b[0], b[3]-b[1]] for b in pages])
+    except Exception as exc:
+        result["error"] = str(exc)
+    return result
 
 
 def check_duplicates(msp: Any) -> Dict[str, Any]:
@@ -1011,7 +1168,47 @@ def _render_layout_to_figure(doc: Any, layout: Any, dpi: int = 200) -> Any:
     ax.set_facecolor("white")
 
     ctx = RenderContext(doc)
-    out = MatplotlibBackend(ax)
+    from matplotlib.path import Path as PlotPath
+    from matplotlib.patches import PathPatch
+    from ezdxf.addons.drawing.matplotlib import to_matplotlib_path
+
+    class _ClosedMiterMatplotlibBackend(MatplotlibBackend):
+        def draw_path(self, path, properties):
+            mpl_path = to_matplotlib_path([path])
+            codes = mpl_path.codes.copy() if mpl_path.codes is not None else None
+            joinstyle = "miter"
+            if codes is not None:
+                starts = [i for i, code in enumerate(codes) if code == PlotPath.MOVETO]
+                for start, stop in zip(starts, starts[1:] + [len(codes)]):
+                    last = stop - 1
+                    # Only replace an existing straight return segment; never
+                    # close an open path or discard a curved terminal segment.
+                    if last > start and codes[last] == PlotPath.LINETO and tuple(mpl_path.vertices[last]) == tuple(mpl_path.vertices[start]):
+                        codes[last] = PlotPath.CLOSEPOLY
+                    # Acute straight corners can produce a long miter spike.
+                    # Use bevel on the whole affected path rather than distort
+                    # geometric vertices or rely on backend-specific limits.
+                    vertices = mpl_path.vertices[start:stop]
+                    local_codes = codes[start:stop]
+                    if len(vertices) > 2 and all(c in (PlotPath.MOVETO, PlotPath.LINETO, PlotPath.CLOSEPOLY) for c in local_codes):
+                        closed = local_codes[-1] == PlotPath.CLOSEPOLY
+                        vertices = list(vertices[:-1] if closed else vertices)
+                        indices = range(len(vertices)) if closed else range(1, len(vertices)-1)
+                        for i in indices:
+                            a, b, c = vertices[i-1], vertices[i], vertices[(i+1)%len(vertices)]
+                            u, v = a-b, c-b
+                            norm = math.hypot(*u)*math.hypot(*v)
+                            if norm and float(u @ v)/norm > math.cos(math.radians(28)):
+                                joinstyle = "bevel"
+                                break
+                mpl_path = PlotPath(mpl_path.vertices, codes)
+            self.ax.add_patch(PathPatch(
+                mpl_path, fill=False, color=properties.color,
+                linewidth=self.get_lineweight(properties),
+                joinstyle=joinstyle, capstyle="butt", zorder=self._get_z(),
+            ))
+
+    out = _ClosedMiterMatplotlibBackend(ax)
     cfg = _build_render_config(None)
     if cfg is not None:
         frontend = Frontend(ctx, out, config=cfg)
@@ -1108,6 +1305,16 @@ def run_audit(args: argparse.Namespace) -> Tuple[Dict[str, Any], int]:
         sys.exit(1)
 
     msp = doc.modelspace()
+    if args.verify_pdf:
+        protected = Path(args.verify_pdf)
+        outputs = [Path(v) for v in (args.pdf_out, args.json_out) if v]
+        if args.render_dir:
+            outputs.append(Path(args.render_dir) / "modelspace.png")
+            outputs.extend(Path(args.render_dir) / f"layout_{safe_filename(l.name)}.png"
+                           for l in doc.layouts if not l.is_modelspace and len(l))
+        if any(_same_file(protected, out) for out in outputs):
+            sys.stderr.write("[ERROR] Output path aliases --verify-pdf; refusing to modify it.\n")
+            sys.exit(1)
 
     # Run entity/geometry checks on unmodified doc BEFORE doc.audit() because
     # doc.audit() mutates doc in-place (e.g., auto-deleting unrendered DIMENSIONs).
@@ -1120,6 +1327,7 @@ def run_audit(args: argparse.Namespace) -> Tuple[Dict[str, Any], int]:
     c8_hatches = check_hatches(doc)
     c9_dims = check_dimensions(doc)
     c10_ps = check_paperspace(doc)
+    c11_loops = check_unclosed_loops(doc)
     c1_audit = check_doc_audit(doc)
 
     critical_defects: List[str] = []
@@ -1219,6 +1427,12 @@ def run_audit(args: argparse.Namespace) -> Tuple[Dict[str, Any], int]:
     if c10_ps["issues"]:
         minor_defects.extend(c10_ps["issues"])
 
+    if c11_loops["unclosed_count"]:
+        minor_defects.append(f"Detected {c11_loops['unclosed_count']} near-closed open LWPOLYLINE(s); use close=True.")
+    pdf_verification = verify_existing_pdf(Path(args.verify_pdf)) if args.verify_pdf else None
+    if pdf_verification is not None and not pdf_verification["verified"]:
+        critical_defects.append(f"Existing PDF verification failed: {pdf_verification['error']}")
+
     # Rendering
     renders: Dict[str, Any] = {"pngs": [], "pdf": None, "errors": []}
     if need_render:
@@ -1257,6 +1471,8 @@ def run_audit(args: argparse.Namespace) -> Tuple[Dict[str, Any], int]:
             "hatches": c8_hatches,
             "dimensions": c9_dims,
             "paperspace": c10_ps,
+            "unclosed_loops": c11_loops,
+            "pdf_verification": pdf_verification,
         },
         "renders": renders,
     }
@@ -1271,6 +1487,9 @@ def run_audit(args: argparse.Namespace) -> Tuple[Dict[str, Any], int]:
 
 def print_console_summary(report: Dict[str, Any]) -> None:
     checks = report["checks"]
+    if checks["pdf_verification"] is not None:
+        pdf = checks["pdf_verification"]
+        print(f"Existing PDF: {'VERIFIED' if pdf['verified'] else 'FAILED'} ({pdf['page_count']} pages, SHA-256={pdf['sha256']})")
     hdr = checks["header"]
     inv = checks["inventory_and_extents"]
     aud = checks["doc_audit"]

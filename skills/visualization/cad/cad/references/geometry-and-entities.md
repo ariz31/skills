@@ -398,3 +398,38 @@ def try_convert_dxf_to_dwg(dxf_path: Path, out_dir: Path) -> Path | None:
 - If neither `ODAFileConverter` nor `dxf2dwg` is present (or if conversion fails), NEVER fabricate a `.dwg` file or rename `.dxf` to `.dwg`.
 - Deliver the verified R2018 `.dxf` file alongside the plotted `.pdf` sheet.
 - Include one concise conversion note for the user: open the `.dxf` directly in AutoCAD and run `SAVEAS` -> `AutoCAD 2018 Drawing (*.dwg)`.
+
+
+## 7. Closed outlines, vector plot joins and annotation order
+
+Use `msp.add_lwpolyline([(x0,y0),(x1,y0),(x1,y1),(x0,y1)], close=True, dxfattribs={"layer": layer})` for every intended closed outline, including walls, column profiles and sheet borders. Hatch boundaries use `add_polyline_path(vertices, is_closed=True)`. Never substitute four independent LINEs or duplicate the first vertex in an open path. Keep open leaders, ticks and centerlines open. The audit flags open polylines of at least three vertices when endpoint distance is at most one physical mm **and** 0.1% of the open path length (exact closure always qualifies). This is a defect heuristic, not automatic healing; fix intent at the generator. Unknown units have zero absolute tolerance; invalid units already fail header validation.
+
+### 7.1 Closed-miter PDF plotting
+
+A connected closed path must emit an actual closing segment/CLOSEPOLY in the vector backend; use a `PathPatch(fill=False, joinstyle="miter", capstyle="butt")` with physical lineweight in points, not four capped line strokes. Retain curved terminal segments and genuine open paths; never close every path indiscriminately. The audit renderer's `_ClosedMiterMatplotlibBackend` converts exact straight return segments to CLOSEPOLY; use bevel joins at acute angles prone to spikes (or limit miter length to a verified safe ratio). Inspect at 600 DPI, not merely a screen thumbnail. Preserve sheet scale and lineweight hierarchy.
+
+### 7.2 Z-order and annotation masking
+
+Draw structural/architectural geometry, fills/hatches, grids, dimensions/leaders, then annotation masks and text. Use MTEXT background fill (`mtext.set_bg_color("canvas", scale=1.15)`) or an explicit WIPEOUT/white-paper fill immediately behind labels. For deterministic Paper Space masking, put masks/text above the viewport geometry and establish draw order with layout redraw ordering; never mask meaningful dimension ticks or hide actual clashes. Plot and inspect because viewers differ in WIPEOUT/MTEXT background treatment.
+
+### 7.3 Paper-Space linetypes and explicit overhead dashes
+
+Keep $LTSCALE, $PSLTSCALE and entity linetype_scale consistent with target paper dash lengths. ezdxf drawing pipeline `LinetypeStage2d` applies entity scale times viewport scale; use the existing frontend pipeline, and a scale callback of 1.0 for geometry already expressed in paper coordinates (never apply viewport scale twice). Verify identical paper-length dashes across different viewport scales. Where the renderer collapses HIDDEN/overhead into solid lines, emit true geometric dash segments on a semantic continuous-linetype overhead layer from the same model:
+
+```python
+from math import hypot
+def add_dashed_line(layout, a, b, dash, gap, layer):
+    length = hypot(b[0]-a[0], b[1]-a[1])
+    if not (dash > 0 and gap > 0):
+        raise ValueError("positive dash and gap required")
+    if not length:
+        return
+    ux, uy = (b[0]-a[0])/length, (b[1]-a[1])/length
+    for i in range(__import__("math").ceil(length/(dash+gap))):
+        start = i*(dash+gap)
+        end = min(start+dash, length)
+        layout.add_line((a[0]+ux*start,a[1]+uy*start),
+                        (a[0]+ux*end,a[1]+uy*end),
+                        dxfattribs={"layer": layer})
+```
+Convert paper dash and gap to model units using the viewport scale and drawing units before calling this function; for paper geometry use paper units. Avoid double-dashing or duplicate continuous outlines. For closed boundaries retain actual closed polyline topology and use dashed plot representation separately.
