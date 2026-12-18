@@ -13,3 +13,5 @@ Use authorized workspace files, connected repositories, cloud browser and other 
 Use [Infographic](../skills/visualization/animation/infographic/SKILL.md) via `@infographic` or `/infographics` with actual workspace, browser, neural speech and media tools; report unavailable required gates.
 
 Use [Workbook](../skills/education/instructional-materials/workbook/SKILL.md) via `@workbook` or `/workbook` with actual workspace Python, PDF/Chromium and PNG tools; report unavailable required gates.
+
+Use [Minima](../skills/orchestration/minima/SKILL.md) via `@minima` for scoped direct execution; retain required gates and report unavailable capabilities.

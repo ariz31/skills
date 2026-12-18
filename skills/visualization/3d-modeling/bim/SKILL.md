@@ -21,3 +21,5 @@ Confirm source dimensions, levels and datum, structural and MEPF scope, construc
 ## Stages 2–3: inspect and deliver
 
 Run M1–M7, visual comparisons, console and WebGL checks, and the scored [audit protocol](references/audit-protocol.md). Use delegate or max only when available and share the remediation budget; neither substitutes for the domain gates. Compose render only after freezing an audited viewer; independently verify render geometry. Re-run affected gates after changes. Deliver the exact tested HTML, plan manifest, clash input/results and SHA-256 evidence, distinguishing verified, assumed and unverified items. If browser/WebGL is unavailable label the deliverable **STATIC-CHECKED (RUNTIME UNVERIFIED)**, never a final pass.
+
+Compose architecture-walkthrough for walkable inspection and 3d for related geometry, retaining BIM clash and independent domain gates.

@@ -35,3 +35,5 @@ Workbook supports all six hosts through its canonical [workflow](../skills/educa
 Use [Architecture Interior](../skills/visualization/3d-modeling/architecture-interior/SKILL.md) via `@architecture-interior` or `$architecture-interior`. Browser access determines whether editing and rendering can be verified live.
 
 [BIM](../skills/visualization/3d-modeling/bim/SKILL.md) requires a browser with WebGL for live viewer checks; use its static audit without claiming runtime verification. [Render](../skills/visualization/3d-modeling/render/SKILL.md) uses local Chromium capture and authorized image generation. Hosts without generation can deliver captures and a geometry-locked prompt pack.
+
+[Minima](../skills/orchestration/minima/SKILL.md) supports all six hosts with bounded direct execution; optional audit suppression never overrides required gates.

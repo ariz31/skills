@@ -5,7 +5,7 @@ description: Source-grounded interactive Three.js models, single HTML, with a 95
 
 # 3D
 
-Produce defensible high-fidelity, source-grounded parametric Three.js models, default one interactive HTML file. Activate for explicit @3d, /3d, legacy threejs-modeling aliases, or semantic creation/refinement/repair/verification/conversion requests for genuine 3D, CAD, WebGL, BIM, terrain, digital twin, cutaway or exploded models. A bare invocation without a subject requires the subject. Do not create unsolicited models for informational, image-only or incidental requests; honor requested format.
+Produce source-grounded parametric Three.js models, default interactive HTML. Activate for explicit @3d, /3d, legacy threejs-modeling aliases, or semantic creation/refinement/repair/verification/conversion requests for genuine 3D, CAD, WebGL, BIM, terrain, digital twin, cutaway or exploded models. A bare invocation without a subject requires the subject. Do not create unsolicited models for informational, image-only or incidental requests; honor requested format.
 
 ## 1. Define contract
 Identify use, audience, scope, detail, drawings/specifications, dimensions, units, interactions and delivery. Prioritize approved drawings, measurements, authoritative survey/GIS/manufacturer sources, then identified secondary sources; disclose conflicts and uncertainty. Distinguish conceptual models from measured reconstruction or design. Maintain source-linked dimension/component IDs, values, units, datum, provenance and justified tolerance. Never invent exact dimensions, coordinates, concealed components or compliance. Use SI (1 unit = 1 m unless justified), right-handed Y-up, origin/orientation/datum and local metric coordinates with georeferencing transforms.
@@ -21,7 +21,7 @@ Apply the realism, grounding, close-up, orthographic and idle-render invariants 
 ## 4. Build and deliver
 
 Apply [scale-adaptive rendering](references/rendering-delivery.md): keep Early-Z for bounded scenes and switch tiers at 500 source meshes.
-Follow [rendering and delivery](references/rendering-delivery.md). Prefer self-contained single HTML; pin compatible dependencies and disclose network/server needs. Robust startup, resize, DPR, error and WebGL feedback; never silently blank. Use instancing, shared resources, LOD/disposal as applicable. Separate model, geometry, rendering, interactions and verification; no placeholders, fake dimensions, dead controls or broken assets. Save verified artifact or complete source with limitation.
+Follow [rendering and delivery](references/rendering-delivery.md). Pin import maps; revise exact source. Compose bim and render without waiving gates. Prefer self-contained single HTML; pin compatible dependencies and disclose network/server needs. Robust startup, resize, DPR, error and WebGL feedback; never silently blank. Use instancing, shared resources, LOD/disposal as applicable. Separate model, geometry, rendering, interactions and verification; no placeholders, fake dimensions, dead controls or broken assets. Save verified artifact or complete source with limitation.
 
 Enforce single-flight `requestAnimationFrame` scheduling (`inTick` + `!rafId` guard) so `controls.update()` `'change'` callbacks never fork duplicate loops, and preserve PBR quality rather than downgrading materials to mask scheduling lag.
 
@@ -33,7 +33,7 @@ Load [audit protocol](references/audit-protocol.md). Check inventory, finite dim
 PASS ≥95/100 and no critical defects or unverified essential requirements: geometry 30, completeness 20, spatial/technical 15, visual 15, interaction 10, performance 5, code 5. Incorrect critical dimensions, engineering errors, fabricated sources, incomplete essentials, unusable rendering or broken essential controls veto PASS.
 
 ## 6. Rework and composition
-Fix and recheck actual candidate. When composed under `max`, share its unified 3-round outer remediation cap (no separate nested retry budget); at exhaustion or a hard blocker, deliver verified partial results with a Gap Report. For complex tasks optionally select Delegate; its 9/10 cannot override 3D's 95/100. Use [Gemini Task adapter](adapters/gemini-task.md) when available. Disclose unverified runtime/independence and actual verdict; provide opening instructions and assumptions. Embedded scene supplies mount/resize/activate/deactivate/reset/dispose, pauses inactive rendering and respects shell navigation/fullscreen. Audit-only stays read-only; verify integrated candidate.
+Fix and recheck actual candidate. When composed under `max`, share its unified 3-round outer remediation cap (no separate nested retry budget); at exhaustion or a hard blocker, deliver verified partial results with a Gap Report. Delegate’s 9/10 cannot override 3D’s 95/100. Use [Gemini Task adapter](adapters/gemini-task.md) when available. Disclose unverified runtime/independence and actual verdict; provide opening instructions and assumptions. Embedded scene supplies mount/resize/activate/deactivate/reset/dispose, pauses inactive rendering and respects shell navigation/fullscreen. Audit-only stays read-only; verify integrated candidate.
 
 
 - [Antigravity adapter](adapters/antigravity.md)

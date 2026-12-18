@@ -113,3 +113,7 @@ Select `@workbook`, `/workbook`, `$workbook` or unmistakable requests for compre
 ## Draft incubation
 
 Drafts are excluded from live routing and bulk packages. Only explicit selection of a named draft via `install ariz31/skills --include-drafts <id>` or Update Mode 3 with draft opt-in can plan its native installation; confirm the exact DRAFT diff before writing. Promote remains read-only and may prepare the separate local promotion handoff.
+
+## Minima direct execution
+
+Select @minima, /minima or $minima (or an unmistakable request for minimal-tool-call, minimal-token direct execution without optional audits). Never infer it from minimum values, minimalist UI or casual brevity. Current turn only. No subagents, optional tests/audits or retry loops; permit one bounded direct recovery. Preserve required domain, user, repository and safety gates. For co-active audited coordinators (Delegate, Max, Ultra, Ultra-Max, Super-Ultra-Mega-Max, Persist or Improve), surface the conflict; do not suppress required gates. Fast fan-out cannot coexist with Minima. Let Ask/Interview finish intake and Intent approval first. Minima never grants write or merge authority. Compose Concise only for response formatting.

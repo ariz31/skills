@@ -1,6 +1,6 @@
 ---
 name: cad
-description: Create AutoCAD/DXF/DWG 2D plans, details, and 3D CAD or AutoLISP scripts with deterministic Python audit and a 95/100 gate. Use @cad, /cad, or CAD drafting requests.
+description: AutoCAD/DXF/DWG drawings, AutoLISP and Python audit. Use @cad.
 ---
 # CAD
 
@@ -42,3 +42,5 @@ Load [audit protocol](references/audit-protocol.md) and [evaluation scenarios](e
 - [antigravity adapter](adapters/antigravity.md)
 - [codex adapter](adapters/codex.md)
 - [gemini-task adapter](adapters/gemini-task.md)
+
+Compose bim or render only for distinct requested multidisciplinary viewer or geometry-locked capture deliverables; preserve CAD verification.

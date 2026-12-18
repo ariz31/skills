@@ -4179,6 +4179,68 @@
         "render",
         "bim"
       ]
+    },
+    {
+      "id": "TRG-360",
+      "category": "explicit_command",
+      "prompt": "@minima edit this config",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "minima"
+      ],
+      "forbidden_skills": [
+        "fast",
+        "max",
+        "delegate"
+      ]
+    },
+    {
+      "id": "TRG-361",
+      "category": "explicit_command",
+      "prompt": "/minima @ask prepare a proposal",
+      "expected_mode": "clarify_first",
+      "expected_skills": [
+        "minima",
+        "ask"
+      ],
+      "forbidden_skills": [
+        "delegate"
+      ]
+    },
+    {
+      "id": "TRG-362",
+      "category": "explicit_command",
+      "prompt": "$minima make a small patch",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "minima"
+      ],
+      "forbidden_skills": [
+        "fast"
+      ]
+    },
+    {
+      "id": "TRG-363",
+      "category": "negative_non_trigger",
+      "prompt": "Use minimalist UI and minimum width",
+      "expected_mode": "execute",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "minima"
+      ]
+    },
+    {
+      "id": "TRG-364",
+      "category": "semantic_positive",
+      "prompt": "Use minimal-tool-call minimal-token direct execution without optional audits",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "minima"
+      ],
+      "forbidden_skills": [
+        "fast",
+        "delegate"
+      ]
     }
   ]
 }

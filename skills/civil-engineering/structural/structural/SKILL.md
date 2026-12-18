@@ -1,6 +1,6 @@
 ---
 name: structural
-description: Deterministic structural analysis, code checks, design diagrams and model interchange.
+description: Structural analysis, code checks, design diagrams and model interchange.
 ---
 
 # Structural
@@ -26,3 +26,5 @@ Follow [audit protocol](references/audit-protocol.md) with >=95/100 and no criti
 See [evaluation scenarios](evaluations/SCENARIOS.md).
 
 Compose with `2d` for read-only planar rendering and shared presentation state.
+
+Compose bim for discipline visualization and render for downstream captures; neither substitutes for deterministic structural checks.

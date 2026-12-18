@@ -13,3 +13,5 @@ Invoke `$infographic` (alias `$infographics` when supported); use the [adapter](
 Invoke `$workbook`; use the [adapter](../skills/education/instructional-materials/workbook/adapters/codex.md) for authorized two-stage PDF compilation, bookmarking and `verify_workbook_pdf.py` checks.
 
 Use `$render` with the [Codex adapter](../skills/visualization/3d-modeling/render/adapters/codex.md) for local Chromium capture. When image generation is unavailable, deliver verified captures and a geometry-locked prompt pack.
+
+Use $minima with the [adapter](../skills/orchestration/minima/adapters/codex.md) for minimal direct execution; preserve required verification.
