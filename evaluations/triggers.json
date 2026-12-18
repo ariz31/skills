@@ -2083,6 +2083,21 @@
       ]
     },
     {
+      "id": "TRG-359",
+      "category": "explicit_command",
+      "prompt": "@fast Build a coupled three-file Python CLI with unittest tests under 1,000 total lines",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "fast"
+      ],
+      "forbidden_skills": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max"
+      ]
+    },
+    {
       "id": "TRG-181",
       "category": "explicit_command",
       "prompt": "/fast Research 8 competing cloud databases in parallel",

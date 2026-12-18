@@ -38,7 +38,7 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.27.0")
+        self.assertEqual(self.registry["version"], "1.28.0")
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## " + self.registry["version"] + "\n", changelog)
         active = [s for s in self.registry["skills"] if s["status"] == "active"]
@@ -571,6 +571,7 @@ class AcceptanceTests(unittest.TestCase):
         active = {k for k, s in self.skills.items() if s["status"] == "active"}
         self.assertEqual(len({k for k in active if not is_chatgpt_only(self.skills[k])}), 49)
         entry = self.skills["fast"]
+        self.assertEqual(entry["version"], "1.1.0")
         self.assertEqual(entry["category"], "orchestration")
         self.assertEqual(entry["subcategory"], "execution")
         self.assertEqual(entry["required_dependencies"], [])
@@ -590,11 +591,19 @@ class AcceptanceTests(unittest.TestCase):
         # 3. Canonical SKILL.md word budget, description cap, and behavioral needles.
         body = (ROOT / entry["path"]).read_text(encoding="utf-8")
         contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
-        self.assertLessEqual(len(body.split()), 750)
-        self.assertLessEqual(len(entry["description"]), 220)
+        self.assertLessEqual(len(body.split()), 730)
+        self.assertLessEqual(len(entry["description"]), 185)
+        self.assertIn("description: " + entry["description"], body)
+        self.assertEqual(len(entry["codex"]["short_description"]), 55)
         for needle in (
             "Speed-First Bypass Gate",
             "4-10",
+            "coupled multi-file",
+            "verbatim function signatures and parameter names",
+            "array cardinalities",
+            "one test-suite pass",
+            "1 bounded direct coordinator patch",
+            "zero worker retry waves",
             "Double-Emission Tax",
             "programmatically",
             "delegate",
@@ -603,8 +612,29 @@ class AcceptanceTests(unittest.TestCase):
             "(references/fanout-contract.md)",
         ):
             self.assertIn(needle, body)
-        for needle in ("1,000", "150-300", "Double-Emission", "sanity check"):
+        for needle in ("1,000", "150-300", "Double-Emission", "sanity check", "coupled multi-file", "verbatim function signatures", "array cardinality", "one test-suite pass"):
             self.assertIn(needle, contract)
+
+        # Exercise the actual reference snippet, including rejection of cardinality drift.
+        snippet = next(part for part in contract.split("```python") if "def validate_slice" in part)
+        import textwrap
+        scope = {}
+        exec(textwrap.dedent(snippet.split("```", 1)[0]), scope)
+        validate = scope["validate_slice"]
+        good = {"topic": "A", "items": [1, 2]}
+        self.assertEqual(validate(good, {"topic", "items"}, {"items": 2}), good)
+        for bad in ({**good, "extra": 1}, {"items": [1, 2]}, {"topic": "A", "items": [1, 2, 3]}, {"topic": "A", "items": "12"}):
+            with self.assertRaises(ValueError):
+                validate(bad, {"topic", "items"}, {"items": 2})
+
+        self.assertEqual(
+            deterministic_route("@fast Build a coupled three-file Python CLI with unittest", self.skills),
+            ("execute", ["fast"]),
+        )
+        self.assertEqual(
+            deterministic_route("Build a FastAPI service", self.skills),
+            ("execute", []),
+        )
 
         # 4. Cross-platform packaging, manifest digests, invariants, and openai.yaml gating.
         for platform in ("codex", "gemini-task", "antigravity", "chatgpt-work", "portable"):
