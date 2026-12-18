@@ -1,3 +1,4 @@
 # Simulation UI
+When composed with 3d, inherit its clean viewport shell: retain meaningful compact physics readouts and engineering plots, but keep WebGL debug counters (Draw Calls, Triangles, FPS) and desktop mouse hints off the permanent canvas HUD.
 Canvas-first responsive layout, compact collapsible parameters, live validated values, units, bounds, keyboard/touch, contrast, reduced motion, reset and fullscreen fallback. Update plots, geometry and labels atomically from one revision; announce invalid, pending and nonconverged states.
 Expose play/pause, scrub, replay, speed and time labels as appropriate; playback cannot change physical step. Label axes, legends, peak values, baseline benchmarks and deformation exaggeration. Preserve camera/selection when valid. Inspect mobile/tablet/desktop, resize, extremes, no-WebGL and dependency failures. Embedded components mount/resize/activate/deactivate/reset/dispose; pause when inactive.
