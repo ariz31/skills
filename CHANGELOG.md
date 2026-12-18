@@ -4,6 +4,10 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.29.1
+
+- Promote CAD v1.2.0: closed-loop and vector-join safeguards, annotation masks, Paper Space dash guidance, monochrome/DPWH-style plot presets, unit-aware near-closed checks, read-only PDF verification, five 600-DPI crops and unsigned title-block policy with regressions.
+
 ## 1.29.0
 
 - Compact CAD and Structural catalog descriptions to retain draft-promotion headroom.

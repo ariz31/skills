@@ -169,3 +169,23 @@ Configure each `DIMSTYLE` with base plotted values in Paper Space millimeters an
 | `dimtih` / `dimtoh` | Text inside/outside horizontal (`0` = aligned with line) | `0` (ISO / Arch) or `1` (ANSI Mech) | `0` or `1` | N/A |
 | `dimdec` | Decimal places for primary dimension text | `0` (mm Arch/Struct), `2` (m / Mech) | `2` or `3` | N/A |
 | `dimscale` | Overall dimension scale multiplier | `1.0` (Paper Space) or `S` (Model Space) | `1.0` or `S` | Scales all geometric vars above |
+
+
+## 6. Monochrome and DPWH-compatible CTB presets
+
+Use this proposed engineering plotting preset unless the project provides an authoritative CTB. DPWH-compatible is a drafting convention, not certification of compliance with an unavailable agency template. Apply physical paper widths via CTB or equivalent backend mapping; preserve ByLayer properties (ACI here denotes indexed layer colors).
+
+| Role | ACI | Paper lineweight mm | Monochrome output | DPWH-style shade |
+|---|---:|---:|---|---|
+| Primary cut structural walls/columns | 7 | 0.60 | Black | 100% black |
+| Section profiles / sheet border | 1 | 0.50 | Black | 100% black |
+| Visible outlines / walls | 2 | 0.35 | Black | 100% black |
+| Door/window leaves and secondary geometry | 3 | 0.25 | Black | 85% black |
+| Dimensions, leaders, callouts | 4 | 0.18 | Black | 100% black |
+| Hidden / overhead | 5 | 0.18 | Black dashed | 70% black |
+| Grids / centerlines | 6 | 0.13 | Black | 55% black |
+| Hatches, background and furniture detail | 8 | 0.09 | Black or screened gray | 30–45% black |
+
+Keep `DEFPOINTS`, viewport framing and construction-only layers non-plotting; no loose model geometry on DEFPOINTS. Use architectural `_DOTBLANK` ticks where specified, double-lined door leaves with accurate swing, and collinear wall cuts at openings; avoid duplicate edges. Use grayscale tiers for distinction without relying on color. Validate plotting widths on actual sheet scale and inspect 600-DPI crops.
+
+Never invent PRC/PE licenses, PTR numbers, TINs, professional names, seals or rendered/forged signatures. For planning or educational drawings keep signatory fields blank or role-only ("Prepared By", "Reviewed By"); complete factual project information separately. Only user-supplied, verified authorization may support professional signatory metadata; never manufacture a signature or imply professional approval.
