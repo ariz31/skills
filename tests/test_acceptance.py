@@ -258,7 +258,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_architecture_interior_routes(self):
         key = "architecture-interior"
         entry = self.skills[key]
-        self.assertEqual(entry["version"], "1.1.0")
+        self.assertEqual(entry["version"], "1.1.1")
         self.assertLessEqual(len(entry["description"]), 62)
         for alias in ("@", "/", "$"):
             self.assertEqual(deterministic_route(alias + key, self.skills), ("execute", [key]))
@@ -369,7 +369,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_pack_packaging_and_dependencies(self):
         args=[sys.executable,str(ROOT/"scripts/package_skill.py"),"--pack","core","--dry-run"]
         report=subprocess.run(args,check=True,capture_output=True,text=True)
-        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast","concise","super-ultra-mega-max","persist","improve","intent","promote","create-skill"})
+        self.assertEqual({p["id"] for p in json.loads(report.stdout)["packages"]},{"ask","delegate","max","ultra","ultra-max","compact","review","interview","good-morning","plan","update","fast","minima","concise","super-ultra-mega-max","persist","improve","intent","promote","create-skill"})
         bad=subprocess.run(args+["--exclude","delegate"],capture_output=True,text=True)
         self.assertNotEqual(bad.returncode,0)
         self.assertIn("excluded required dependencies",bad.stderr)
@@ -738,7 +738,7 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(deterministic_route(text, self.skills), ("execute", []))
         entry = self.skills["concise"]
         self.assertEqual(sum(s["status"] == "active" and not is_chatgpt_only(s) for s in self.skills.values()), 50)
-        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 19)
+        self.assertEqual(len(self.registry["packs"]["core"]["skills"]), 20)
         self.assertIn("concise", self.registry["packs"]["core"]["skills"])
         self.assertIn("concise", self.registry["policies"]["explicit_only"])
         self.assertFalse(entry["codex"]["allow_implicit_invocation"])
