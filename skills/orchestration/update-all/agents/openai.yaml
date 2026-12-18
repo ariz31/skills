@@ -1,0 +1,6 @@
+interface:
+  display_name: "Update All"
+  short_description: "Full-align active ariz31/skills (excludes ChatGPT and drafts)"
+  default_prompt: "Use $update-all to install missing and update active ariz31/skills."
+policy:
+  allow_implicit_invocation: false

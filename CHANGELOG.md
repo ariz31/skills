@@ -4,6 +4,10 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.32.0
+
+- Promote explicit-only Update All v1.0.0 for direct full alignment of active portable skills: verified clean missing installs and unmodified updates, local-edit/unverifiable-baseline alignment gate, complete manifest verification, exclusions, disabled-state preservation and frozen self-updates last. Ordinary Update retains exact diff confirmation.
+
 ## 1.31.2
 
 - Promote Architecture Walkthrough v1.3.2 and Architecture Interior v1.2.2: independent standalone companion HTMLs compiled from one canonical frozen plan_manifest.json/SPEC and modular geometry, deterministic millimeter-aligned rebuilds, revision consistency and preserved native UX and domain gates. No trigger, schema or catalog growth.

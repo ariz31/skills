@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.31.2",
+  "version": "1.32.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1195,6 +1195,7 @@
         "cad",
         "mcq",
         "update",
+        "update-all",
         "ultra-max",
         "fast",
         "concise",
@@ -2316,6 +2317,66 @@
       }
     },
     {
+      "id": "update-all",
+      "name": "Update All",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/update-all/SKILL.md",
+      "description": "Sync clean portable ariz31/skills; protect local edits.",
+      "triggers": [
+        "@update-all",
+        "/update-all",
+        "$update-all",
+        "install and update all active skills from ariz31/skills"
+      ],
+      "tags": [
+        "skills",
+        "sync",
+        "installation",
+        "full-align",
+        "verification"
+      ],
+      "outputs": [
+        "structured-chat",
+        "markdown"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "capabilities": {
+        "preferred": [
+          "source-retrieval",
+          "file-creation",
+          "artifact-verification"
+        ],
+        "fallback": "Request a repository ZIP when upstream retrieval fails; provide a read-only plan or verified manual package when native mutation is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/update-all/references/sync-safety.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/update-all/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/update-all/adapters/antigravity.md",
+        "codex": "skills/orchestration/update-all/adapters/codex.md"
+      },
+      "codex": {
+        "display_name": "Update All",
+        "short_description": "Full-align active ariz31/skills (excludes ChatGPT and drafts)",
+        "default_prompt": "Use $update-all to install missing and update active ariz31/skills.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/update-all/agents/openai.yaml"
+      }
+    },
+    {
       "id": "ultra-max",
       "name": "Ultra-Max",
       "version": "1.1.1",
@@ -2376,6 +2437,7 @@
         "cad",
         "mcq",
         "update",
+        "update-all",
         "ultra",
         "fast",
         "concise",
@@ -2685,6 +2747,7 @@
         "cad",
         "mcq",
         "update",
+        "update-all",
         "ultra-max",
         "fast",
         "concise",
@@ -4564,6 +4627,7 @@
         "good-morning",
         "plan",
         "update",
+        "update-all",
         "ultra-max",
         "fast",
         "concise",
@@ -4661,6 +4725,7 @@
       "compact",
       "ultra",
       "update",
+      "update-all",
       "ultra-max",
       "fast",
       "concise",
@@ -4778,6 +4843,7 @@
         "cad",
         "mcq",
         "update",
+        "update-all",
         "ultra-max",
         "fast",
         "concise",
@@ -4865,6 +4931,7 @@
         "cad",
         "mcq",
         "update",
+        "update-all",
         "ultra",
         "fast",
         "concise",
@@ -4917,6 +4984,7 @@
         "cad",
         "mcq",
         "update",
+        "update-all",
         "ultra-max",
         "fast",
         "concise",
