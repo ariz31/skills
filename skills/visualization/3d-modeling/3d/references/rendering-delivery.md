@@ -217,3 +217,10 @@ When raycasting interactive components for inspection:
 ## ES module and revision identity
 
 When loading remote ES modules, map `three` and `three/addons/` in a single `<script type="importmap">` before any module script, pin both to the same release and verify resolved imports and browser startup. Offline deliverables must embed or bundle verified dependencies; no network-only fallback claimed offline. For revisions, load the exact current source and canonical model; do not rebuild from a summary or screenshot unless explicitly requested. Preserve stable IDs, controls, camera and geometry while applying only the requested change. Compose bim for discipline data and render for downstream captures as appropriate.
+
+
+## BIM layer and frozen render handoff
+
+BIM owns the twelve discipline layers and exclusive X-ray modes when composed. Keep every modeled mesh (including caps, hardware, lintel trim, rebar batches and transparent ghosts) in its owning layer; do not leave renderable geometry outside that ownership graph. After toggling all layers off require the actual runtime count of effectively visible scene meshes, including ancestor visibility, to satisfy `vis_after_none === 0`. Restore prior state/camera after the probe and verify independent toggles and each applicable X-ray preset on the exact artifact; an asserted counter without traversal is not proof. This gate does not waive 3D's own scheduler, PBR, performance or Z-fighting obligations.
+
+For Render handoff freeze and identify the audited viewer source/revision, source-linked nominal geometry, viewport and camera projection/target/pose. Downstream capture may alter presentation and lighting as requested but not silhouette, dimensions, openings, connected surfaces or structural/MEPF envelopes. If geometry changes, repeat owning skill and BIM audits on the new revision before capturing. Keep source HTML read-only while capturing.

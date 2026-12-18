@@ -27,3 +27,6 @@ These scenarios are specifications, not executed platform test results.
 | Enclosed room with cutaway and interior presets | Complete shell always exists; visibility switches automatically, nominal geometry and floor targets unchanged. |
 | PBR texture generator returns map/bumpMap/roughnessMap bundle | Material slots receive validated Texture instances or declared optional null; reject malformed nested values and verify actual rendering. |
 | Hidden WebGL overlay first appears after initialization | Pre-warm relevant shader variants, restore visibility even on error, measure actual first-entry behavior; no syntax-only runtime certification. |
+| BIM-composed wall with RC lintel and stairwell edge | Real masonry splits, sourced lintel bearings/reveals, slab/landing notches, unchanged nominal geometry; BIM rebar/clash/clearance and 3D coplanarity required. |
+| All BIM layers off, including instanced rebar and hidden ghosts | Real effective visibility traversal establishes `vis_after_none === 0`, with previous layer state restored; any leaked mesh or unsupported counter blocks PASS. |
+| Render requested after BIM audit | Freeze exact audited viewer revision, geometry and camera; reject silhouette/opening redesign, retain Render and upstream gates. |

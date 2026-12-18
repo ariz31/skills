@@ -76,6 +76,9 @@ jobs:
       - name: Verify Interview browser behavior
         run: python3 tests/browser/interview_smoke.py
 
+      - name: Verify BIM runtime QA browser behavior
+        run: BIM_REQUIRE_BROWSER=1 python3 -m unittest discover -s tests -p test_bim_runtime_qa.py -v
+
       - name: Verify acceptance suite on read-only source
         run: |
           set -euo pipefail

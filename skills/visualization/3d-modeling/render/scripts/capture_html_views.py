@@ -25,10 +25,77 @@ import zlib
 HUD_CSS = "[data-render-hud], #hud, .render-hud { visibility: hidden !important; }"
 MAX_PIXELS = 4096 * 4096
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+BIM_QA_VIEWS = ("exterior_hero", "roof_tank", "mepf_risers_brackets",
+                "structural_rebar_xray", "rear_lintels_openings")
+BIM_METRICS = ("draw_calls", "triangles", "visible_meshes")
 
 
 class CaptureError(Exception):
     """A capture requirement was not met."""
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def require_bim_metrics(metrics, cap, *, empty=False):
+    """Check actual per-frame counts, never treat booleans as integers."""
+    if (not isinstance(metrics, dict) or
+            any(type(metrics.get(key)) is not int or not 0 <= metrics[key] <= 2**53-1
+                for key in BIM_METRICS)):
+        raise CaptureError("Missing or malformed BIM runtime metrics")
+    if metrics["draw_calls"] > cap:
+        raise CaptureError("BIM runtime draw-call limit exceeded")
+    if empty:
+        if metrics["visible_meshes"] != 0:
+            raise CaptureError("BIM visibility leaked after none")
+    elif any(metrics[key] == 0 for key in BIM_METRICS):
+        raise CaptureError("No visible rendered BIM geometry")
+    return {key: metrics[key] for key in BIM_METRICS}
+
+
+def verify_bim_report(path, html_sha256):
+    """Accept only matching, fully passing BIM v1 runtime evidence."""
+    raw = path.read_bytes()
+    report = json.loads(raw)
+    if (not isinstance(report, dict) or type(report.get("schema_version")) is not int or
+            report["schema_version"] != 1 or report.get("status") != "PASS"):
+        raise CaptureError("BIM runtime evidence must be a schema v1 PASS report")
+    if report.get("html_sha256") != html_sha256:
+        raise CaptureError("BIM runtime evidence does not match frozen HTML SHA-256")
+    if report.get("browser_errors") != [] or report.get("violations") != []:
+        raise CaptureError("BIM runtime evidence contains errors or violations")
+    cap = report.get("max_draw_calls")
+    if type(cap) is not int or not 1 <= cap <= 850:
+        raise CaptureError("BIM draw-call limit must be within 1–850")
+    if type(report.get("vis_after_none")) is not int or report["vis_after_none"] != 0:
+        raise CaptureError("BIM runtime evidence requires vis_after_none === 0")
+    require_bim_metrics(report.get("none_metrics"), cap, empty=True)
+    viewport = report.get("viewport")
+    if (not isinstance(viewport, list) or len(viewport) != 2 or
+            any(type(value) is not int or not 64 <= value <= 4096 for value in viewport)):
+        raise CaptureError("BIM evidence viewport is invalid")
+    views = report.get("views")
+    if (not isinstance(views, list) or len(views) != len(BIM_QA_VIEWS) or
+            any(not isinstance(view, dict) for view in views) or
+            [view.get("view") for view in views] != list(BIM_QA_VIEWS)):
+        raise CaptureError("BIM runtime evidence lacks the five canonical views in order")
+    for view in views:
+        require_bim_metrics(view.get("metrics"), cap)
+        require_bim_metrics(view.get("metrics_after_capture"), cap)
+        filename = view["view"] + ".png"
+        if view.get("file") != filename:
+            raise CaptureError("BIM runtime evidence has an invalid screenshot filename")
+        shot_path = path.parent / filename
+        if shot_path.is_symlink() or not shot_path.is_file():
+            raise CaptureError("Missing or symlinked BIM runtime screenshot")
+        data = shot_path.read_bytes()
+        if (len(data) < 33 or not data.startswith(PNG_MAGIC) or data[12:16] != b"IHDR" or
+                list(struct.unpack_from(">II", data, 16)) != viewport or
+                digest(data) != view.get("sha256")):
+            raise CaptureError(f"BIM runtime screenshot evidence mismatch: {filename}")
+    return {"report_sha256": digest(raw), "html_sha256": html_sha256,
+            "max_draw_calls": cap, "vis_after_none": 0}
 
 
 def load_views(path):
@@ -237,6 +304,31 @@ def camera_expression(view):
 })()""" % (json.dumps(view, allow_nan=False), json.dumps(HUD_CSS))
 
 
+BIM_METRICS_EXPRESSION = """(async () => {
+  const h = window.__BIM_QA__;
+  if (!h || typeof h.setView !== "function") throw Error("Missing BIM QA bridge");
+  const m = typeof h.getMetrics === "function" ? await h.getMetrics() : {};
+  if (!m || typeof m !== "object" || Array.isArray(m)) throw Error("Invalid BIM metrics hook");
+  const live = {};
+  const info = window.__BIM_RENDERER__?.info?.render;
+  if (info) { live.draw_calls = info.calls; live.triangles = info.triangles; }
+  const scene = window.__BIM_SCENE__;
+  if (scene && typeof scene.traverseVisible === "function") {
+    live.visible_meshes = 0;
+    scene.traverseVisible(o => { if (o.isMesh && (!o.isInstancedMesh || o.count > 0)) live.visible_meshes++; });
+  }
+  const result = {};
+  for (const key of ["draw_calls","triangles","visible_meshes"]) {
+    if (key in m && key in live && m[key] !== live[key])
+      throw Error("BIM metric disagrees with live globals: "+key);
+    const v = key in live ? live[key] : m[key];
+    if (!Number.isSafeInteger(v) || v < 0) throw Error("Missing/invalid BIM metric: "+key);
+    result[key] = v;
+  }
+  return result;
+})()"""
+
+
 class LocalFiles(http.server.SimpleHTTPRequestHandler):
     def allowed_file(self):
         root = Path(self.directory)
@@ -285,6 +377,9 @@ def local_viewer(root):
 
 
 def capture(binary, connect, root, html, views, output, args):
+    source_hash = digest(html.read_bytes())
+    bim_path = getattr(args, "bim_qa", None)
+    evidence = verify_bim_report(bim_path, source_hash) if bim_path else None
     with tempfile.TemporaryDirectory(prefix="render-chromium-") as profile, local_viewer(root) as origin:
         with tempfile.TemporaryFile() as log:
             browser = subprocess.Popen([binary, "--headless", "--disable-background-networking",
@@ -331,19 +426,44 @@ def capture(binary, connect, root, html, views, output, args):
                     # Stage outside the asset root; publish only after all checks pass.
                     with tempfile.TemporaryDirectory(prefix="render-shots-") as staging:
                         staged = Path(staging)
+                        baseline_visible = None
                         for view in views:
                             cdp.evaluate(camera_expression(view))
+                            before = None
+                            if evidence:
+                                before = require_bim_metrics(cdp.evaluate(BIM_METRICS_EXPRESSION),
+                                                             evidence["max_draw_calls"])
+                                if baseline_visible is None:
+                                    baseline_visible = before["visible_meshes"]
+                                elif before["visible_meshes"] != baseline_visible:
+                                    raise CaptureError("BIM layer visibility changed between capture views")
                             result = cdp.ask("Page.captureScreenshot", format="png", fromSurface=True)
                             data = base64.b64decode(result["data"], validate=True)
                             cdp.evaluate("true")  # Drain browser events through the capture.
+                            after = None
+                            if evidence:
+                                after = require_bim_metrics(cdp.evaluate(BIM_METRICS_EXPRESSION),
+                                                            evidence["max_draw_calls"])
+                                if after["visible_meshes"] != before["visible_meshes"]:
+                                    raise CaptureError("BIM layer visibility changed during capture")
                             cdp.require_clean()
                             if analyze_png_blank(data):
                                 raise CaptureError(f"{view['name']}: blank or near-uniform frame")
                             filename = view["name"]+".png"
                             (staged/filename).write_bytes(data)
-                            shots.append({**view, "file": filename, "sha256": hashlib.sha256(data).hexdigest()})
-                        (staged/"capture.json").write_text(json.dumps({"viewport": [args.width,args.height],
-                            "browser_errors": [], "shots": shots}, indent=2)+"\n", encoding="utf-8")
+                            shot = {**view, "file": filename, "sha256": digest(data)}
+                            if evidence:
+                                shot.update(bim_metrics=before, bim_metrics_after_capture=after)
+                            shots.append(shot)
+                        if digest(html.read_bytes()) != source_hash:
+                            raise CaptureError("Frozen source HTML changed during capture")
+                        if evidence and verify_bim_report(bim_path, source_hash) != evidence:
+                            raise CaptureError("BIM runtime evidence changed during capture")
+                        manifest = {"viewport": [args.width, args.height], "source_html_sha256": source_hash,
+                                    "browser_errors": [], "shots": shots}
+                        if evidence:
+                            manifest["bim_qa"] = evidence
+                        (staged/"capture.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
                         output.mkdir()
                         try:
                             for file in staged.iterdir():
@@ -384,6 +504,8 @@ def main(argv=None):
     parser.add_argument("--asset-root", type=Path, help="Narrow directory containing HTML and vendored assets")
     parser.add_argument("--output-dir", type=Path, help="New directory for verified capture files")
     parser.add_argument("--views-json", type=Path, help="Explicit named camera positions and targets")
+    parser.add_argument("--bim-qa", type=Path,
+                        help="Frozen BIM viewer: passing qa_metrics.json with matching HTML and screenshot hashes")
     parser.add_argument("--chromium", help="Specify Chromium executable")
     parser.add_argument("--width", type=int, default=1440)
     parser.add_argument("--height", type=int, default=900)
@@ -409,6 +531,9 @@ def main(argv=None):
         if os.path.lexists(output) or not output.parent.is_dir():
             raise CaptureError("Choose a new output directory with an existing parent")
         views = load_views(args.views_json)
+        if args.bim_qa:
+            args.bim_qa = args.bim_qa.resolve(strict=True)
+            verify_bim_report(args.bim_qa, digest(html.read_bytes()))
         binary, connect = runtime_dependencies(args.chromium)
         capture(binary, connect, root, html, views, output, args)
         print(f"Captured {len(views)} viewport(s); visually review before synthesis")

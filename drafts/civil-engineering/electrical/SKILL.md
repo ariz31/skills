@@ -15,4 +15,10 @@ Inventory connected loads, voltages, phases and duty cycles. Document demand fac
 
 Emit only the owned electrical slice of mepf_loads.v1.json, with equipment loads, penetrations and takeoff IDs. Verify PEC editions, RA 7920 scope, utility and applicable fire requirements with the responsible Professional Electrical Engineer.
 
+## BIM Coordination Handoff
+
+Publish SI physical conduit, cable tray, riser and equipment centerlines/envelopes in companion BIM coordination geometry keyed to the verified load handoff and shared plan revision. Include beam-soffit hanger and saddle-clamp offsets, panel working/access clearance, power-to-communications and other discipline separation, and slab/wall sleeve IDs linked to `penetrations[].id`. Send measurable clearances to `bim` for clash and positive-clearance audits; PEE review and structural penetration approval remain mandatory.
+
+Keep `mepf_loads.v1.json` schema-valid; geometry and clearance evidence are separate, not extra schema fields. Unverified dimensions, separation or pending/rejected sleeves remain incomplete; do not route through them.
+
 Keep revision and source evidence with every handoff. Missing or conflicting evidence stays incomplete. Draft assistance only, not PRC-signed, sealed, certified or approved; obtain review by the responsible licensed professionals and authority before submission or construction.

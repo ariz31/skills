@@ -10,3 +10,9 @@
 - Inspect a kitchen’s toe-kick, module alignment, drawer reveals, hardware, countertop and backsplash. Confirm an open appliance door or drawer cannot obstruct the planned aisle.
 - Toggle Labels and Clean View, then change lighting and cutaway. Confirm no visible room/fixture/dimension text in Clean, a reachable exit, intact model export and restored working settings.
 - Introduce a floating chair, reversed fixture, overlapping cabinet or blocked door swing in one variant. Confirm the final fixture geometry/spatial order audit reports each failure and vetoes delivery until repaired.
+
+
+- BIM-composed room: introduce sourced RC lintels above hosted doors/windows. Verify physical wall cuts/reveals and bearings; resize or rotate partition toward a fixed lintel and reject an invalid fit without state damage. Valid undo/redo and JSON round-trip preserve host IDs, swing and clearance.
+- Protect physical stairwell slab/landing notches against furniture placement and routing even when cutaway changes visible geometry. Test actual collision and maintain clear physical landings/headroom.
+- Toggle all BIM disciplines off, prove `vis_after_none === 0` via scene traversal, restore layer state and retain separate BIM rebar/clash/clearance/runtime and interior fixture gates.
+- Request Render capture after studio audit; freeze exact viewer, model document and camera, reject any geometry mutation/redesign, and require fresh upstream checks if edited afterward.

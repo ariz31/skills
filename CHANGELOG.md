@@ -4,6 +4,10 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.30.0
+
+- Harden six active BIM/visualization/engineering skills and four opt-in MEPF drafts: add six-check rebar and headless runtime QA, oriented-box SAT and positive clearance verification, physical lintel/stairwell and MEPF handoffs, geometry-frozen read-only render capture, and verified structural envelopes. Drafts stay opt-in; shared schemas unchanged.
+
 ## 1.29.0
 
 - Compact CAD and Structural catalog descriptions to retain draft-promotion headroom.
