@@ -4,6 +4,11 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.28.0
+
+- Promote Fast to v1.1.0: coupled multi-file bypass, verbatim interface contracts, deterministic structured key/array cardinality checks and a single test-suite sanity pass with at most one bounded direct patch.
+- Promotion plan reports 20 A/B rounds: original 1–1–3 (8.46 vs 9.16); hardened 11–1–3 across 15 rounds (3–0–2, 4–0–1, 4–1–0), with 2.62–2.94× prompt compression. These are supplied benchmark results, not newly executed CI tests.
+
 ## 1.27.0
 
 - Promote 3D to v2.6.0: exception-safe single-flight RAF and damping cleanup, studio IBL and procedural PBR baseline, viewport-safe callouts, underside orbit, selection/reset and owning-layer hardware.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.27.0",
+  "version": "1.28.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -2428,12 +2428,12 @@
     {
       "id": "fast",
       "name": "Fast",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/fast/SKILL.md",
-      "description": "Speed-first execution: single-file bypass or 4-10 parallel workers, disk-first stitching, no audit loops. Use @fast.",
+      "description": "Speed-first execution: single-file or small coupled multi-file bypass gate, or 4-10 worker parallel fan-out with disk-first stitching, sanity checks, and no audit loops. Use @fast.",
       "triggers": [
         "@fast",
         "/fast",
