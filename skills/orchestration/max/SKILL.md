@@ -5,9 +5,7 @@ description: Run demanding tasks through two Delegate cycles (4-7 adaptive worke
 
 # Max
 
-Explicit `@infinite` modifies campaign defaults only: +5m, unlimited passes, no score-exit. Keep technical gates, bounded pass recovery, and host/user limits.
-
-Max coordinates execution; deliver the outcome.
+With `infinite`, preserve per-pass gates and limits.
 
 
 With Sim, preserve its separate 95/100 gate on the integrated candidate and shared remediation cap.
