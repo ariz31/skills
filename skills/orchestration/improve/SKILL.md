@@ -5,7 +5,7 @@ description: Three fresh auditors, unanimous >=9.4/10, bounded retries.
 
 # Improve
 
-Explicit `@infinite` modifies campaign defaults only: +5m, unlimited passes, no score-exit. Keep technical gates, bounded pass recovery, and host/user limits.
+Explicit `@infinite` overrides campaign defaults, never safeguards.
 
 ## Activation and scope
 
