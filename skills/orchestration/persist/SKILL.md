@@ -5,6 +5,8 @@ description: Three fresh auditors, unanimous >=9.7/10, bounded retries.
 
 # Persist
 
+Explicit `@infinite` modifies campaign defaults only: +5m, unlimited passes, no score-exit. Keep technical gates, bounded pass recovery, and host/user limits.
+
 ## Activation and scope
 
 Explicit @persist, /persist, or $persist only. Ordinary prose is not activation. Recover the user's current objective, accepted constraints, exact candidate and permitted actions; use ask for material unresolved intent. Apply the [auditor loop contract](references/auditor-loop-contract.md) in full. Build or locate the candidate within existing authority; never modify read-only targets or make external writes without approval.

@@ -4,6 +4,8 @@ description: Run an explicitly authorized continuous improvement campaign with a
 ---
 # Super-Ultra-Mega-Max
 
+Explicit `@infinite` modifies campaign defaults only: +5m, unlimited passes, no score-exit. Keep technical gates, bounded pass recovery, and host/user limits.
+
 Activate only for whole-token @super-ultra-mega-max, /super-ultra-mega-max, explicit $super-ultra-mega-max or unmistakably authorized continuous improvement. Exclude incidental mentions, routine/single-pass work and bounded Ultra-Max. Preserve shared/domain invariants.
 
 ## Preflight

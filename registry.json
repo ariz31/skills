@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.32.0",
+  "version": "1.33.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -154,7 +154,8 @@
       ],
       "required_dependencies": [],
       "optional_dependencies": [
-        "sim"
+        "sim",
+        "infinite"
       ],
       "capabilities": {
         "preferred": [
@@ -495,7 +496,8 @@
       ],
       "optional_dependencies": [
         "ask",
-        "sim"
+        "sim",
+        "infinite"
       ],
       "capabilities": {
         "preferred": [
@@ -1217,7 +1219,8 @@
         "architecture-interior",
         "bim",
         "render",
-        "minima"
+        "minima",
+        "infinite"
       ],
       "capabilities": {
         "preferred": [
@@ -2459,7 +2462,8 @@
         "architecture-interior",
         "bim",
         "render",
-        "minima"
+        "minima",
+        "infinite"
       ],
       "capabilities": {
         "preferred": [
@@ -2629,6 +2633,87 @@
       }
     },
     {
+      "id": "infinite",
+      "name": "Infinite",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/infinite/SKILL.md",
+      "description": "Unbounded 5m loop modifier; 7/10 critic cap.",
+      "triggers": [
+        "@infinite",
+        "/infinite",
+        "$infinite"
+      ],
+      "tags": [
+        "orchestration",
+        "execution",
+        "modifier",
+        "infinite",
+        "continuous",
+        "critic"
+      ],
+      "outputs": [
+        "structured-chat",
+        "markdown",
+        "html",
+        "source-code",
+        "pdf",
+        "xlsx"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max",
+        "super-ultra-mega-max",
+        "persist",
+        "improve",
+        "compact",
+        "intent",
+        "ask",
+        "interview",
+        "concise"
+      ],
+      "capabilities": {
+        "preferred": [
+          "one-off-scheduling",
+          "durable-state",
+          "shell-execution",
+          "file-creation"
+        ],
+        "fallback": "Emit a redacted DEFERRED-HANDOFF packet marked NOT SCHEDULED when scheduling or durable storage is unavailable."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/infinite/references/infinite-contract.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/infinite/adapters/gemini-task.md",
+        "antigravity": "skills/orchestration/infinite/adapters/antigravity.md",
+        "codex": "skills/orchestration/infinite/adapters/codex.md"
+      },
+      "scripts": [
+        "skills/orchestration/infinite/scripts/preflight_guard.py"
+      ],
+      "codex": {
+        "display_name": "Infinite",
+        "short_description": "Unbounded 5m evolution modifier with brutal 7/10 critic cap",
+        "default_prompt": "Use $infinite to turn the composed orchestrator into an unbounded 5-minute evolution loop with a 7/10 critic ceiling.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/infinite/agents/openai.yaml"
+      }
+    },
+    {
       "id": "concise",
       "name": "Concise",
       "version": "1.0.0",
@@ -2768,7 +2853,8 @@
         "architecture-interior",
         "bim",
         "render",
-        "minima"
+        "minima",
+        "infinite"
       ],
       "capabilities": {
         "preferred": [
@@ -3150,7 +3236,8 @@
         "ultra-max",
         "super-ultra-mega-max",
         "fast",
-        "minimalist-ui"
+        "minimalist-ui",
+        "infinite"
       ],
       "capabilities": {
         "preferred": [
@@ -3223,7 +3310,8 @@
         "ultra-max",
         "super-ultra-mega-max",
         "fast",
-        "minimalist-ui"
+        "minimalist-ui",
+        "infinite"
       ],
       "capabilities": {
         "preferred": [
@@ -4637,7 +4725,8 @@
         "intent",
         "promote",
         "create-skill",
-        "minima"
+        "minima",
+        "infinite"
       ]
     },
     "ce": {
@@ -4738,7 +4827,8 @@
       "audio",
       "intent",
       "create-skill",
-      "minima"
+      "minima",
+      "infinite"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -4786,10 +4876,12 @@
         "2d"
       ],
       "delegate": [
-        "sim"
+        "sim",
+        "infinite"
       ],
       "max": [
-        "sim"
+        "sim",
+        "infinite"
       ],
       "msdeck": [
         "sim"
@@ -4865,7 +4957,8 @@
         "architecture-interior",
         "bim",
         "render",
-        "minima"
+        "minima",
+        "infinite"
       ],
       "interview": [
         "delegate",
@@ -4953,7 +5046,8 @@
         "architecture-interior",
         "bim",
         "render",
-        "minima"
+        "minima",
+        "infinite"
       ],
       "fast": [
         "delegate",
@@ -5005,7 +5099,8 @@
         "architecture-interior",
         "bim",
         "render",
-        "minima"
+        "minima",
+        "infinite"
       ],
       "android": [
         "ask",
@@ -5040,7 +5135,8 @@
         "ultra-max",
         "super-ultra-mega-max",
         "fast",
-        "minimalist-ui"
+        "minimalist-ui",
+        "infinite"
       ],
       "improve": [
         "ask",
@@ -5051,7 +5147,8 @@
         "ultra-max",
         "super-ultra-mega-max",
         "fast",
-        "minimalist-ui"
+        "minimalist-ui",
+        "infinite"
       ],
       "investigate": [
         "ask"
@@ -5145,6 +5242,20 @@
         "architecture-interior"
       ],
       "minima": [
+        "ask",
+        "interview",
+        "concise"
+      ],
+      "infinite": [
+        "delegate",
+        "max",
+        "ultra",
+        "ultra-max",
+        "super-ultra-mega-max",
+        "persist",
+        "improve",
+        "compact",
+        "intent",
         "ask",
         "interview",
         "concise"

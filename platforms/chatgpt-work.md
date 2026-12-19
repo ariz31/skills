@@ -15,3 +15,5 @@ Use [Infographic](../skills/visualization/animation/infographic/SKILL.md) via `@
 Use [Workbook](../skills/education/instructional-materials/workbook/SKILL.md) via `@workbook` or `/workbook` with actual workspace Python, PDF/Chromium and PNG tools; report unavailable required gates.
 
 Use [Minima](../skills/orchestration/minima/SKILL.md) via `@minima` for scoped direct execution; retain required gates and report unavailable capabilities.
+
+Use `@infinite` to compose [Infinite](../skills/orchestration/infinite/SKILL.md) with one existing coordinator. Schedule only through confirmed host capability and user authority; otherwise return NOT SCHEDULED with a redacted handoff.

@@ -15,7 +15,7 @@ class BIMSuitePromotion(unittest.TestCase):
         registry = json.loads((ROOT / "registry.json").read_text())
         entries = {s["id"]: s for s in registry["skills"]}
         active = {s["id"] for s in entries.values() if s["status"] == "active"}
-        self.assertEqual(len(active), 54)
+        self.assertEqual(len(active), 55)
         self.assertEqual(len(entries)-len(active), 10)
         self.assertLessEqual(sum(len(i)+len(entries[i]["description"]) for i in active if "codex" in entries[i]["platforms"]), 6400)
         versions = {"bim":"1.3.1","3d":"2.7.1","architecture-walkthrough":"1.3.2","architecture-interior":"1.2.2","render":"1.2.0","structural":"1.3.0"}

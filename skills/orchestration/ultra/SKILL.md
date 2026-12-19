@@ -5,6 +5,8 @@ description: Coordinate rigorous multi-skill delivery via Max with 5-8 adaptive 
 
 # Ultra
 
+Explicit `@infinite` modifies campaign defaults only: +5m, unlimited passes, no score-exit. Keep technical gates, bounded pass recovery, and host/user limits.
+
 Ultra is the sole outer coordinator for demanding multi-skill deliverables: primary Max delivery, then one optional cold-start verification. Use for whole-token, case-insensitive @ultra or /ultra, explicit native $ultra, or unmistakable requests for both high-rigor orchestration and follow-up verification. Exclude incidental/routine use; ask for missing objectives.
 
 ## Preflight and composition

@@ -5,6 +5,8 @@ description: Run demanding tasks through two Delegate cycles (4-7 adaptive worke
 
 # Max
 
+Explicit `@infinite` modifies campaign defaults only: +5m, unlimited passes, no score-exit. Keep technical gates, bounded pass recovery, and host/user limits.
+
 Max coordinates execution; deliver the outcome.
 
 

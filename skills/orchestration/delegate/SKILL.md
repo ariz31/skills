@@ -5,6 +5,8 @@ description: Orchestrate multi-agent work with 3-6 adaptive workers, 1 reserved 
 
 # Delegate
 
+Explicit `@infinite` modifies campaign defaults only: +5m, unlimited passes, no score-exit. Keep technical gates, bounded pass recovery, and host/user limits.
+
 Use for explicit delegation, parallel agents, swarms, divide-and-conquer or complex specialized multi-part deliverables. Avoid unnecessary delegation for simple single-step work. Resolve critical ambiguity before dispatch; if Interview is selected, complete its discovery and acceptance gate; otherwise, if Ask is selected, finish its Intent Check.
 
 Detect dispatch/status/messaging/workspace/delivery tools; use [Gemini Task adapter](adapters/gemini-task.md) if applicable. Without native workers use separate sequential role passes and label non-independent SELF-REVIEW; disclose if independence is mandatory.
