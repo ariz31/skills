@@ -4322,6 +4322,80 @@
       "forbidden_skills": [
         "update-all"
       ]
+    },
+    {
+      "id": "TRG-372",
+      "category": "explicit_command",
+      "prompt": "@INFINITE continue the opted-in draft",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "infinite"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-373",
+      "category": "explicit_command",
+      "prompt": "/infinite continue the opted-in draft",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "infinite"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-374",
+      "category": "explicit_command",
+      "prompt": "$infinite continue the opted-in draft",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "infinite"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-375",
+      "category": "negative_non_trigger",
+      "prompt": "Calculate the infinite series",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "infinite"
+      ]
+    },
+    {
+      "id": "TRG-376",
+      "category": "negative_non_trigger",
+      "prompt": "Fix an infinite loop bug in Python",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "infinite"
+      ]
+    },
+    {
+      "id": "TRG-377",
+      "category": "negative_non_trigger",
+      "prompt": "@infinite-loop is a branch name",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "infinite"
+      ]
+    },
+    {
+      "id": "TRG-378",
+      "category": "composition",
+      "prompt": "@ultra @infinite continue the scheduled research draft",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max",
+        "compact",
+        "ultra",
+        "infinite"
+      ],
+      "forbidden_skills": []
     }
   ]
 }

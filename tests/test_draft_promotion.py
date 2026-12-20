@@ -30,6 +30,22 @@ class DraftPromotionTests(unittest.TestCase):
                 directory.chmod(0o755)  # copytree preserves source directory modes.
         for name in ("registry.json", "ROUTER.md", "README.md", "CHANGELOG.md"):
             shutil.copyfile(ROOT / name, cls.root / name)
+        # A made-up promotion needs headroom in this disposable fixture even
+        # when the real registry is near the production cap. Keep the real
+        # validator and cap; shorten only a fixture skill's discovery copy.
+        registry = cls.root / "registry.json"
+        data = json.loads(registry.read_bytes())
+        fixture = next(entry for entry in data["skills"] if entry["id"] == "concise")
+        skill = cls.root / fixture["path"]
+        original_description = fixture["description"]
+        fixture["description"] = "Brief chat."
+        body = skill.read_text(encoding="utf-8")
+        original_line = f"description: {original_description}\n"
+        assert original_line in body
+        skill.write_text(body.replace(original_line, "description: Brief chat.\n", 1), encoding="utf-8")
+        registry.write_text(json.dumps(data), encoding="utf-8")
+        cls.fixture_registry = registry.read_bytes()
+
 
     @classmethod
     def tearDownClass(cls):
@@ -37,7 +53,7 @@ class DraftPromotionTests(unittest.TestCase):
 
     def setUp(self):
         self.registry = self.root / "registry.json"
-        self.base_registry = (ROOT / "registry.json").read_bytes()
+        self.base_registry = self.fixture_registry
         self.matrix = self.root / promotion.MATRIX
         self.base_matrix = (ROOT / promotion.MATRIX).read_bytes()
         self.registry.write_bytes(self.base_registry)
@@ -54,6 +70,9 @@ class DraftPromotionTests(unittest.TestCase):
                                   tags=["test"], outputs=["markdown"], required_dependencies=[],
                                   optional_dependencies=[], capabilities={"preferred": [], "fallback": "Report missing evidence."},
                                   platforms=["gemini-task", "codex"], references=[], adapters={}))
+        self.projected_catalog = sum(len(e["id"]) + len(e["description"]) for e in mod["skills"]
+                                     if "codex" in e["platforms"] and (e["status"] == "active" or e["id"] == "zz-probe"))
+        self.assertLessEqual(self.projected_catalog, promotion.CAP)
         self.registry.write_text(json.dumps(mod), encoding="utf-8")
         self.before = self.registry.read_bytes()
 
@@ -99,9 +118,9 @@ class DraftPromotionTests(unittest.TestCase):
             self.assertEqual(pkg.returncode, 0, pkg.stderr)
 
     def test_catalog_refusal(self):
-        result = self.run_cli("--max-catalog-chars", "6269")
+        result = self.run_cli("--max-catalog-chars", str(self.projected_catalog - 1))
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("over budget", result.stderr)
+        self.assertIn("1 chars over budget", result.stderr)
         self.assertEqual(self.registry.read_bytes(), self.before)
         self.assertTrue(self.source.is_dir())
         self.assertFalse(self.target.exists())

@@ -15,3 +15,5 @@ Invoke `$workbook`; use the [adapter](../skills/education/instructional-material
 Use `$render` with the [Codex adapter](../skills/visualization/3d-modeling/render/adapters/codex.md) for local Chromium capture. When image generation is unavailable, deliver verified captures and a geometry-locked prompt pack.
 
 Use $minima with the [adapter](../skills/orchestration/minima/adapters/codex.md) for minimal direct execution; preserve required verification.
+
+Use `$infinite` to compose [Infinite](../skills/orchestration/infinite/SKILL.md) with one existing coordinator. Schedule only through confirmed host capability and user authority; otherwise return NOT SCHEDULED with a redacted handoff.

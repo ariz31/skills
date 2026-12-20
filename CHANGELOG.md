@@ -4,6 +4,10 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.33.0
+
+- Promote Infinite v1.0.0: explicit-only five-minute continuation modifier, separate 7/10 critic, preserved technical gates and read-only Pass-0 validation. No scheduler is assumed.
+
 ## 1.32.0
 
 - Promote explicit-only Update All v1.0.0 for direct full alignment of active portable skills: verified clean missing installs and unmodified updates, local-edit/unverifiable-baseline alignment gate, complete manifest verification, exclusions, disabled-state preservation and frozen self-updates last. Ordinary Update retains exact diff confirmation.

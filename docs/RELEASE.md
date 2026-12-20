@@ -21,6 +21,10 @@ Before merging or tagging, run:
 
 Verify all active skills, package contents and hashes, required and optional dependency acyclicity, zero escaped links, and exact candidate CI. Deterministic command/alias/install cases are machine-checked; semantic/composition cases remain behavioral evaluation specifications until separately executed on real hosts.
 
+## Pull request readiness
+
+Opening a PR starts verification; a first red run does not end the task. Inspect the failed job and step, fix the cause on the existing authorized PR branch, rerun affected checks, and verify the full required CI and audit on the new head. Repeat until the exact current revision is merge-ready or a concrete blocker requires the owner's input. Do not weaken checks, rerun deterministic failures unchanged, treat mergeability as passing CI, or reuse results from a superseded head. Report readiness separately from merging; follow any instruction to leave the PR unmerged. Tags and native sync remain separate.
+
 ## Native sync
 
 Follow [installation guidance](INSTALLATION.md). Inventory installed skills and compare versions/files before mutation. Check current question budgets against canonical skill and adapter contracts. Stage the tagged release; use --include-evals if scenario files are needed for full package parity. Confirm all replacements and disabled-skill changes, install required dependencies first, and verify actual installed resources and behavior. Never overwrite or retire local skills without confirmation. Native tools may not exist on every host; provide verified ZIPs or pinned source links instead.

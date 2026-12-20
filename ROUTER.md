@@ -122,4 +122,10 @@ Drafts are excluded from live routing and bulk packages. Only explicit selection
 
 ## Minima direct execution
 
+| Modifier | Category | Activation | Composition |
+|---|---|---|---|
+| [Infinite](skills/orchestration/infinite/SKILL.md) | orchestration/execution | Explicit whole-token `@infinite`, `/infinite`, or `$infinite` only | One existing coordinator; five-minute authorized one-offs, separate 7/10 critic, technical gates unchanged |
+
+Apply Infinite after intake and permission gates. In a supported campaign, override only default cadence, pass cap and score-based campaign stop; user stop, host limits, bounded per-pass recovery and Promote read-only still win. Minima cannot suppress Infinite verification. Without authorized scheduling, hand off without claiming a scheduled run.
+
 Select @minima, /minima or $minima (or an unmistakable request for minimal-tool-call, minimal-token direct execution without optional audits). Never infer it from minimum values, minimalist UI or casual brevity. Current turn only. No subagents, optional tests/audits or retry loops; permit one bounded direct recovery. Preserve required domain, user, repository and safety gates. For co-active audited coordinators (Delegate, Max, Ultra, Ultra-Max, Super-Ultra-Mega-Max, Persist or Improve), surface the conflict; do not suppress required gates. Fast fan-out cannot coexist with Minima. Let Ask/Interview finish intake and Intent approval first. Minima never grants write or merge authority. Compose Concise only for response formatting.

@@ -5,7 +5,7 @@ description: Run demanding tasks through two Delegate cycles (4-7 adaptive worke
 
 # Max
 
-Max coordinates execution; deliver the outcome.
+With `infinite`, preserve per-pass gates and limits.
 
 
 With Sim, preserve its separate 95/100 gate on the integrated candidate and shared remediation cap.

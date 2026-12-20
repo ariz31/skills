@@ -5,6 +5,8 @@ description: Scheduled rigorous campaign: >=5 passes, 10m interval, 5-8 workers 
 
 # Ultra-Max
 
+Explicit `@infinite` modifies campaign defaults only: +5m, unlimited passes, no score-exit. Keep technical gates, bounded pass recovery, and host/user limits.
+
 Use for whole-token, case-insensitive @ultra-max, /ultra-max, or explicit native $ultra-max campaigns; unmistakable explicit multi-pass campaign requests must include the deferred external-write boundary. Never activate for incidental mentions, routine edits, or ordinary Ultra follow-ups. Inherit shared invariants and preserve all selected domain gates. Deliver a verified local candidate, campaign scorecard, remaining gaps and staged external-action manifest.
 
 ## Preflight and composition

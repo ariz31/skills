@@ -1,0 +1,6 @@
+interface:
+  display_name: "Infinite"
+  short_description: "Unbounded 5m evolution modifier with brutal 7/10 critic cap"
+  default_prompt: "Use $infinite to turn the composed orchestrator into an unbounded 5-minute evolution loop with a 7/10 critic ceiling."
+policy:
+  allow_implicit_invocation: false

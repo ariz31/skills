@@ -13,3 +13,5 @@ Use [Workbook](../skills/education/instructional-materials/workbook/SKILL.md) vi
 Use [Render](../skills/visualization/3d-modeling/render/SKILL.md) via `@render` or `/render`. If Chromium capture is unavailable, use user-supplied viewport images before image generation; do not invent geometry.
 
 Use [Minima](../skills/orchestration/minima/SKILL.md) via `@minima` for scoped direct execution; retain required gates and report unavailable capabilities.
+
+Use `@infinite` to compose [Infinite](../skills/orchestration/infinite/SKILL.md) with one existing coordinator. Schedule only through confirmed host capability and user authority; otherwise return NOT SCHEDULED with a redacted handoff.
