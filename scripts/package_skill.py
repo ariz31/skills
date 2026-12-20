@@ -13,7 +13,7 @@ import tempfile
 import zipfile
 
 from urllib.parse import unquote
-from validate_registry import ID, frontmatter, resolve_path, validate, prose, parse_openai_yaml, dependency_order, is_chatgpt_only
+from validate_registry import GEMINI_DISALLOWED_SUFFIXES, ID, frontmatter, resolve_path, validate, prose, parse_openai_yaml, dependency_order, is_chatgpt_only
 
 
 SUPPORTED_PLATFORMS = ("gemini-task", "chatgpt-work", "antigravity", "codex", "portable")
@@ -246,6 +246,10 @@ def stage_skills(root, registry, targets, *, platform="portable", output_dir,
             for path, consumers in policies.get("draft_shared_contracts", {}).items():
                 contracts[path] = sorted(set(contracts.get(path, [])) | set(consumers))
         files=package_files(root,s,target,a.platform,bundle,a.include_evals,emit,contracts)
+        if a.platform in ("gemini-task", "portable") or "gemini-task" in s["platforms"]:
+            bad = sorted(name for name in files if Path(name).suffix.lower() in GEMINI_DISALLOWED_SUFFIXES)
+            if bad:
+                raise ValueError(f"Gemini-disallowed file extension(s) in {k}: {', '.join(bad)}")
         directory=resolve_path(root,s["path"]).parent
         script_dests={resolve_path(root,path).relative_to(directory).as_posix() for path in s.get("scripts",[])}
         manifest={"schema_version":1,"id":target,"name":s["name"],"version":s["version"],

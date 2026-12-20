@@ -18,7 +18,7 @@ class BIMSuitePromotion(unittest.TestCase):
         self.assertEqual(len(active), 56)
         self.assertEqual(len(entries)-len(active), 10)
         self.assertLessEqual(sum(len(i)+len(entries[i]["description"]) for i in active if "codex" in entries[i]["platforms"]), 6400)
-        versions = {"bim":"1.3.2","3d":"2.7.2","architecture-walkthrough":"1.3.2","architecture-interior":"1.2.2","render":"1.2.0","structural":"1.3.0"}
+        versions = {"bim":"1.3.2","3d":"2.7.2","architecture-walkthrough":"1.3.3","architecture-interior":"1.2.2","render":"1.2.0","structural":"1.3.0"}
         for key, version in versions.items():
             e=entries[key]
             self.assertEqual(e["version"], version)
@@ -26,7 +26,7 @@ class BIMSuitePromotion(unittest.TestCase):
             self.assertLessEqual(len((ROOT/e["path"]).read_text().split()),750)
         names = {Path(x).name for x in entries["bim"]["scripts"]}
         self.assertEqual(names, {"bim_static_audit.py","bim_rebar_audit.py","bim_runtime_qa_template.py"})
-        self.assertTrue(entries["architecture-walkthrough"]["scripts"][0].endswith(".mjs"))
+        self.assertTrue(entries["architecture-walkthrough"]["scripts"][0].endswith(".js"))
 
     def test_draft_schema_and_manifest(self):
         registry=json.loads((ROOT/"registry.json").read_text())

@@ -156,7 +156,9 @@ jobs:
                   assert "skills/fast/SKILL.md" in names
                   assert "skills/concise/SKILL.md" in names
                   assert "skills/architecture-walkthrough/SKILL.md" in names
-                  assert "skills/architecture-walkthrough/scripts/verify_walkthrough_template.mjs" in names
+                  assert "skills/architecture-walkthrough/scripts/verify_walkthrough_template.js" in names
+                  if manifest["platform"] == "gemini-task":
+                      assert not any(n.lower().endswith((".mjs", ".cjs")) for n in names)
                   assert "skills/3d/scripts/zfighting_audit.py" in names
                   assert "skills/infographic/references/craft-blueprint.md" in names
                   assert "skills/workbook/scripts/verify_workbook_pdf.py" in names

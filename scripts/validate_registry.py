@@ -7,6 +7,9 @@ import re
 import sys
 from urllib.parse import unquote
 
+ALLOWED_SCRIPT_SUFFIXES = {".py", ".js"}
+GEMINI_DISALLOWED_SUFFIXES = {".mjs", ".cjs"}
+
 ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 FIELDS = set("id name version status category subcategory path description triggers tags outputs required_dependencies optional_dependencies capabilities platforms references adapters".split())
@@ -344,6 +347,11 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
             elif s.get("status") == "active" and (not file.is_relative_to(root / "skills") or not str(s.get("path")).startswith("skills/")):
                 issue("V6", "active skill must reside under skills/", k, file)
             valid_dirs[k] = file.parent
+            if "gemini-task" in s["platforms"]:
+                for candidate in sorted(file.parent.rglob("*")):
+                    if (candidate.is_file() and "__pycache__" not in candidate.relative_to(file.parent).parts
+                            and candidate.suffix.lower() in GEMINI_DISALLOWED_SUFFIXES):
+                        issue("V22", "Gemini-disallowed file extension", k, candidate)
             try:
                 body = file.read_text(encoding="utf-8")
                 meta = frontmatter(body)
@@ -367,8 +375,8 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 issue("V6","supporting file escapes skill directory",k,value)
         for value in s.get("scripts", []):
             target = check_path("V6", value, k)
-            if file and target and (not target.is_relative_to(file.parent / "scripts") or target.suffix not in {".py", ".mjs"}):
-                issue("V6","scripts must be Python or ES module files inside the skill scripts directory",k,value)
+            if file and target and (not target.is_relative_to(file.parent / "scripts") or target.suffix not in ALLOWED_SCRIPT_SUFFIXES):
+                issue("V6","scripts must be Python (.py) or Node.js (.js) files inside the skill scripts directory",k,value)
         for platform in set(s["platforms"]) | set(s["adapters"]):
             if not isinstance(platform,str) or not ID.fullmatch(platform):
                 issue("V13","invalid platform key",k)
@@ -546,7 +554,7 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 registered_scripts.add(resolve_path(root, path))
             except (ValueError, OSError):
                 pass  # The registered-path validation has already reported this defect.
-    for suffix in ("*.py", "*.mjs"):
+    for suffix in ("*.py", "*.js", "*.mjs", "*.cjs"):
         for script in (*((root / "skills").rglob(suffix)), *((root / "drafts").rglob(suffix))):
             if script.resolve() not in registered_scripts:
                 issue("V12", "Unregistered skill script", path=script)

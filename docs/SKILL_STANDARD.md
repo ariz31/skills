@@ -17,7 +17,7 @@ For engineering skills, require units, governing equations, applicability, assum
 
 ## Registry contract (schema version 1)
 
-Each skill entry includes id, name, version, status, category, subcategory, path, description, triggers, tags, outputs, required_dependencies, optional_dependencies, capabilities, platforms, references, adapters, and optional scripts (registered Python (.py) or Node.js ES module (.mjs) helper paths). Paths are repository-relative. Versions use semantic versioning. Status is active, draft, or deprecated. Only active skills are selectable; required dependencies of active skills must also be active. Category and subcategory must exist in categories. Dependency IDs must exist; required dependency graph must be acyclic. Platform keys must correspond to documented profiles. No duplicated IDs or broken paths. Registry-owned packs declare descriptions and active skills; policies define explicit-only invocation, shared contracts, contextual composition and optional pack exemptions.
+Each skill entry includes id, name, version, status, category, subcategory, path, description, triggers, tags, outputs, required_dependencies, optional_dependencies, capabilities, platforms, references, adapters, and optional scripts (registered Python (.py) or Node.js (.js) helper paths). Paths are repository-relative. Versions use semantic versioning. Status is active, draft, or deprecated. Only active skills are selectable; required dependencies of active skills must also be active. Category and subcategory must exist in categories. Dependency IDs must exist; required dependency graph must be acyclic. Platform keys must correspond to documented profiles. No duplicated IDs or broken paths. Registry-owned packs declare descriptions and active skills; policies define explicit-only invocation, shared contracts, contextual composition and optional pack exemptions.
 
 ## ChatGPT Chat-only namespace
 
@@ -44,3 +44,5 @@ V17 validates pack coverage and registry policy consistency. V18 checks Ultra ca
 Incubating skills have `status: draft` and reside below `drafts/<category>/<id>/`. Register all packaged assets, and keep draft-only contracts in the dedicated policy. Drafts do not enter default routing, packs, or coordinator coverage. Promotion requires a validated canonical package under the active taxonomy. Preview the transition with `python3 scripts/promote_draft.py --id <id> --pack <pack> --dry-run`; apply only in a separately authorized execution task.
 
 A promotion PR must add routing fixtures for the promoted skill and reconcile release-specific acceptance counts and version references where applicable. A successful helper run certifies strict registry validation only, not the full repository CI suite.
+
+Gemini Task packages must not contain `.mjs` or `.cjs` files (V22). Use the `gemini-task` package profile for upload.
