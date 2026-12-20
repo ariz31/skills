@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/promote_draft.py"
 sys.path.insert(0, str(SCRIPT.parent))
 import promote_draft as promotion
+from validate_registry import frontmatter
 
 
 class DraftPromotionTests(unittest.TestCase):
@@ -70,7 +71,8 @@ class DraftPromotionTests(unittest.TestCase):
                                   tags=["test"], outputs=["markdown"], required_dependencies=[],
                                   optional_dependencies=[], capabilities={"preferred": [], "fallback": "Report missing evidence."},
                                   platforms=["gemini-task", "codex"], references=[], adapters={}))
-        self.projected_catalog = sum(len(e["id"]) + len(e["description"]) for e in mod["skills"]
+        self.projected_catalog = sum(len(e["id"]) + len(frontmatter((self.root / e["path"]).read_text(encoding="utf-8"))["description"].strip())
+                                     for e in mod["skills"]
                                      if "codex" in e["platforms"] and (e["status"] == "active" or e["id"] == "zz-probe"))
         self.assertLessEqual(self.projected_catalog, promotion.CAP)
         self.registry.write_text(json.dumps(mod), encoding="utf-8")

@@ -7,7 +7,7 @@ description: Unbounded 5m loop modifier; 7/10 critic cap.
 
 Activate only on a whole, case-insensitive `@infinite`, `/infinite`, or `$infinite` token used as an invocation, never when quoted, escaped, or mentioned in prose or code. Modify the authorized parent campaign; do not start a second coordinator. For domain-only composition, resolve one authorized parent scheduler before scheduling; otherwise complete permitted local work and hand off.
 
-Compose with `delegate`, `max`, `ultra`, `ultra-max`, `super-ultra-mega-max`, `persist`, or `improve` without spawning another coordinator. Use `compact` to preserve checkpoint context; use `concise` only to shorten communication.
+Compose with `delegate`, `max`, `ultra`, `ultra-max`, `super-ultra-mega-max`, `persist`, `improve`, or `megacook` without spawning another coordinator. Use `compact` to preserve checkpoint context; use `concise` only to shorten communication.
 
 
 ## Pass 0

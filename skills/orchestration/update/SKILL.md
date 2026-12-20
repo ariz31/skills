@@ -1,6 +1,6 @@
 ---
 name: update
-description: Synchronize installed user skills with pinned ariz31/skills using four modes, a read-only diff, explicit confirmation and verified full-directory updates. Use @update or /update.
+description: "Sync installed skills from pinned ariz31/skills: four modes, read-only diff, explicit confirmation and full-directory verification."
 ---
 
 # Update

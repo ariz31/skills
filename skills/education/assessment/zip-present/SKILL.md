@@ -1,6 +1,6 @@
 ---
 name: zip-present
-description: "Build offline 16:9 classroom quiz HTML slideshows with no embedded answers, length-bias audits, dark/light themes and optional ZipGrade key shading. Use @zip-present or /zip-present."
+description: "Build offline 16:9 HTML quiz slides with no embedded answers, length-bias audits, themes and ZipGrade shading. Use @zip-present."
 ---
 
 # Zip Present
