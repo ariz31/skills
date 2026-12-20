@@ -27,7 +27,7 @@ Separate SPEC, scene builder, controller and shell. Bind actual viewer events to
 
 ## 5. Verify
 
-Run [behavior verifier](scripts/verify_walkthrough_template.mjs) with Node on the exact HTML (all applicable cases, including M1.4, PERF and M7 for multilevel circulation), plus canonical 3d coplanarity/geometry checks. Follow [audit protocol](references/audit-protocol.md): scene 25, visuals/UI 20, M1-M7 30, performance/resilience 15, code/evidence 10; PASS >=95/100, no critical veto. Require independent audit where available; disclose SELF-REVIEW otherwise. Real browser orbit, multi-touch, device layout and visual inspection are separate from deterministic mock tests. If runtime/essential evidence missing, report provisional/FAIL, not certified.
+Run [behavior verifier](scripts/verify_walkthrough_template.js) with Node on the exact HTML (all applicable cases, including M1.4, PERF and M7 for multilevel circulation), plus canonical 3d coplanarity/geometry checks. Follow [audit protocol](references/audit-protocol.md): scene 25, visuals/UI 20, M1-M7 30, performance/resilience 15, code/evidence 10; PASS >=95/100, no critical veto. Require independent audit where available; disclose SELF-REVIEW otherwise. Real browser orbit, multi-touch, device layout and visual inspection are separate from deterministic mock tests. If runtime/essential evidence missing, report provisional/FAIL, not certified.
 
 ## 6. Composition and remediation
 

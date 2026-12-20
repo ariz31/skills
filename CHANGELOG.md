@@ -4,6 +4,10 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.34.2
+
+- Fix the architecture walkthrough verifier packaging for Gemini Task and reject incompatible module suffixes during validation and staging.
+
 ## 1.34.1
 
 - Harden BIM, 3D, Minimalist UI, Infinite, Delegate, Megacook, Max, Ultra, Super Ultra Mega Max and Compact with Tenazas runtime, provenance, campaign-state and evidence safeguards. Preserve all triggers, shared schemas and catalog descriptions.

@@ -22,6 +22,43 @@ class AcceptanceTests(unittest.TestCase):
         cls.registry = json.loads((ROOT / "registry.json").read_text(encoding="utf-8"))
         cls.skills = {s["id"]: s for s in cls.registry["skills"]}
 
+    def test_gemini_module_suffix_rejected_by_validator_and_stager(self):
+        from package_skill import stage_skills
+
+        key = "architecture-walkthrough"
+        for suffix in (".mjs", ".CJS"):
+            with self.subTest(suffix=suffix), tempfile.TemporaryDirectory() as td:
+                root = Path(td) / "repo"
+                shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+                registry = copy.deepcopy(self.registry)
+                skill = next(s for s in registry["skills"] if s["id"] == key)
+                bad = (root / skill["path"]).parent / "references" / ("bad" + suffix)
+                # The disposable copy inherits the source directory modes in read-only CI.
+                bad.parent.chmod(0o755)
+                bad.write_text("// incompatible module suffix")
+                issues = validate(root, registry)["errors"]
+                self.assertTrue(any(e["rule"] == "V22" and e["skill_id"] == key for e in issues))
+                skill["references"].append(bad.relative_to(root).as_posix())
+                for platform in ("gemini-task", "portable", "codex"):
+                    output = Path(td) / platform
+                    with self.assertRaisesRegex(ValueError, "Gemini-disallowed"):
+                        stage_skills(root, registry, [key], platform=platform, output_dir=output, revision="fixture")
+                    self.assertFalse(output.exists())
+
+    def test_gemini_walkthrough_archive_has_executable_commonjs_only(self):
+        from package_skill import stage_skills
+
+        with tempfile.TemporaryDirectory() as td:
+            stage_skills(ROOT, self.registry, ["architecture-walkthrough"],
+                         platform="gemini-task", output_dir=Path(td), fmt="zip")
+            (archive,) = Path(td).glob("*.zip")
+            with zipfile.ZipFile(archive) as zipped:
+                names = zipped.namelist()
+                self.assertFalse(any(n.lower().endswith((".mjs", ".cjs", ".yaml")) for n in names))
+                (verifier,) = [n for n in names if n.endswith("/scripts/verify_walkthrough_template.js") or n == "scripts/verify_walkthrough_template.js"]
+                self.assertEqual((zipped.getinfo(verifier).external_attr >> 16) & 0o777, 0o755)
+                self.assertTrue(any(n.endswith("references/invariants.md") for n in names))
+
     def validate_copy(self, mutation=None, registry_mutation=None):
         with tempfile.TemporaryDirectory() as td:
             copyroot = Path(td) / "repo"
@@ -38,8 +75,8 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.34.1")
-        for key, version in {"3d": "2.7.2", "bim": "1.3.2", "architecture-walkthrough": "1.3.2",
+        self.assertEqual(self.registry["version"], "1.34.2")
+        for key, version in {"3d": "2.7.2", "bim": "1.3.2", "architecture-walkthrough": "1.3.3",
                              "architecture-interior": "1.2.2", "2d": "1.0.1", "sim": "1.0.3",
                              "process": "1.0.2"}.items():
             self.assertEqual(self.skills[key]["version"], version)
@@ -496,9 +533,9 @@ class AcceptanceTests(unittest.TestCase):
                         self.assertEqual(directory_manifest["files"][relative], manifest["files"][relative])
                         if packaged.suffix == ".py":
                             interpreter = sys.executable
-                        elif packaged.suffix == ".mjs":
+                        elif packaged.suffix == ".js":
                             interpreter = shutil.which("node")
-                            self.assertIsNotNone(interpreter, "Node.js required for registered .mjs script verification")
+                            self.assertIsNotNone(interpreter, "Node.js required for registered .js script verification")
                             subprocess.run([interpreter, "--check", str(packaged)], check=True, capture_output=True, timeout=20)
                         else:
                             self.fail(f"Unsupported registered script extension: {packaged.suffix}")

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Trusted-artifact controller checks; VM is NOT a security boundary.
-import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import vm from 'node:vm';
-import assert from 'node:assert/strict';
+const { readFileSync } = require('node:fs');
+const { createHash } = require('node:crypto');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
 
-const usage = 'Usage: node verify_walkthrough_template.mjs <trusted-viewer.html>';
+const usage = 'Usage: node verify_walkthrough_template.js <trusted-viewer.html>';
 const args = process.argv.slice(2);
 if (args.length === 1 && ['--help', '-h'].includes(args[0])) {
   console.log(usage + '\nRun deterministic controller and performance cases against a trusted local HTML file.\n' +
