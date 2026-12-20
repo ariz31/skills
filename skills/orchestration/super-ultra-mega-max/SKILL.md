@@ -36,4 +36,4 @@ STOPPED_BY_USER is terminal; block new dispatch/write/reservations, reconcile in
 
 [Scenarios](evaluations/SCENARIOS.md) · [Gemini Task](adapters/gemini-task.md) · [Codex](adapters/codex.md) · [Antigravity](adapters/antigravity.md).
 
-Only `campaign_state.py` mutates state. Megacook: disjoint visual pivots. Never touch unrelated schedules.
+Only `campaign_state.py` mutates state. Megacook: pinned, authorized disjoint visual pivots. Never touch unrelated schedules.
