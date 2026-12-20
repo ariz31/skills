@@ -33,6 +33,8 @@ class AcceptanceTests(unittest.TestCase):
                 registry = copy.deepcopy(self.registry)
                 skill = next(s for s in registry["skills"] if s["id"] == key)
                 bad = (root / skill["path"]).parent / "references" / ("bad" + suffix)
+                # The disposable copy inherits the source directory modes in read-only CI.
+                bad.parent.chmod(0o755)
                 bad.write_text("// incompatible module suffix")
                 issues = validate(root, registry)["errors"]
                 self.assertTrue(any(e["rule"] == "V22" and e["skill_id"] == key for e in issues))
