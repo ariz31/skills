@@ -57,3 +57,7 @@ The window begins at completion of the preceding pass/phase and ends when the ne
 - Before resuming, recompute affected scope and acceptance criteria; retain unaffected verified artifacts, invalidate only affected evidence and re-run mandatory gates on the exact revised candidate. Report applied steering_revision, deferred directions, affected evidence and actual limitations. A direction never authorizes a previously prohibited external action, bypasses a confirmation or creates a new verification claim.
 
 Ultra Phase 2 remains read-only verification plus at most one authorized defect-only remediation batch. Steering may reprioritize checks or provide evidence for the frozen objective; a new feature, preference-driven rewrite or change that requires another build cycle is deferred to a separately authorized task. Do not schedule from Phase 2 or exceed the single follow-up. If the direction cannot be applied within that phase, report it as deferred.
+
+### Single outer loop and compaction anchors
+
+When an authorized Infinite or Super Ultra Mega Max host owns continuation, suppress Ultra Phase 2 follow-up scheduling: return evidence, blockers and the next exact action to the owner. Do not suppress the read-only audit or any technical gate. Preserve a compact handoff block with exact candidate/manifest digest, gate receipts, `DIR-XX` directives, owner and confirmed schedule receipt, unresolved evidence, and user stop/authorization state. Verify continuity after compaction; missing anchors fail closed.

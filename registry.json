@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.34.0",
+  "version": "1.34.1",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -114,7 +114,7 @@
     {
       "id": "delegate",
       "name": "Delegate",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "status": "active",
       "category": "orchestration",
       "subcategory": "delegation",
@@ -192,7 +192,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.7.1",
+      "version": "2.7.2",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -457,7 +457,7 @@
     {
       "id": "max",
       "name": "Max",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -911,7 +911,7 @@
     {
       "id": "compact",
       "name": "Compact",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "active",
       "category": "orchestration",
       "subcategory": "session-handoff",
@@ -1140,7 +1140,7 @@
     {
       "id": "ultra",
       "name": "Ultra",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -2637,7 +2637,7 @@
     {
       "id": "infinite",
       "name": "Infinite",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -2776,7 +2776,7 @@
     {
       "id": "super-ultra-mega-max",
       "name": "Super-Ultra-Mega-Max",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -3419,7 +3419,7 @@
     {
       "id": "minimalist-ui",
       "name": "Minimalist UI",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "artifact-production",
       "subcategory": "html",
@@ -4122,7 +4122,7 @@
     {
       "id": "bim",
       "name": "BIM",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -4709,7 +4709,7 @@
     {
       "id": "megacook",
       "name": "Megacook",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",

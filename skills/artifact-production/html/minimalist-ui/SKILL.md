@@ -24,3 +24,5 @@ Score five guardrails at 20 points each per contract; require >=95/100 and zero 
 When explicitly co-active with persist or improve, run this gate in Stage 1 before each fresh-auditor wave; failed or unverified required checks block dispatch until resolved or reported. Remediate only within user authority; do not change a read-only target. Return the artifact plus concise score/evidence and limitations.
 
 See [Gemini Task adapter](adapters/gemini-task.md), [Codex adapter](adapters/codex.md), [Antigravity adapter](adapters/antigravity.md), and [scenarios](evaluations/SCENARIOS.md).
+
+With 3D/BIM, retain its Clean Viewport Shell. Use one sequential browser QA owner on constrained software rendering; keep the 95/100 DOM gate independent.

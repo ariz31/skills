@@ -67,3 +67,11 @@ Verify the actual `window.__BIM_QA__` contract and five camera views, positive v
  "voids":[]}
 ```
 Each host/void is a world OBB (optional orthonormal axes, identity only if omitted). Report actual normal-pass batch IDs from the renderer. Primary beam bars require both endpoint anchors and secondary column bars require start-to-pedestal by default; alternative required_anchors lists require a nonempty anchor_scope_reason grounded in actual scope. Each link must belong to the corresponding concrete host; verify target and actual anchor geometry. For every segment test the cover-safe union of hosts and applicable voids. Joint collision uses physical radius/clearance, not merely centerline equality. Do not treat the numerical anchor tolerance as code-required development length. A one-member fixture is not a whole-building audit; tie all memberships to the manifest and independently confirm completeness.
+
+### Tenazas coordination evidence
+
+Resolve manifest ownership before rendering: omit superseded raw solids, retain active replacements, and flag missing or ambiguous ownership. Normal/Cutaway must hide rebar when `activeXray === 0 && isolatedLayer !== 'rebar'`; verify isolation separately.
+
+Build a graph from intended MEPF connection points and segment edges, scoped by system and circuit. Coalesce compatible endpoints within 0.05 m (or the stricter project tolerance); proximity alone must never join independent systems or bypass a missing fitting. Check connected components against intended topology and report unexpected components, open endpoints and authorized exceptions. Capture the junction close-up with system, view, gap measurement and expected connection annotated.
+
+For N declared copies of the same immutable deliverable, record each path or receipt, byte count and SHA-256, then verify equality against the frozen canonical bytes. Missing copies, differing hashes or unverified remote receipts fail parity; never compare independently encoded artifacts as if byte-identical. A seven-copy release requires all seven results.

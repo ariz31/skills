@@ -40,3 +40,5 @@ See [evaluation scenarios](evaluations/SCENARIOS.md).
 - [antigravity adapter](adapters/antigravity.md)
 
 - [codex adapter](adapters/codex.md)
+
+See [outer-loop ownership and compaction anchors](references/followup-contract.md).

@@ -112,6 +112,15 @@ class CampaignStateTests(unittest.TestCase):
         self.mutate("reconcile",reservation_id=original_rid,verified=True,outcome="CANCELLED",no_inflight_operations=True)
         self.start()
 
+    def test_visual_megacook_adaptation_preserves_explicit_locks_and_prerequisites(self):
+        plan = dict(major_pivot=True, multi_subsystem_visual=True,
+                    megacook_authorized=True, megacook_ready=True)
+        self.assertEqual(cs.select_engine(self.s, plan), "megacook")
+        for blocked in plan:
+            fallback = cs.select_engine(self.s, {**plan, blocked: False})
+            self.assertNotEqual(fallback, "megacook", blocked)
+        self.assertEqual(cs.select_engine(dict(self.s, engine_policy="max"), plan), "max")
+
     def test_engine_adaptive_and_locked(self):
         self.assertEqual(cs.select_engine(self.s,{"heavy":True}),"ultra")
         self.assertEqual(cs.select_engine(self.s,{}),"max")

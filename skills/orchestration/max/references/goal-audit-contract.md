@@ -45,3 +45,7 @@ When blocked or the shared budget/three-round limit is exhausted, report:
 - Outstanding requirement IDs, defects, evidence, unverified checks, and blocker.
 - What was verified and usable, what remains provisional, and the smallest concrete next action.
 - No claim that the goal was achieved or that the candidate is certified.
+
+### Cross-cycle immutable evidence
+
+Cycle 2 may reuse Cycle 1 evidence only when the same immutable manifest SHA-256, relevant inputs, environment and gate definitions still match. Record that receipt explicitly; rerun any affected or unproven gate. The 10/10 Goal Audit also requires runtime non-regression against the agreed baseline and ceiling, measured on equivalent views and settings. A lower-quality render, different load or missing runtime measurement is not a pass.

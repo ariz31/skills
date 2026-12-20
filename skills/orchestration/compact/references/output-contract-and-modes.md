@@ -1,3 +1,7 @@
 # Output contract and modes
 
 Standard: all eight sections. Dev: prioritize paths, commands, symbols and errors without dropping blockers. Lite: at most 300 words, omit empty sections. Delta: only changes since last checkpoint; if none exists disclose and use standard. JSON: a valid JSON object within a four-backtick json fence with schema_version: 1, mode, target_skill (null or ID), metadata, objective, decisions, anchors, artifacts (array of path, status_tag, notes), dead_ends, blockers, next_steps. Redact all secrets including URLs, traces and nested code. If history is incomplete disclose coverage. For delegate/max seeds include objective, scope, worker ownership, must-not-touch constraints and acceptance evidence as proposed work/board.md content; do not create unless export requested. Review seed specifies read-only candidate paths and rubric. Structural/sim/estimate seed contains locked inputs, units, provenance, assumptions and verification. Seed alone never executes target. Use longer outer fence if embedded content includes four backticks.
+
+### Campaign mode
+
+Use the standard compact handoff, with Section 4 retaining the exact immutable candidate/manifest SHA-256 values, verifier-backed `DIR-XX` directives, `RUNTIME_QA_OWNER` and sequential browser lock state, protected unrelated schedule IDs, confirmed owned wake receipt, stop/authorization state, and next uncompleted check. Put verbose history behind evidence links. Read-only: never acquire a lock, mutate campaign state or schedule work while compacting.

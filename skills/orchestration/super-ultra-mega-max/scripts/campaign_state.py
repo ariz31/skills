@@ -227,6 +227,9 @@ def active_dispatch(s):
 def select_engine(s, p):
     if s["engine_policy"] != "ADAPTIVE":
         return s["engine_policy"]
+    if all(p.get(key) is True for key in ("major_pivot", "multi_subsystem_visual",
+                                          "megacook_authorized", "megacook_ready")):
+        return "megacook"
     if (s["pass_index"] == 1 and p.get("heavy") is True) or p.get("major_pivot") is True or s["consecutive_stall_count"] >= 2:
         return "ultra"
     if p.get("focused") is True and s["pass_history"] and s["pass_history"][-1].get("clean") is True:

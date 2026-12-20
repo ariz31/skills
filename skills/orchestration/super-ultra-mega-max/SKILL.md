@@ -35,3 +35,5 @@ Validate genuine top-level [SUPER-ULTRA-MEGA-MAX PASS k] against trusted pin, ch
 STOPPED_BY_USER is terminal; block new dispatch/write/reservations, reconcile in-flight operations, cancel authorized pending tasks and report scorecard/milestones/digest/blockers/ledger. PAUSED_AT_PASS_CAP halts scheduling; explicit continue +10 preserving budgets/history. PAUSED requires verified prerequisites and authority; never restart stopped campaign.
 
 [Scenarios](evaluations/SCENARIOS.md) · [Gemini Task](adapters/gemini-task.md) · [Codex](adapters/codex.md) · [Antigravity](adapters/antigravity.md).
+
+Route campaign state mutations through `campaign_state.py` only. Consider Megacook for multi-subsystem visual pivots with disjoint lanes. Protect unrelated schedules by verifying campaign ownership before any mutation.
