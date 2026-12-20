@@ -29,3 +29,5 @@ Delegate, Max, Ultra and Fast own Phase 1 build only; use the contract's phase m
 Report actual auditor count, fingerprint, each score, pre-check evidence, compliance, remaining defects and actual continuation status. Deliver verified artifact or clearly incomplete result.
 
 See [Gemini Task adapter](adapters/gemini-task.md), [Codex adapter](adapters/codex.md), [Antigravity adapter](adapters/antigravity.md), and [scenarios](evaluations/SCENARIOS.md).
+
+With `megacook`, reuse its rolling-audit pass under one parent; preserve both gates.

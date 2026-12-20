@@ -4396,6 +4396,89 @@
         "infinite"
       ],
       "forbidden_skills": []
+    },
+    {
+      "id": "TRG-379",
+      "category": "explicit_command",
+      "prompt": "@megacook build a lesson",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "megacook"
+      ],
+      "forbidden_skills": [
+        "max",
+        "delegate"
+      ]
+    },
+    {
+      "id": "TRG-380",
+      "category": "explicit_command",
+      "prompt": "/megacook build a lesson",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "megacook"
+      ],
+      "forbidden_skills": [
+        "max"
+      ]
+    },
+    {
+      "id": "TRG-381",
+      "category": "explicit_command",
+      "prompt": "$megacook build a lesson",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "megacook"
+      ],
+      "forbidden_skills": [
+        "delegate"
+      ]
+    },
+    {
+      "id": "TRG-382",
+      "category": "negative_non_trigger",
+      "prompt": "Use a seven-worker rolling-audit workflow",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "megacook"
+      ]
+    },
+    {
+      "id": "TRG-383",
+      "category": "negative_non_trigger",
+      "prompt": "What does @megacook do?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "megacook"
+      ]
+    },
+    {
+      "id": "TRG-384",
+      "category": "composition",
+      "prompt": "@max build a lesson",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "delegate",
+        "max"
+      ],
+      "forbidden_skills": [
+        "megacook"
+      ]
+    },
+    {
+      "id": "TRG-385",
+      "category": "composition",
+      "prompt": "@megacook @infinite improve the lesson",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "megacook",
+        "infinite"
+      ],
+      "forbidden_skills": [
+        "ultra-max"
+      ]
     }
   ]
 }

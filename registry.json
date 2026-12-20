@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.33.0",
+  "version": "1.34.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1220,7 +1220,8 @@
         "bim",
         "render",
         "minima",
-        "infinite"
+        "infinite",
+        "megacook"
       ],
       "capabilities": {
         "preferred": [
@@ -1503,7 +1504,7 @@
       "category": "education",
       "subcategory": "assessment",
       "path": "skills/education/assessment/zip-present/SKILL.md",
-      "description": "Build offline 16:9 classroom quiz HTML slideshows with no embedded answers, length-bias audits, dark/light themes and optional ZipGrade key shading. Use @zip-present or /zip-present.",
+      "description": "Build offline 16:9 HTML quiz slides with no embedded answers, length-bias audits, themes and ZipGrade shading. Use @zip-present.",
       "triggers": [
         "@zip-present",
         "/zip-present",
@@ -1798,7 +1799,7 @@
       "category": "software-engineering",
       "subcategory": "debugging",
       "path": "skills/software-engineering/debugging/debug/SKILL.md",
-      "description": "Diagnose software defects through reproduction-first hypothesis logs, root-cause isolation, minimal patches, async/PWA race checks and regression verification. Use @debug or /debug.",
+      "description": "Reproduce and isolate defects, make minimal fixes, and verify regressions, including async/PWA races. Use @debug.",
       "triggers": [
         "@debug",
         "/debug",
@@ -2265,7 +2266,7 @@
       "category": "orchestration",
       "subcategory": "execution",
       "path": "skills/orchestration/update/SKILL.md",
-      "description": "Synchronize installed user skills with pinned ariz31/skills using four modes, a read-only diff, explicit confirmation and verified full-directory updates. Use @update or /update.",
+      "description": "Sync installed skills from pinned ariz31/skills: four modes, read-only diff, explicit confirmation and full-directory verification.",
       "triggers": [
         "@update",
         "/update",
@@ -2463,7 +2464,8 @@
         "bim",
         "render",
         "minima",
-        "infinite"
+        "infinite",
+        "megacook"
       ],
       "capabilities": {
         "preferred": [
@@ -2675,7 +2677,8 @@
         "intent",
         "ask",
         "interview",
-        "concise"
+        "concise",
+        "megacook"
       ],
       "capabilities": {
         "preferred": [
@@ -2854,7 +2857,8 @@
         "bim",
         "render",
         "minima",
-        "infinite"
+        "infinite",
+        "megacook"
       ],
       "capabilities": {
         "preferred": [
@@ -3237,7 +3241,8 @@
         "super-ultra-mega-max",
         "fast",
         "minimalist-ui",
-        "infinite"
+        "infinite",
+        "megacook"
       ],
       "capabilities": {
         "preferred": [
@@ -3311,7 +3316,8 @@
         "super-ultra-mega-max",
         "fast",
         "minimalist-ui",
-        "infinite"
+        "infinite",
+        "megacook"
       ],
       "capabilities": {
         "preferred": [
@@ -4699,6 +4705,71 @@
       ],
       "references": [],
       "adapters": {}
+    },
+    {
+      "id": "megacook",
+      "name": "Megacook",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/megacook/SKILL.md",
+      "description": "Seven workers, one rolling auditor, one pass by default. Explicit modifiers can repeat. Use @megacook.",
+      "triggers": [
+        "@megacook",
+        "/megacook",
+        "$megacook"
+      ],
+      "tags": [
+        "orchestration",
+        "multi-agent",
+        "rolling-audit",
+        "single-run"
+      ],
+      "outputs": [
+        "work/board.md",
+        "work/audit-log.md",
+        "verified final deliverable"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "ask",
+        "compact",
+        "persist",
+        "improve",
+        "infinite"
+      ],
+      "capabilities": {
+        "preferred": [
+          "native-subagents",
+          "shared-workspace",
+          "artifact-verification"
+        ],
+        "fallback": "Use permitted local lanes with explicitly non-independent review; report unavailable sign-off."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/megacook/evaluations/SCENARIOS.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/megacook/adapters/gemini-task.md",
+        "codex": "skills/orchestration/megacook/adapters/codex.md",
+        "antigravity": "skills/orchestration/megacook/adapters/antigravity.md"
+      },
+      "codex": {
+        "display_name": "Megacook",
+        "short_description": "Seven workers plus rolling auditor; one pass by default",
+        "default_prompt": "Use @megacook to split this task into seven lanes with rolling independent review and final integration sign-off.",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/megacook/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -4726,7 +4797,8 @@
         "promote",
         "create-skill",
         "minima",
-        "infinite"
+        "infinite",
+        "megacook"
       ]
     },
     "ce": {
@@ -4828,7 +4900,8 @@
       "intent",
       "create-skill",
       "minima",
-      "infinite"
+      "infinite",
+      "megacook"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -4958,7 +5031,8 @@
         "bim",
         "render",
         "minima",
-        "infinite"
+        "infinite",
+        "megacook"
       ],
       "interview": [
         "delegate",
@@ -5047,7 +5121,8 @@
         "bim",
         "render",
         "minima",
-        "infinite"
+        "infinite",
+        "megacook"
       ],
       "fast": [
         "delegate",
@@ -5100,7 +5175,8 @@
         "bim",
         "render",
         "minima",
-        "infinite"
+        "infinite",
+        "megacook"
       ],
       "android": [
         "ask",
@@ -5136,7 +5212,8 @@
         "super-ultra-mega-max",
         "fast",
         "minimalist-ui",
-        "infinite"
+        "infinite",
+        "megacook"
       ],
       "improve": [
         "ask",
@@ -5148,7 +5225,8 @@
         "super-ultra-mega-max",
         "fast",
         "minimalist-ui",
-        "infinite"
+        "infinite",
+        "megacook"
       ],
       "investigate": [
         "ask"
@@ -5258,7 +5336,15 @@
         "intent",
         "ask",
         "interview",
-        "concise"
+        "concise",
+        "megacook"
+      ],
+      "megacook": [
+        "ask",
+        "compact",
+        "persist",
+        "improve",
+        "infinite"
       ]
     },
     "pack_exempt": [],

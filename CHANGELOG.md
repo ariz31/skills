@@ -4,6 +4,10 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.34.0
+
+- Promote Megacook v1.0.0: seven worker lanes, a rolling independent auditor, bounded revisions, and single-pass execution unless explicitly composed. Keep the existing Codex catalog budget.
+
 ## 1.33.0
 
 - Promote Infinite v1.0.0: explicit-only five-minute continuation modifier, separate 7/10 critic, preserved technical gates and read-only Pass-0 validation. No scheduler is assumed.

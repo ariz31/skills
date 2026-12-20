@@ -1,6 +1,6 @@
 ---
 name: debug
-description: "Diagnose software defects through reproduction-first hypothesis logs, root-cause isolation, minimal patches, async/PWA race checks and regression verification. Use @debug or /debug."
+description: "Reproduce and isolate defects, make minimal fixes, and verify regressions, including async/PWA races. Use @debug."
 ---
 
 # Debug

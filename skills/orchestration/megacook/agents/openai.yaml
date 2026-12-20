@@ -1,0 +1,6 @@
+interface:
+  display_name: Megacook
+  short_description: Seven workers plus rolling auditor; one pass by default
+  default_prompt: Use @megacook to split this task into seven lanes with rolling independent review and final integration sign-off.
+policy:
+  allow_implicit_invocation: false
