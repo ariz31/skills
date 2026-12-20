@@ -38,8 +38,8 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.34.0")
-        for key, version in {"3d": "2.7.1", "bim": "1.3.1", "architecture-walkthrough": "1.3.2",
+        self.assertEqual(self.registry["version"], "1.34.1")
+        for key, version in {"3d": "2.7.2", "bim": "1.3.2", "architecture-walkthrough": "1.3.2",
                              "architecture-interior": "1.2.2", "2d": "1.0.1", "sim": "1.0.3",
                              "process": "1.0.2"}.items():
             self.assertEqual(self.skills[key]["version"], version)
@@ -51,6 +51,42 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 53)
         self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
                          {"chatgpt-diff", "chatgpt-implement", "chatgpt-persist"})
+
+    def test_tenazas_hardening_contracts_and_word_budgets(self):
+        checks = {
+            "bim": ("1.3.2", 560, "references/audit-protocol.md",
+                    ("activeXray === 0", "isolatedLayer", "0.05 m", "SHA-256")),
+            "3d": ("2.7.2", 715, "references/rendering-delivery.md",
+                   ("isHeadlessSoftwareRenderer", "py_compile", "emissive UV")),
+            "minimalist-ui": ("1.0.1", 490, "references/ui-and-audit-contract.md",
+                              ("Clean Viewport Shell", "RUNTIME_QA_OWNER", "95/100")),
+            "infinite": ("1.0.1", 560, "references/infinite-contract.md",
+                         ("15,000", "history.jsonl", "DIR-XX", "STOPPED")),
+            "delegate": ("1.2.3", 600, "references/audit-contract.md",
+                         ("peak budget", "close-up", "surgical patch")),
+            "megacook": ("1.0.1", 590, "adapters/gemini-task.md",
+                         ("RUNTIME_QA_OWNER", "patch specs", "task 07 alone")),
+            "max": ("1.1.1", 740, "references/goal-audit-contract.md",
+                    ("manifest SHA-256", "runtime non-regression")),
+            "ultra": ("1.2.2", 736, "references/followup-contract.md",
+                      ("suppress Ultra Phase 2", "DIR-XX")),
+            "super-ultra-mega-max": ("1.1.1", 565, "references/loop-contract.md",
+                                   ("campaign_state.py", "megacook_ready", "schedules:list")),
+            "compact": ("1.0.2", 360, "references/output-contract-and-modes.md",
+                        ("Campaign mode", "Section 4", "DIR-XX", "RUNTIME_QA_OWNER")),
+        }
+        for key, (version, cap, relative, tokens) in checks.items():
+            with self.subTest(skill=key):
+                skill = self.skills[key]
+                self.assertEqual(skill["version"], version)
+                path = ROOT / skill["path"]
+                self.assertLessEqual(len(path.read_text(encoding="utf-8").split()), cap)
+                contract = (path.parent / relative).read_text(encoding="utf-8")
+                for token in tokens:
+                    self.assertIn(token, contract)
+        for key in ("3d", "bim", "minimalist-ui", "megacook"):
+            adapter = ROOT / self.skills[key]["adapters"]["gemini-task"]
+            self.assertIn("RUNTIME_QA_OWNER", adapter.read_text(encoding="utf-8"))
 
     def test_architecture_companion_ssot_contract(self):
         for key, protocol in (("architecture-walkthrough", "scene-and-ui-protocol.md"),
@@ -475,7 +511,7 @@ class AcceptanceTests(unittest.TestCase):
         animate = self.skills["animate"]
         three_d = self.skills["3d"]
         self.assertEqual(animate["version"], "1.6.0")
-        self.assertEqual(three_d["version"], "2.7.1")
+        self.assertEqual(three_d["version"], "2.7.2")
         animate_dir = (ROOT / animate["path"]).parent
         three_d_dir = (ROOT / three_d["path"]).parent
 
@@ -932,7 +968,7 @@ class AcceptanceTests(unittest.TestCase):
                 mode, ids = deterministic_route(command, self.skills)
                 self.assertEqual(ids, [key])
                 self.assertEqual(mode, "execute")
-        self.assertEqual(self.skills["ultra"]["version"], "1.2.1")
+        self.assertEqual(self.skills["ultra"]["version"], "1.2.2")
         for key in ("good-morning", "plan", "interview", "update"):
             self.assertIn(key, self.skills["ultra"]["optional_dependencies"])
             self.assertIn(key, self.registry["packs"]["core"]["skills"])
@@ -1547,7 +1583,7 @@ class AcceptanceTests(unittest.TestCase):
         entry = self.skills["super-ultra-mega-max"]
         body = (ROOT / entry["path"]).read_text(encoding="utf-8")
         contract = (ROOT / entry["references"][0]).read_text(encoding="utf-8")
-        self.assertEqual(entry["version"], "1.1.0")
+        self.assertEqual(entry["version"], "1.1.1")
         for token in ("max_passes: 15", "extension_increment: 10", "PAUSED_AT_PASS_CAP", "+10", "No score-based early stop"):
             self.assertIn(token, body)
         for token in ('"max_passes": 15', '"extension_increment": 10', "cap_extension_ledger", "cap_revision", "15 -> 25 -> 35", "No Pass 16", "strictly above the completed count", "extension acceptance + authorized interval", "never reserve or schedule beyond", "no automatic extension", "legacy campaign", "no active or ambiguous claim/reservation", "never as authorization for an extension"):
@@ -1558,7 +1594,7 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertIn(token, adapter)
 
     def test_window_steering_contracts(self):
-        for key, version in (("ultra", "1.2.1"), ("ultra-max", "1.1.1"), ("super-ultra-mega-max", "1.1.0")):
+        for key, version in (("ultra", "1.2.2"), ("ultra-max", "1.1.1"), ("super-ultra-mega-max", "1.1.1")):
             with self.subTest(skill=key):
                 entry = self.skills[key]
                 self.assertEqual(entry["version"], version)

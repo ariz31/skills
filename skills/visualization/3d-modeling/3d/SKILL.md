@@ -46,3 +46,5 @@ With Sim, consume verified numerical state; own geometry/camera, not a duplicate
 When explicitly selected, `audio` adds natural narration, procedural SFX and synchronized export without changing this skill's domain or verification gates.
 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
+
+See [runtime realism hardening](references/rendering-delivery.md) for software rendering and pinned textures.

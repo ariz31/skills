@@ -31,3 +31,5 @@ Max owns shared cycles and retry budget; no nested coordinators or budget resets
 - [Codex adapter](adapters/codex.md)
 
 See [evaluation scenarios](evaluations/SCENARIOS.md).
+
+Include measurable resource ceilings in Done Criteria. For a screenshot defect, re-capture the affected area. A proven single-file root cause permits a surgical fix, not bypassing independent review.

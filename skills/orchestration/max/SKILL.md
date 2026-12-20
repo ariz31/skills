@@ -37,3 +37,4 @@ See [evaluation scenarios](evaluations/SCENARIOS.md).
 - [Antigravity adapter](adapters/antigravity.md)
 - [Codex adapter](adapters/codex.md)
 
+[Evidence-and-budgets](references/goal-audit-contract.md).

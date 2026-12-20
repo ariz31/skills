@@ -8,7 +8,7 @@ description: Compress a conversation into a lossless-for-execution checkpoint wi
 Create a lossless-for-execution checkpoint of accessible conversation. Activate only on explicit checkpoint/handoff intent, not ordinary summaries. Read-only default; no source mutations or downstream execution. Export only on explicit request.
 
 ## Step 0 — Triage
-Standard (default), dev (code focus), lite (<=300 words), delta (changes since prior checkpoint), json (strict JSON), optional -> target seed. See [output contract](references/output-contract-and-modes.md). Disclose incomplete history.
+Standard (default), dev (code focus), lite (<=300 words), delta (changes since prior checkpoint), json (strict JSON), optional -> target seed. See [output contract](references/output-contract-and-modes.md). Disclose incomplete history. Use `campaign` mode to preserve immutable hashes, `DIR-XX`, the sequential QA lock and protected unrelated schedule IDs.
 
 ## Step 1 — Extraction
 Preserve exact paths, SHAs, branches, URLs, commands, symbols, versions, quantities with units and error strings except secrets. Latest confirmed state wins; retain superseded choices only to prevent regression. Tag each claim or artifact [verified], [created], [edited], [failed], [blocked], [inferred] or [unverified]. Never mark unrun checks verified. Record dead ends as Attempt -> Failure -> Why abandoned. Redact credentials, keys, passwords, cookies and private keys as [REDACTED: KEY_NAME], even inside URLs or traces.

@@ -32,3 +32,7 @@ Five guardrails, 20 points each: sidebar movement/reset/collapse/stage; editoria
 | Runtime | Zero chrome intersection; zero overflow or required clipping; working discoverable shortcuts with input exclusions; zero uncaught runtime errors. |
 
 An inapplicable optional domain-specific element is documented; it must not create an artificial pass for a missing required control. All mandatory controls and checks in SKILL.md must pass; >=95/100 plus no veto. Any missing required evidence, overlap, overflow, clipping, failed control, accessibility violation, offline dependency, runtime error or domain gate failure vetoes certification; do not average away a failure. Missing nonessential polish can deduct points without veto. Record score, fingerprint, screenshots/DOM records and limitations; STATIC ONLY when runtime absent. Co-active Persist/Improve executes this gate before each audit wave, including regression checks after fixes.
+
+### Clean Viewport Shell composition
+
+When paired with `3d` or `bim`, reuse the host shell's drawer, compact status badge and dock; do not create competing panels or obscure the canvas. Check closed and open states, mobile safe areas, keyboard focus, and labels. On shared software rendering, assign one `RUNTIME_QA_OWNER`; run Playwright/SwiftShader captures sequentially and release the browser before handoff. Preserve the independent 95/100 DOM audit and the host's runtime gates.
