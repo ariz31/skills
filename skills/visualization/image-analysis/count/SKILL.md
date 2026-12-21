@@ -25,7 +25,7 @@ Count clearly identifiable target objects in an uploaded image, draw high-contra
 3. **Programmatic Overlay (PIL/Pillow):** Copy the original image and draw markers scaled to image dimensions:
    - *Dense, small, or overlapping objects:* Compact circular badges with centered numbers.
    - *Larger, well-separated objects:* Clean bounding boxes with a numbered corner tag.
-   - *Legibility:* Load a TrueType font (e.g., `DejaVuSans-Bold.ttf`) sized to ~2%–3% of the image's shorter side (never tiny default bitmap fonts). Use high-contrast fills (e.g., red or yellow) with contrasting stroke and text.
+   - *Legibility:* Load a TrueType font (e.g., `DejaVuSans-Bold.ttf`) sized to ~2%-3% of the image's shorter side (never tiny default bitmap fonts). Use high-contrast fills (e.g., red or yellow) with contrasting stroke and text.
 4. **Visual Verification Gate:** Inspect the rendered annotated image directly before responding. Confirm: (a) every marker sits on its intended object; (b) numbering is strictly `1..N` with zero gaps or duplicates; (c) `max(marker) == reported Total`. Fix and re-render if any check fails.
 5. **Deliver Response:** Lead with the annotated image and a concise Markdown table:
    - *Standard counts (`<= 20`):* Columns `# | Item / Description | Location`, ending with **Total**.

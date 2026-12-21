@@ -11,10 +11,10 @@ Activate on an explicit whole-token `@auto`, `/auto`, or `$auto` command, or an 
 
 Use public, current skill metadata and the [selection matrix](references/selection-matrix.md). Prefer current platform-compatible catalog entries; never inspect hidden or privileged skills. Record user pins before choosing other roles:
 
-1. **Intake** — `ask`, `interview`, `intent`, or `plan` if needed. Honor approval and discovery gates.
-2. **Orchestrator** — choose one of `fast`, `minima`, `delegate`, `max`, `ultra`, `megacook`, `ultra-max`, or `super-ultra-mega-max`. Required dependencies of the coordinator are support, not other autonomous coordinators.
-3. **Builder** — choose domain skills whose real outputs satisfy the task.
-4. **Verification / modifier** — use `review`, `live-browser-qa`, `improve`, `persist`, `minimalist-ui`, or `infinite` only when compatible and justified.
+1. **Intake**: `ask`, `interview`, `intent`, or `plan` if needed. Honor approval and discovery gates.
+2. **Orchestrator**: choose one of `fast`, `minima`, `delegate`, `max`, `ultra`, `megacook`, `ultra-max`, or `super-ultra-mega-max`. Required dependencies of the coordinator are support, not other autonomous coordinators.
+3. **Builder**: choose domain skills whose real outputs satisfy the task.
+4. **Verification / modifier**: use `review`, `live-browser-qa`, `improve`, `persist`, `minimalist-ui`, or `infinite` only when compatible and justified.
 
 Resolve priority in order: explicit user pins, rush, hard-domain flagship, standard. Rush chooses Fast **or** Minima and skips optional heavy loops, not required checks. Flagship selects Ultra-Max or Super Ultra Mega Max with Infinite where supported, but recommending a modifier does not grant scheduling authority. Standard uses the lightest suitable owner. For a pinned conflict, preserve the pins and ask a focused question rather than silently choosing.
 

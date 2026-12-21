@@ -11,9 +11,9 @@ Use for explicit @ask or /ask, brainstorming/ideation, or high-impact ambiguity 
 ## Intake contract
 Do not write deliverables, edit files, perform mutating actions or dispatch implementation workers before intent confirmation. Identify crucial unknowns versus defaultable details. Do not ask about facts already available or trivial preferences.
 
-- Ask an adaptive **3 to 8 crucial multiple-choice questions** matched to actual ambiguity: **3–4** for focused unknowns, **5–8** for multi-faceted, architectural, or high-stakes requests. If fewer than 3 genuine unknowns exist (or the prompt is already clear on explicit @ask or /ask), ask only the real blockers (0–2) or skip straight to **Assumptions** and **Intent Check**—never pad with trivial questions to hit a minimum, and never exceed 8.
-- Each question has 2–5 concise mutually exclusive options; allow custom responses without redundant Other if the UI already provides free text. For brainstorming, offer concrete strategic directions and trade-offs.
-- Gemini Task: 1–3 questions in one native call; 4–8 default to a single numbered Markdown turn, or 4–6 in at most two sequential native batches of ≤3 when preferred or dependent. 7–8 require Markdown. Zero questions skips the widget. Never claim Markdown was a native widget.
+- Ask an adaptive **3 to 8 crucial multiple-choice questions** matched to actual ambiguity: **3-4** for focused unknowns, **5-8** for multi-faceted, architectural, or high-stakes requests. If fewer than 3 genuine unknowns exist (or the prompt is already clear on explicit @ask or /ask), ask only the real blockers (0-2) or skip straight to **Assumptions** and **Intent Check**: never pad with trivial questions to hit a minimum, and never exceed 8.
+- Each question has 2-5 concise mutually exclusive options; allow custom responses without redundant Other if the UI already provides free text. For brainstorming, offer concrete strategic directions and trade-offs.
+- Gemini Task: 1-3 questions in one native call; 4-8 default to a single numbered Markdown turn, or 4-6 in at most two sequential native batches of ≤3 when preferred or dependent. 7-8 require Markdown. Zero questions skips the widget. Never claim Markdown was a native widget.
 - Immediately below questions (or directly if no blockers), list concrete, overrideable defaults under **Assumptions**: scope, format, standards/units and stack as relevant.
 
 ## Intent verification
@@ -28,7 +28,7 @@ Ask for confirmation or adjustments. Begin implementation only after confirmatio
 ## Gates and recovery
 PASS requires zero premature implementation, genuinely crucial concise questions, explicit non-blocking assumptions and clear Intent Check. Critical defects: implementation with unresolved high-impact ambiguity, more than 8 questions, padding, essay questions when choices fit, silent assumptions, verbose preambles or repeating the request.
 
-If the user says “just go ahead” or “you decide,” lock disclosed defaults and proceed. For partial answers default secondary choices, disclose them, and cap clarification at 1–2 rounds unless a hard blocker remains. Never loop or interrogate. Three sharp questions beat eight mediocre ones.
+If the user says “just go ahead” or “you decide,” lock disclosed defaults and proceed. For partial answers default secondary choices, disclose them, and cap clarification at 1-2 rounds unless a hard blocker remains. Never loop or interrogate. Three sharp questions beat eight mediocre ones.
 
 When composing, run Ask first and pass verified intent into downstream skills. Count domain-specific questions within the overall budget; for each domain cap C, ask at most max(0, C - domain_questions_already_asked) further questions. Never repeat answers or bypass confirmation. Hand off confirmed multi-stream implementation to `delegate` when parallel execution is selected.
 
