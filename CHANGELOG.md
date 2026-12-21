@@ -1,12 +1,16 @@
 # Changelog
 
-## 1.34.3
-
-- Update Interview to 1.1.0: minimalist swipeable Quiz/List UI, AI-decides defaults, concise rounds, reliable clipboard fallbacks, and a paste-ready requirements brief.
-
 ## Unreleased
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
+
+## 1.35.0
+
+- Promote Auto v1.0.0: explicit, deterministic multi-skill selection with pin and rush precedence, load-before-act, one coordinator, and evidence-led handoff. Remains within the strict Codex catalog budget.
+
+## 1.34.3
+
+- Update Interview to 1.1.0: minimalist swipeable Quiz/List UI, AI-decides defaults, concise rounds, reliable clipboard fallbacks, and a paste-ready requirements brief.
 
 ## 1.34.2
 

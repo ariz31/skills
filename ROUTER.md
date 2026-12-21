@@ -120,6 +120,10 @@ Select `@workbook`, `/workbook`, `$workbook` or unmistakable requests for compre
 
 Drafts are excluded from live routing and bulk packages. Only explicit selection of a named draft via `install ariz31/skills --include-drafts <id>` or Update Mode 3 with draft opt-in can plan its native installation; confirm the exact DRAFT diff before writing. Promote remains read-only and may prepare the separate local promotion handoff.
 
+## Auto skill stack
+
+Select `@auto`, `/auto`, or `$auto` as whole commands, or unmistakable requests to automatically select and use a complementary multi-skill stack. Incidental auto phrases and command-definition questions are not requests to execute. Use the [Auto workflow](skills/orchestration/auto/SKILL.md) to choose, validate and load the stack before substantive work. Honor user pins, rush precedence, one coordinator, required checks, and host permissions. Confirm no extra routing pause, but never waive applicable intake or authorization gates.
+
 ## Megacook rolling audit
 
 Select `@megacook`, `/megacook`, or `$megacook` only as an explicit whole-token invocation. Keep one root, seven worker lanes subject to capacity, and one reserved rolling auditor. Run one pass unless an explicit Persist, Improve, Infinite, Ultra-Max or Super-Ultra-Mega-Max parent owns repetition. Not ordinary Delegate, Max, or Fast; never relax independent or domain gates.
