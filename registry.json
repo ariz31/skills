@@ -2909,7 +2909,7 @@
       "category": "software-engineering",
       "subcategory": "implementation",
       "path": "skills/software-engineering/implementation/android/SKILL.md",
-      "description": "Build, compile, sign and verify Kotlin Android apps/APKs after confirmed intake.",
+      "description": "Build, sign and verify Kotlin Android APKs (@android, /android).",
       "triggers": [
         "@android",
         "/android",
