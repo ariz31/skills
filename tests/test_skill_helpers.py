@@ -2,6 +2,8 @@
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
@@ -19,6 +21,81 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(m.audit(d)["flags"][0]["reason"],"answer length outlier")
         d["items"][0]["answer_index"]=4
         with self.assertRaises(ValueError): m.audit(d)
+    def test_quiz_html_scan_clean_and_manifest_cli(self):
+        script = load("zip-present").__file__
+        clean = """<!doctype html><main data-answer-format="choice" data-choice="A">
+          <p>Answer the question.</p><!-- keyboard guidance -->
+          <script>const keyboard = {keydown: true, keyup: true, keypress: false};
+          const keyCode = 13; const correct_answer_style = {opacity: 1};</script>
+        </main>"""
+        with tempfile.TemporaryDirectory() as td:
+            html = Path(td) / "student file.html"
+            manifest = Path(td) / "private.json"
+            html.write_text(clean, encoding="utf-8")
+            manifest.write_text(json.dumps({"items": [
+                {"id": "Q1", "stem": "Test", "options": ["one", "two"], "answer_index": 1}
+            ]}), encoding="utf-8")
+            scan = [sys.executable, script, "--check-html", str(html)]
+            alone = subprocess.run(scan, capture_output=True, text=True)
+            self.assertEqual(alone.returncode, 0, alone.stderr)
+            self.assertIn("PASS: zero answer leakage detected", alone.stdout)
+            combined = subprocess.run(scan + ["--manifest", str(manifest)], capture_output=True, text=True)
+            self.assertEqual(combined.returncode, 0, combined.stderr)
+            self.assertIn("Manifest audit: 1 items, 0 flags", combined.stdout)
+            self.assertNotIn("answer_distribution", combined.stdout)
+            legacy = subprocess.run([sys.executable, script, "--audit", str(manifest)],
+                                    capture_output=True, text=True)
+            self.assertEqual(legacy.returncode, 0, legacy.stderr)
+            self.assertEqual(json.loads(legacy.stdout)["items"], 1)
+            manifest.write_text("{}", encoding="utf-8")
+            invalid = subprocess.run(scan + ["--manifest", str(manifest)], capture_output=True, text=True)
+            self.assertEqual(invalid.returncode, 1)
+            self.assertNotIn("PASS", invalid.stdout)
+
+    def test_quiz_html_scan_rejects_signatures(self):
+        m = load("zip-present")
+        for marker, html in {
+            "data-answer": '<div DATA-ANSWER = "SECRET"></div>',
+            "data-correct": '<input data-correct/>',
+            "data-solution": "<option data-solution='SECRET'>text</option>",
+            "answer_index": '<script type="application/json">{"answer_index":2}</script>',
+            "correct_index": "<script>const bank = {'correct_index' : 1};</script>",
+            "correct_answer": "<script>const q = {correct_answer: 'SECRET'};</script>",
+            "instructor_notes": '<main data-payload="{&quot;instructor_notes&quot;:&quot;SECRET&quot;}"></main>',
+            "rationale": '<button onclick="show({rationale: 1})">Next</button>',
+            "comment answer": '<!--\nANSWER = SECRET -->',
+            "comment key:": '<!-- KEY: SECRET -->',
+            "comment solution": '<!-- SOLUTION SECRET -->',
+        }.items():
+            with self.subTest(marker=marker):
+                findings = m.check_html(html)
+                self.assertEqual(len(findings), 1, findings)
+                self.assertIn(marker, findings[0])
+                self.assertNotIn("SECRET", findings[0])
+        from html import escape
+
+        leaked = '<div data-answer="SECRET"></div>'
+        clean = '<p>Question only</p>'
+        for _ in range(2):
+            leaked = '<iframe srcdoc="' + escape(leaked, quote=True) + '"></iframe>'
+            clean = '<iframe srcdoc="' + escape(clean, quote=True) + '"></iframe>'
+        (finding,) = m.check_html(leaked)
+        self.assertIn("srcdoc", finding)
+        self.assertIn("data-answer", finding)
+        self.assertNotIn("SECRET", finding)
+        self.assertEqual(m.check_html(clean), [])
+        for html in ("", "<script>const q = {correct_answer: 1}", "<script/>"):
+            with self.subTest(malformed=html), self.assertRaises(ValueError):
+                m.check_html(html)
+        with tempfile.TemporaryDirectory() as td:
+            html = Path(td) / "student.html"
+            html.write_text("<div data-correct='SECRET'></div>", encoding="utf-8")
+            result = subprocess.run([sys.executable, m.__file__, "--check-html", str(html)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("FAIL: answer leakage detected at line 1: attribute data-correct", result.stderr)
+            self.assertNotIn("SECRET", result.stderr)
+
     def test_citations(self):
         m=load("lit-review")
         d={"counts":{"identified":3,"duplicates":1,"screened":2,"screen_excluded":1,"sought":1,"unavailable":0,"assessed":1,"fulltext_excluded":0,"included":1},

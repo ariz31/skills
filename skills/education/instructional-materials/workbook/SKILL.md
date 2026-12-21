@@ -4,7 +4,7 @@ description: Print-first PDF workbooks with visuals, labs, keys & 95/100 gate.
 ---
 # Workbook
 
-Build comprehensive, print-first A4 PDF workbooks, training manuals, and printable study books featuring accompanying editorial images, vector diagrams, hands-on labs, standalone 1-page master worksheets, pull-out cheat sheets, and nested clickable outline bookmarks. Activate for `@workbook`, `/workbook`, `$workbook`, or unambiguous requests for comprehensive PDF workbooks, training manuals, or printable study books. Do not activate for short 1-4 page lecture handouts or formula sheets (`handout`), 16:9 learning slide decks (`msdeck`), classroom projected quizzes (`zip-present`), standalone IMRaD research papers (`manuscript`), or general single-page PDF summaries.
+Build print-first A4 PDF workbooks, training manuals and printable study books with editorial visuals, vector diagrams, labs, 1-page master worksheets, pull-out cheat sheets and nested clickable bookmarks. Activate for `@workbook`, `/workbook`, `$workbook` or unambiguous requests for these books. Exclude short 1-4 page notes/formula sheets (`handout`), slide decks (`msdeck`), projected quizzes (`zip-present`), standalone exam banks (`mcq`), IMRaD papers (`manuscript`) and single-page summaries.
 
 ## 1. Activation, intake, and composition
 

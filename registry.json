@@ -571,7 +571,11 @@
         "delegate",
         "3d",
         "animate",
-        "sim"
+        "sim",
+        "handout",
+        "mcq",
+        "zip-present",
+        "workbook"
       ],
       "capabilities": {
         "preferred": [
@@ -1390,7 +1394,10 @@
         "structural",
         "sim",
         "review",
-        "live-browser-qa"
+        "live-browser-qa",
+        "mcq",
+        "zip-present",
+        "workbook"
       ],
       "capabilities": {
         "preferred": [
@@ -1505,7 +1512,7 @@
       "category": "education",
       "subcategory": "assessment",
       "path": "skills/education/assessment/zip-present/SKILL.md",
-      "description": "Build offline 16:9 HTML quiz slides with no embedded answers, length-bias audits, themes and ZipGrade shading. Use @zip-present.",
+      "description": "Offline 16:9 classroom quiz HTML, zero embedded answers, bias audit, ZipGrade key. Use @zip-present/@zipresent.",
       "triggers": [
         "@zip-present",
         "/zip-present",
@@ -1531,7 +1538,9 @@
         "ask",
         "handout",
         "msdeck",
-        "review"
+        "review",
+        "mcq",
+        "workbook"
       ],
       "capabilities": {
         "preferred": [
@@ -2217,7 +2226,8 @@
         "zip-present",
         "msdeck",
         "review",
-        "live-browser-qa"
+        "live-browser-qa",
+        "workbook"
       ],
       "capabilities": {
         "preferred": [
@@ -4005,7 +4015,10 @@
         "handout",
         "review",
         "analyze",
-        "lit-review"
+        "lit-review",
+        "mcq",
+        "msdeck",
+        "zip-present"
       ],
       "capabilities": {
         "preferred": [
@@ -5042,7 +5055,11 @@
         "infinite"
       ],
       "msdeck": [
-        "sim"
+        "sim",
+        "handout",
+        "mcq",
+        "zip-present",
+        "workbook"
       ],
       "estimate": [
         "structural"
@@ -5066,7 +5083,10 @@
         "structural",
         "sim",
         "review",
-        "live-browser-qa"
+        "live-browser-qa",
+        "mcq",
+        "zip-present",
+        "workbook"
       ],
       "ultra": [
         "ask",
@@ -5157,7 +5177,8 @@
         "zip-present",
         "msdeck",
         "review",
-        "live-browser-qa"
+        "live-browser-qa",
+        "workbook"
       ],
       "ultra-max": [
         "ask",
@@ -5376,7 +5397,10 @@
         "handout",
         "review",
         "analyze",
-        "lit-review"
+        "lit-review",
+        "mcq",
+        "msdeck",
+        "zip-present"
       ],
       "architecture-interior": [
         "3d",
@@ -5449,6 +5473,12 @@
         "improve",
         "persist",
         "minimalist-ui"
+      ],
+      "zip-present": [
+        "handout",
+        "mcq",
+        "msdeck",
+        "workbook"
       ]
     },
     "pack_exempt": [],
