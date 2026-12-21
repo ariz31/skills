@@ -44,7 +44,7 @@ class ThreeJSRuntimeContractTests(unittest.TestCase):
                 source = self.reference(skill, name)
                 for token in tokens:
                     self.assertIn(token, source)
-        self.assertEqual(self.skills["delegate"]["version"], "1.2.3")
+        self.assertEqual(self.skills["delegate"]["version"], "1.2.4")
 
     def test_v120_realism_and_cross_worker_hardening(self):
         checks = {
@@ -63,8 +63,8 @@ class ThreeJSRuntimeContractTests(unittest.TestCase):
                 text = self.reference(skill, name)
                 for token in tokens:
                     self.assertIn(token, text)
-        for skill, version in {"3d": "2.7.2", "animate": "1.6.0", "audio": "1.1.0",
-                               "delegate": "1.2.3", "improve": "1.1.1"}.items():
+        for skill, version in {"3d": "2.7.3", "animate": "1.6.0", "audio": "1.1.0",
+                               "delegate": "1.2.4", "improve": "1.1.1"}.items():
             self.assertEqual(self.skills[skill]["version"], version)
 
     def test_physics_invariants_and_audit_parity(self):

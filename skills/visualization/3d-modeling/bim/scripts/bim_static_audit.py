@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Check BIM source, finite-cylinder/OBB and OBB/OBB clash and clearance evidence."""
+"""Check BIM viewer source, WebGL performance, plan manifests, clashes and clearances."""
 import argparse
+from bisect import bisect_right
 from html.parser import HTMLParser
 from itertools import combinations, product
 import json
@@ -54,10 +55,10 @@ def valid_src(url):
         return False
 
 
-def inspect(path):
+def inspect(path, *, source=None):
     errors, warnings, code, urls = [], [], [], []
     viewer = Viewer()
-    viewer.feed(path.read_text(encoding="utf-8"))
+    viewer.feed(path.read_text(encoding="utf-8") if source is None else source)
     viewer.close()
     if not any(tag == "canvas" for tag, _ in viewer.tags):
         errors.append("Missing viewer canvas")
@@ -625,27 +626,856 @@ def clearance_check(path):
     failures = [check for check in checks if check["status"] == "FAIL"]
     return {"pairs_checked": len(checks), "checks": checks, "failures": failures}
 
+
+# Deterministic WebGL source audit; runtime scheduling still needs live QA.
+_PERF_ID = r"[$A-Za-z_][$\w]*"
+_PERF_NUMBER = r"[+-]?(?:0[xX][0-9a-fA-F]+|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)"
+_PERF_ZERO = re.compile(r"[+-]?(?:(?:0+(?:\.0*)?|\.0+)(?:[eE][+-]?\d+)?|0[xX]0+)")
+_PERF_DIRECTIVE = re.compile(
+    r"/\*\s*bim-perf:\s*allow-(log-depth|point-lights|physical-mat|dpr)(-file)?(?=\s|\*/)"
+)
+_PERF_JS_STRING = re.compile(r"""'(?:\\[\s\S]|[^'\\])*'|"(?:\\[\s\S]|[^"\\])*"|`(?:\\[\s\S]|[^`\\])*`""")
+_PERF_RENDERER = re.compile(r"(?<![$\w])new\s+(?:THREE\s*\.\s*)?WebGLRenderer\s*\(")
+_PERF_LIGHT = re.compile(r"(?<![$\w])new\s+(?:THREE\s*\.\s*)?PointLight\b")
+_PERF_BOUND = re.compile(
+    rf"(?<![\w$.\]])({_PERF_ID}(?:\s*\.\s*{_PERF_ID})*)\s*=\s*$"
+)
+_PERF_DPR = r"(?:(?:window|globalThis|self)\s*\.\s*)?devicePixelRatio"
+_PERF_UNCAPPED = re.compile(rf"{_PERF_DPR}(?:\s*(?:\|\||\?\?)\s*{_PERF_NUMBER})?")
+_PERF_BLUR = re.compile(r"\bblur\(\s*(?!(?:0+(?:\.0*)?|\.0+)\s*(?:[a-z%]+)?\s*\))", re.I)
+_PERF_CSS_BLUR = re.compile(r"(?:^|[;\s{])(?:-webkit-)?backdrop-filter\s*:\s*([^;{}]*)", re.I)
+_PERF_JS_BLUR = re.compile(r"\.\s*style\s*\.\s*(?:webkitB|b)ackdropFilter\s*=\s*", re.I)
+_PERF_SET_PROPERTY = re.compile(r"\.\s*style\s*\.\s*setProperty\s*\(\s*")
+_PERF_DEPTH = re.compile(r"""(?:^|[\s,{])(['"]?)logarithmicDepthBuffer\1\s*:\s*true\b""")
+_PERF_MATERIAL = re.compile(r"(?<![$\w])new\s+(?:THREE\s*\.\s*)?MeshPhysicalMaterial\s*\(")
+_PERF_RAF = re.compile(r"(?<![$\w])requestAnimationFrame\s*\(")
+_PERF_RAF_GUARD = re.compile(
+    r"\b(?:cancelAnimationFrame\s*\(|if\s*\([^)]*\b(?:rafId|inTick)\b)|"
+    r"!\s*\b(?:rafId|inTick)\b\s*(?:&&|\?|\|\|)"
+)
+_PERF_HIDDEN = re.compile(r"\b(?:document\s*\.\s*hidden|document\s*\.\s*visibilityState)\b")
+
+
+class _PerfHTML(HTMLParser):
+    def __init__(self, text):
+        super().__init__(convert_charrefs=False)
+        self.blocks = []
+        self.active = None
+        self.feed(text)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("style"):
+            self.blocks.append(("css", self.getpos()[0], attrs["style"]))
+        if tag == "style":
+            self.active = "css"
+        elif tag == "script":
+            kind = (attrs.get("type") or "").strip().lower().split(";", 1)[0]
+            if kind in ("", "module", "text/javascript", "application/javascript",
+                        "text/ecmascript", "application/ecmascript"):
+                self.active = "js"
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.active = None
+
+    def handle_data(self, data):
+        if self.active:
+            self.blocks.append((self.active, self.getpos()[0], data))
+
+
+def _perf_blank(s):
+    return "".join(ch if ch in "\r\n" else " " for ch in s)
+
+
+def _perf_regex_end(raw, i, chars):
+    """Recognize regex literals in unambiguous expression-start positions."""
+    previous = i - 1
+    while previous >= 0 and chars[previous].isspace():
+        previous -= 1
+    if previous >= 0 and chars[previous] not in "=(:,;{[!?&|~+-*%^<>":
+        if not re.search(r"\b(?:return|throw|case|yield|await|typeof|void|delete)\s*$",
+                         "".join(chars[max(0, previous-20):previous+1])):
+            return None
+    inside_class = False
+    j = i + 1
+    while j < len(raw) and raw[j] not in "\r\n":
+        ch = raw[j]
+        if ch == "\\":
+            j += 2
+            continue
+        if ch == "[":
+            inside_class = True
+        elif ch == "]":
+            inside_class = False
+        elif ch == "/" and not inside_class:
+            j += 1
+            while j < len(raw) and raw[j] in "dgimsuvy":
+                j += 1
+            return j
+        j += 1
+    return None
+
+
+def _perf_normalize(raw, kind, offset=1):
+    """Keep literal bytes/positions; blank genuine comments and parse their directives."""
+    chars = list(raw)
+    strings = {}
+    directives = []
+    starts = [i for i, ch in enumerate(raw) if ch == "\n"]
+    i = 0
+    while i < len(raw):
+        if raw[i] in ('"', "'") or kind == "js" and raw[i] == "`":
+            quote = raw[i]
+            end = i + 1
+            while end < len(raw) and raw[end] != quote:
+                end += 2 if raw[end] == "\\" else 1
+            end = min(len(raw), end + 1)
+            strings[i] = end
+        elif kind == "css" and (m := re.match(r"url\(", raw[i:i+4], re.I)):
+            # The CSS unquoted URL lexical context permits // and /* as bytes.
+            end = i + m.end()
+            quote = None
+            while end < len(raw):
+                char = raw[end]
+                if char == "\\":
+                    end += 2
+                    continue
+                if quote and char == quote:
+                    quote = None
+                elif not quote and char in ('"', "'"):
+                    quote = char
+                elif not quote and char == ")":
+                    end += 1
+                    break
+                end += 1
+            end = min(end, len(raw))
+            strings[i] = end
+        elif raw.startswith("/*", i) or kind == "js" and raw.startswith("//", i):
+            if raw.startswith("/*", i):
+                close = raw.find("*/", i + 2)
+                end = len(raw) if close < 0 else close + 2
+                match = _PERF_DIRECTIVE.match(raw, i, end) if close >= 0 else None
+                if match:
+                    directives.append((match[1], bool(match[2]), offset + bisect_right(starts, i)))
+            else:
+                newline = raw.find("\n", i + 2)
+                end = len(raw) if newline < 0 else newline
+            chars[i:end] = _perf_blank(raw[i:end])
+        elif kind == "js" and raw[i] == "/" and (regex_end := _perf_regex_end(raw, i, chars)):
+            end = regex_end
+            strings[i] = end
+        else:
+            end = i + 1
+        i = end
+    source = "".join(chars)
+    code = chars.copy()
+    for i, end in strings.items():
+        # An opaque non-space marker keeps an intervening literal from being
+        # mistaken for whitespace inside a call or declaration match.
+        code[i:end] = _perf_blank(source[i:end])
+        code[i] = "@"
+    return source, "".join(code), strings, directives, starts
+
+
+def _perf_blocks(text):
+    return _PerfHTML(text).blocks
+
+
+def has_webgl_renderer(html_text):
+    return any(kind == "js" and _PERF_RENDERER.search(_perf_normalize(raw, kind)[1])
+               for kind, _, raw in _perf_blocks(html_text))
+
+
+def _perf_parts(source, strings, opening):
+    """Return (top-level comma parts, closing index) for a balanced expression."""
+    pairs = {"(": ")", "[": "]", "{": "}"}
+    if opening >= len(source) or source[opening] not in pairs:
+        return [], -1
+    stack = [pairs[source[opening]]]
+    start = i = opening + 1
+    parts = []
+    while i < len(source):
+        if i in strings:
+            i = strings[i]
+            continue
+        char = source[i]
+        if char in pairs:
+            stack.append(pairs[char])
+        elif char in ")]}":
+            if char != stack.pop():
+                return [], -1
+            if not stack:
+                if source[start:i].strip() or parts:
+                    parts.append(source[start:i].strip())
+                return parts, i
+        elif char == "," and len(stack) == 1:
+            parts.append(source[start:i].strip())
+            start = i + 1
+        i += 1
+    return [], -1
+
+
+def _perf_number(expr, constants):
+    if expr in constants:
+        return constants[expr]
+    if not re.fullmatch(_PERF_NUMBER, expr):
+        return None
+    try:
+        if "x" in expr.lower():
+            return float(int(expr, 16))
+        return float(expr)
+    except (OverflowError, ValueError):
+        return None
+
+
+def _perf_constants(code, requested_names):
+    """Only file-level unambiguous numeric declarations, not scoped locals."""
+    pattern = re.compile(
+        rf"\b(?:const|let|var)\s+({_PERF_ID})\s*=\s*({_PERF_NUMBER})(?=(?:[^\S\n]*[,;]|[^\S\n]*(?:\n|$)(?!\s*[.(\[+*/%?<>|&^-])))"
+    )
+    depths = [m.start() for m in re.finditer(r"[{}()\[\]]", code)]
+    level = 0
+    pos = 0
+    result = {}
+    ambiguous = set()
+    for m in pattern.finditer(code):
+        while pos < len(depths) and depths[pos] < m.start():
+            level += 1 if code[depths[pos]] in "{([" else -1
+            pos += 1
+        if level == 0 and m[1] in requested_names:
+            name = m[1]
+            uses = re.findall(
+                rf"(?<![\w$.]){re.escape(name)}\s*(?:=(?!=|>)|[+*/%-]=|\+\+|--)", code
+            )
+            if name in result or len(uses) != 1:
+                ambiguous.add(name)
+            result[name] = _perf_number(m[2], {})
+    for name in result:
+        token = rf"(?<![\w$]){re.escape(name)}(?![\w$])"
+        if (len(re.findall(rf"\b(?:const|let|var|class|function)\s+{token}", code)) != 1
+                or re.search(rf"{token}\s*=>", code)):
+            ambiguous.add(name)
+            continue
+        # Conservatively reject any possible parameter/destructuring that
+        # mentions the name; no scope lookup through unparsed JS.
+        for m in re.finditer(r"\(|\b(?:const|let|var)\s*[\[{]", code):
+            opening = m.end() - 1
+            before = code[max(0, opening - 100):opening]
+            parts, end = _perf_parts(code, {}, opening)
+            if end < 0 or not any(re.search(token, part) for part in parts):
+                continue
+            after = code[end+1:].lstrip()
+            if (code[opening] != "(" or after.startswith(("=>", "{"))
+                    or re.search(r"\b(?:function(?:\s+[$\w]+)?|catch)\s*$", before)):
+                ambiguous.add(name)
+                break
+    return {k: v for k, v in result.items() if k not in ambiguous}
+
+
+def _perf_properties(source, strings, opening):
+    parts, end = _perf_parts(source, strings, opening)
+    result = {}
+    if end < 0:
+        return result, end
+    for part in parts:
+        m = re.match(r"""\s*(['"]?)(transmission|clearcoat|sheen)\1\s*:\s*(.*)""", part, re.S)
+        if m:
+            result[m[2]] = m[3].strip()
+    return result, end
+
+
+def _perf_js_css_value(source, strings, start):
+    if start not in strings:
+        return None
+    end = strings[start]
+    quote = source[start]
+    if source[end - 1] != quote:
+        return None
+    return source[start + 1:end - 1], end
+
+
+def _perf_end(code, start):
+    return _perf_parts(code, {}, start)[1]
+
+
+def _perf_loop_flags(source, code, strings):
+    calls = list(_PERF_RAF.finditer(code))
+    guarded = set()
+    state = r"(?:(?:this|state)\s*\.\s*)?(?:rafId|inTick|pendingRaf|rafPending)"
+
+    def has_required_negative(condition, target):
+        while condition.startswith("(") and _perf_end(condition, 0) == len(condition)-1:
+            condition = condition[1:-1].strip()
+        depth = 0
+        begin = 0
+        conjuncts = []
+        for m in re.finditer(r"\(|\)|&&|\|\|", condition):
+            if m[0] == "(":
+                depth += 1
+            elif m[0] == ")":
+                depth -= 1
+            elif depth == 0:
+                if m[0] == "||":
+                    return False
+                conjuncts.append(condition[begin:m.start()].strip())
+                begin = m.end()
+        conjuncts.append(condition[begin:].strip())
+        target_re = r"\s*\.\s*".join(re.escape(x.strip()) for x in target.split("."))
+        return any(re.fullmatch(rf"(?:!\s*{target_re}|{target_re}\s*={{2,3}}\s*(?:null|0|false))", x)
+                   or x.startswith("(") and _perf_end(x, 0) == len(x) - 1 and has_required_negative(x[1:-1].strip(), target)
+                   for x in conjuncts)
+    for branch in re.finditer(r"\bif\s*\(", code):
+        close = _perf_end(code, branch.end() - 1)
+        if close < 0:
+            continue
+        condition = code[branch.end():close].strip()
+        positive = re.match(rf"{state}\b(?:\s*\|\||\s*$)", condition)
+        tail = close + 1
+        while tail < len(code) and code[tail].isspace():
+            tail += 1
+        if tail == len(code):
+            continue
+        if code[tail] == "{":
+            end = _perf_end(code, tail)
+        else:
+            semi = re.search(r"[;\n}]", code[tail:])
+            end = tail + semi.start() if semi else len(code)
+        if end < 0:
+            continue
+        inside = [m for m in calls if tail <= m.start() < end]
+        if len(inside) == 1:
+            prefix = code[tail:inside[0].start()]
+            assigned = re.search(rf"({state})\s*=\s*$", prefix)
+            if assigned and has_required_negative(condition, assigned[1]):
+                guarded.add(inside[0].start())
+        if positive and re.fullmatch(r"\s*\{?\s*return\s*;?\s*\}?\s*", code[tail:end+1]):
+            # An early-return guard only counts in its same, direct block.
+            sibling = re.match(rf"\s*;?\s*{state}\s*=\s*", code[end+1:])
+            if sibling:
+                next_start = end + 1 + sibling.end()
+                if _PERF_RAF.match(code, next_start):
+                    guarded.add(next_start)
+    hidden_pause = False
+    for m in re.finditer(r"\baddEventListener\s*\(\s*", code):
+        value = _perf_js_css_value(source, strings, m.end())
+        if not value or value[0] != "visibilitychange":
+            continue
+        comma = re.match(r"\s*,\s*", code[value[1]:])
+        if not comma:
+            continue
+        callback = value[1] + comma.end()
+        end = _perf_end(code, m.start() + code[m.start():m.end()].index("("))
+        if end < callback:
+            continue
+        expression = code[callback:end]
+        named = re.match(rf"({_PERF_ID})\s*(?:,|$)", expression)
+        if named:
+            name = re.escape(named[1])
+            declared = re.search(
+                rf"\bfunction\s+{name}\s*\([^)]*\)\s*\{{|\b(?:const|let|var)\s+{name}\s*=\s*(?:\([^)]*\)|{_PERF_ID})\s*=>\s*\{{",
+                code,
+            )
+            if not declared:
+                continue
+            close = _perf_end(code, declared.end() - 1)
+            if close < 0:
+                continue
+            expression = code[declared.end():close]
+        if _PERF_HIDDEN.search(expression) and re.search(
+            r"\b(?:cancelAnimationFrame|cancelDemandFrame|pause(?:Rendering|Loop)?|stop(?:Rendering|Loop)?)\s*\("
+            r"|\b(?:paused|isPaused|running|active|needsRender)\s*=\s*(?:true|false|document\s*\.\s*hidden)\b"
+            r"|\bif\s*\([^)]*document\s*\.\s*hidden[^)]*\)\s*\{?\s*return\b",
+            expression,
+        ):
+            hidden_pause = True
+    return bool(calls), len(guarded) == len(calls), hidden_pause
+
+
+def audit_webgl_perf(html_text, *, strict=False):
+    """Return the enabled performance report. The caller owns CLI activation/exit."""
+    prepared = [(kind, offset, _perf_normalize(raw, kind, offset))
+                for kind, offset, raw in _perf_blocks(html_text)]
+    directives = [(rule, filewide, line)
+                  for _, _, (_, _, _, dirs, _) in prepared for rule, filewide, line in dirs]
+
+    def allowed(rule, line):
+        return any(r == rule and (filewide or directive_line in (line, line - 1))
+                   for r, filewide, directive_line in directives)
+
+    opt = {rule: any(r == rule and filewide for r, filewide, _ in directives)
+           for rule in ("log-depth", "point-lights", "physical-mat", "dpr")}
+    violations = []
+
+    def violation(rule, line, message):
+        violations.append({"rule": rule, "line": line, "message": message})
+
+    depth, lights, visible_zero, css, js, plain, uncapped, unresolved = (0,) * 8
+    remaining_lights = []
+    observed_dpr = []
+    budget, dpr_limit = 6, 1.5
+    raf, raf_guard, hidden_pause = False, True, False
+
+    # Resolve numeric declarations in their own block. Treat lexical scopes
+    # across different inline scripts/modules as unknown rather than guessing.
+    for kind, offset, (source, code, strings, _, starts) in prepared:
+        def line(index):
+            return offset + bisect_right(starts, index - 1)
+
+        if kind == "css":
+            for m in _PERF_CSS_BLUR.finditer(code):
+                if _PERF_BLUR.search(m[1]):
+                    css += 1
+                    violation("no_webgl_backdrop_blur", line(m.start(1)), "CSS backdrop blur over WebGL")
+            continue
+        dpr_calls = [(m, _perf_parts(source, strings, m.end() - 1)[0])
+                     for m in re.finditer(r"(?<![$\w])setPixelRatio\s*\(", code)]
+        names = set(re.findall(_PERF_ID, " ".join(arg for _, args in dpr_calls for arg in args)))
+        constants = _perf_constants(code, names) if names else {}
+        has_raf, safe_raf, handles_hidden = _perf_loop_flags(source, code, strings)
+        raf |= has_raf
+        raf_guard &= safe_raf
+        hidden_pause |= handles_hidden
+        literal_starts = list(strings)
+        for m in _PERF_DEPTH.finditer(source):
+            pos = m.start(1)
+            idx = bisect_right(literal_starts, pos) - 1
+            start = literal_starts[idx] if idx >= 0 else -1
+            if start >= 0 and pos < strings[start] and not (pos == start and m[1]):
+                continue
+            depth += 1
+            lnum = line(pos)
+            if allowed("log-depth", lnum):
+                opt["log-depth"] = True
+            else:
+                violation("early_z_enabled", lnum, "logarithmicDepthBuffer disables Early-Z")
+        for m in _PERF_LIGHT.finditer(code):
+            lights += 1
+            lnum = line(m.start())
+            if allowed("point-lights", lnum):
+                opt["point-lights"] = True
+            else:
+                remaining_lights.append(lnum)
+            opening = re.match(r"\s*\(", code[m.end():])
+            if not opening:
+                continue
+            begin = code.rfind("\n", 0, m.start()) + 1
+            # Include the previous logical segment for multiline bindings.
+            previous = max(0, code.rfind(";", 0, begin) + 1)
+            before = code[previous:m.start()]
+            binding = _PERF_BOUND.search(before)
+            if not binding:
+                continue
+            args, close = _perf_parts(source, strings, m.end() + opening.end() - 1)
+            if len(args) < 2 or not _PERF_ZERO.fullmatch(args[1]):
+                continue
+            target = r"\s*\.\s*".join(re.escape(t.strip()) for t in binding[1].split("."))
+            end = starts[lnum - offset + 10] if lnum - offset + 10 < len(starts) else len(code)
+            assignments = re.findall(
+                rf"(?<![\w$.]){target}\s*\.\s*visible\s*=\s*(true|false)(?![\w$])",
+                code[close+1:end],
+            )
+            if not assignments or assignments[-1] != "false":
+                visible_zero += 1
+                violation("point_light_budget", lnum, f"Zero-intensity {binding[1]} not hidden within 10 lines")
+        for pattern in (_PERF_JS_BLUR, _PERF_SET_PROPERTY):
+            for m in pattern.finditer(code):
+                value = _perf_js_css_value(source, strings, m.end())
+                if pattern is _PERF_SET_PROPERTY:
+                    if not value or not re.fullmatch(r"(?:-webkit-)?backdrop-filter", value[0], re.I):
+                        continue
+                    comma = re.match(r"\s*,\s*", code[value[1]:])
+                    if not comma:
+                        continue
+                    value = _perf_js_css_value(source, strings, value[1] + comma.end())
+                if value and _PERF_BLUR.search(value[0]):
+                    js += 1
+                    violation("no_webgl_backdrop_blur", line(m.start()), "JS applies backdrop blur over WebGL")
+        for m, args in dpr_calls:
+            if len(args) != 1:
+                continue
+            expr = args[0]
+            lnum = line(m.start())
+            value = _perf_number(expr, constants)
+            failed = None
+            mm = re.match(r"Math\s*\.\s*min\s*\(", expr)
+            if _PERF_UNCAPPED.fullmatch(expr):
+                uncapped += 1
+                failed = "Uncapped devicePixelRatio"
+            elif mm:
+                literal_ranges = {x.start(): x.end() for x in _PERF_JS_STRING.finditer(expr)}
+                nums, close = _perf_parts(expr, literal_ranges, mm.end() - 1)
+                if close == len(expr) - 1 and len(nums) > 1 and any(
+                    re.search(rf"(?<![$\w]){_PERF_DPR}(?![$\w])", _PERF_JS_STRING.sub("", a))
+                    for a in nums
+                ):
+                    caps = [x for a in nums if (x := _perf_number(a, constants)) is not None]
+                    if not caps:
+                        unresolved += 1
+                        failed = "Math.min devicePixelRatio cap is not statically resolved"
+                    else:
+                        value = min(caps)
+            if value is not None:
+                if math.isfinite(value):
+                    observed_dpr.append(value)
+                if value > dpr_limit:
+                    failed = "Pixel ratio or devicePixelRatio cap exceeds 1.5"
+            if failed:
+                if allowed("dpr", lnum):
+                    opt["dpr"] = True
+                else:
+                    violation("dpr_cap_1_5", lnum, failed)
+        for m in _PERF_MATERIAL.finditer(code):
+            opts = re.match(r"\s*\{", code[m.end():])
+            if not opts:
+                continue
+            props, end = _perf_properties(source, strings, m.end() + opts.end() - 1)
+            if end < 0 or not re.match(r"\s*\)", code[end + 1:]):
+                continue
+            def special_effect(value):
+                if value in {"false", "null", "undefined", "NaN"} or _PERF_ZERO.fullmatch(value):
+                    return False
+                resolved = _perf_number(value, constants)
+                return resolved is None or math.isfinite(resolved) and resolved > 0
+
+            if any(special_effect(props[key]) for key in ("transmission", "clearcoat", "sheen") if key in props):
+                continue
+            plain += 1
+            lnum = line(m.start())
+            if allowed("physical-mat", lnum):
+                opt["physical-mat"] = True
+            else:
+                violation("glazing_shader_hygiene", lnum, "Use MeshStandardMaterial for plain non-transmissive material")
+
+    if len(remaining_lights) > budget:
+        violation("point_light_budget", remaining_lights[budget], "More than 6 non-exempt PointLight instantiations")
+    single_flight = raf and raf_guard
+    if not single_flight or not hidden_pause:
+        violation("loop_and_visibility_hygiene", None,
+                  "Missing " + " and ".join(name for name, found in
+                   (("single-flight requestAnimationFrame guard", single_flight),
+                    ("document visibility pause handler", hidden_pause)) if not found))
+
+    failing = {v["rule"] for v in violations}
+
+    def check(rule, **info):
+        return {"pass": rule not in failing, **info}
+
+    return {
+        "enabled": True,
+        "strict": strict,
+        "status": "FAIL" if violations else "PASS",
+        "checks": {
+            "early_z_enabled": check("early_z_enabled", log_depth_matches=depth, opt_out=opt["log-depth"]),
+            "point_light_budget": check("point_light_budget", count=lights, max=budget,
+                                        unhidden_zero_intensity=visible_zero, opt_out=opt["point-lights"]),
+            "no_webgl_backdrop_blur": check("no_webgl_backdrop_blur", css_matches=css, js_matches=js),
+            "dpr_cap_1_5": check("dpr_cap_1_5", max_dpr_observed=max(observed_dpr, default=None),
+                                uncapped_calls=uncapped, unresolved_caps=unresolved, opt_out=opt["dpr"]),
+            "glazing_shader_hygiene": check("glazing_shader_hygiene",
+                                            plain_non_transmissive_physical=plain, opt_out=opt["physical-mat"]),
+            "loop_and_visibility_hygiene": check("loop_and_visibility_hygiene",
+                                               single_flight_raf=single_flight, hidden_pause=hidden_pause),
+        },
+        "violations": violations,
+    }
+
+# Machine-readable shared plan contract (independent of HTML/clash audits).
+_PLAN_MAX_BYTES = 2 * 1024 * 1024
+_PLAN_MAX_DEPTH = 64
+_PLAN_MAX_OPENING_PAIRS = 1_000_000
+_PLAN_SCHEMA_KEYWORDS = {
+    "$schema", "$id", "$defs", "$ref", "title", "description", "type", "required",
+    "properties", "additionalProperties", "const", "enum", "minLength",
+    "minimum", "exclusiveMinimum", "exclusiveMaximum", "minItems", "maxItems",
+    "prefixItems", "items",
+}
+
+
+def _plan_decimal(raw):
+    from decimal import Decimal, InvalidOperation
+    try:
+        number = Decimal(raw)
+    except InvalidOperation as error:
+        raise ValueError("invalid JSON number") from error
+    if (not number.is_finite() or len(number.as_tuple().digits) > 128
+            or abs(number.adjusted()) > 308):
+        raise ValueError("JSON number exceeds supported finite precision or range")
+    return number
+
+
+def _plan_int(raw):
+    if len(raw.lstrip("-")) > 309:
+        raise ValueError("JSON integer exceeds supported finite range")
+    return int(raw)
+
+
+def _load_plan_json(path):
+    def object_from_pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError(f"duplicate JSON key: {key}")
+            result[key] = value
+        return result
+
+    def reject_constant(raw):
+        raise ValueError(f"nonfinite JSON number: {raw}")
+
+    with path.open("rb") as stream:
+        data = stream.read(_PLAN_MAX_BYTES + 1)
+    if len(data) > _PLAN_MAX_BYTES:
+        raise ValueError(f"JSON input exceeds {_PLAN_MAX_BYTES} bytes")
+    result = json.loads(
+        data.decode("utf-8-sig"), parse_float=_plan_decimal, parse_int=_plan_int,
+        parse_constant=reject_constant, object_pairs_hook=object_from_pairs,
+    )
+    stack = [(result, 0)]
+    while stack:
+        value, depth = stack.pop()
+        if depth > _PLAN_MAX_DEPTH:
+            raise ValueError(f"JSON nesting exceeds {_PLAN_MAX_DEPTH} levels")
+        if isinstance(value, dict):
+            stack.extend((child, depth + 1) for child in value.values())
+        elif isinstance(value, list):
+            stack.extend((child, depth + 1) for child in value)
+    return result
+
+
+def _check_plan_schema(value, rule, root, location="$", depth=0):
+    """Apply only the keyword subset used by the bundled v1 schema."""
+    from decimal import Decimal
+
+    def invalid(message):
+        raise ValueError(f"{location}: {message}")
+
+    def check(child, branch, child_location):
+        _check_plan_schema(child, branch, root, child_location, depth + 1)
+
+    if depth > _PLAN_MAX_DEPTH:
+        invalid("schema traversal depth exceeded")
+    if set(rule) - _PLAN_SCHEMA_KEYWORDS:
+        invalid("unsupported keyword in bundled plan schema")
+    if "$ref" in rule:
+        ref = rule["$ref"]
+        if not ref.startswith("#/$defs/"):
+            invalid("only local bundled definitions are supported")
+        name = ref[len("#/$defs/"):]
+        check(value, root["$defs"][name], location)
+    allowed = {"object": (dict,), "array": (list,), "string": (str,),
+               "number": (int, Decimal)}
+    if "type" in rule and type(value) not in allowed[rule["type"]]:
+        invalid(f"expected {rule['type']}")
+    if "const" in rule and value != rule["const"]:
+        invalid(f"expected constant {rule['const']!r}")
+    if "enum" in rule and value not in rule["enum"]:
+        invalid(f"expected one of {rule['enum']!r}")
+    if type(value) in (int, Decimal):
+        for keyword, violates in (
+            ("minimum", lambda bound: value < bound),
+            ("exclusiveMinimum", lambda bound: value <= bound),
+            ("exclusiveMaximum", lambda bound: value >= bound),
+        ):
+            if keyword in rule and violates(rule[keyword]):
+                invalid(f"violates {keyword} {rule[keyword]}")
+    if isinstance(value, str) and len(value) < rule.get("minLength", 0):
+        invalid(f"requires at least {rule['minLength']} characters")
+    if isinstance(value, dict):
+        props = rule.get("properties", {})
+        for name in rule.get("required", ()):
+            if name not in value:
+                invalid(f"missing required property {name!r}")
+        for name, child in value.items():
+            if name in props:
+                check(child, props[name], f"{location}.{name}")
+            elif rule.get("additionalProperties") is False:
+                invalid(f"unexpected property {name!r}")
+    if isinstance(value, list):
+        if len(value) < rule.get("minItems", 0):
+            invalid(f"requires at least {rule['minItems']} items")
+        if "maxItems" in rule and len(value) > rule["maxItems"]:
+            invalid(f"allows at most {rule['maxItems']} items")
+        prefix = rule.get("prefixItems", ())
+        tail = rule.get("items")
+        for index, child in enumerate(value):
+            if index < len(prefix):
+                check(child, prefix[index], f"{location}[{index}]")
+            elif tail is False:
+                invalid(f"additional item {index} not allowed")
+            elif isinstance(tail, dict):
+                check(child, tail, f"{location}[{index}]")
+
+
+def _check_plan_geometry(manifest):
+    """Check references and geometry in datum.units, not code compliance."""
+    from decimal import Decimal, localcontext
+    from heapq import heappop, heappush
+
+    eps = Decimal("0.000001")
+    buckets = {}
+    for name in ("levels", "columns", "walls", "rooms", "openings"):
+        records = {}
+        for element in manifest.get(name, []):
+            ident = element["id"]
+            if ident in records:
+                raise ValueError(f"{name}: duplicate id {ident!r}")
+            records[ident] = element
+        buckets[name] = records
+
+    levels, walls = buckets["levels"], buckets["walls"]
+    for name in ("columns", "walls", "rooms"):
+        for ident, element in buckets[name].items():
+            if element["level"] not in levels:
+                raise ValueError(f"{name} {ident!r}: unknown level {element['level']!r}")
+    lengths_squared = {}
+    by_wall = {}
+    # Bounded decimal input and generous local precision keep tolerance
+    # checks and shoelace arithmetic deterministic even at large origins.
+    with localcontext() as ctx:
+        ctx.prec = 1600
+        for ident, level in levels.items():
+            ffl = level["ffl"]
+            ssl, ceiling, soffit = (level.get(key) for key in ("ssl", "ceiling", "soffit"))
+            if ssl is not None and ssl > ffl + eps:
+                raise ValueError(f"levels {ident!r}: ssl exceeds ffl")
+            if ceiling is not None and ceiling <= ffl:
+                raise ValueError(f"levels {ident!r}: ceiling must exceed ffl")
+            if soffit is not None and soffit <= ffl:
+                raise ValueError(f"levels {ident!r}: soffit must exceed ffl")
+            if soffit is not None and ceiling is not None and soffit < ceiling - eps:
+                raise ValueError(f"levels {ident!r}: soffit is below ceiling")
+
+        for ident, wall in walls.items():
+            dx, dz = (b - a for a, b in zip(wall["start"], wall["end"]))
+            if not dx and not dz:
+                raise ValueError(f"walls {ident!r}: zero-length wall")
+            lengths_squared[ident] = dx * dx + dz * dz
+            if "topLevel" in wall:
+                top = wall["topLevel"]
+                if top not in levels:
+                    raise ValueError(f"walls {ident!r}: unknown topLevel {top!r}")
+                rise = levels[top]["ffl"] - levels[wall["level"]]["ffl"]
+                if rise <= 0:
+                    raise ValueError(f"walls {ident!r}: topLevel must be above base level")
+                if wall["height"] > rise + eps:
+                    raise ValueError(f"walls {ident!r}: height exceeds topLevel rise")
+
+        for ident, opening in buckets["openings"].items():
+            host = opening["hostWall"]
+            if host not in walls:
+                raise ValueError(f"openings {ident!r}: unknown hostWall {host!r}")
+            left = opening["offset"]
+            right = left + opening["width"]
+            bottom = opening.get("sillHeight", 0)
+            top = bottom + opening["height"]
+            # Squaring the nonnegative lhs avoids a rounded square root.
+            adjusted_right = max(0, right - eps)
+            if adjusted_right * adjusted_right > lengths_squared[host]:
+                raise ValueError(f"openings {ident!r}: opening exceeds horizontal wall extent")
+            if top > walls[host]["height"] + eps:
+                raise ValueError(f"openings {ident!r}: opening exceeds vertical wall extent")
+            if right - left > eps and top - bottom > eps:
+                by_wall.setdefault(host, []).append((left, right, bottom, top, ident))
+
+        pair_count = 0
+        for host, intervals in by_wall.items():
+            active, expired = {}, []
+            for ordinal, (left, right, bottom, top, ident) in enumerate(sorted(intervals)):
+                while expired and expired[0][0] <= left + eps:
+                    _, number = heappop(expired)
+                    del active[number]
+                for prior_bottom, prior_top, prior_id in active.values():
+                    pair_count += 1
+                    if pair_count > _PLAN_MAX_OPENING_PAIRS:
+                        raise ValueError("opening intersection evidence exceeds the audit pair budget")
+                    if min(top, prior_top) - max(bottom, prior_bottom) > eps:
+                        raise ValueError(f"openings {prior_id!r} and {ident!r} overlap on wall {host!r}")
+                heappush(expired, (right, ordinal))
+                active[ordinal] = (bottom, top, ident)
+
+        for ident, room in buckets["rooms"].items():
+            ring = room["polygon"]
+            if ring[0] == ring[-1]:
+                ring = ring[:-1]
+            if len({tuple(point) for point in ring}) < 3:
+                raise ValueError(f"rooms {ident!r}: polygon requires at least three distinct vertices")
+            # Translate to the first vertex to avoid cancellation at a large origin.
+            ox, oz = ring[0]
+            points = [(x - ox, z - oz) for x, z in ring]
+            twice_area = sum(x * nz - nx * z for (x, z), (nx, nz) in
+                             zip(points, points[1:] + points[:1]))
+            if abs(twice_area) <= 2 * eps:
+                raise ValueError(f"rooms {ident!r}: polygon area is too small or zero")
+
+    return {name: len(records) for name, records in buckets.items()}
+
+
+def audit_plan_manifest(path):
+    """Validate the exact packaged schema and the declared geometric invariants."""
+    schema_path = Path(__file__).resolve().parent.parent / "references/plan_manifest.v1.schema.json"
+    try:
+        schema = _load_plan_json(schema_path)
+        manifest = _load_plan_json(Path(path))
+        _check_plan_schema(manifest, schema, schema)
+        counts = _check_plan_geometry(manifest)
+    except (OSError, ValueError, TypeError, KeyError, ArithmeticError, RecursionError) as error:
+        return {"status": "FAIL", "violations": [str(error)], "counts": None}
+    return {"status": "PASS", "violations": [], "counts": counts}
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--html", required=True, type=Path)
+    parser.add_argument("--html", type=Path, help="BIM viewer HTML to check")
+    parser.add_argument("--manifest-json", type=Path, help="Shared plan manifest to validate")
+    perf = parser.add_mutually_exclusive_group()
+    perf.add_argument("--perf-gate", action="store_true", help="Force WebGL source checks")
+    perf.add_argument("--no-perf-gate", action="store_true", help="Disable automatic WebGL source checks")
     parser.add_argument("--clash-json", type=Path, help="Optional world-space clash primitive export")
     parser.add_argument("--clearance-json", type=Path, help="Optional positive-clearance checks")
     parser.add_argument("--json", action="store_true", help="Machine-readable results")
-    parser.add_argument("--strict", action="store_true", help="Fail on viewer source errors")
+    parser.add_argument("--strict", action="store_true", help="Fail on viewer, WebGL, or plan errors")
     args = parser.parse_args(argv)
-    report = {"errors": [], "warnings": [], "clash": None, "clearance": None, "scope": "static source; runtime not verified"}
-    try:
-        report["errors"], report["warnings"] = inspect(args.html)
-        if args.clash_json:
-            report["clash"] = clash_check(args.clash_json)
-            if report["clash"]["clashes"]:
-                report["errors"].append("Unresolved cylinder/OBB or OBB/OBB clash")
-        if args.clearance_json:
-            report["clearance"] = clearance_check(args.clearance_json)
-            if report["clearance"]["failures"]:
-                report["errors"].append("Unresolved positive-clearance requirement")
-    except (OSError, ValueError, TypeError, KeyError, OverflowError) as error:
-        report["errors"].append(str(error))
+    if args.html is None and args.manifest_json is None:
+        parser.error("at least one of --html or --manifest-json is required")
+    if args.html is None and (args.perf_gate or args.no_perf_gate or args.clash_json or args.clearance_json):
+        parser.error("performance, clash and clearance options require --html")
+
+    report = {"errors": [], "warnings": [], "clash": None, "clearance": None,
+              "scope": "static source; runtime not verified"}
+    html_source = None
+    legacy_hard_failure = False
+    if args.html is not None:
+        try:
+            html_source = args.html.read_text(encoding="utf-8")
+            report["errors"], report["warnings"] = inspect(args.html, source=html_source)
+            if args.clash_json:
+                report["clash"] = clash_check(args.clash_json)
+                if report["clash"]["clashes"]:
+                    report["errors"].append("Unresolved cylinder/OBB or OBB/OBB clash")
+            if args.clearance_json:
+                report["clearance"] = clearance_check(args.clearance_json)
+                if report["clearance"]["failures"]:
+                    report["errors"].append("Unresolved positive-clearance requirement")
+        except (OSError, ValueError, TypeError, KeyError, OverflowError) as error:
+            report["errors"].append(str(error))
+        legacy_hard_failure = bool(report["errors"]) and (
+            args.clash_json is not None or args.clearance_json is not None or not args.html.is_file()
+        )
+
+    if not args.no_perf_gate and args.html is not None:
+        if html_source is not None and (args.perf_gate or has_webgl_renderer(html_source)):
+            report["perf_gate"] = audit_webgl_perf(html_source, strict=args.strict)
+        elif args.perf_gate:
+            report["perf_gate"] = {"status": "FAIL", "violations": [
+                {"rule": "html_unavailable", "line": None, "message": "Could not read viewer HTML."}
+            ]}
+        if report.get("perf_gate", {}).get("status") == "FAIL":
+            report["errors"].append("WebGL performance gate failed")
+    if args.manifest_json is not None:
+        report["manifest"] = audit_plan_manifest(args.manifest_json)
+        if report["manifest"]["status"] == "FAIL":
+            report["errors"].append("Shared plan manifest validation failed")
+
     report["status"] = "FAIL" if report["errors"] else "STATIC-CHECKED (RUNTIME UNVERIFIED)"
     if args.json:
         print(json.dumps(report, indent=2, allow_nan=False))
@@ -654,11 +1484,11 @@ def main(argv=None):
         for key in ("errors", "warnings"):
             for issue in report[key]:
                 print(f"{key}: {issue}")
-        if report["clash"] is not None:
-            print(json.dumps(report["clash"], allow_nan=False))
-        if report["clearance"] is not None:
-            print(json.dumps(report["clearance"], allow_nan=False))
-    return int(bool(report["errors"]) and (args.strict or args.clash_json is not None or args.clearance_json is not None or not args.html.is_file()))
+        for key in ("clash", "clearance", "perf_gate", "manifest"):
+            if report.get(key) is not None:
+                payload = report[key] if key in ("clash", "clearance") else {key: report[key]}
+                print(json.dumps(payload, allow_nan=False))
+    return int(legacy_hard_failure or (args.strict and bool(report["errors"])))
 
 
 if __name__ == "__main__":

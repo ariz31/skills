@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ariz31.github.io/skills/schemas/plan_manifest.v1.schema.json",
+  "title": "Architecture & BIM Shared Plan Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project", "datum", "levels", "walls", "openings"],
+  "$defs": {
+    "point2d": {
+      "type": "array",
+      "prefixItems": [{ "type": "number" }, { "type": "number" }],
+      "minItems": 2,
+      "maxItems": 2,
+      "items": false
+    },
+    "gridAxis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "coord"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "coord": { "type": "number" }
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "datum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["units", "up", "northDeg"],
+      "properties": {
+        "units": { "enum": ["m", "mm"] },
+        "up": { "const": "Y" },
+        "northDeg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 }
+      }
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ffl"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "ffl": { "type": "number" },
+          "ssl": { "type": "number" },
+          "ceiling": { "type": "number" },
+          "soffit": { "type": "number" }
+        }
+      }
+    },
+    "grids": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": { "$ref": "#/$defs/gridAxis" },
+        "z": { "$ref": "#/$defs/gridAxis" }
+      }
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level", "x", "z"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "level": { "type": "string", "minLength": 1 },
+          "x": { "type": "number" },
+          "z": { "type": "number" },
+          "section": { "type": "string", "minLength": 1, "description": "Nominal structural designation tag with explicit units if applicable (e.g. C-400x400mm)" }
+        }
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level", "start", "end", "thickness", "height"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "level": { "type": "string", "minLength": 1 },
+          "topLevel": { "type": "string", "minLength": 1 },
+          "start": { "$ref": "#/$defs/point2d" },
+          "end": { "$ref": "#/$defs/point2d" },
+          "thickness": { "type": "number", "exclusiveMinimum": 0 },
+          "height": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level", "polygon"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "level": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "polygon": {
+            "type": "array",
+            "minItems": 3,
+            "items": { "$ref": "#/$defs/point2d" }
+          }
+        }
+      }
+    },
+    "openings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "hostWall", "type", "offset", "width", "height"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "hostWall": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["door", "window", "louver"] },
+          "offset": { "type": "number", "minimum": 0, "description": "Distance in datum.units from wall.start toward wall.end to opening near edge" },
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "height": { "type": "number", "exclusiveMinimum": 0 },
+          "sillHeight": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Optional discipline namespaces: walkthrough, interior, bim, mepf, site"
+    }
+  }
+}

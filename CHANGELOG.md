@@ -4,6 +4,12 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.35.2
+
+- Add a source-only BIM WebGL performance gate and a shared plan manifest schema with strict geometry validation.
+- Keep BIM, Architecture Walkthrough, and Architecture Interior packages self-contained with byte-identical plan schemas.
+- Document bytecode-free validation, measured report counts, additive promotion, and shorthand disambiguation.
+
 ## 1.35.1
 
 - Align skill discovery metadata and package links; validate description parity and warn on unlinked standard documentation. Add an opt-in typographic-dash guard.

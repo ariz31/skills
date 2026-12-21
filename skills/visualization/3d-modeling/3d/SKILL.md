@@ -22,7 +22,7 @@ Follow realism, grounding, close-up, orthographic and idle-render rules; balance
 
 ## 4. Build and deliver
 
-Use [rendering and delivery](references/rendering-delivery.md) for clean HUD, runtime realism, pinned textures and scale-adaptive rendering: keep Early-Z for bounded scenes; switch tiers at 500 source meshes.
+Use [rendering and delivery](references/rendering-delivery.md) for clean HUD, pinned textures, WebGL performance and radial-segment caps: keep Early-Z for bounded scenes; switch tiers at 500 source meshes.
 Pin import maps. Revise exact source; prefer self-contained HTML. Disclose network/server needs. Ensure startup, resize/DPR and error/WebGL feedback. Use instancing, shared resources, LOD/disposal as applicable. Separate model, geometry, rendering, interactions and verification; no placeholders, fabricated dimensions, dead controls or broken assets. Deliver verified artifact or complete source with limitations.
 
 Enforce single-flight `requestAnimationFrame` scheduling (`inTick` + `!rafId` guard) so `controls.update()` `'change'` callbacks never fork duplicate loops, and preserve PBR quality rather than downgrading materials to mask scheduling lag.
