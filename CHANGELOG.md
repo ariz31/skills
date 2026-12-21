@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.34.3
+
+- Update Interview to 1.1.0: minimalist swipeable Quiz/List UI, AI-decides defaults, concise rounds, reliable clipboard fallbacks, and a paste-ready requirements brief.
+
 ## Unreleased
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.

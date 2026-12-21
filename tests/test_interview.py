@@ -43,13 +43,16 @@ class InterviewTests(unittest.TestCase):
         one = renderer.render(fixture())
         two = renderer.render(fixture(2))
         self.assertEqual(one, renderer.render(fixture()))
-        self.assertNotIn('<details id="locked">', one)
+        self.assertNotIn('<details id="locked-drawer">', one)
         self.assertNotIn('<section id="contradictions"', one)
-        self.assertIn('<details id="locked">', two)
+        self.assertIn('<details id="locked-drawer">', two)
         self.assertIn('<section id="contradictions"', two)
         self.assertIn("navigator.clipboard.writeText", two)
-        self.assertIn("execCommand('copy')", two)
+        self.assertIn('execCommand("copy")', two)
         self.assertIn("Download .md", two)
+        self.assertIn("Project Requirements Brief", two)
+        self.assertIn("Let AI Decide", two)
+        self.assertIn("contra:", two)
         self.assertIn("Final Acceptance Specification & Master Execution Prompt", two)
 
     def test_security(self):
@@ -121,7 +124,7 @@ class InterviewTests(unittest.TestCase):
                 subprocess.run([sys.executable,str(ROOT/"scripts/package_skill.py"),"--skill","interview","--platform",platform,"--bundle-invariants","--output-dir",str(out)],check=True,capture_output=True)
                 package=out/"interview"
                 m=json.loads((package/"PACKAGE_MANIFEST.json").read_text())
-                self.assertEqual(m["version"],"1.0.0")
+                self.assertEqual(m["version"],"1.1.0")
                 self.assertTrue((package/"references/invariants.md").is_file())
                 for name,digest in m["files"].items():
                     self.assertEqual(digest,"sha256:"+hashlib.sha256((package/name).read_bytes()).hexdigest())
