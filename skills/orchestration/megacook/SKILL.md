@@ -21,7 +21,7 @@ As ready lanes arrive, send the auditor one batch of immutable paths/digests, ex
 
 ## Integration and completion
 
-For shared monoliths, `task-01`–`task-06` produce nonoverlapping patch specs; `task-07` is sole Integrator. Assign one `RUNTIME_QA_OWNER` for sequential software-browser checks. Keep reserved independent audit capacity.
+For shared monoliths, `task-01`-`task-06` produce nonoverlapping patch specs; `task-07` is sole Integrator. Assign one `RUNTIME_QA_OWNER` for sequential software-browser checks. Keep reserved independent audit capacity.
 
 Assemble approved lanes in dependency order; run all applicable domain and end-to-end checks on the integrated candidate. The same auditor checks the exact assembled revision, joins, and highest-risk interactions. Allow at most two integration fix rounds and recheck the affected lanes and the integrated candidate. Report any essential blocker, unverified gate, or bounded partial delivery rather than claiming sign-off. Include the exact deliverable, evidence, and unresolved items. Only the root can commit, publish, or otherwise act externally, and only within existing authorization.
 
