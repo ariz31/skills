@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Audit a private quiz manifest or shade a calibrated answer sheet."""
+"""Audit a private quiz manifest, scan student HTML or shade a calibrated sheet."""
 import argparse
+from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import statistics
 import sys
 
@@ -73,18 +75,120 @@ def shade(data, source, output, *, allow_audit_flags=False):
     print(json.dumps({"shaded":len(marks),"scanner_verified":False,"audit_flags":report["flags"]}))
     return 0
 
+_LEAK_ATTRIBUTES = {"data-answer", "data-correct", "data-solution"}
+_LEAK_KEYS = r"answer_index|correct_index|correct_answer|instructor_notes|rationale"
+_KEY_PATTERN = re.compile(
+    rf'(?<![\w$])(?:(["\x27])({_LEAK_KEYS})\1|({_LEAK_KEYS})(?![\w$]))\s*:',
+    re.IGNORECASE,
+)
+_COMMENT_PATTERN = re.compile(r"\b(?:ANSWER\b|KEY\s*:|SOLUTION\b)", re.IGNORECASE)
+
+
+class _StudentHTMLScan(HTMLParser):
+    """Report locations and markers, not the leaked answer values."""
+
+    def __init__(self, depth=0):
+        super().__init__(convert_charrefs=True)
+        self.depth = depth
+        self.findings = []
+        self.in_script = False
+
+    def _note(self, kind, name, line_offset=0):
+        self.findings.append(f"line {self.getpos()[0] + line_offset}: {kind} {name.lower()}")
+
+    def _scan_keys(self, source):
+        line = 0
+        offset = 0
+        for match in _KEY_PATTERN.finditer(source):
+            line += source.count("\n", offset, match.start())
+            offset = match.start()
+            self._note("key", match[2] or match[3], line)
+
+    def _scan_attrs(self, attrs):
+        for name, value in attrs:
+            if name in _LEAK_ATTRIBUTES:
+                self._note("attribute", name)
+            if name == "srcdoc" and value:
+                if self.depth >= 8:
+                    raise ValueError("nested srcdoc exceeds verification depth")
+                nested = _StudentHTMLScan(self.depth + 1)
+                nested.scan(value)
+                outer_line = self.getpos()[0]
+                self.findings.extend(f"line {outer_line} srcdoc: {marker}" for marker in nested.findings)
+            if value and (name.startswith("on") or value.lstrip().startswith(("{", "["))):
+                # HTML character references in attribute values are already decoded.
+                self._scan_keys(value)
+
+    def handle_starttag(self, tag, attrs):
+        self._scan_attrs(attrs)
+        if tag == "script":
+            self.in_script = True
+
+    def handle_startendtag(self, tag, attrs):
+        self._scan_attrs(attrs)
+        if tag == "script":
+            raise ValueError("self-closing script tag is not valid HTML")
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_script = False
+
+    def handle_data(self, data):
+        if self.in_script:
+            self._scan_keys(data)
+
+    def handle_comment(self, data):
+        for match in _COMMENT_PATTERN.finditer(data):
+            self._note("comment", match[0], data.count("\n", 0, match.start()))
+
+
+    def scan(self, source):
+        self.feed(source)
+        self.close()
+        if self.in_script:
+            raise ValueError("unclosed script tag")
+
+
+def check_html(source):
+    """Check documented answer signatures; this is not full leakage certification."""
+    if not source.strip():
+        raise ValueError("student HTML is empty")
+    scanner = _StudentHTMLScan()
+    scanner.scan(source)
+    return scanner.findings
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     g=p.add_mutually_exclusive_group(required=True)
     g.add_argument("--audit",action="store_true")
     g.add_argument("--shade",action="store_true")
-    p.add_argument("manifest",type=Path)
+    g.add_argument("--check-html", type=Path, metavar="STUDENT_HTML")
+    p.add_argument("manifest", type=Path, nargs="?")
+    p.add_argument("--manifest", type=Path, dest="manifest_option", metavar="QUIZ_JSON")
     p.add_argument("--source",type=Path)
     p.add_argument("--output",type=Path)
     p.add_argument("--allow-audit-flags", action="store_true")
     a=p.parse_args()
+    if a.manifest and a.manifest_option:
+        p.error("specify the manifest once, positionally or with --manifest")
+    manifest = a.manifest_option or a.manifest
+    if (a.audit or a.shade) and manifest is None:
+        p.error("--audit and --shade require a manifest")
+    if not a.shade and (a.source or a.output or a.allow_audit_flags):
+        p.error("--source, --output and --allow-audit-flags require --shade")
     try:
-        d=json.loads(a.manifest.read_text(encoding="utf-8"))
+        if a.check_html is not None:
+            findings = check_html(a.check_html.read_text(encoding="utf-8-sig"))
+            if findings:
+                print("FAIL: answer leakage detected at " + "; ".join(findings), file=sys.stderr)
+                return 1
+            if manifest is not None:
+                report = audit(json.loads(manifest.read_text(encoding="utf-8-sig")))
+                print(f"Manifest audit: {report['items']} items, {len(report['flags'])} flags")
+            print("PASS: zero answer leakage detected (documented signatures only)")
+            return 0
+        d=json.loads(manifest.read_text(encoding="utf-8"))
         report=audit(d)
         if a.audit:
             print(json.dumps(report,indent=2,sort_keys=True))

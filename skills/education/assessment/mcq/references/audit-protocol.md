@@ -1,5 +1,7 @@
 # MCQ Audit Protocol
 
+The mandatory `@ask` gate when MCQ specifications are missing is intentionally stricter than `handout` and `workbook`’s two-question standalone intake cap.
+
 ## 1. Exact-candidate audit and 100-point rubric
 
 Freeze scope, level, item count, options per item (`k`), learning objectives, difficulty mix, output mode (`HTML Mode`, `PDF Mode`, `Text Mode`, or explicit alternative), sources, and artifact identity before scoring. Confirm `ask` intake was run whenever any required parameter was initially missing (unless the user explicitly gave a "just go ahead" override). Inspect the exact saved candidate, justify every deduction from observed evidence, and never award unsupported points.
