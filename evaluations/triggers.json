@@ -4479,6 +4479,101 @@
       "forbidden_skills": [
         "ultra-max"
       ]
+    },
+    {
+      "id": "TRG-386",
+      "category": "explicit_command",
+      "prompt": "@auto build a compact offline prototype",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "auto"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-387",
+      "category": "explicit_command",
+      "prompt": "/auto plan and verify a workbook",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "auto"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-388",
+      "category": "explicit_command",
+      "prompt": "$auto choose the stack for a 3D artifact",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "auto"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-389",
+      "category": "semantic_positive",
+      "prompt": "Automatically select and use a complementary multi-skill stack for this task",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "auto"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-390",
+      "category": "negative_non_trigger",
+      "prompt": "Explain compatibility with Android Auto",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "auto"
+      ]
+    },
+    {
+      "id": "TRG-391",
+      "category": "negative_non_trigger",
+      "prompt": "Explain autocomplete and auto-save",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "auto"
+      ]
+    },
+    {
+      "id": "TRG-392",
+      "category": "negative_non_trigger",
+      "prompt": "What does @auto do?",
+      "expected_mode": "ordinary_assistance",
+      "expected_skills": [],
+      "forbidden_skills": [
+        "auto"
+      ]
+    },
+    {
+      "id": "TRG-393",
+      "category": "composition",
+      "prompt": "@auto @ultra build a 3D prototype",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "auto",
+        "delegate",
+        "max",
+        "compact",
+        "ultra"
+      ],
+      "forbidden_skills": []
+    },
+    {
+      "id": "TRG-394",
+      "category": "read_only_guard",
+      "prompt": "@auto @promote prepare a read-only skill promotion blueprint",
+      "expected_mode": "execute",
+      "expected_skills": [
+        "auto",
+        "promote"
+      ],
+      "forbidden_skills": []
     }
   ]
 }

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Auto"
+  short_description: "Auto-select and force-run 3-6 best-fit skills for SOTA output"
+  default_prompt: "Use $auto to select 3 to 6 best-fit skills, load each before acting, and execute them in order for this task: "
+policy:
+  allow_implicit_invocation: false

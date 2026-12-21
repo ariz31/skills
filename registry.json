@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.34.3",
+  "version": "1.35.0",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -1221,7 +1221,8 @@
         "render",
         "minima",
         "infinite",
-        "megacook"
+        "megacook",
+        "auto"
       ],
       "capabilities": {
         "preferred": [
@@ -2465,7 +2466,8 @@
         "render",
         "minima",
         "infinite",
-        "megacook"
+        "megacook",
+        "auto"
       ],
       "capabilities": {
         "preferred": [
@@ -2858,7 +2860,8 @@
         "render",
         "minima",
         "infinite",
-        "megacook"
+        "megacook",
+        "auto"
       ],
       "capabilities": {
         "preferred": [
@@ -4770,6 +4773,85 @@
         "allow_implicit_invocation": false,
         "openai_yaml": "skills/orchestration/megacook/agents/openai.yaml"
       }
+    },
+    {
+      "id": "auto",
+      "name": "Auto",
+      "version": "1.0.0",
+      "status": "active",
+      "category": "orchestration",
+      "subcategory": "execution",
+      "path": "skills/orchestration/auto/SKILL.md",
+      "description": "Select and run 3-6 best-fit skills. Use @auto.",
+      "triggers": [
+        "@auto",
+        "/auto",
+        "$auto"
+      ],
+      "tags": [
+        "orchestration",
+        "routing",
+        "sota",
+        "stack-selection",
+        "meta-skill"
+      ],
+      "outputs": [
+        "structured-chat",
+        "skill-execution-ledger"
+      ],
+      "required_dependencies": [],
+      "optional_dependencies": [
+        "delegate",
+        "max",
+        "ultra",
+        "megacook",
+        "ultra-max",
+        "super-ultra-mega-max",
+        "infinite",
+        "fast",
+        "minima",
+        "review",
+        "live-browser-qa",
+        "improve",
+        "persist",
+        "minimalist-ui"
+      ],
+      "capabilities": {
+        "preferred": [
+          "skill-loading",
+          "shell-execution"
+        ],
+        "fallback": "Apply references/selection-matrix.md manually when Python is unavailable and disclose the skipped CLI check; substitute or halt on skill load failure."
+      },
+      "platforms": [
+        "gemini-chat",
+        "gemini-task",
+        "chatgpt-chat",
+        "chatgpt-work",
+        "antigravity",
+        "codex"
+      ],
+      "references": [
+        "skills/orchestration/auto/references/selection-matrix.md",
+        "skills/orchestration/auto/references/enforcement-contract.md",
+        "skills/orchestration/auto/evaluations/SCENARIOS.md"
+      ],
+      "adapters": {
+        "gemini-task": "skills/orchestration/auto/adapters/gemini-task.md",
+        "codex": "skills/orchestration/auto/adapters/codex.md",
+        "antigravity": "skills/orchestration/auto/adapters/antigravity.md"
+      },
+      "scripts": [
+        "skills/orchestration/auto/scripts/recommend_stack.py",
+        "skills/orchestration/auto/scripts/validate_stack.py"
+      ],
+      "codex": {
+        "display_name": "Auto",
+        "short_description": "Auto-select and force-run 3-6 best-fit skills for SOTA output",
+        "default_prompt": "Use $auto to select 3 to 6 best-fit skills, load each before acting, and execute them in order for this task: ",
+        "allow_implicit_invocation": false,
+        "openai_yaml": "skills/orchestration/auto/agents/openai.yaml"
+      }
     }
   ],
   "packs": {
@@ -4798,7 +4880,8 @@
         "create-skill",
         "minima",
         "infinite",
-        "megacook"
+        "megacook",
+        "auto"
       ]
     },
     "ce": {
@@ -4901,7 +4984,8 @@
       "create-skill",
       "minima",
       "infinite",
-      "megacook"
+      "megacook",
+      "auto"
     ],
     "shared_contracts": {
       "contracts/structural_model.v1.schema.json": [
@@ -5032,7 +5116,8 @@
         "render",
         "minima",
         "infinite",
-        "megacook"
+        "megacook",
+        "auto"
       ],
       "interview": [
         "delegate",
@@ -5122,7 +5207,8 @@
         "render",
         "minima",
         "infinite",
-        "megacook"
+        "megacook",
+        "auto"
       ],
       "fast": [
         "delegate",
@@ -5176,7 +5262,8 @@
         "render",
         "minima",
         "infinite",
-        "megacook"
+        "megacook",
+        "auto"
       ],
       "android": [
         "ask",
@@ -5345,6 +5432,22 @@
         "persist",
         "improve",
         "infinite"
+      ],
+      "auto": [
+        "delegate",
+        "max",
+        "ultra",
+        "megacook",
+        "ultra-max",
+        "super-ultra-mega-max",
+        "infinite",
+        "fast",
+        "minima",
+        "review",
+        "live-browser-qa",
+        "improve",
+        "persist",
+        "minimalist-ui"
       ]
     },
     "pack_exempt": [],
