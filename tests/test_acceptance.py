@@ -1708,7 +1708,7 @@ class AcceptanceTests(unittest.TestCase):
             self.assertIn(token, patterns)
         for token in ("testDebugUnitTest assembleDebug", "junit:junit:4.13.2", "isReturnDefaultValues = true", "zero Kotlin compiler warnings", "TEST-*.xml", "ZIP_DEFLATED", "testzip()", "exit 141", "five most recent verified releases"):
             self.assertIn(token, reference)
-        for token in ("Intent Check", "95/100", "apksigner", "aapt2", "ZIP_STORED", "SOURCE-ONLY (APK BUILD UNEXECUTED)", "Gradle 8.9", "JDK 17"):
+        for token in ("Intent Check", "95/100", "apksigner", "aapt2", "ZIP_STORED", "SOURCE-ONLY (APK BUILD UNEXECUTED)", "Gradle 9.6.0", "JDK 17", "AGP 9.5.0", "targetSdk/compileSdk 36", "Build Tools 36.0.0"):
             self.assertIn(token, body + reference)
         for token in ("distributionSha256Sum", "gradle-wrapper.jar", "zero unverified essential requirements", "Never write /etc", "source manifest", "read-only permissions"):
             self.assertIn(token, reference)

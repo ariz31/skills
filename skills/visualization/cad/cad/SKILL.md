@@ -10,7 +10,7 @@ Generate AutoCAD-compatible DXF/DWG drawings, plotted PDFs and CAD scripts from 
 
 Lock discipline, scope, units (`mm`, `m`, `in`, `ft`), datum, standards, views and verified inputs. Never invent dimensions, coordinates, reinforcement, code clauses, PRC/PE licenses, PTRs, TINs or signatures. Planning/educational sheets remain unsigned; use blank or role-only signatory lines.
 
-- **Composition:** Use `ask` for missing dimensions, units, or sheet scope. Pair with `3d` when an interactive Three.js/WebGL model is requested alongside CAD drawings, preserving shared IDs and dimensions without substituting formats. Consume member sizes, schedules, and `structural_model.v1.json` from `structural` verbatim without altering calculations. Pass verified quantities to `estimate` without putting unverified pricing on drawings. Use `review` for read-only CAD audits. Activate `delegate` for multi-sheet (`>=3` sheets) or multi-discipline packages; its 9/10 gate never overrides `cad`'s `>=95/100` gate. Under `max` or `ultra`, share the coordinator's retry budget with no nested dispatch.
+- **Composition:** Use `ask` for missing dimensions, units, or sheet scope. Pair with `3d` when an interactive Three.js/WebGL model is requested alongside CAD drawings, preserving shared IDs and dimensions without substituting formats. Consume member sizes, schedules, and `structural_model.v1.json` from `structural` verbatim without altering calculations. Pass verified quantities to `estimate` without putting unverified pricing on drawings. Use `review` for read-only CAD audits. Activate `delegate` for multi-sheet (`>=3` sheets) or multi-discipline packages; its 9/10 gate never overrides `cad`'s `>=95/100` gate. Under `max` or `ultra`, share the unified 3-round remediation cap with no nested dispatch.
 - **Runtime detection:** Probe Python/`ezdxf`, PDF/PNG renderers, `.dwg` converters (ODA File Converter or LibreDWG), and native sub-agents before promising converted, plotted, or independent outputs.
 
 ## 2. Coordinate contract and 1:1 Model Space geometry
@@ -43,4 +43,4 @@ Load [audit protocol](references/audit-protocol.md) and [evaluation scenarios](e
 - [codex adapter](adapters/codex.md)
 - [gemini-task adapter](adapters/gemini-task.md)
 
-Compose bim/render only for distinct viewer or geometry-locked capture outputs; retain CAD verification.
+Chain `cad -> 3d/bim -> render` for distinct viewer and geometry-locked capture outputs; retain CAD verification.
