@@ -37,20 +37,13 @@ Optional depends_on: {question_id, equals}; equals is a scalar of the target que
 }
 ```
 
-## UI and state
+## UI and Markdown handoff
 
+Default to the minimalist one-card Quiz; List shows the same fields and preserves all answers. Use horizontal swipe, arrow keys outside inputs, or sticky Back/Next. Regular single and Yes/No choices advance after a brief pause. Done jumps to the brief. Skipped/cleared visible answers mean Let AI Decide (including fields marked required in legacy input); hidden fields are omitted. Only incomplete Other, unresolved contradictions, or active conflict rules block Final Acceptance review unless Early Override is requested, and override does not authorize action.
 
-## Copyable Markdown handoff
-
-Use navigator.clipboard.writeText, then focus/select the visible readonly preview and attempt document.execCommand('copy'); report success only when confirmed. Manual selection and .md download remain available. Browser sandbox restrictions can prevent download or copy; disclose if unverified.
+Draft short prompts (about 12 words), one-line context, and 1–5 word choice labels. Target 3–6 minutes with about 12–20 relevant questions where useful; do not pad. The portable Project Requirements Brief groups confirmed answers by section, lists AI-decides defaults and any locked decisions, contradictions or open issues, and ends with a chat-agnostic Next Step. Copy using Clipboard API or a mounted offscreen textarea; if both fail open and select the preview. Keep Markdown download and offline operation; disclose unverified sandbox behavior. Range defaults require interaction or Use displayed value. Keep partial selections visible as incomplete, never as confirmed. State is held in memory until close.
 
 ## Inline fallback without Python
 Use the same single-file HTML structure: inline style, static header/nav/article/preview, application/json data script with every &, < and > escaped as Unicode sequences, and an inline script reading textContent and constructing nodes with createElement/textContent. Never interpolate user data as markup, attributes, executable JS or URLs. Preserve all controls, conditional/conflict behavior, mode gating and copy/download. If unable to implement/test the contract, provide a structured chat questionnaire and explicit gap report, not a claimed equivalent artifact.
 
-For final acceptance, independently check scope, non-goals, assumptions, requirements, dependencies, constraints, failure behavior, testable acceptance criteria, authorization and material contradictions; deliver the specification and standalone execution prompt in chat or optional offline HTML. 
-
-## Interview 1.1.0 interaction and handoff
-
-Default to the minimalist one-card Quiz; List shows the same fields and preserves all answers. Use horizontal swipe, arrow keys outside inputs, or sticky Back/Next. Regular single and Yes/No choices advance after a brief pause. Done jumps to the brief. Skipped/cleared visible answers mean Let AI Decide (including fields marked required in legacy input); hidden fields are omitted. Only incomplete Other, unresolved contradictions, or active conflict rules block Final Acceptance review unless Early Override is requested, and override does not authorize action.
-
-Draft short prompts (about 12 words), one-line context, and 1–5 word choice labels. Target 3–6 minutes with about 12–20 relevant questions where useful; do not pad. The portable Project Requirements Brief groups confirmed answers by section, lists AI-decides defaults and any locked decisions, contradictions or open issues, and ends with a chat-agnostic Next Step. Copy using Clipboard API or a mounted offscreen textarea; if both fail open and select the preview. Keep Markdown download and offline operation.
+For final acceptance, independently check scope, non-goals, assumptions, requirements, dependencies, constraints, failure behavior, testable acceptance criteria, authorization and material contradictions; deliver the specification and standalone execution prompt in chat or optional offline HTML.

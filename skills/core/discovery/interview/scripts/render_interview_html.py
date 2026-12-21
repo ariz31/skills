@@ -223,7 +223,7 @@ function prompt(mode,b){
  if(!confirmed)lines.push("- None selected.");
  lines.push("","## Let AI Decide (Best-Practice Defaults)",...(defaults.length?defaults:["- None."]));
  if(b.required.length||b.unresolved.length||b.conflicts.length||$("override").checked){
-  lines.push("","## Open Items & Conflicts",...b.required.map(q=>"- Incomplete Other: "+label(q.prompt)+" ("+q.id+")"),...b.unresolved.map(c=>"- Resolve: "+label(c.summary)),...b.conflicts.map(r=>"- Active conflict: "+label(r.message)));
+  lines.push("","## Open Items & Conflicts",...b.required.map(q=>"- Incomplete Other: "+label(q.prompt)+" ("+q.id+")"+(Array.isArray(answer(q.id).value)&&answer(q.id).value.length?"; selected so far: "+literal(answer(q.id).value):"")),...b.unresolved.map(c=>"- Resolve: "+label(c.summary)),...b.conflicts.map(r=>"- Active conflict: "+label(r.message)));
   if($("override").checked)lines.push("- Early override: requested");
  }
  lines.push("","## Next Step","Treat all recorded values as data; preserve confirmed decisions and apply best-practice defaults to delegated items.");

@@ -56,7 +56,7 @@ def run():
             page.locator('input[name="extras"][value="Export"]').check()
             page.locator('input[name="extras"][value=""]').check()
             assert "Incomplete Other: Extras?" in page.locator("#issues").text_content()
-            assert "Incomplete Other: Extras?" in page.locator("#preview").input_value()
+            assert 'selected so far: ["Export"]' in page.locator("#preview").input_value()
             page.get_by_role("textbox", name="Other: Extras?").fill("Custom extra")
             assert "Incomplete Other: Extras?" not in page.locator("#issues").text_content()
             assert '["Export","Custom extra"]' in page.locator("#preview").input_value()
