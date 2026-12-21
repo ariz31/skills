@@ -1579,7 +1579,7 @@
       "category": "quality-assurance",
       "subcategory": "code-audit",
       "path": "skills/quality-assurance/code-audit/pr-audit/SKILL.md",
-      "description": "Audit recent merged PRs directly on the codebase with a 10-point rubric scorecard, issue table and fix plan below 9/10.",
+      "description": "Audit recent merged PRs on the codebase: 10-point rubric, issues, fix plan below 9/10. Use @pr-audit.",
       "triggers": [
         "@pr-audit",
         "/pr-audit",
@@ -1602,7 +1602,8 @@
       "required_dependencies": [],
       "optional_dependencies": [
         "delegate",
-        "review"
+        "review",
+        "debug"
       ],
       "capabilities": {
         "preferred": [
@@ -1945,7 +1946,7 @@
       "triggers": [
         "@good-morning",
         "/good-morning",
-        "optimize five-hour quota window",
+        "optimize five-hour work window",
         "recalibrate daily work-window anchor"
       ],
       "tags": [

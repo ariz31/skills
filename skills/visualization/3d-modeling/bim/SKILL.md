@@ -25,3 +25,8 @@ Run [runtime QA](scripts/bim_runtime_qa_template.py) with `--html <viewer> --out
 Compose architecture-walkthrough for circulation, architecture-interior for editing, 3d for geometry, render after audited freeze, structural only for verified read-only envelopes. Opt-in MEPF permit drafts hand off their owned loads and physical routes; never activate or certify them implicitly. Retain every independent domain gate.
 
 Skip superseded manifest solids. Hide rebar in Normal/Cutaway unless explicitly isolated. Verify intended MEPF connectivity, capture close-up junction evidence, and require N-way SHA-256 parity for copies of the same deliverable.
+
+- [Gemini Task adapter](adapters/gemini-task.md)
+- [Codex adapter](adapters/codex.md)
+- [Antigravity adapter](adapters/antigravity.md)
+- [Evaluation scenarios](evaluations/SCENARIOS.md)

@@ -39,3 +39,5 @@ Read back every affected file and its manifest, verify exact hashes, stale-file 
 - [Gemini Task adapter](adapters/gemini-task.md)
 - [Codex adapter](adapters/codex.md)
 - [Antigravity adapter](adapters/antigravity.md)
+
+- [Evaluation scenarios](evaluations/SCENARIOS.md)

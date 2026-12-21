@@ -1,6 +1,6 @@
 ---
 name: megacook
-description: Run seven worker lanes with one rolling auditor and bounded revisions. One pass unless explicitly composed.
+description: "Seven workers, one rolling auditor, one pass by default. Explicit modifiers can repeat. Use @megacook."
 ---
 
 # Megacook
@@ -26,3 +26,7 @@ For shared monoliths, `task-01`–`task-06` produce nonoverlapping patch specs; 
 Assemble approved lanes in dependency order; run all applicable domain and end-to-end checks on the integrated candidate. The same auditor checks the exact assembled revision, joins, and highest-risk interactions. Allow at most two integration fix rounds and recheck the affected lanes and the integrated candidate. Report any essential blocker, unverified gate, or bounded partial delivery rather than claiming sign-off. Include the exact deliverable, evidence, and unresolved items. Only the root can commit, publish, or otherwise act externally, and only within existing authorization.
 
 By default run **one pass**, including rolling subtask reviews and final integration, then stop. Repeat only under explicit co-invocation with `persist`, `improve`, `infinite`, `ultra-max`, or `super-ultra-mega-max`. The selected parent retains stopping, authorization and scheduling; never start an extra coordinator or schedule independently. Apply `compact` for a concise checkpoint, not to suppress evidence or gates. See the matching host adapter and [acceptance scenarios](evaluations/SCENARIOS.md).
+
+- [Gemini Task adapter](adapters/gemini-task.md)
+- [Codex adapter](adapters/codex.md)
+- [Antigravity adapter](adapters/antigravity.md)

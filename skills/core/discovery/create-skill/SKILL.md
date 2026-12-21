@@ -32,3 +32,5 @@ Compact may supply evidence; Ask or Interview owns clarification. Promote is an 
 - [Gemini Task](adapters/gemini-task.md)
 - [Codex](adapters/codex.md)
 - [Antigravity](adapters/antigravity.md)
+
+- [Evaluation scenarios](evaluations/SCENARIOS.md)

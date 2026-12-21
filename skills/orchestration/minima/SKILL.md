@@ -18,3 +18,8 @@ Activate with @minima, /minima, $minima or an unmistakable request for minimal-t
 ## Composition and safety
 
 Minima is a direct execution policy, not an auditor or coordinator. When combined with Delegate, Max, Ultra, Ultra-Max, Super-Ultra-Mega-Max, Persist or Improve, surface the conflict before dispatch; proceed under the required audited workflow unless the user explicitly drops optional audits and the remaining requirements allow direct execution. Fast's worker fan-out is also incompatible with Minima; select a single direct mode, not nested execution. Concise may trim the handoff, not the deliverable. Preserve explicit Intent pauses, Ask/Interview intake, anti-fabrication, source confidentiality, destructive-action confirmation and external-write authorization. A request for Minima alone authorizes no external mutation.
+
+- [Gemini Task adapter](adapters/gemini-task.md)
+- [Codex adapter](adapters/codex.md)
+- [Antigravity adapter](adapters/antigravity.md)
+- [Evaluation scenarios](evaluations/SCENARIOS.md)

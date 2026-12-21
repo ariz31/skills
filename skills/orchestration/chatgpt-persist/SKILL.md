@@ -20,3 +20,5 @@ A sticky completion guard for ChatGPT Chat and Work, including Codex-backed sess
 Persist is a completion guard, not a second orchestrator. Existing coordinators retain their caps, ownership and scheduling; stricter read-only, confirmation, safety and independent audit gates remain mandatory. Do not change an audit into a repair or merge a PR without authorization. If Ask is active, complete its Intent Check before implementation.
 
 Report concise YES/NO, verified requirement count and percentage when the denominator is known, actual evidence, unresolved items and exact next action or blocker. Distinguish implementation, CI, deployment and merge. If context/evidence is incomplete, say so rather than claiming success. No decorative score or fabricated percentage. For simple non-task replies, do not force a checklist. Explicit user format and selected domain gates take precedence.
+
+- [Evaluation scenarios](evaluations/SCENARIOS.md)
