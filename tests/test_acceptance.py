@@ -75,7 +75,7 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.34.2")
+        self.assertEqual(self.registry["version"], "1.34.3")
         for key, version in {"3d": "2.7.2", "bim": "1.3.2", "architecture-walkthrough": "1.3.3",
                              "architecture-interior": "1.2.2", "2d": "1.0.1", "sim": "1.0.3",
                              "process": "1.0.2"}.items():
