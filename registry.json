@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "library": "ariz31/skills",
-  "version": "1.35.1",
+  "version": "1.35.2",
   "router": "ROUTER.md",
   "categories": [
     {
@@ -114,7 +114,7 @@
     {
       "id": "delegate",
       "name": "Delegate",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "status": "active",
       "category": "orchestration",
       "subcategory": "delegation",
@@ -192,7 +192,7 @@
     {
       "id": "3d",
       "name": "3D",
-      "version": "2.7.2",
+      "version": "2.7.3",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -302,7 +302,7 @@
     {
       "id": "ask",
       "name": "Ask",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "status": "active",
       "category": "orchestration",
       "subcategory": "planning",
@@ -457,7 +457,7 @@
     {
       "id": "max",
       "name": "Max",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -1144,7 +1144,7 @@
     {
       "id": "ultra",
       "name": "Ultra",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "status": "active",
       "category": "orchestration",
       "subcategory": "execution",
@@ -2992,7 +2992,7 @@
     {
       "id": "architecture-walkthrough",
       "name": "Architecture Walkthrough",
-      "version": "1.3.3",
+      "version": "1.3.4",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -3054,7 +3054,8 @@
       "references": [
         "skills/visualization/3d-modeling/architecture-walkthrough/references/scene-and-ui-protocol.md",
         "skills/visualization/3d-modeling/architecture-walkthrough/references/walkthrough-input-contract.md",
-        "skills/visualization/3d-modeling/architecture-walkthrough/references/audit-protocol.md"
+        "skills/visualization/3d-modeling/architecture-walkthrough/references/audit-protocol.md",
+        "skills/visualization/3d-modeling/architecture-walkthrough/references/plan_manifest.v1.schema.json"
       ],
       "scripts": [
         "skills/visualization/3d-modeling/architecture-walkthrough/scripts/verify_walkthrough_template.js"
@@ -3620,7 +3621,7 @@
     {
       "id": "promote",
       "name": "Promote",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "category": "orchestration",
       "subcategory": "planning",
@@ -4063,7 +4064,7 @@
     {
       "id": "architecture-interior",
       "name": "Architecture Interior",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -4120,7 +4121,8 @@
         "codex"
       ],
       "references": [
-        "skills/visualization/3d-modeling/architecture-interior/references/interior-protocol.md"
+        "skills/visualization/3d-modeling/architecture-interior/references/interior-protocol.md",
+        "skills/visualization/3d-modeling/architecture-interior/references/plan_manifest.v1.schema.json"
       ],
       "scripts": [],
       "adapters": {
@@ -4139,7 +4141,7 @@
     {
       "id": "bim",
       "name": "BIM",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "status": "active",
       "category": "visualization",
       "subcategory": "3d-modeling",
@@ -4206,7 +4208,8 @@
       ],
       "references": [
         "skills/visualization/3d-modeling/bim/references/bim-architecture-contract.md",
-        "skills/visualization/3d-modeling/bim/references/audit-protocol.md"
+        "skills/visualization/3d-modeling/bim/references/audit-protocol.md",
+        "skills/visualization/3d-modeling/bim/references/plan_manifest.v1.schema.json"
       ],
       "scripts": [
         "skills/visualization/3d-modeling/bim/scripts/bim_static_audit.py",

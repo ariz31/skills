@@ -52,3 +52,11 @@ When composed with Improve (or its stricter shared Persist loop), budget <=3 Del
 ### Resource limits and screenshot defects
 
 Record the agreed peak budget, measurement method, scene/viewport and exact candidate before work (for example draw calls, frame time or memory). Test the worst relevant view and treat an exceeded budget as a failed gate. For a user-supplied screenshot defect, capture a comparable close-up with the same viewport, view/state and affected area; include before/after evidence and surrounding context. If evidence isolates one root cause to one file, hand off a surgical patch and rerun the impacted checks. Escalate if scope widens; preserve final independent audit and thresholds.
+
+## Bytecode-free validation, counts and optional junction inspection
+
+Run Python validators and test commands with `PYTHONDONTWRITEBYTECODE=1`. Use `ast.parse` for syntax-only checks without writing bytecode. Direct `py_compile` still writes despite that flag; if required, set `PYTHONPYCACHEPREFIX` to a private temporary directory outside the candidate/source tree. Before packaging assert zero `__pycache__` directories or `*.pyc` files in the inputs (for example, `test -z "$(find skills -name '__pycache__' -o -name '*.pyc')"` for repo skill inputs). If any are found, stop packaging and rebuild in a clean authorized staging area; do not delete unrelated files.
+
+Derive file, executed test and skill word counts programmatically from the exact candidate, build/package manifests, validator output and test summaries. Keep counts by category (including skips) and distinguish planned checks from executed results. Recompute after a changed artifact; never copy an old total by hand.
+
+For high-detail 3D/BIM, an optional human spot-check after automated macro QA uses 2-4 screenshots of high-risk junctions (for example opening/lintel bearing, stairwell clearance and MEPF penetrations). Record view and issue evidence on the exact candidate. Never invent a human review, block routine delivery for an optional check, or substitute it for a mandatory domain or independent gate.
