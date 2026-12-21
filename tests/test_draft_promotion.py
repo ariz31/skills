@@ -114,6 +114,9 @@ class DraftPromotionTests(unittest.TestCase):
         self.assertIn("| `zz-probe` |", self.matrix.read_text())
         entry = next(s for s in json.loads(self.registry.read_bytes())["skills"] if s["id"] == "zz-probe")
         self.assertEqual((entry["status"], entry["version"]), ("active", "1.0.0"))
+        activated = (self.target / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("](evaluations/SCENARIOS.md)", activated)
+        self.assertIn("](adapters/gemini-task.md)", activated)
         with tempfile.TemporaryDirectory() as out:
             pkg = subprocess.run([sys.executable, str(self.root / "scripts/package_skill.py"), "--skill", "zz-probe",
                                   "--registry", str(self.registry), "--platform", "portable", "--output-dir", out], capture_output=True, text=True)

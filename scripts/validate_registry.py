@@ -38,6 +38,15 @@ def prose(text):
     return "\n".join(lines)
 
 
+def visible_inline_targets(text):
+    """Targets visibly linked in prose, not hidden in comments or code samples."""
+    visible = prose(re.sub(r"<!--.*?(?:-->|\Z)", "", text, flags=re.DOTALL))
+    visible = re.sub(r"(`+)[^\n]*?\1", "", visible)
+    return {angle or plain for angle, plain in re.findall(
+        r"(?<![!\\])\[[^\]\n]+\]\((?:<([^>\n]+)>|([^)\s]+))\)", visible
+    )}
+
+
 def parse_openai_yaml(text):
     """Strict supported two-level YAML subset; emitted strings are JSON quoted."""
     data, section = {}, None
@@ -230,7 +239,8 @@ def deterministic_route(prompt, skills, platform=None):
     return ("clarify_first" if {"ask", "interview"} & set(explicit) else "execute"), enforce_host(dependency_order(skills, explicit))
 
 
-def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_catalog_chars=8000):
+def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_catalog_chars=8000,
+             *, forbid_typographic_dashes=False):
     errors, warnings, counts = [], [], {}
     skills = {}
     catalog = 0
@@ -359,8 +369,13 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                     issue("V7","frontmatter name must match ID and description must be nonempty",k,file)
                 desc=meta.get("description","").strip()
                 if len(k)>64 or len(desc)>1024: issue("V7","Agent Skills frontmatter length exceeded",k,file)
-                if s.get("status")=="active" and "codex" in s["platforms"]:
-                    catalog+=len(k)+len(desc)
+                if s.get("status") == "active":
+                    if meta.get("description") != s.get("description"):
+                        issue("V7", "frontmatter description differs from registry description", k, file)
+                    if forbid_typographic_dashes and re.search(r"[\u2013\u2014]", body):
+                        issue("V23", "active SKILL.md contains an en or em dash", k, file)
+                    if "codex" in s["platforms"]:
+                        catalog += len(k) + len(desc)
                 count = len(body.split())
                 counts[k] = count
                 if count > maximum: issue("V8",f"Word count {count} exceeds max_skill_words ({maximum})",k,file)
@@ -602,6 +617,17 @@ def validate(root, registry, maximum=800, warning=750, trigger_file=None, max_ca
                 continue
             if "(" + relative + ")" not in body:
                 issue("V21", "registered reference or script missing package-local link: " + relative, k)
+        linked = visible_inline_targets(body)
+        standard_docs = list(entry["adapters"].values()) + [
+            (directory / "evaluations/SCENARIOS.md").relative_to(root).as_posix()
+        ]
+        for doc in standard_docs:
+            try:
+                relative = resolve_path(root, doc).relative_to(directory).as_posix()
+            except (ValueError, OSError):
+                continue  # V6 reports missing or out-of-scope paths.
+            if relative not in linked:
+                issue("V21", "adapter or evaluation missing package-local link: " + relative, k, warn=True)
         caps = entry.get("capabilities")
         fallback = caps.get("fallback") if isinstance(caps, dict) else None
         for adapter in entry["adapters"].values():
@@ -664,6 +690,8 @@ def main():
     p.add_argument("--strict",action="store_true")
     p.add_argument("--max-catalog-chars",type=int,default=8000)
     p.add_argument("--check-triggers",action="store_true")
+    p.add_argument("--forbid-typographic-dashes", action="store_true",
+                   help="Fail if an active SKILL.md contains an en or em dash.")
     p.add_argument("--triggers-file",type=Path,default=Path("evaluations/triggers.json"))
     p.add_argument("--format",choices=("text","json"),default="text")
     args=p.parse_args()
@@ -676,11 +704,13 @@ def main():
     except (OSError,ValueError) as exc:
         print(str(exc),file=sys.stderr)
         return 2
-    result=validate(root,registry,args.max_skill_words,args.warn_skill_words,(root/args.triggers_file) if args.check_triggers else None,args.max_catalog_chars)
+    result=validate(root,registry,args.max_skill_words,args.warn_skill_words,(root/args.triggers_file) if args.check_triggers else None,args.max_catalog_chars,
+                    forbid_typographic_dashes=args.forbid_typographic_dashes)
     if args.strict and result["warnings"]: result["status"]="fail"
     if args.format=="json": print(json.dumps(result,indent=2))
     else:
         print(f'{result["status"].upper()}: {result["active_skills"]} active skills; {result["draft_skills"]} drafts; {len(result["errors"])} errors, {len(result["warnings"])} warnings')
+        print(f'Codex catalog: {result["codex_catalog_chars"]} characters')
         print(f'Triggers: {result["triggers_routed"]} deterministically routed; {result["triggers_schema_only"]} schema-only')
         for severity in ("errors","warnings"):
             for item in result[severity]: print(severity[:-1].upper(),item)
