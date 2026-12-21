@@ -59,7 +59,7 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual((zipped.getinfo(verifier).external_attr >> 16) & 0o777, 0o755)
                 self.assertTrue(any(n.endswith("references/invariants.md") for n in names))
 
-    def validate_copy(self, mutation=None, registry_mutation=None):
+    def validate_copy(self, mutation=None, registry_mutation=None, **options):
         with tempfile.TemporaryDirectory() as td:
             copyroot = Path(td) / "repo"
             shutil.copytree(ROOT, copyroot, ignore=shutil.ignore_patterns(".git", "__pycache__", "dist"), copy_function=shutil.copyfile)
@@ -71,11 +71,11 @@ class AcceptanceTests(unittest.TestCase):
                 mutation(copyroot)
             if registry_mutation:
                 registry_mutation(data)
-            return validate(copyroot, data, trigger_file=copyroot / "evaluations/triggers.json")
+            return validate(copyroot, data, trigger_file=copyroot / "evaluations/triggers.json", **options)
 
     def test_release_version_and_catalog(self):
         # Release-wide metadata belongs here, not in historical skill regressions.
-        self.assertEqual(self.registry["version"], "1.35.0")
+        self.assertEqual(self.registry["version"], "1.35.1")
         for key, version in {"3d": "2.7.2", "bim": "1.3.2", "architecture-walkthrough": "1.3.3",
                              "architecture-interior": "1.2.2", "2d": "1.0.1", "sim": "1.0.3",
                              "process": "1.0.2"}.items():
@@ -88,6 +88,50 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(sum(not is_chatgpt_only(s) for s in active), 54)
         self.assertEqual({s["id"] for s in active if is_chatgpt_only(s)},
                          {"chatgpt-diff", "chatgpt-implement", "chatgpt-persist"})
+
+    def test_hardening_description_and_standard_document_links(self):
+        clean = validate(ROOT, self.registry, forbid_typographic_dashes=True)
+        self.assertEqual(clean["errors"] + clean["warnings"], [])
+        self.assertLessEqual(clean["codex_catalog_chars"], 6335)
+        targets = {"max": 680, "ultra": 680, "ultra-max": 680, "msdeck": 647,
+                   "mcq": 623, "handout": 607, "animate": 637, "3d": 658, "update": 689}
+        for key, cap in targets.items():
+            with self.subTest(skill=key):
+                self.assertLessEqual(clean["word_counts"][key], cap)
+
+        def drift_registry(data):
+            next(s for s in data["skills"] if s["id"] == "pr-audit")["description"] += " Stale."
+
+        def remove_links(root):
+            path = root / self.skills["pr-audit"]["path"]
+            text = path.read_text(encoding="utf-8")
+            for relative in ("adapters/codex.md", "evaluations/SCENARIOS.md",
+                             "references/audit-and-fixes-contract.md"):
+                text = text.replace("(" + relative + ")", "(https://example.invalid/)")
+            text += "\nBare path (adapters/codex.md) is not a link.\n"
+            text += "<!-- [Hidden](evaluations/SCENARIOS.md) -->\n"
+            text += "`[Sample](adapters/codex.md)` is not a link.\n"
+            path.write_text(text, encoding="utf-8")
+
+        bad = self.validate_copy(mutation=remove_links, registry_mutation=drift_registry)
+        errors = [e for e in bad["errors"] if e.get("skill_id") == "pr-audit"]
+        warnings = [e for e in bad["warnings"] if e.get("skill_id") == "pr-audit"]
+        self.assertTrue(any(e["rule"] == "V7" for e in errors), errors)
+        self.assertTrue(any(e["rule"] == "V21" and "audit-and-fixes-contract" in e["message"]
+                            for e in errors), errors)
+        self.assertEqual({e["message"].split(": ")[-1] for e in warnings if e["rule"] == "V21"},
+                         {"adapters/codex.md", "evaluations/SCENARIOS.md"})
+
+    def test_typographic_dash_guard_is_opt_in(self):
+        def add_dashes(root):
+            path = root / self.skills["pr-audit"]["path"]
+            with path.open("a", encoding="utf-8") as handle:
+                handle.write("\nTest phrase \u2013 detail \u2014 end.\n")
+
+        self.assertFalse(any(e["rule"] == "V23" for e in self.validate_copy(mutation=add_dashes)["errors"]))
+        checked = self.validate_copy(mutation=add_dashes, forbid_typographic_dashes=True)
+        self.assertTrue(any(e["rule"] == "V23" and e.get("skill_id") == "pr-audit"
+                            for e in checked["errors"]))
 
     def test_tenazas_hardening_contracts_and_word_budgets(self):
         checks = {
@@ -1539,11 +1583,11 @@ class AcceptanceTests(unittest.TestCase):
             directory = root / path
             (directory / "evaluations").mkdir(parents=True)
             (directory / "SKILL.md").write_text(
-                "---\nname: chatgpt-fixture\ndescription: ChatGPT-only fixture.\n---\n# Fixture\n", encoding="utf-8")
+                "---\nname: chatgpt-fixture\ndescription: ChatGPT-only fixture.\n---\n# Fixture\n\n[Scenarios](evaluations/SCENARIOS.md)\n", encoding="utf-8")
             (directory / "evaluations/SCENARIOS.md").write_text("# Fixture\n", encoding="utf-8")
         def add_fixture(data, platform="chatgpt-work"):
             entry = copy.deepcopy(self.skills["chatgpt-diff"])
-            entry.update(id=key, name="ChatGPT Fixture", path=path + "/SKILL.md",
+            entry.update(id=key, name="ChatGPT Fixture", description="ChatGPT-only fixture.", path=path + "/SKILL.md",
                          triggers=["@" + key], platforms=["chatgpt-chat", platform], references=[], scripts=[])
             data["skills"].append(entry)
         self.assertEqual(self.validate_copy(write_fixture, add_fixture)["status"], "pass")

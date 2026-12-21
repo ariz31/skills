@@ -11,7 +11,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 from package_skill import render_openai_yaml
-from validate_registry import ID, SEMVER, validate
+from validate_registry import ID, SEMVER, validate, visible_inline_targets
 
 CAP = 6400
 COORDINATORS = ("ultra", "ultra-max", "super-ultra-mega-max")
@@ -132,6 +132,17 @@ def prepare(root, stage, args, registry_path):
             raise ValueError("ambiguous Gemini Task matrix")
         row = f"| `{args.id}` | [adapter](../{adapter}) | Use available authorized tools | Report unavailable checks |"
         matrix.write_text(contents.replace(delimiter, delimiter + "\n" + row, 1), encoding="utf-8")
+
+    # Activation exposes standard documents; draft source files stay immutable.
+    target_skill = stage / skill["path"]
+    canonical = target_skill.read_text(encoding="utf-8")
+    linked = visible_inline_targets(canonical)
+    standard_docs = [("Evaluation scenarios", "evaluations/SCENARIOS.md")]
+    for host, path in sorted(skill["adapters"].items()):
+        standard_docs.append((f"{host} adapter", Path(path).relative_to(destination).as_posix()))
+    additions = [f"- [{label}]({relative})" for label, relative in standard_docs if relative not in linked]
+    if additions:
+        target_skill.write_text(canonical.rstrip() + "\n\n" + "\n".join(additions) + "\n", encoding="utf-8")
 
     policies = data["policies"]
     if args.pack_exempt:

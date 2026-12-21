@@ -4,6 +4,12 @@
 
 - Enable live ChatGPT Implement, Diff and Persist in ChatGPT Work, including Codex-backed sessions. Preserve native package exclusions.
 
+## 1.35.1
+
+- Align skill discovery metadata and package links; validate description parity and warn on unlinked standard documentation. Add an opt-in typographic-dash guard.
+- Modernize Android's documented toolchain, make CAD-to-3D/BIM-to-render handoffs explicit, and align academic artifact routing.
+- Scan student quiz HTML for known answer markers before delivery. Trim near-ceiling skill instructions and preserve orchestration quality and authority gates.
+
 ## 1.35.0
 
 - Promote Auto v1.0.0: explicit, deterministic multi-skill selection with pin and rush precedence, load-before-act, one coordinator, and evidence-led handoff. Remains within the strict Codex catalog budget.
