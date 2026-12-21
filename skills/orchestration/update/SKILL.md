@@ -16,7 +16,7 @@ Use one menu unless the user already specified a mode. Optional Ask may present 
 3. **Selective update:** request exact IDs/aliases to install or refresh.
 4. **Dry-run diff only:** compare full alignment by default, or the specified subset; zero writes/deletes to local files, including staging.
 
-Mode 3 alone accepts named drafts explicitly requested with `--include-drafts`; package one per invocation and label the diff **Add/Update (DRAFT)**. Modes 1/2/4 remain active-only; treat unselected local drafts as Local-only. Never silently add draft dependencies. If the host cannot enforce explicit-only invocation, offer isolated manual package use instead of installing into native discovery. Mode selection is not write authorization.
+Only mode 3 accepts explicit named drafts with `--include-drafts`, one per invocation. Label **Add/Update (DRAFT)**; require `status: draft` and `is_draft: true` in the package manifest. Modes 1/2/4 stay active-only; unselected drafts are Local-only. Never add draft dependencies silently. If the host cannot enforce explicit-only invocation, offer isolated manual packaging, not native installation. Mode selection grants no write authority.
 
 ## 2. Retrieve and inventory
 
@@ -28,7 +28,7 @@ Detect actual host, user-only inventory, installation root, enabled state and re
 
 ## 3. Compare and approve
 
-Compare full intended skill-directory contents (SHA-256 or exact bytes), including nested auxiliary files, against actual installed files. For host packages use the pinned canonical packaging contract, including generated manifest/invariants and host-specific files; compare the complete intended installed directory, not only SKILL.md or version. If only canonical directory sync is supported, disclose that layout and compare all its files. See [sync safety](references/sync-safety.md).
+Compare full intended and installed directories by SHA-256 or exact bytes, including nested files. Derive host layout from the pinned packaging contract, including `PACKAGE_MANIFEST.json`, bundled invariants and host files. If only canonical sync is supported, disclose the layout and compare every file. See [sync safety](references/sync-safety.md).
 
 Show Add, Update, Unchanged, Local-only, plus skipped/blocked rows, source pin, target root, per-file additions/replacements/removals, before/after fingerprints and disabled/dependency status. Local-only skills are never removed. Stale files inside matched directories may be removed only if explicitly enumerated. Dry-run ends here, with unknowns marked; do not stage on disk or mutate. Otherwise wait for explicit confirmation of this exact plan; no implicit authorization, even from an invocation or coordinator.
 

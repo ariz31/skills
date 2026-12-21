@@ -28,3 +28,8 @@ Apply `max_passes: null`, `interval_minutes: 5`, `early_stop: false`, `score_exi
 Latest explicit owner directions preempt the critic. Never expand write scope, bypass approval, relax safety or override Promote read-only mode. Fast cannot waive either gate or preflight; Concise controls communication, not work. Scale has no arbitrary line cap, but must respect actual disk, memory, runtime, budget and platform limits. Do not begin a pass that cannot be safely checkpointed; stop on hostile or unsafe requests, unresolved authorization, owner cancellation, or hard resource constraints.
 
 Keep canonical `state.json` compact (≤15 KB), with append-only history and five rolling checkpoints. Promote verified `DIR-XX` directives, protect unrelated schedules, and persist `STOPPED` atomically without scheduling another wake.
+
+- [Gemini Task adapter](adapters/gemini-task.md)
+- [Codex adapter](adapters/codex.md)
+- [Antigravity adapter](adapters/antigravity.md)
+- [Evaluation scenarios](evaluations/SCENARIOS.md)

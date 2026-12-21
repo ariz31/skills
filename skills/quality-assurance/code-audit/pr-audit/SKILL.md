@@ -1,9 +1,11 @@
 ---
 name: pr-audit
-description: "Audit recent merged PRs directly on the codebase with a 10-point rubric scorecard, issue table and fix plan below 9/10."
+description: "Audit recent merged PRs on the codebase: 10-point rubric, issues, fix plan below 9/10. Use @pr-audit."
 ---
 
 # PR Audit
+
+Use `@pr-audit`, `/pr-audit`, or `$pr-audit` for merged-code audits.
 
 Audit the most recent five merged PRs by default, or user-specified merged range, against the current codebase. Read-only unless separate implementation authorization exists. Do not use a browser; route open/draft PR review to Review, live runtime QA to Live Browser QA and active defect remediation to Debug.
 
